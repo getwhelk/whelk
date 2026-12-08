@@ -1277,6 +1277,7 @@ jobs:
       WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
       WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
       WHELK_PYPI_TOKEN: ${{ secrets.WHELK_PYPI_TOKEN }}
+      WHELK_LIBWHELK_TOKEN: ${{ secrets.WHELK_LIBWHELK_TOKEN }}
       WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -1340,6 +1341,7 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       WHELK_PYPI_TOKEN: ${{ secrets.WHELK_PYPI_TOKEN }}
+      WHELK_LIBWHELK_TOKEN: ${{ secrets.WHELK_LIBWHELK_TOKEN }}
       WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -80,8 +80,10 @@ The packages:
     selects one by its suffix.
   - Each lane first uploads its library to the downloads site. The lane that
     runs second assembles and publishes the two packages.
-- The `getwhelk/libwhelk` GitHub release `v<npm version>` gets the libraries of
-  each platform, the header and the wheel. A beta release is a pre-release.
+- The `getwhelk/libwhelk` GitHub release `libwhelk-v<npm version>` gets the
+  libraries of each platform, the header and the wheel. A beta release is a
+  pre-release. The upload uses `WHELK_LIBWHELK_TOKEN`, a token with contents
+  write on `getwhelk/libwhelk` only.
 
 Each platform has its own signed library binary. The packages hold the binding
 source and the applicable library for the host.

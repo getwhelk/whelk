@@ -249,6 +249,7 @@ uses it.
 | `ASC_ISSUER_ID`             | the Apple jobs                                              |
 | `WHELK_TAP_TOKEN`           | `release-apple`, for the Homebrew cask on live              |
 | `WHELK_PYPI_TOKEN`          | `release-libwhelk-linux`, `release-libwhelk-macos`          |
+| `WHELK_LIBWHELK_TOKEN`      | `release-libwhelk-linux`, `release-libwhelk-macos`          |
 | `ANDROID_KEYSTORE_BASE64`   | `release-android`                                           |
 | `ANDROID_KEYSTORE_PASSWORD` | `release-android`                                           |
 | `ANDROID_KEY_ALIAS`         | `release-android`                                           |

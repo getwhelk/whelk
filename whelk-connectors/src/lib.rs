@@ -11,6 +11,7 @@ pub mod remote_mcp;
 pub use mcp::McpConnector;
 
 pub mod child_env;
+mod curl_stdin;
 pub mod forge;
 mod git_push;
 pub mod git_update;
