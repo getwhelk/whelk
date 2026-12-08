@@ -137,6 +137,7 @@ jobs:
       WHELK_CI_KEYCHAIN_PASS_FILE: ${{ vars.WHELK_CI_KEYCHAIN_PASS_FILE }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -153,7 +154,7 @@ jobs:
           bash scripts/ci-keychain.sh release-apple-archive
           KC="${WHELK_CI_KEYCHAIN:-$HOME/Library/Keychains/whelk-ci.keychain-db}"
           KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
-          python3 scripts/preflight.py
+          python3 -u scripts/preflight.py
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
                             aarch64-apple-darwin x86_64-apple-darwin
           HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen || true
@@ -725,7 +726,11 @@ jobs:
       actions: read
     container:
       image: docker.io/library/rust:1-bookworm
-      options: --privileged
+      options: >-
+        --privileged
+        -v /usr/share/dotnet:/host/dotnet
+        -v /usr/local/lib/android:/host/android
+        -v /opt/hostedtoolcache:/host/toolcache
     concurrency:
       group: release-server
       cancel-in-progress: false
@@ -748,6 +753,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Free the runner disk for the image build
+        shell: bash
+        run: |
+          df -h / | tail -1
+          rm -rf /host/dotnet/* /host/android/* /host/toolcache/*
+          df -h / | tail -1
       - name: Install the build tools
         shell: bash
         run: |

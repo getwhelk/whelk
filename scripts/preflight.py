@@ -56,6 +56,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT / "project.yml"
 
 EXPIRY_WARNING_DAYS = 30
+CALL_TIMEOUT_SECONDS = 120
 
 RELAY_URL = "https://relay.getwhelk.com/wake"
 
@@ -90,9 +91,18 @@ def run(args: list[str]) -> tuple[int, str, str]:
     the opposite of the design, and on the machine least likely to have the tool.
     """
     try:
-        result = subprocess.run(args, capture_output=True, text=True, check=False)
+        result = subprocess.run(
+            args,
+            capture_output=True,
+            text=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            timeout=CALL_TIMEOUT_SECONDS,
+        )
     except FileNotFoundError:
         return 127, "", f"{args[0]} is not on PATH"
+    except subprocess.TimeoutExpired:
+        return 124, "", f"{args[0]} gave no answer in {CALL_TIMEOUT_SECONDS} seconds"
     return result.returncode, result.stdout, result.stderr
 
 
