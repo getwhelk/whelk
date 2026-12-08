@@ -59,6 +59,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-workers
+        if: env.CLOUDFLARE_API_TOKEN != ''
       - name: Deploy relay.getwhelk.com
         run: |
           set -euo pipefail
@@ -91,6 +92,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-workers
+        if: env.CLOUDFLARE_API_TOKEN != ''
       - name: Deploy account.getwhelk.com
         run: |
           set -euo pipefail
@@ -165,6 +167,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-workers
+        if: env.CLOUDFLARE_API_TOKEN != ''
       - name: Deploy demo.getwhelk.com
         run: |
           set -euo pipefail
@@ -199,6 +202,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-workers
+        if: env.CLOUDFLARE_API_TOKEN != ''
       - name: Deploy downloads.getwhelk.com
         run: |
           set -euo pipefail
@@ -229,11 +233,12 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup-workers
+        if: env.CLOUDFLARE_API_TOKEN != ''
       - name: Deploy every web surface to staging and check the Access gate
         run: |
           set -euo pipefail
-          python3 scripts/render-wrangler.py
           [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "deploy-staging: CLOUDFLARE_API_TOKEN not set; skipping."; exit 78; }
+          python3 scripts/render-wrangler.py
           ns="$(dig +short NS "$STAGING_DOMAIN" || true)"
           printf '%s' "$ns" | grep -qi "ns.cloudflare.com" \
             || { echo "$STAGING_DOMAIN does not resolve to Cloudflare nameservers yet: ${ns:-nothing}"; exit 1; }

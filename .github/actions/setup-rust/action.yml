@@ -23,9 +23,15 @@ runs:
         PACKAGES: ${{ inputs.packages }}
       run: |
         read -ra extra <<<"$PACKAGES"
-        sudo apt-get -o Acquire::Retries=5 update -qq
-        sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=5 install -y -qq --no-install-recommends \
-          cmake pkg-config libasound2-dev libclang-dev libseccomp-dev mold "${extra[@]}"
+        apt() {
+          sudo DEBIAN_FRONTEND=noninteractive timeout 300 apt-get \
+            -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o DPkg::Lock::Timeout=120 "$@"
+        }
+        install_packages() {
+          apt update -qq && apt install -y -qq --no-install-recommends \
+            cmake pkg-config libasound2-dev libclang-dev libseccomp-dev mold "${extra[@]}"
+        }
+        install_packages || { echo "::warning::apt stalled or failed; trying once more."; install_packages; }
     - name: Install the pinned toolchain
       shell: bash
       run: rustup toolchain install || rustup show
