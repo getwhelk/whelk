@@ -12,7 +12,12 @@ struct TempWorkspace {
 
 impl TempWorkspace {
     fn new() -> Self {
-        let raw = PathBuf::from("/private/tmp").join(format!(
+        let base = if cfg!(target_os = "macos") {
+            PathBuf::from("/private/tmp")
+        } else {
+            std::env::temp_dir()
+        };
+        let raw = base.join(format!(
             "whelk-sandbox-{}-{}",
             std::process::id(),
             N.fetch_add(1, Ordering::SeqCst)
