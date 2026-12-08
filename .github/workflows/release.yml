@@ -154,7 +154,9 @@ jobs:
           bash scripts/ci-keychain.sh release-apple-archive
           KC="${WHELK_CI_KEYCHAIN:-$HOME/Library/Keychains/whelk-ci.keychain-db}"
           KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
-          python3 -u scripts/preflight.py
+          python3 -u scripts/preflight.py \
+            --profiles "$HOME/Library/MobileDevice/Provisioning Profiles" \
+            --profiles "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
                             aarch64-apple-darwin x86_64-apple-darwin
           HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen || true
