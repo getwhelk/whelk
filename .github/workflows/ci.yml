@@ -228,7 +228,7 @@ jobs:
         run: |
           set -euo pipefail
           cargo build --manifest-path libwhelk/Cargo.toml
-          export WHELK_LIBRARY="${CARGO_TARGET_DIR:-target}/debug/libwhelk.so"
+          export WHELK_LIBRARY="${CARGO_TARGET_DIR:-$PWD/target}/debug/libwhelk.so"
           python3 libwhelk/python/tests/test_whelk.py
           python3 libwhelk/python/tests/test_partner.py
           bun test libwhelk/js
