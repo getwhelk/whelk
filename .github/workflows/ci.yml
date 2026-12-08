@@ -379,14 +379,17 @@ jobs:
           status=0
           e2e_result="$RUNNER_TEMP/e2e.xcresult"
           ios_destination="$(sh scripts/ios-sim-destination.sh)"
-          echo "apple-ui: $ios_destination"
+          workers=$(( $(sysctl -n hw.ncpu) / 3 ))
+          [ "$workers" -ge 1 ] || workers=1
+          [ "$workers" -le 3 ] || workers=3
+          echo "apple-ui: $ios_destination, $workers simulator worker(s)"
           sh scripts/xcodebuild-guarded.sh 2700 -project Whelk.xcodeproj -scheme Whelk \
             -destination "$ios_destination" \
             -clonedSourcePackagesDirPath .spm-packages \
             -derivedDataPath build/DerivedData \
             -resultBundlePath "$e2e_result" \
             -collect-test-diagnostics never \
-            -parallel-testing-enabled YES -parallel-testing-worker-count 3 \
+            -parallel-testing-enabled YES -parallel-testing-worker-count "$workers" \
             CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO test | tail -60 || status=$?
           if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$e2e_result"; exit "$status"; fi
           echo "apple-ui: WhelkUITests clean on the simulator."
