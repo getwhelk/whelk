@@ -70,4 +70,15 @@ for extra in "$static"; do
   extra_digest="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$extra")"
   ./scripts/publish-to-r2.sh "libwhelk/${channel}" "$pep440" "$extra" "$extra_digest"
 done
-echo "release-libwhelk-$platform: published $pep440 ($npm_version, npm tag $tag) to downloads and PyPI."
+release_tag="libwhelk-v${npm_version}"
+prerelease=()
+[ "$channel" = live ] || prerelease=(--prerelease)
+: "${WHELK_LIBWHELK_TOKEN:?WHELK_LIBWHELK_TOKEN is not set. Add a token with contents write on getwhelk/libwhelk as a repository secret.}"
+export GH_TOKEN="$WHELK_LIBWHELK_TOKEN"
+gh release view "$release_tag" --repo getwhelk/libwhelk >/dev/null 2>&1 \
+  || gh release create "$release_tag" --repo getwhelk/libwhelk "${prerelease[@]}" \
+       --title "libwhelk ${npm_version}" \
+       --notes "Signed libwhelk libraries, the C header and the Python wheel for ${npm_version}. The source is libwhelk/ in https://github.com/getwhelk/whelk." \
+  || gh release view "$release_tag" --repo getwhelk/libwhelk >/dev/null
+gh release upload "$release_tag" --repo getwhelk/libwhelk --clobber "$library" "$static" build/dist/libwhelk.h "$wheel_file"
+echo "release-libwhelk-$platform: published $pep440 ($npm_version, npm tag $tag) to downloads, PyPI and the getwhelk/libwhelk release $release_tag."
