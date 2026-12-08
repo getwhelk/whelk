@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ could not be measured, and a share takes up to %lld MB. Attach it from inside Whelk instead.": {
+      "comment": "Refusal shown when a shared file's size cannot be read.",
+      "extractionState": "manual"
+    },
+    "%@ is %@ MB, and a share takes up to %lld MB. Attach it from inside Whelk instead.": {
+      "comment": "Refusal shown when a shared file exceeds the size cap.",
+      "extractionState": "manual"
+    },
+    "… (truncated: shared text was too long)": {
+      "comment": "Appended when shared text is truncated to fit the share URL.",
+      "extractionState": "manual"
+    },
+    "OK": {
+      "comment": "Dismisses the share refusal alert.",
+      "extractionState": "manual"
+    },
+    "Whelk could not keep the shared file (%@). It was left out.": {
+      "comment": "Shown when a shared file could not be written to the inbox.",
+      "extractionState": "manual"
+    }
+  },
+  "version": "1.0"
+}

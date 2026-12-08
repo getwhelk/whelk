@@ -1,0 +1,22 @@
+# The schedule for the unattended update oneshot beside this file.
+#
+# Opt in: install-systemd.sh writes and enables this timer only when you set
+# WHELK_SERVER_AUTO_UPDATE=1, and only when it found a whelk CLI to run. Re-running
+# the installer without that variable removes the timer again. An always-on
+# server that nobody watches wants its security fixes without a person at the
+# machine; a server an operator updates by hand should not move under them, so
+# the default is off.
+#
+# Daily, a little after boot, with jitter so a fleet does not all pull at once.
+
+[Unit]
+Description=Whelk Server unattended update schedule
+Documentation=https://getwhelk.com/docs
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=1d
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

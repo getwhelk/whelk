@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Whelk
+GenericName=Private AI
+Comment=Your private AI. Chat against models you run.
+Exec=whelk %U
+Icon=app.whelk.Whelk
+Terminal=false
+Categories=Utility;Chat;Network;
+Keywords=AI;chat;agent;local;private;LLM;
+StartupNotify=true
+StartupWMClass=app.whelk.Whelk
+MimeType=x-scheme-handler/whelk;
+X-GNOME-UsesNotifications=true
+Actions=new-chat;
+
+[Desktop Action new-chat]
+Name=New chat
+Exec=whelk whelk://new

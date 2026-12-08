@@ -1,0 +1,94 @@
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum IngestKind {
+    Image,
+    Pdf,
+    Text,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct IngestRule {
+    pub kind: IngestKind,
+    pub mime_type: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct PromptDocument {
+    pub name: Option<String>,
+    pub text: Option<String>,
+}
+
+const TEXT_TYPES: [&str; 8] = [
+    "application/json",
+    "application/xml",
+    "application/javascript",
+    "application/x-yaml",
+    "application/yaml",
+    "application/toml",
+    "application/x-sh",
+    "application/sql",
+];
+
+fn text_shaped(mime: &str) -> bool {
+    mime.starts_with("text/")
+        || TEXT_TYPES.contains(&mime)
+        || mime.ends_with("+json")
+        || mime.ends_with("+xml")
+}
+
+#[uniffi::export]
+pub fn ingest_rule(mime_type: Option<String>, bytes: Vec<u8>) -> Option<IngestRule> {
+    let mime = mime_type.map(|it| {
+        it.to_lowercase()
+            .split(';')
+            .next()
+            .unwrap_or_default()
+            .trim()
+            .to_string()
+    });
+    let kind = match mime.as_deref() {
+        Some(it) if it.starts_with("image/") => IngestKind::Image,
+        Some("application/pdf") => IngestKind::Pdf,
+        Some(it) if text_shaped(it) => IngestKind::Text,
+        None if !bytes.is_empty() && std::str::from_utf8(&bytes).is_ok() => IngestKind::Text,
+        _ => return None,
+    };
+    let fallback = match kind {
+        IngestKind::Image => "image/jpeg",
+        IngestKind::Pdf => "application/pdf",
+        IngestKind::Text => "text/plain",
+    };
+    Some(IngestRule {
+        kind,
+        mime_type: mime.unwrap_or_else(|| fallback.to_string()),
+    })
+}
+
+#[uniffi::export]
+pub fn ingest_text(bytes: Vec<u8>) -> Option<String> {
+    String::from_utf8(bytes)
+        .ok()
+        .filter(|it| !it.trim().is_empty())
+}
+
+#[uniffi::export]
+pub fn prompt_with_documents(text: String, documents: Vec<PromptDocument>) -> String {
+    if documents.is_empty() {
+        return text;
+    }
+    let blocks: Vec<String> = documents
+        .into_iter()
+        .map(|document| {
+            let name = document.name.unwrap_or_else(|| "attachment".into());
+            match document.text {
+                Some(body) => format!("Attached file \"{name}\":\n{body}"),
+                None => format!("Attached file \"{name}\" (no extractable text)."),
+            }
+        })
+        .collect();
+    let documents = blocks.join("\n\n");
+    if text.is_empty() {
+        documents
+    } else {
+        format!("{text}\n\n{documents}")
+    }
+}

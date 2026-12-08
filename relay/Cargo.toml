@@ -1,0 +1,30 @@
+[package]
+name = "whelk-relay"
+description = "The wake relay at relay.getwhelk.com: it signs an APNs token, sends a push with no content, and stores nothing."
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = { version = "=1.0.151", features = ["preserve_order"] }
+sha2 = "=0.10.9"
+subtle = "=2.6.1"
+p256 = { version = "=0.13.2", default-features = false, features = ["ecdsa", "pkcs8"] }
+base64 = "=0.22.1"
+futures-util = { version = "=0.3.34", default-features = false, features = ["std"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+worker = "=0.8.7"
+
+[dev-dependencies]
+futures-executor = "=0.3.34"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

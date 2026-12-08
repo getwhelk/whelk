@@ -1,0 +1,83 @@
+[package]
+name = "whelk-core"
+version = "1.0.0"
+edition = "2021"
+description = "Portable core for Whelk: the canonical SessionEvent model and (later) transports/replay, shared across Apple, Linux, and Windows clients via UniFFI/C-ABI bindings."
+publish = false
+
+[lib]
+# `staticlib` is what the Apple app links (built from source in the Xcode build
+# phase); `cdylib` is what `uniffi-bindgen` reads to emit the Swift bindings;
+# `lib` (rlib) keeps `cargo test` and downstream Rust crates working.
+crate-type = ["lib", "staticlib", "cdylib"]
+
+# Self-contained bindings generator — `cargo run --features cli --bin
+# uniffi-bindgen` — so no global `uniffi-bindgen` install is needed anywhere.
+# `required-features` keeps it (and the heavy bindgen tree) out of a plain
+# `cargo build`/`cargo test`, so the per-Apple-target static-lib builds in the
+# Xcode pre-build phase don't drag in clap/askama/goblin/… .
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["cli"]
+
+[features]
+# Only the uniffi-bindgen binary needs UniFFI's `cli` feature (the whole
+# codegen tree). Off by default; scripts/gen-bindings.sh turns it on.
+cli = ["uniffi/cli"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uniffi = { version = "0.32" }
+whelk-perimeter = { path = "../whelk-perimeter" }
+# SHA-256 for the preset fingerprint. RustCrypto's, exact-pinned to the 0.10
+# line rather than 0.11: 0.10.9 has been out since April 2025 with over three
+# hundred million downloads, and 0.11 is months old. A hash is not a place to be
+# early.
+#
+# Not hand-rolled. An implementation written here would be correct against the
+# published vectors and still be the only unaudited cryptography in the
+# repository, maintained by whoever touched it last. That is the wrong trade
+# even for a primitive this well specified.
+sha2 = "=0.10.9"
+# Ed25519 for the record's seal. RustCrypto's, exact-pinned to the 2.x line
+# rather than 3.0: 2.2.0 has been out since July 2025 with sixty-eight million
+# downloads, and 3.0.0 is six weeks old. A signature is not a place to be early,
+# which is the same reason `sha2` is pinned to 0.10 above.
+#
+# Tenet 7 in the plainest case it has. A wrong signature check passes its tests,
+# ships, and is found by whoever is looking for it. This is the class the tenet
+# names first, and the answer is to take the maintained implementation rather
+# than write one.
+#
+# `rand_core` off: a key is minted by the client's own keystore, which already
+# holds the database key, so this crate never generates one and never needs an
+# RNG. What it does is sign with a key it is handed and verify with a public
+# one.
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = [
+    "std",
+] }
+
+# WireGuard's key agreement is X25519, and tenet 7 puts key derivation in the
+# class where a wrong answer passes its tests and ships. This is the same
+# maintained family `ed25519-dalek` already brings, on the `curve25519-dalek`
+# 4.1 that is already in the lock, so it adds a binding rather than a second
+# curve implementation.
+#
+# `getrandom` off, for the reason `ed25519-dalek` has `rand_core` off: a private
+# key is minted by the client's own keystore, which already holds the database
+# key. This crate derives a public key from a private one and never generates
+# either.
+x25519-dalek = { version = "=2.0.1", default-features = false, features = [
+    "static_secrets",
+] }
+rusty_paseto = { version = "=0.10.1", default-features = false, features = ["serde_json", "v4_public"] }
+# A QR encoder for the partner-grant pairing code (RD-689), one implementation
+# in the core so every client draws the same matrix rather than each carrying a
+# QR library. `default-features = false` takes only the encoder, no renderer:
+# the clients read the module bits and draw them themselves. Already here in
+# whelk-server and whelk-cli; this extends it to the core. No transitive
+# dependencies. Exact-pinned like the rest.
+qrcode = { version = "=0.14.1", default-features = false }
+ring = "=0.17.14"

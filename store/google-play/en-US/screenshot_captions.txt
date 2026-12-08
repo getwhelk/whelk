@@ -1,0 +1,6 @@
+arm: An agent that answers to you.
+approval: It asks before it runs a command.
+output: Watch the command as it runs.
+children: Split the work. See every part.
+chat: Chat with a model you run.
+sync: Your record syncs only through your own server.

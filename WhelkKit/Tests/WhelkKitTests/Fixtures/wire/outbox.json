@@ -1,0 +1,24 @@
+{
+  "routes": [
+    {"turn_running": false, "follow_ups_waiting": false, "steers": false, "route": "send"},
+    {"turn_running": false, "follow_ups_waiting": true, "steers": true, "route": "queue"},
+    {"turn_running": true, "follow_ups_waiting": false, "steers": false, "route": "queue"},
+    {"turn_running": true, "follow_ups_waiting": true, "steers": true, "route": "steer"}
+  ],
+  "next": [
+    {"entries": [{"id": "q1", "follow_up": true, "state": "queued"}], "armed": false, "turn_idle": false, "sending": false, "next": null},
+    {"entries": [{"id": "q1", "follow_up": true, "state": "queued"}], "armed": false, "turn_idle": true, "sending": false, "next": "q1"},
+    {"entries": [{"id": "r1", "follow_up": false, "state": "queued"}, {"id": "q1", "follow_up": true, "state": "delivered"}, {"id": "q2", "follow_up": true, "state": "queued"}], "armed": true, "turn_idle": false, "sending": false, "next": "q2"},
+    {"entries": [{"id": "q1", "follow_up": true, "state": "failed"}, {"id": "q2", "follow_up": true, "state": "queued"}], "armed": true, "turn_idle": true, "sending": false, "next": null},
+    {"entries": [{"id": "q1", "follow_up": true, "state": "queued"}], "armed": true, "turn_idle": true, "sending": true, "next": null}
+  ],
+  "folds": [
+    {"log": [{"type": "prompt_queued", "queue_id": "q1", "text": "first", "reason": "follow_up"}, {"type": "prompt_queued", "queue_id": "q2", "text": "second", "reason": "follow_up"}, {"type": "prompt_queued", "queue_id": "q3", "text": "third", "reason": "follow_up"}, {"type": "prompt_queued", "queue_id": "q4", "text": "fourth", "reason": "follow_up"}, {"type": "prompt_queued", "queue_id": "r1", "text": "later", "reason": "rate_limit"}, {"type": "prompt_dequeued", "queue_id": "q1", "outcome": "failed"}, {"type": "prompt_dequeued", "queue_id": "q2", "outcome": "delivered"}, {"type": "prompt_dequeued", "queue_id": "q3", "outcome": "sent"}, {"type": "prompt_dequeued", "queue_id": "q4", "outcome": "cancelled"}, {"type": "prompt_dequeued", "queue_id": "r1", "outcome": "failed"}], "queued": [{"id": "q1", "state": "failed"}, {"id": "q2", "state": "delivered"}]}
+  ],
+  "deliveries": [
+    {"recorded": [{"type": "prompt_queued", "queue_id": "q1", "text": "first", "reason": "follow_up"}, {"type": "prompt_queued", "queue_id": "q2", "text": "second", "reason": "follow_up"}, {"type": "prompt_dequeued", "queue_id": "q1", "outcome": "delivered"}], "incoming": [{"type": "done"}, {"type": "prompt_dequeued", "queue_id": "q1", "outcome": "sent"}, {"type": "turn_accepted", "model": "qwen3"}], "appended": [{"type": "done"}, {"type": "prompt_dequeued", "queue_id": "q1", "outcome": "sent"}, {"type": "message_start", "message_id": "q1", "role": "user"}, {"type": "message_delta", "message_id": "q1", "channel": "text", "text": "first"}, {"type": "message_end", "message_id": "q1", "stop_reason": "natural"}, {"type": "turn_accepted", "model": "qwen3"}]},
+    {"recorded": [{"type": "prompt_queued", "queue_id": "q1", "text": "first", "reason": "follow_up"}, {"type": "prompt_dequeued", "queue_id": "q1", "outcome": "sent"}], "incoming": [{"type": "prompt_dequeued", "queue_id": "q1", "outcome": "sent"}], "appended": [{"type": "prompt_dequeued", "queue_id": "q1", "outcome": "sent"}]},
+    {"recorded": [{"type": "prompt_queued", "queue_id": "r1", "text": "later", "reason": "rate_limit"}], "incoming": [{"type": "prompt_dequeued", "queue_id": "r1", "outcome": "sent"}], "appended": [{"type": "prompt_dequeued", "queue_id": "r1", "outcome": "sent"}]},
+    {"recorded": [{"type": "prompt_queued", "queue_id": "q1", "text": "read @docs/", "reason": "follow_up"}, {"type": "context_snapshot", "message_id": "q1", "mention": "docs/", "text": "old", "files": []}, {"type": "context_snapshot", "message_id": "q1", "mention": "docs/", "text": "notes", "files": []}], "incoming": [{"type": "prompt_dequeued", "queue_id": "q1", "outcome": "sent"}], "appended": [{"type": "prompt_dequeued", "queue_id": "q1", "outcome": "sent"}, {"type": "message_start", "message_id": "q1", "role": "user"}, {"type": "message_delta", "message_id": "q1", "channel": "text", "text": "read @docs/"}, {"type": "message_end", "message_id": "q1", "stop_reason": "natural"}, {"type": "context_snapshot", "message_id": "q1", "mention": "docs/", "text": "notes", "files": []}]}
+  ]
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  `:core` had no lint task until RD-453 added one, and the first run found three
+  NewApi errors in the generated UniFFI bindings.
+
+  They are false positives, and the generated code is right. `java.lang.ref.Cleaner`
+  arrived in API 33 and minSdk here is 26, but the binding never calls it blind:
+  it does `Class.forName("java.lang.ref.Cleaner")` first and falls back to
+  `UniffiJnaCleaner` when the class is absent. Lint's NewApi detector cannot see
+  through a reflective probe, so it reports the call site regardless.
+
+  **Scoped to the generated path rather than disabled for the module.** NewApi is
+  worth having on the hand-written Kotlin in `:core`, where a call above minSdk is
+  a crash on a real phone. What is suppressed here is one file this repository does
+  not write and regenerates from `whelk-core`.
+-->
+<lint>
+    <issue id="NewApi">
+        <ignore path="src/main/kotlin/uniffi" />
+    </issue>
+</lint>

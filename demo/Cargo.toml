@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["completions", "chat", "hub"]
+
+[workspace.package]
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+whelk-demo-completions = { path = "completions" }
+worker = "=0.8.7"
+wasm-bindgen = "=0.2.129"
+wasm-bindgen-futures = "=0.4.79"
+serde_json = { version = "=1.0.151", features = ["preserve_order"] }
+getrandom = { version = "=0.2.17", features = ["js"] }
+futures-channel = "=0.3.34"
+futures-util = { version = "=0.3.34", default-features = false, features = ["std"] }
+futures-executor = "=0.3.34"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

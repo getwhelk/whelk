@@ -1,0 +1,149 @@
+{
+  "base_ms" : 1760000000123,
+  "commit" : "8d6b4bfa161df9540b0789f925a59e0dd261ac69",
+  "conversations" : [
+    {
+      "created_at_ms" : 1760000006123,
+      "events" : [
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 1,
+          "timestamp_ms" : 1791756831056,
+          "type" : "agent_boundary"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 2,
+          "timestamp_ms" : 1791756831056,
+          "type" : "message_start"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 3,
+          "timestamp_ms" : 1791756831056,
+          "type" : "message_delta"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 4,
+          "timestamp_ms" : 1791756831056,
+          "type" : "message_end"
+        }
+      ],
+      "id" : "AC580A5E-A1D6-438A-836D-8143C207A9F1",
+      "seal" : {
+        "signature" : "signed",
+        "state" : "intact"
+      },
+      "title" : "Armed",
+      "updated_at_ms" : 1791756831056
+    },
+    {
+      "created_at_ms" : 1760000005123,
+      "events" : [
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 1,
+          "timestamp_ms" : 1791756831055,
+          "type" : "message_start"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 2,
+          "timestamp_ms" : 1791756831055,
+          "type" : "message_delta"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 3,
+          "timestamp_ms" : 1791756831055,
+          "type" : "message_end"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 4,
+          "timestamp_ms" : 1791756831055,
+          "type" : "done"
+        }
+      ],
+      "id" : "8D8F672B-27F8-40D9-A929-0E488810B676",
+      "seal" : {
+        "signature" : "signed",
+        "state" : "intact"
+      },
+      "title" : "With files",
+      "updated_at_ms" : 1791756831055
+    },
+    {
+      "created_at_ms" : 1760000004123,
+      "events" : [
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 1,
+          "timestamp_ms" : 1791756831053,
+          "type" : "message_start"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 2,
+          "timestamp_ms" : 1791756831053,
+          "type" : "message_delta"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 3,
+          "timestamp_ms" : 1791756831053,
+          "type" : "message_end"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 4,
+          "timestamp_ms" : 1791756831053,
+          "type" : "message_start"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 5,
+          "timestamp_ms" : 1791756831053,
+          "type" : "message_delta"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 6,
+          "timestamp_ms" : 1791756831053,
+          "type" : "message_end"
+        },
+        {
+          "device" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+          "seq" : 7,
+          "timestamp_ms" : 1791756831053,
+          "type" : "done"
+        }
+      ],
+      "id" : "FA303680-2F8E-4933-998D-7561F6B468BF",
+      "seal" : {
+        "signature" : "signed",
+        "state" : "intact"
+      },
+      "title" : "Sealed",
+      "updated_at_ms" : 1791756831053
+    }
+  ],
+  "device_public_key" : "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+  "device_seed_hex" : "0707070707070707070707070707070707070707070707070707070707070707",
+  "fixture" : "apple-grdb-v21.sqlite",
+  "key_bytes_hex" : "3363316630653961376235643432633638653066316132623363346435653666373038313932613362346335643665376638303931613262336334643565366637",
+  "tables" : {
+    "attachment" : 2,
+    "conversation" : 3,
+    "event" : 15,
+    "grdb_migrations" : 21,
+    "mentionGrant" : 1,
+    "preset" : 1,
+    "project" : 1,
+    "projectFile" : 1,
+    "seal" : 3,
+    "server" : 1
+  },
+  "writer" : "WhelkDatabase(path:secrets:) through v21-event-seq-index"
+}

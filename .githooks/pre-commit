@@ -1,0 +1,86 @@
+#!/bin/bash
+# Format staged Swift before it becomes a commit, so formatting never drifts.
+#
+# The formatter is `swift-format`, which ships **inside the Xcode toolchain**.
+# There is nothing to install, no SPM plugin and no row in the dependency table:
+# `xcrun --find swift-format` locates it on any machine that can build this
+# project. Its defaults are taken as they come, with no configuration file, so
+# there is no second place for a style to live and nothing to argue about later.
+#
+# Only staged Swift files are touched, so this costs milliseconds rather than
+# the seconds a whole-tree pass would. Files staged, formatted, and re-staged:
+# the commit contains the formatted text, which is the point of doing it here
+# rather than reporting it.
+#
+# **This is a convenience, not the gate.** A hook lives on one machine and
+# `--no-verify` walks past it, so `precheck.sh` checks the same thing before a
+# push and ci.yml's Lint job checks it again. This exists so that check is
+# almost never the thing that fails.
+#
+# Escape: `git commit --no-verify`. The push will still refuse.
+
+set -euo pipefail
+
+# Nothing to do off a Mac, and nothing to do where Xcode is absent. A Linux
+# contributor must not be blocked from committing by a tool they cannot have;
+# CI runs on macOS and catches it there.
+if ! command -v xcrun >/dev/null 2>&1; then
+    exit 0
+fi
+SWIFT_FORMAT=$(xcrun --find swift-format 2>/dev/null || true)
+if [ -z "$SWIFT_FORMAT" ] || [ ! -x "$SWIFT_FORMAT" ]; then
+    exit 0
+fi
+
+# Added, copied or modified. Not deleted, and not renamed away: formatting a
+# path that is no longer there fails, and re-staging it would resurrect it.
+staged=$(git diff --cached --name-only --diff-filter=ACM -- '*.swift' || true)
+[ -z "$staged" ] && exit 0
+
+# The same exclusions the gate applies, for the same reasons. Generated bindings
+# are rewritten by `scripts/gen-bindings.sh`, so formatting one here would be
+# undone by the next generation. A file with a shebang is a script, and
+# swift-format folds the line after `#!/usr/bin/env swift` up onto it, which
+# corrupts the script and never reaches a fixed point.
+#
+# These two lists have to agree with `scripts/lint-swift-format.py`. When they
+# did not, the hook formatted files the gate never checked, so a widget file
+# could drift on a machine without the hook and still pass CI.
+formatted=0
+skipped=""
+while IFS= read -r file; do
+    case "$file" in
+        whelk-core/bindings/*|whelk-record/bindings/*|WhelkKit/Sources/WhelkCore/*|*/.build/*|.spm-packages/*) continue ;;
+    esac
+    [ -f "$file" ] || continue
+    [ "$(head -c 2 "$file")" = "#!" ] && continue
+
+    # Only when the whole file is staged.
+    #
+    # `--in-place` rewrites the file on disk, including hunks the author chose
+    # not to stage, and `git add` would then sweep those into the commit. That
+    # is the standard trap in a formatting hook and it is silent: somebody
+    # staging one function of a file gets the rest of their work committed with
+    # it. Left alone instead, and named, so the person decides.
+    if ! git diff --quiet -- "$file"; then
+        skipped="$skipped $file"
+        continue
+    fi
+
+    before=$(shasum -a 256 "$file" | cut -d' ' -f1)
+    "$SWIFT_FORMAT" format --in-place "$file" 2>/dev/null || continue
+    after=$(shasum -a 256 "$file" | cut -d' ' -f1)
+    if [ "$before" != "$after" ]; then
+        git add -- "$file"
+        formatted=$((formatted + 1))
+    fi
+done <<< "$staged"
+
+if [ "$formatted" -gt 0 ]; then
+    printf 'swift-format: reformatted and re-staged %d file(s).\n' "$formatted"
+fi
+if [ -n "$skipped" ]; then
+    printf 'swift-format: left partly-staged file(s) alone, so nothing unstaged\n'
+    printf '  is swept into this commit. Format them yourself before pushing:\n'
+    for file in $skipped; do printf '    %s\n' "$file"; done
+fi

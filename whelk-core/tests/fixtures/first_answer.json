@@ -1,0 +1,13 @@
+[
+  {"name": "a finished answer from a model you run is recorded", "recorded": null, "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "natural", "failed": false, "text": "Hello."}, "expect": "a1"},
+  {"name": "an empty stored id counts as nothing stored", "recorded": "", "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "natural", "failed": false, "text": "Hello."}, "expect": "a1"},
+  {"name": "an answer already recorded is kept", "recorded": "a0", "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "natural", "failed": false, "text": "Hello."}, "expect": null},
+  {"name": "a cloud answer is not your own model", "recorded": null, "cloud": true, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "natural", "failed": false, "text": "Hello."}, "expect": null},
+  {"name": "a cancelled answer is not recorded", "recorded": null, "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "cancelled", "failed": false, "text": "Part"}, "expect": null},
+  {"name": "an answer cut at its length is not recorded", "recorded": null, "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "length", "failed": false, "text": "Part"}, "expect": null},
+  {"name": "an answer still streaming is not recorded", "recorded": null, "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": null, "failed": false, "text": "Part"}, "expect": null},
+  {"name": "a failed answer is not recorded", "recorded": null, "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "natural", "failed": true, "text": "Part"}, "expect": null},
+  {"name": "an answer with no text is not recorded", "recorded": null, "cloud": false, "answer": {"message_id": "a1", "role": "assistant", "stop_reason": "natural", "failed": false, "text": "  \n"}, "expect": null},
+  {"name": "a user message is not recorded", "recorded": null, "cloud": false, "answer": {"message_id": "u1", "role": "user", "stop_reason": "natural", "failed": false, "text": "Hi"}, "expect": null},
+  {"name": "no message is not recorded", "recorded": null, "cloud": false, "answer": null, "expect": null}
+]

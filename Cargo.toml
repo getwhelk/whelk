@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "eval-harness",
+    "libwhelk",
+    "libwhelk-example",
+    "linux",
+    "mock-server",
+    "whelk-acp",
+    "whelk-cli",
+    "whelk-connectors",
+    "whelk-egress",
+    "whelk-core",
+    "whelk-perimeter",
+    "whelk-server",
+    "whelk-server-client",
+    "whelk-record",
+    "whelk-sandbox",
+    "whelk-speech",
+    "whelk-sync-fold",
+    "whelk-tools",
+    "whelk-tui",
+]
+
+[profile.release.build-override]
+strip = false

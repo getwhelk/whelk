@@ -1,0 +1,124 @@
+{
+  "conversation": "c-two-device-seal",
+  "devices": [
+    {
+      "device": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "head": "dfabd0df55cd2c23f83c2f29eb76b5f1e291a787e59ee147100f2f0d2ed8b3e6",
+      "seal": {
+        "chain": "dfabd0df55cd2c23f83c2f29eb76b5f1e291a787e59ee147100f2f0d2ed8b3e6",
+        "seq": 6,
+        "signature": "fb73e685649910e824c5fd4d3419fc28f8c2c74a5a1fa1dbeddfa8ddf7332b02bc7f9a63c39dc75b340296777a7268bdfadf6199b7b4ab6216100fb71a8c590e"
+      },
+      "secret_key": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "device": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "head": "54047748ef6072253e331ef279ee8e9cc7fb88af81b37a4f84e3a7afe5c2a715",
+      "seal": {
+        "chain": "54047748ef6072253e331ef279ee8e9cc7fb88af81b37a4f84e3a7afe5c2a715",
+        "seq": 9,
+        "signature": "2e4fd535e186de7f2d4c30814f317eb86e73ed4c85f4ca515878c82da00024d9fa3aed92bc1a38bdaaf866bbe2269cace19ed4b1ce3a828b9f10c798332b0a09"
+      },
+      "secret_key": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "rows": [
+    {
+      "chain": "aefdef5c2c8d3327dbe70312f75057f9572670a4f975a92ad38752a10b799c87",
+      "device": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"u1\",\"role\":\"user\"}",
+      "seq": 1,
+      "timestamp": 1759600001000,
+      "type": "message_start"
+    },
+    {
+      "chain": "27d015769ecdf2843e2859074cf70fc8d2e2d306eac9b4e0422f6dc87fb9dbb7",
+      "device": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"u1\",\"channel\":\"text\",\"text\":\"Plan the trip.\"}",
+      "seq": 2,
+      "timestamp": 1759600002000,
+      "type": "message_delta"
+    },
+    {
+      "chain": "8d827115c7ddfa84beab16eada1e4c8bc80744d16fab522e53d1f4eeda696748",
+      "device": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"u1\",\"stop_reason\":\"natural\"}",
+      "seq": 3,
+      "timestamp": 1759600003000,
+      "type": "message_end"
+    },
+    {
+      "chain": "5374d6a28399647951e818a9e580bc6b9491250df5df6f8be77d05f55243f1b8",
+      "device": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"b-note\",\"role\":\"user\"}",
+      "seq": 4,
+      "timestamp": 1759600004500,
+      "type": "message_start"
+    },
+    {
+      "chain": "80658d866cea4d98d53974ca967a05a6714fa8193c9952acecc21a2b14a2331d",
+      "device": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"a-note\",\"role\":\"user\"}",
+      "seq": 4,
+      "timestamp": 1759600004000,
+      "type": "message_start"
+    },
+    {
+      "chain": "1289a42ca7f145832e909d66d997955a163c3e2f8d1bf3debac9e4ba6efbd5ee",
+      "device": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"b-note\",\"channel\":\"text\",\"text\":\"Book the hotel.\"}",
+      "seq": 5,
+      "timestamp": 1759600005500,
+      "type": "message_delta"
+    },
+    {
+      "chain": "d720e86b30526612795e6729726f014ce0a3742a779a8d81bfbbbafbd93276a7",
+      "device": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"a-note\",\"channel\":\"text\",\"text\":\"Add the ferry.\"}",
+      "seq": 5,
+      "timestamp": 1759600005000,
+      "type": "message_delta"
+    },
+    {
+      "chain": "6f7d9333ca41f8ad0f1e48ef55d07fb969acdf45d28876e1a692159e159f9395",
+      "device": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"b-note\",\"stop_reason\":\"natural\"}",
+      "seq": 6,
+      "timestamp": 1759600006500,
+      "type": "message_end"
+    },
+    {
+      "chain": "dfabd0df55cd2c23f83c2f29eb76b5f1e291a787e59ee147100f2f0d2ed8b3e6",
+      "device": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"a-note\",\"stop_reason\":\"natural\"}",
+      "seq": 6,
+      "timestamp": 1759600006000,
+      "type": "message_end"
+    },
+    {
+      "chain": "19ec5d9c0b0707da4eafb2126c244f21b612b51fccc7df4ed69043a0d3b8182e",
+      "device": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"b-late\",\"role\":\"user\"}",
+      "seq": 7,
+      "timestamp": 1759600007500,
+      "type": "message_start"
+    },
+    {
+      "chain": "52ea1e766155d937470e75d50cb77f49521201d4ca77c1ea9af433bd0c6c6afa",
+      "device": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"b-late\",\"channel\":\"text\",\"text\":\"Leave on Friday.\"}",
+      "seq": 8,
+      "timestamp": 1759600008500,
+      "type": "message_delta"
+    },
+    {
+      "chain": "54047748ef6072253e331ef279ee8e9cc7fb88af81b37a4f84e3a7afe5c2a715",
+      "device": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"b-late\",\"stop_reason\":\"natural\"}",
+      "seq": 9,
+      "timestamp": 1759600009500,
+      "type": "message_end"
+    }
+  ],
+  "whole_conversation_head": "1601772ecfddccf9cc726b686f3ddb3f53869e832f19d6c33eec89587027e42b"
+}

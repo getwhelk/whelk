@@ -1,0 +1,1474 @@
+name: Release
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  push:
+    tags: ["beta-*", "rc-*", "v*"]
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: release runs the release jobs of the ref. review sends the build of a beta or rc tag to App Store and Play review.
+        type: choice
+        options: [release, review]
+        default: release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}-${{ inputs.stage || 'release' }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash ci/step.sh {0}
+
+jobs:
+  plan:
+    name: Plan the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      channel: ${{ steps.plan.outputs.channel }}
+      build: ${{ steps.plan.outputs.build }}
+      nightly: ${{ steps.plan.outputs.nightly }}
+      promote: ${{ steps.plan.outputs.promote }}
+      review: ${{ steps.plan.outputs.review }}
+      inputs_from: ${{ steps.plan.outputs.inputs_from }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Plan the jobs of this ref
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ inputs.stage || 'release' }}
+        run: python3 scripts/release-plan.py --stage "$STAGE"
+
+  approve:
+    name: Approve the promotion
+    needs: plan
+    if: needs.plan.outputs.promote == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: release
+    steps:
+      - name: Record the approval
+        shell: bash
+        env:
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: |
+          echo "release: the $CHANNEL promotion of build $BUILD is approved."
+
+  nightly-checks:
+    name: Nightly checks
+    needs: plan
+    if: needs.plan.outputs.nightly == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      select: rust first-answer
+
+  apple-ui:
+    name: Nightly apple-ui
+    needs: plan
+    if: needs.plan.outputs.nightly == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      select: apple-ui
+
+  android:
+    name: Nightly android
+    needs: plan
+    if: needs.plan.outputs.nightly == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      select: android
+
+  changelog-gate:
+    name: changelog-gate
+    needs: [plan, approve]
+    if: needs.plan.outputs.promote == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a changelog entry for this build
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py
+
+  release-apple-archive:
+    name: release-apple-archive
+    needs: plan
+    if: needs.plan.outputs.nightly == 'true'
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 60
+    concurrency:
+      group: release-apple-archive
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_KEYCHAIN: ${{ vars.WHELK_CI_KEYCHAIN }}
+      WHELK_CI_KEYCHAIN_PASS_FILE: ${{ vars.WHELK_CI_KEYCHAIN_PASS_FILE }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Name the output directory
+        shell: bash
+        run: echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+      - name: Archive and sign the iOS, macOS and direct builds
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+          bash scripts/ci-keychain.sh release-apple-archive
+          KC="${WHELK_CI_KEYCHAIN:-$HOME/Library/Keychains/whelk-ci.keychain-db}"
+          KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          python3 scripts/preflight.py
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
+                            aarch64-apple-darwin x86_64-apple-darwin
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen || true
+          xcodegen generate
+          sh scripts/build-whelk-core-xcframework.sh release
+          BUILD_NUMBER="$WHELK_CI_BUILD"
+          VERSION="$(sh scripts/xtask.sh lint-versions --print apple)"
+          echo "Build number: $BUILD_NUMBER; marketing version: $VERSION"
+          mkdir -p build/keep build/dist
+          xcodebuild archive -project Whelk.xcodeproj -scheme Whelk -configuration Release \
+            -archivePath build/Whelk.xcarchive -destination "generic/platform=iOS" \
+            -clonedSourcePackagesDirPath .spm-packages \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tail -30
+          python3 scripts/verify-bundle.py "build/Whelk.xcarchive/Products/Applications/Whelk.app"
+          codesign -d --entitlements :- "build/Whelk.xcarchive/Products/Applications/Whelk.app" \
+            > build/entitlements.plist 2>/dev/null
+          env="$(/usr/libexec/PlistBuddy -c 'Print :aps-environment' build/entitlements.plist 2>/dev/null || echo missing)"
+          [ "$env" = "production" ] || { echo "archive carries aps-environment '$env', not production"; exit 1; }
+          xcodebuild archive -project Whelk.xcodeproj -scheme Whelk -configuration Release \
+            -archivePath build/Whelk-macOS.xcarchive -destination "generic/platform=macOS" \
+            -clonedSourcePackagesDirPath .spm-packages \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" | tail -30
+          python3 scripts/verify-bundle.py "build/Whelk-macOS.xcarchive/Products/Applications/Whelk.app"
+          IMAGE="build/dist/Whelk-$VERSION.dmg"
+          direct=()
+          if ! security find-identity -v -p codesigning "$KC" | grep -q "Developer ID Application"; then
+            echo "release-apple-archive: no Developer ID Application identity in the CI keychain, so"
+            echo "no disk image is built. TestFlight is unaffected."
+          else
+          xcodebuild archive -project Whelk.xcodeproj -scheme Whelk -configuration Direct \
+            -destination 'generic/platform=macOS' -archivePath build/Whelk-direct.xcarchive \
+            WHELK_BUNDLE_TERMINAL_CLIENT=YES \
+            OTHER_CODE_SIGN_FLAGS="--timestamp --options=runtime" | tail -30
+          python3 scripts/verify-bundle.py "build/Whelk-direct.xcarchive/Products/Applications/Whelk.app"
+          cat > build/ExportOptions-direct.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>developer-id</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>teamID</key><string>USDFZ2X72H</string>
+            <key>provisioningProfiles</key><dict>
+              <key>app.whelk.Whelk</key><string>Whelk Developer ID</string>
+              <key>app.whelk.Whelk.Tunnel</key><string>Whelk Tunnel Developer ID</string>
+            </dict>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/Whelk-direct.xcarchive \
+            -exportPath build/export-direct -exportOptionsPlist build/ExportOptions-direct.plist
+          SHA="$(ASC_KEY_PATH="$KEY" ASC_KEY_ID="$ASC_KEY_ID" ASC_ISSUER_ID="$ASC_ISSUER_ID" \
+            scripts/package-macos.sh build/export-direct/Whelk.app "$VERSION" build/dist | tail -n 1)"
+          python3 scripts/render-cask.py --self-test
+          python3 scripts/render-cask.py --version "$VERSION" --sha256 "$SHA" > build/dist/whelk.rb
+          printf '%s  %s\n' "$SHA" "Whelk-$VERSION.dmg" > "build/dist/Whelk-$VERSION.dmg.sha256"
+          direct=("$IMAGE" "build/dist/Whelk-$VERSION.dmg.sha256" build/dist/whelk.rb)
+          fi
+          tar -cf build/keep/Whelk-iOS.xcarchive.tar -C build Whelk.xcarchive
+          tar -cf build/keep/Whelk-macOS.xcarchive.tar -C build Whelk-macOS.xcarchive
+          printf '%s %s\n' "$VERSION" "$BUILD_NUMBER" > build/keep/apple-archive.txt
+          bash scripts/staged-artifacts.sh keep build/keep/Whelk-iOS.xcarchive.tar build/keep/Whelk-macOS.xcarchive.tar build/keep/apple-archive.txt ${direct[@]+"${direct[@]}"}
+          echo "release-apple-archive: iOS, macOS and the direct build of $VERSION ($BUILD_NUMBER) are archived and signed."
+      - name: Keep the outputs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-apple-archive
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  release-apple:
+    name: release-apple
+    needs: [plan, approve, apple-ui, release-apple-archive]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && ((needs.plan.outputs.nightly == 'true' && needs.apple-ui.result == 'success' && needs.release-apple-archive.result == 'success')
+          || needs.plan.outputs.promote == 'true')
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: release-apple
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_INPUTS_FROM: ${{ needs.plan.outputs.inputs_from }}
+      WHELK_CI_KEYCHAIN: ${{ vars.WHELK_CI_KEYCHAIN }}
+      WHELK_CI_KEYCHAIN_PASS_FILE: ${{ vars.WHELK_CI_KEYCHAIN_PASS_FILE }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+      WHELK_TAP_TOKEN: ${{ secrets.WHELK_TAP_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Name the output directory
+        shell: bash
+        run: echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+      - name: Fetch the outputs of the nightly at this commit
+        if: needs.plan.outputs.inputs_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-apple
+          path: ${{ runner.temp }}/artifacts/in/release-apple
+          run-id: ${{ needs.plan.outputs.inputs_from }}
+          github-token: ${{ github.token }}
+      - name: Fetch the archive of this run
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-apple-archive
+          path: ${{ runner.temp }}/artifacts/in/release-apple-archive
+      - name: Upload to App Store Connect and publish the direct download
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+          bash scripts/ci-keychain.sh release-apple
+          KC="${WHELK_CI_KEYCHAIN:-$HOME/Library/Keychains/whelk-ci.keychain-db}"
+          KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          staged="$(bash scripts/staged-artifacts.sh staged release-apple)"
+          BUILD_NUMBER="$WHELK_CI_BUILD"
+          VERSION="$(sh scripts/xtask.sh lint-versions --print apple)"
+          channel="${WHELK_CI_CHANNEL:?no channel follows from WHELK_CI_REF: run this job at main or at a beta, rc or live tag}"
+          release="$(python3 scripts/train.py release --ref "$WHELK_CI_REF" --version "$VERSION" --build "$BUILD_NUMBER")"
+          echo "Build number: $BUILD_NUMBER; marketing version: $VERSION"
+          archived=""
+          if [ -z "$staged" ] && [ "$channel" != live ]; then
+            archived="$(bash scripts/staged-artifacts.sh needed release-apple-archive)"
+            kept="$(cat "$archived/apple-archive.txt")"
+            [ "$kept" = "$VERSION $BUILD_NUMBER" ] || { echo "release-apple: release-apple-archive kept '$kept', and this run needs '$VERSION $BUILD_NUMBER'. Run the nightly at this commit again."; exit 1; }
+          fi
+
+          upload() {
+            xcodebuild -exportArchive -archivePath "$1" -exportPath "$2" \
+              -exportOptionsPlist "$3" \
+              -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" \
+              -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee "$4"
+          }
+          attempt() {
+            if upload "$1" "$2" "$3" "$4"; then return 0; fi
+            if grep -q '90382' "$4"; then
+              echo "TestFlight upload skipped — Apple daily upload limit (90382). Build valid; retry next tag."; upload_skipped=1; return 0
+            fi
+            return 1
+          }
+
+          if [ -n "$staged" ]; then
+            kept="$(cat "$staged/apple-build.txt")"
+            [ "$kept" = "$VERSION $BUILD_NUMBER uploaded" ] || { echo "release-apple: run $WHELK_CI_INPUTS_FROM kept '$kept', and this run needs '$VERSION $BUILD_NUMBER uploaded'. A build the daily upload limit skipped is not in App Store Connect. Run the nightly at main again, then promote."; exit 1; }
+            echo "release-apple: build $BUILD_NUMBER of $VERSION is already in App Store Connect from run $WHELK_CI_INPUTS_FROM, which built this commit. App Store Connect refuses a second upload of one build number, so this run uploads nothing."
+          elif [ "$channel" = live ]; then
+            echo "release-apple: build $BUILD_NUMBER of $VERSION is already in App Store Connect from its beta, and App Store Connect refuses a second upload of one build number. store-apple releases the version that review-apple submitted."
+          else
+          mkdir -p build
+          tar -xf "$archived/Whelk-iOS.xcarchive.tar" -C build
+          cat > build/ExportOptions.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>teamID</key><string>USDFZ2X72H</string>
+            <key>provisioningProfiles</key><dict>
+              <key>app.whelk.Whelk</key><string>Whelk App Store</string>
+              <key>app.whelk.Whelk.ShareExtension</key><string>Whelk Share Extension App Store</string>
+              <key>app.whelk.Whelk.Widgets</key><string>Whelk Widgets App Store</string>
+              <key>app.whelk.Whelk.Tunnel</key><string>Whelk Tunnel</string>
+            </dict>
+          </dict></plist>
+          PLIST
+          attempt build/Whelk.xcarchive build/export build/ExportOptions.plist build/upload-ios.log \
+            || { echo "iOS upload failed; retrying once in 30s"; sleep 30; attempt build/Whelk.xcarchive build/export build/ExportOptions.plist build/upload-ios.log; }
+
+          notes_and_compliance() {
+            local platform="$1"
+            python3 -m venv "$RUNNER_TEMP/asc-venv" >/dev/null 2>&1 || return 0
+            "$RUNNER_TEMP/asc-venv/bin/pip" install --quiet "pyjwt>=2,<3" "cryptography>=42" || return 0
+            scripts/release-notes.sh --since-time "30 hours ago" --plain | head -40 > "$RUNNER_TEMP/tf-notes.txt" || true
+            ASC_KEY_PATH="$KEY" ASC_BUNDLE_ID=app.whelk.Whelk ASC_PLATFORM="$platform" \
+            BUILD_NUMBER="$BUILD_NUMBER" NOTES_FILE="$RUNNER_TEMP/tf-notes.txt" \
+              "$RUNNER_TEMP/asc-venv/bin/python" scripts/testflight-notes.py || true
+            ASC_KEY_PATH="$KEY" ASC_BUNDLE_ID=app.whelk.Whelk ASC_PLATFORM="$platform" BUILD_NUMBER="$BUILD_NUMBER" \
+              "$RUNNER_TEMP/asc-venv/bin/python" scripts/testflight-compliance.py || true
+          }
+          notes_and_compliance IOS
+
+          tar -xf "$archived/Whelk-macOS.xcarchive.tar" -C build
+          INSTALLER_IDENTITY="$(security find-identity -v -p basic "$KC" \
+            | sed -n 's/.*"\(3rd Party Mac Developer Installer[^"]*\)".*/\1/p' | head -1)"
+          [ -n "$INSTALLER_IDENTITY" ] || { echo "no Mac Installer Distribution identity in $KC"; exit 1; }
+          cat > build/ExportOptions-macOS.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>teamID</key><string>USDFZ2X72H</string>
+            <key>provisioningProfiles</key><dict>
+              <key>app.whelk.Whelk</key><string>Whelk Mac App Store</string>
+              <key>app.whelk.Whelk.Tunnel</key><string>Whelk Tunnel Mac</string>
+            </dict>
+            <key>installerSigningCertificate</key><string>${INSTALLER_IDENTITY}</string>
+          </dict></plist>
+          PLIST
+          attempt build/Whelk-macOS.xcarchive build/export-macos build/ExportOptions-macOS.plist build/upload-mac.log \
+            || { echo "macOS upload failed; retrying once in 30s"; sleep 30; attempt build/Whelk-macOS.xcarchive build/export-macos build/ExportOptions-macOS.plist build/upload-mac.log; }
+          notes_and_compliance MAC_OS
+          echo "release-apple: iOS + macOS uploaded to App Store Connect (build $BUILD_NUMBER)."
+          fi
+
+          IMAGE="build/dist/Whelk-$VERSION.dmg"
+          mkdir -p build/dist
+          if [ -n "$staged" ]; then
+          if [ ! -f "$staged/Whelk-$VERSION.dmg" ]; then
+            echo "release-apple: run $WHELK_CI_INPUTS_FROM kept no disk image, so no disk image is published for this tag."
+            exit 0
+          fi
+          cp "$staged/Whelk-$VERSION.dmg" "$staged/Whelk-$VERSION.dmg.sha256" "$staged/whelk.rb" build/dist/
+          SHA="$(cut -d' ' -f1 < "build/dist/Whelk-$VERSION.dmg.sha256")"
+          echo "release-apple: publishes the disk image that run $WHELK_CI_INPUTS_FROM built from this commit."
+          elif [ -z "$archived" ]; then
+            echo "release-apple: no nightly outputs reached this $channel run, so no disk image is published."
+            exit 0
+          else
+          printf '%s %s %s\n' "$VERSION" "$BUILD_NUMBER" "$([ -n "${upload_skipped:-}" ] && echo skipped || echo uploaded)" > build/dist/apple-build.txt
+          if [ ! -f "$archived/Whelk-$VERSION.dmg" ]; then
+            echo "release-apple: release-apple-archive built no disk image, so no disk image is published for this tag."
+            echo "TestFlight is unaffected."
+            bash scripts/staged-artifacts.sh keep build/dist/apple-build.txt
+            exit 0
+          fi
+          cp "$archived/Whelk-$VERSION.dmg" "$archived/Whelk-$VERSION.dmg.sha256" "$archived/whelk.rb" build/dist/
+          SHA="$(cut -d' ' -f1 < "build/dist/Whelk-$VERSION.dmg.sha256")"
+          echo "release-apple: publishes the disk image that release-apple-archive built from this commit."
+          bash scripts/staged-artifacts.sh keep build/dist/apple-build.txt "$IMAGE" "build/dist/Whelk-$VERSION.dmg.sha256" build/dist/whelk.rb
+          fi
+          if [ -n "${WHELK_R2_BUCKET:-}" ] && [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            ./scripts/publish-to-r2.sh "apple/${channel}" "$release" "$IMAGE" "$SHA"
+          else
+            echo "release-apple: WHELK_R2_BUCKET/CLOUDFLARE_API_TOKEN absent; dmg built, not published to R2."
+          fi
+          if [ "$channel" != live ]; then
+            echo "release-apple: the Homebrew cask follows live only, so the $channel build is not pushed to the tap."
+          elif [ -n "${WHELK_TAP_TOKEN:-}" ]; then
+            ./scripts/publish-cask.sh build/dist/whelk.rb "$VERSION"
+          else
+            echo "release-apple: WHELK_TAP_TOKEN absent; cask rendered at build/dist/whelk.rb, not pushed to the tap."
+          fi
+          echo "release-apple: direct download $IMAGE (sha256 $SHA) done."
+      - name: Keep the outputs
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-apple
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  store-apple:
+    name: store-apple
+    needs: [plan, release-apple]
+    if: needs.plan.outputs.promote == 'true'
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 60
+    environment: store
+    concurrency:
+      group: store-apple
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Release to TestFlight or the App Store
+        run: |
+          set -euo pipefail
+          export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          channel="${WHELK_CI_CHANNEL:-}"
+          case "$channel" in
+            beta | live) ;;
+            *) echo "store-apple: the store steps run at a beta or a live tag, and this run has the channel '${channel:-none}'."; exit 78 ;;
+          esac
+          if [ -z "${ASC_KEY_ID:-}" ] || [ -z "${ASC_ISSUER_ID:-}" ]; then
+            echo "store-apple: ASC_KEY_ID/ASC_ISSUER_ID absent from the GitHub Actions secrets." >&2
+            exec bash scripts/release-skip.sh store-apple "ASC_KEY_ID/ASC_ISSUER_ID absent on a ${channel} release"
+          fi
+          export ASC_KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          [ -f "$ASC_KEY_PATH" ] || { echo "store-apple: no App Store Connect key at $ASC_KEY_PATH. Put the .p8 there on the release runner, then run this job again."; exit 1; }
+          venv="$RUNNER_TEMP/asc-store-venv"
+          python3 -m venv "$venv" >/dev/null
+          "$venv/bin/pip" install --quiet "pyjwt>=2,<3" "cryptography>=42"
+          if [ "$channel" = beta ]; then
+            build="$(python3 scripts/train.py build --ref "$WHELK_CI_REF")"
+            "$venv/bin/python" scripts/app-store.py beta --build "$build"
+          else
+            "$venv/bin/python" scripts/app-store.py release
+          fi
+
+  review-apple:
+    name: review-apple
+    needs: plan
+    if: needs.plan.outputs.review == 'true'
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 60
+    environment: store
+    concurrency:
+      group: review-apple
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Submit the build for App Review
+        run: |
+          set -euo pipefail
+          export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          case "${WHELK_CI_CHANNEL:-}" in beta|rc) ;; *) echo "review-apple: App Review takes the build of a beta or rc tag, and this run has the channel '${WHELK_CI_CHANNEL:-none}'."; exit 78 ;; esac
+          if [ -z "${ASC_KEY_ID:-}" ] || [ -z "${ASC_ISSUER_ID:-}" ]; then
+            echo "review-apple: ASC_KEY_ID/ASC_ISSUER_ID absent from the GitHub Actions secrets." >&2
+            exec bash scripts/release-skip.sh review-apple "ASC_KEY_ID/ASC_ISSUER_ID absent on a ${WHELK_CI_CHANNEL:-} release"
+          fi
+          export ASC_KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          [ -f "$ASC_KEY_PATH" ] || { echo "review-apple: no App Store Connect key at $ASC_KEY_PATH. Put the .p8 there on the release runner, then run this job again."; exit 1; }
+          venv="$RUNNER_TEMP/asc-store-venv"
+          python3 -m venv "$venv" >/dev/null
+          "$venv/bin/pip" install --quiet "pyjwt>=2,<3" "cryptography>=42"
+          build="$(python3 scripts/train.py build --ref "$WHELK_CI_REF")"
+          "$venv/bin/python" scripts/app-store.py review --build "$build"
+
+  release-android:
+    name: release-android
+    needs: [plan, approve, android]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && ((needs.plan.outputs.nightly == 'true' && needs.android.result == 'success')
+          || needs.plan.outputs.promote == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: release-android
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_INPUTS_FROM: ${{ needs.plan.outputs.inputs_from }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-android
+      - name: Name the output directory
+        shell: bash
+        run: echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+      - name: Fetch the outputs of the nightly at this commit
+        if: needs.plan.outputs.inputs_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-android
+          path: ${{ runner.temp }}/artifacts/in/release-android
+          run-id: ${{ needs.plan.outputs.inputs_from }}
+          github-token: ${{ github.token }}
+      - name: Build, sign and publish the Android app
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          if [ -z "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            echo "release-android: signing keystore absent; skipping."; exec bash scripts/release-skip.sh release-android
+          fi
+          version="$(sh scripts/xtask.sh lint-versions --print android)"
+          staged="$(bash scripts/staged-artifacts.sh staged release-android)"
+          mkdir -p dist
+          if [ -n "$staged" ]; then
+          cp "$staged/whelk-${version}.apk" "$staged/signing.txt" dist/
+          echo "release-android: publishes the APK that run $WHELK_CI_INPUTS_FROM built from this commit, and assigns the versionCode it uploaded to Play."
+          else
+          sh scripts/xtask.sh lint-signing-pins
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/whelk-release.jks"
+          export WHELK_KEYSTORE_PATH="$RUNNER_TEMP/whelk-release.jks"
+          export WHELK_KEYSTORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD:?}"
+          export WHELK_KEY_ALIAS="${ANDROID_KEY_ALIAS:?}"
+          export WHELK_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:?}"
+          ./scripts/build-whelk-core-android.sh release
+          ( cd android && ./gradlew :app:assembleFossRelease :app:bundlePlayRelease )
+          echo "release-android: foss APK + play bundle assembled."
+          apk="android/app/build/outputs/apk/foss/release/app-foss-release.apk"
+          aab="android/app/build/outputs/bundle/playRelease/app-play-release.aab"
+          python3 scripts/check-android-core-build.py "$apk" "$aab"
+          cp "$apk" "dist/whelk-${version}.apk"
+          cp "$aab" "dist/whelk-${version}-play.aab"
+          buildtools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$buildtools/apksigner" verify --print-certs --verbose "$apk" | tee dist/signing.txt
+          grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" dist/signing.txt \
+            || { echo "the APK is not v2-signed"; exit 1; }
+          fi
+          apk_sha="$(sha256sum "dist/whelk-${version}.apk" | cut -d' ' -f1)"
+          key_sha="$(grep -m1 'SHA-256 digest:' dist/signing.txt | awk '{print $NF}')"
+          sh scripts/xtask.sh lint-signing-pins --fingerprint "$key_sha"
+          [ -n "$staged" ] || bash scripts/staged-artifacts.sh keep "dist/whelk-${version}.apk" dist/signing.txt
+          if ! python3 scripts/play-release-notes.py > dist/notes.txt; then
+            ./scripts/release-notes.sh > dist/notes.txt 2>/dev/null || echo "Whelk ${version}." > dist/notes.txt
+          fi
+          [ -s dist/notes.txt ] || echo "Whelk ${version}." > dist/notes.txt
+          case "${WHELK_CI_CHANNEL:-}" in
+            nightly) track="internal" ;; beta) track="alpha" ;;
+            *) track="internal" ;;
+          esac
+          built="$WHELK_CI_BUILD"
+          if [ "${WHELK_CI_CHANNEL:-}" = live ]; then
+            echo "release-android: review-android sent this build to production review, and store-android publishes it, so this job assigns no Play track at live."
+          elif [ -n "${PLAY_SERVICE_ACCOUNT_JSON:-}" ]; then
+            if [ -n "$staged" ]; then
+              ./scripts/play-upload.sh --assign "$built" app.whelk.Whelk "$track" "$(cat dist/notes.txt)" || {
+                echo "release-android: Play refused to assign versionCode $built to $track. Find 'uploaded versionCode $built' in the release-android log of the nightly for this build. If it is not there, run the nightly at main, then promote."
+                exit 1
+              }
+            else
+              ./scripts/play-upload.sh --built-version-code "$built" \
+                "dist/whelk-${version}-play.aab" app.whelk.Whelk "$track" "$(cat dist/notes.txt)" || {
+                echo "release-android: Play refused the $track upload of versionCode $built, so the build is not in Play. Repair the cause above, then run release-android again."
+                exit 1
+              }
+            fi
+          elif [ "${WHELK_CI_CHANNEL:-}" = nightly ]; then
+            echo "::warning::release-android: PLAY_SERVICE_ACCOUNT_JSON absent; the internal Play upload was skipped on this nightly build."
+          else
+            play_skip="PLAY_SERVICE_ACCOUNT_JSON absent on a ${WHELK_CI_CHANNEL:-} release, so the $track Play upload shipped nothing"
+          fi
+          if [ -n "${WHELK_R2_BUCKET:-}" ] && [ -n "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            release="$(python3 scripts/train.py release --ref "$WHELK_CI_REF" --version "$version" --build "$WHELK_CI_BUILD")"
+            ./scripts/publish-to-r2.sh "android/${WHELK_CI_CHANNEL:?no channel follows from WHELK_CI_REF}" "$release" "dist/whelk-${version}.apk" "$apk_sha"
+          else
+            echo "release-android: WHELK_R2_BUCKET/CLOUDFLARE_API_TOKEN absent; APK built, not published to R2."
+          fi
+          echo "release-android: version $version, apk sha256 $apk_sha, key $key_sha."
+          [ -z "${play_skip:-}" ] || exec bash scripts/release-skip.sh release-android "$play_skip"
+      - name: Keep the outputs
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-android
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  store-android:
+    name: store-android
+    needs: [plan, release-android]
+    if: needs.plan.outputs.promote == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: store
+    concurrency:
+      group: store-android
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish the build to Play production
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          [ "${WHELK_CI_CHANNEL:-}" = live ] || { echo "store-android: release-android assigns a beta to closed testing, so this job acts only at a live tag."; exit 78; }
+          python3 scripts/play-production.py live "${WHELK_CI_BUILD:?no build number for this run}"
+
+  review-android:
+    name: review-android
+    needs: plan
+    if: needs.plan.outputs.review == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: store
+    concurrency:
+      group: review-android
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Send the build to Play production review
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          case "${WHELK_CI_CHANNEL:-}" in beta|rc) ;; *) echo "review-android: production review takes the build of a beta or rc tag, and this run has the channel '${WHELK_CI_CHANNEL:-none}'."; exit 78 ;; esac
+          build="$(python3 scripts/train.py build --ref "$WHELK_CI_REF")"
+          python3 scripts/play-production.py review "$build"
+
+  release-server:
+    name: release-server
+    needs: [plan, approve]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && (needs.plan.outputs.nightly == 'true' || needs.plan.outputs.promote == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    container:
+      image: docker.io/library/rust:1-bookworm
+      options: --privileged
+    concurrency:
+      group: release-server
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_INPUTS_FROM: ${{ needs.plan.outputs.inputs_from }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the build tools
+        shell: bash
+        run: |
+          apt-get -o Acquire::Retries=5 update -qq
+          apt-get -o Acquire::Retries=5 install -y -qq git buildah jq file binutils python3 curl ca-certificates
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 https://deb.nodesource.com/setup_22.x | bash -
+          apt-get -o Acquire::Retries=5 install -y -qq nodejs
+          rustup toolchain install || rustup show
+          echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+          echo "CACHE_DIR=$GITHUB_WORKSPACE/.ci-cache" >> "$GITHUB_ENV"
+      - name: Restore the llama-server engine
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+        with:
+          path: .ci-cache/engine
+          key: engine-${{ hashFiles('whelk-server/llama-cpp.pin', 'scripts/build-llama-server.sh', 'whelk-server/Dockerfile') }}
+      - name: Fetch the outputs of the nightly at this commit
+        if: needs.plan.outputs.inputs_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-server
+          path: ${{ runner.temp }}/artifacts/in/release-server
+          run-id: ${{ needs.plan.outputs.inputs_from }}
+          github-token: ${{ github.token }}
+      - name: Build, sign and publish the Linux server
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          version="$(sh scripts/xtask.sh lint-versions --print server)"
+          channel="${WHELK_CI_CHANNEL:?no channel follows from WHELK_CI_REF: run this job at main or at a beta, rc or live tag}"
+          release="$(python3 scripts/train.py release --ref "$WHELK_CI_REF" --version "$version" --build "$WHELK_CI_BUILD")"
+          staged="$(bash scripts/staged-artifacts.sh staged release-server)"
+          if [ -n "$staged" ]; then
+            mkdir -p build/dist
+            cp "$staged/whelk-server-linux-x86_64" "$staged/whelk-server-linux-aarch64" "$staged/whelk-cli-linux-x86_64" "$staged/whelk-cli-linux-aarch64" "$staged/whelk-llama-linux-x86_64.tar.gz" "$staged/whelk-llama-linux-aarch64.tar.gz" build/dist/
+            chmod +x build/dist/whelk-server-linux-x86_64 build/dist/whelk-server-linux-aarch64 build/dist/whelk-cli-linux-x86_64 build/dist/whelk-cli-linux-aarch64
+            bash scripts/publish-server.sh server-linux "$channel" "$release" build/dist whelk-server-linux-x86_64 whelk-server-linux-aarch64 whelk-cli-linux-x86_64 whelk-cli-linux-aarch64 whelk-llama-linux-x86_64.tar.gz whelk-llama-linux-aarch64.tar.gz
+            echo "release-server: published to $channel the binaries that run $WHELK_CI_INPUTS_FROM built from this commit. That run pushed downloads.getwhelk.com/whelk-server:$version, so this run builds and pushes no image."
+            exit 0
+          fi
+          name="whelk-server-$version.tar.gz"
+          git archive --format=tar.gz --prefix="whelk-server-$version/" -o "$name" "$(git stash create 2>/dev/null || echo HEAD)"
+          sha="$(sha256sum "$name" | cut -d' ' -f1)"
+          echo "tarball $name sha256 $sha"
+          mkdir -p /etc/containers/registries.conf.d
+          printf 'unqualified-search-registries = ["docker.io"]\n' >/etc/containers/registries.conf.d/99-docker-hub.conf
+          bah() { buildah --storage-driver vfs "$@"; }
+          arch="$(dpkg --print-architecture)"
+          [ "$arch" = amd64 ] || { echo "release-server: this runner is $arch. The job builds amd64 here and arm64 across, so it must run on an x86_64 runner."; exit 1; }
+          engine_key="$({ cat whelk-server/llama-cpp.pin scripts/build-llama-server.sh; sed -n '/ AS engine-build$/,/^FROM scratch AS engine-prebuilt$/p' whelk-server/Dockerfile; } | sha256sum | cut -c1-16)"
+          engine_cache="${CACHE_DIR:-/nonexistent}/engine/$engine_key"
+          engine_source=build
+          if [ -x "$engine_cache/amd64/whelk-llama/llama-server" ] && [ -x "$engine_cache/arm64/whelk-llama/llama-server" ]; then
+            mkdir -p build/engine
+            cp -a "$engine_cache/amd64" "$engine_cache/arm64" build/engine/
+            engine_source=prebuilt
+            echo "release-server: the llama-server engine $engine_key comes from the cache."
+          fi
+          bah build --isolation chroot --platform "linux/$arch" \
+            --build-arg "BUILDARCH=$arch" --build-arg "TARGETARCH=$arch" --build-arg "ENGINE_SOURCE=$engine_source" \
+            --file whelk-server/Dockerfile --tag whelk-server:candidate \
+            --label "org.opencontainers.image.version=$version" \
+            --label "org.opencontainers.image.licenses=Apache-2.0" \
+            --label "org.opencontainers.image.vendor=Grazier Ventures LLC" .
+          ctr="$(bah from whelk-server:candidate)"
+          if bah run --isolation chroot "$ctr" -- /usr/local/bin/whelk-server >/tmp/refusal.log 2>&1; then echo "the server started with no token."; exit 1; fi
+          grep -q "refusing to start" /tmp/refusal.log
+          mkdir -p build/dist build/x86_64
+          bah run --isolation chroot "$ctr" -- cat /usr/local/bin/whelk-server > build/dist/whelk-server-linux-x86_64
+          bah run --isolation chroot "$ctr" -- cat /usr/local/bin/whelk > build/dist/whelk-cli-linux-x86_64
+          bah run --isolation chroot "$ctr" -- tar -C /usr/local/bin -cf - whelk-llama | tar -C build/x86_64 -xf -
+          bah run --isolation chroot "$ctr" -- /usr/local/bin/whelk-llama/llama-server --version >/tmp/engine-version.log 2>&1
+          grep -q "(build $(sed -n 's/^LLAMA_CPP_TAG=b//p' whelk-server/llama-cpp.pin)," /tmp/engine-version.log
+          bah rm "$ctr" >/dev/null
+          echo "release-server: built linux/$arch + smoke-passed."
+          bah build --isolation chroot --platform "linux/$arch" \
+            --build-arg "BUILDARCH=$arch" --build-arg "TARGETARCH=arm64" --build-arg "ENGINE_SOURCE=$engine_source" \
+            --file whelk-server/Dockerfile --target binary --output type=local,dest=build/arm64 .
+          cp build/arm64/whelk-server build/dist/whelk-server-linux-aarch64
+          cp build/arm64/whelk build/dist/whelk-cli-linux-aarch64
+          chmod +x build/dist/whelk-server-linux-x86_64 build/dist/whelk-server-linux-aarch64 build/dist/whelk-cli-linux-x86_64 build/dist/whelk-cli-linux-aarch64
+          file build/dist/whelk-server-linux-x86_64 | grep -q "ELF 64-bit.*x86-64"
+          file build/dist/whelk-server-linux-aarch64 | grep -q "ELF 64-bit.*aarch64"
+          file build/dist/whelk-cli-linux-x86_64 | grep -q "ELF 64-bit.*x86-64"
+          file build/dist/whelk-cli-linux-aarch64 | grep -q "ELF 64-bit.*aarch64"
+          bash scripts/build-llama-server.sh check-linux build/x86_64/whelk-llama x86-64
+          bash scripts/build-llama-server.sh check-linux build/arm64/whelk-llama aarch64
+          if env -i PATH="$PATH" HOME="$(mktemp -d)" build/dist/whelk-server-linux-x86_64 >/tmp/binary-refusal.log 2>&1; then echo "the x86_64 binary started with no token."; exit 1; fi
+          grep -q "refusing to start" /tmp/binary-refusal.log
+          bash scripts/check-glibc-floor.sh whelk-server/README.md build/dist/whelk-server-linux-x86_64 build/dist/whelk-server-linux-aarch64 build/dist/whelk-cli-linux-x86_64 build/dist/whelk-cli-linux-aarch64 build/x86_64/whelk-llama/llama-server build/x86_64/whelk-llama/*.so build/arm64/whelk-llama/llama-server build/arm64/whelk-llama/*.so
+          if [ "$engine_source" = build ] && [ -n "${CACHE_DIR:-}" ]; then
+            mkdir -p "$engine_cache/amd64" "$engine_cache/arm64"
+            cp -a build/x86_64/whelk-llama "$engine_cache/amd64/"
+            cp -a build/arm64/whelk-llama "$engine_cache/arm64/"
+            echo "release-server: saved the llama-server engine $engine_key to the cache."
+          fi
+          bash scripts/build-llama-server.sh package build/x86_64/whelk-llama build/dist/whelk-llama-linux-x86_64.tar.gz
+          bash scripts/build-llama-server.sh package build/arm64/whelk-llama build/dist/whelk-llama-linux-aarch64.tar.gz
+          bash scripts/staged-artifacts.sh keep build/dist/whelk-server-linux-x86_64 build/dist/whelk-server-linux-aarch64 build/dist/whelk-cli-linux-x86_64 build/dist/whelk-cli-linux-aarch64 build/dist/whelk-llama-linux-x86_64.tar.gz build/dist/whelk-llama-linux-aarch64.tar.gz
+          bash scripts/publish-server.sh server-linux "$channel" "$release" build/dist whelk-server-linux-x86_64 whelk-server-linux-aarch64 whelk-cli-linux-x86_64 whelk-cli-linux-aarch64 whelk-llama-linux-x86_64.tar.gz whelk-llama-linux-aarch64.tar.gz
+          if [ -z "${WHELK_R2_BUCKET:-}" ] || [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "release-server: WHELK_R2_BUCKET/CLOUDFLARE_* absent; binaries published, image built + smoke-passed, not pushed."; exec bash scripts/release-skip.sh release-server
+          fi
+          bash scripts/push-oci-to-r2.sh whelk-server:candidate "$version"
+          echo "release-server: pushed downloads.getwhelk.com/whelk-server:$version and :latest (linux/$arch)."
+      - name: Keep the outputs
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-server
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  release-server-macos:
+    name: release-server-macos
+    needs: [plan, approve]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && (needs.plan.outputs.nightly == 'true' || needs.plan.outputs.promote == 'true')
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: release-server-macos
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_INPUTS_FROM: ${{ needs.plan.outputs.inputs_from }}
+      WHELK_CI_KEYCHAIN: ${{ vars.WHELK_CI_KEYCHAIN }}
+      WHELK_CI_KEYCHAIN_PASS_FILE: ${{ vars.WHELK_CI_KEYCHAIN_PASS_FILE }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Name the output directory
+        shell: bash
+        run: echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+      - name: Fetch the outputs of the nightly at this commit
+        if: needs.plan.outputs.inputs_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-server-macos
+          path: ${{ runner.temp }}/artifacts/in/release-server-macos
+          run-id: ${{ needs.plan.outputs.inputs_from }}
+          github-token: ${{ github.token }}
+      - name: Build, sign, notarize and publish the macOS server
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          export CARGO_TARGET_DIR="$HOME/.whelk-ci/cache/release-server-macos/cargo-target"
+          export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+          bash scripts/ci-keychain.sh release-server-macos --developer-id
+          KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          version="$(sh scripts/xtask.sh lint-versions --print server)"
+          channel="${WHELK_CI_CHANNEL:?no channel follows from WHELK_CI_REF: run this job at main or at a beta, rc or live tag}"
+          release="$(python3 scripts/train.py release --ref "$WHELK_CI_REF" --version "$version" --build "$WHELK_CI_BUILD")"
+          staged="$(bash scripts/staged-artifacts.sh staged release-server-macos)"
+          if [ -n "$staged" ]; then
+            mkdir -p build/dist
+            cp "$staged/whelk-server" "$staged/whelk-cli-macos" "$staged/whelk-llama-macos.tar.gz" "$staged/whelk-egress-proxy.tar" build/dist/
+            chmod +x build/dist/whelk-server build/dist/whelk-cli-macos
+            codesign --verify --strict --verbose=2 build/dist/whelk-server
+            codesign --verify --strict --verbose=2 build/dist/whelk-cli-macos
+            bash scripts/publish-server.sh server-macos "$channel" "$release" build/dist whelk-server whelk-cli-macos whelk-llama-macos.tar.gz whelk-egress-proxy.tar
+            echo "release-server-macos: published to $channel the signed, notarized build that run $WHELK_CI_INPUTS_FROM made from this commit."
+            exit 0
+          fi
+          cargo build --release --locked -p whelk-server --bin whelk-server -p whelk-cli --bin whelk --target aarch64-apple-darwin
+          cargo build --release --locked -p whelk-server --bin whelk-server -p whelk-cli --bin whelk --target x86_64-apple-darwin
+          mkdir -p build/dist
+          lipo -create -output build/dist/whelk-server \
+            "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/whelk-server" \
+            "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/whelk-server"
+          lipo -info build/dist/whelk-server | grep -q "x86_64 arm64"
+          lipo -create -output build/dist/whelk-cli-macos \
+            "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/whelk" \
+            "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/whelk"
+          lipo -info build/dist/whelk-cli-macos | grep -q "x86_64 arm64"
+          bash scripts/build-llama-server.sh macos build/whelk-llama
+          codesign --force --timestamp --options=runtime \
+            --sign "Developer ID Application" build/dist/whelk-server build/dist/whelk-cli-macos build/whelk-llama/llama-server
+          codesign --verify --strict --verbose=2 build/dist/whelk-server build/dist/whelk-cli-macos build/whelk-llama/llama-server
+          build/whelk-llama/llama-server --version >"$RUNNER_TEMP/engine-version.log" 2>&1
+          grep -q "(build $(sed -n 's/^LLAMA_CPP_TAG=b//p' whelk-server/llama-cpp.pin)," "$RUNNER_TEMP/engine-version.log"
+          if env -i PATH="$PATH" HOME="$(mktemp -d)" build/dist/whelk-server >"$RUNNER_TEMP/hub-refusal.log" 2>&1; then echo "the macOS binary started with no token."; exit 1; fi
+          grep -q "refusing to start" "$RUNNER_TEMP/hub-refusal.log"
+          mkdir -p build/notary
+          cp build/dist/whelk-server build/dist/whelk-cli-macos build/notary/
+          cp -R build/whelk-llama build/notary/
+          ditto -c -k --keepParent build/notary "$RUNNER_TEMP/whelk-server.zip"
+          ASC_KEY_PATH="$KEY" NOTARY_WAIT_TIMEOUT=30m sh scripts/notarize.sh "$RUNNER_TEMP/whelk-server.zip" \
+            | tee "$RUNNER_TEMP/hub-notary.log"
+          grep -q "status: Accepted" "$RUNNER_TEMP/hub-notary.log"
+          codesign --display --verbose=4 build/dist/whelk-server 2>&1 | grep "Authority=Developer ID Application"
+          codesign --display --verbose=4 build/dist/whelk-cli-macos 2>&1 | grep "Authority=Developer ID Application"
+          codesign --display --verbose=4 build/whelk-llama/llama-server 2>&1 | grep "Authority=Developer ID Application"
+          bash scripts/build-llama-server.sh package build/whelk-llama build/dist/whelk-llama-macos.tar.gz
+          bash scripts/build-egress-sidecar-image.sh --out build/dist/whelk-egress-proxy.tar
+          bash scripts/staged-artifacts.sh keep build/dist/whelk-server build/dist/whelk-cli-macos build/dist/whelk-llama-macos.tar.gz build/dist/whelk-egress-proxy.tar
+          echo "release-server-macos: universal server, CLI and llama-server signed + notarized (sha256 server $(shasum -a 256 build/dist/whelk-server | cut -d' ' -f1), cli $(shasum -a 256 build/dist/whelk-cli-macos | cut -d' ' -f1))."
+          bash scripts/publish-server.sh server-macos "$channel" "$release" build/dist whelk-server whelk-cli-macos whelk-llama-macos.tar.gz whelk-egress-proxy.tar
+      - name: Keep the outputs
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-server-macos
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  release-linux:
+    name: release-linux
+    needs: [plan, approve]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && (needs.plan.outputs.nightly == 'true' || needs.plan.outputs.promote == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    container:
+      image: docker.io/library/rust:1-trixie
+      options: --privileged
+    concurrency:
+      group: release-linux
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_INPUTS_FROM: ${{ needs.plan.outputs.inputs_from }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Name the output directory
+        shell: bash
+        run: echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+      - name: Fetch the outputs of the nightly at this commit
+        if: needs.plan.outputs.inputs_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-linux
+          path: ${{ runner.temp }}/artifacts/in/release-linux
+          run-id: ${{ needs.plan.outputs.inputs_from }}
+          github-token: ${{ github.token }}
+      - name: Install the build tools
+        shell: bash
+        run: |
+          apt-get -o Acquire::Retries=5 update -qq
+          apt-get -o Acquire::Retries=5 install -y -qq libasound2-dev cmake libclang-dev libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-pipewire pkg-config git python3 curl ca-certificates file buildah meson ninja-build
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 https://deb.nodesource.com/setup_22.x | bash -
+          apt-get -o Acquire::Retries=5 install -y -qq nodejs
+          bash scripts/install-linuxdeploy.sh
+          rustup toolchain install || rustup show
+          if [ -z "$(bash scripts/staged-artifacts.sh staged release-linux)" ]; then
+            bash scripts/start-appimage.sh --prepare docker.io/library/ubuntu:24.04 localhost/whelk-start-appimage:ubuntu-24.04
+          fi
+      - name: Build and publish the AppImage
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          export APPIMAGE_EXTRACT_AND_RUN=1
+          version="$(sh scripts/xtask.sh lint-versions --print linux 2>/dev/null || sed -n 's/^version *= *"\(.*\)"/\1/p' linux/Cargo.toml | head -1)"
+          channel="${WHELK_CI_CHANNEL:?no channel follows from WHELK_CI_REF: run this job at main or at a beta, rc or live tag}"
+          release="$(python3 scripts/train.py release --ref "$WHELK_CI_REF" --version "$version" --build "$WHELK_CI_BUILD")"
+          image="build/linux/Whelk-${version}-x86_64.AppImage"
+          staged="$(bash scripts/staged-artifacts.sh staged release-linux)"
+          if [ -n "$staged" ]; then
+            mkdir -p build/linux
+            cp "$staged/$(basename "$image")" "$staged/$(basename "$image").sha256" "$staged/$(basename "$image").packages.txt" build/linux/
+            chmod +x "$image"
+            bash scripts/package-linux.sh --pointer "$channel" "$version" "$image" build/linux "${release#"$version"}"
+            echo "release-linux: publishes to $channel the AppImage that run $WHELK_CI_INPUTS_FROM built from this commit."
+          else
+            bash scripts/package-linux.sh "$version" --channel "$channel" --build "${release#"$version"}"
+            bash scripts/start-appimage.sh --in localhost/whelk-start-appimage:ubuntu-24.04 "$image"
+            bash scripts/staged-artifacts.sh keep "$image" "${image}.sha256" "${image}.packages.txt"
+          fi
+          sha="$(cut -d' ' -f1 < "${image}.sha256")"
+          echo "release-linux: AppImage built for $version on $channel, sha256 $sha."
+          packages="${image}.packages.txt"
+          ./scripts/publish-to-r2.sh "linux/${channel}" "$release" "$packages" "$(sha256sum "$packages" | cut -d' ' -f1)"
+          ./scripts/publish-to-r2.sh "linux/${channel}" "$release" "$image" "$sha" build/linux/latest.json
+          sh scripts/xtask.sh build-downloads --require-pointer
+      - name: Keep the outputs
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-linux
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  release-tui-linux:
+    name: release-tui-linux
+    needs: [plan, approve]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && (needs.plan.outputs.nightly == 'true' || needs.plan.outputs.promote == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    container: docker.io/library/rust:1-bookworm
+    concurrency:
+      group: release-tui-linux
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_INPUTS_FROM: ${{ needs.plan.outputs.inputs_from }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the build tools
+        shell: bash
+        run: |
+          apt-get -o Acquire::Retries=5 update -qq
+          apt-get -o Acquire::Retries=5 install -y -qq libasound2-dev cmake libclang-dev git python3 curl ca-certificates file
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 https://deb.nodesource.com/setup_22.x | bash -
+          apt-get -o Acquire::Retries=5 install -y -qq nodejs
+          rustup toolchain install || rustup show
+          echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+      - name: Fetch the outputs of the nightly at this commit
+        if: needs.plan.outputs.inputs_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-tui-linux
+          path: ${{ runner.temp }}/artifacts/in/release-tui-linux
+          run-id: ${{ needs.plan.outputs.inputs_from }}
+          github-token: ${{ github.token }}
+      - name: Build and publish the Linux terminal client
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          staged="$(bash scripts/staged-artifacts.sh staged release-tui-linux)"
+          mkdir -p build/dist build/meta
+          if [ -n "$staged" ]; then
+            cp "$staged/whelk-tui-linux-x86_64" build/dist/whelk-tui-linux-x86_64
+            echo "release-tui-linux: publishes the binary that run $WHELK_CI_INPUTS_FROM built from this commit."
+          else
+            cargo build --release --locked --manifest-path whelk-cli/Cargo.toml
+            cp "${CARGO_TARGET_DIR:-target}/release/whelk" build/dist/whelk-tui-linux-x86_64
+          fi
+          chmod +x build/dist/whelk-tui-linux-x86_64
+          file build/dist/whelk-tui-linux-x86_64 | grep -q "ELF 64-bit.*x86-64"
+          build/dist/whelk-tui-linux-x86_64 version | grep -q '^whelk '
+          [ -n "$staged" ] || bash scripts/staged-artifacts.sh keep build/dist/whelk-tui-linux-x86_64
+          linux_sha="$(sha256sum build/dist/whelk-tui-linux-x86_64 | cut -d' ' -f1)"
+          echo "$linux_sha" > build/meta/linux.sha256
+          echo "release-tui-linux: x86_64 binary built (sha256 $linux_sha)."
+          if [ -z "${WHELK_R2_BUCKET:-}" ] || [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "release-tui-linux: publish secrets absent; built but not published."; exec bash scripts/release-skip.sh release-tui-linux
+          fi
+          channel="${WHELK_CI_CHANNEL:?no channel follows from WHELK_CI_REF: run this job at main or at a beta, rc or live tag}"
+          version="$(sh scripts/xtask.sh lint-versions --print cli)"
+          release="$(python3 scripts/train.py release --ref "$WHELK_CI_REF" --version "$version" --build "$WHELK_CI_BUILD")"
+          linux_size="$(stat -c %s build/dist/whelk-tui-linux-x86_64)"
+          python3 scripts/channel-pointer.py --kind tui --fetch --channel "$channel" --version "$release" \
+            --platform linux-x86_64 --sha "$linux_sha" --size "$linux_size" > build/dist/latest.json
+          ./scripts/publish-to-r2.sh "tui/${channel}" "$release" \
+            build/dist/whelk-tui-linux-x86_64 "$linux_sha" build/dist/latest.json
+          sh scripts/xtask.sh build-downloads --require-pointer
+      - name: Keep the outputs
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-tui-linux
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  release-tui-macos:
+    name: release-tui-macos
+    needs: [plan, approve, release-tui-linux]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && (needs.plan.outputs.nightly == 'true' || needs.plan.outputs.promote == 'true')
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: release-tui-macos
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_INPUTS_FROM: ${{ needs.plan.outputs.inputs_from }}
+      WHELK_CI_KEYCHAIN: ${{ vars.WHELK_CI_KEYCHAIN }}
+      WHELK_CI_KEYCHAIN_PASS_FILE: ${{ vars.WHELK_CI_KEYCHAIN_PASS_FILE }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Name the output directory
+        shell: bash
+        run: echo "ARTIFACTS_DIR=$RUNNER_TEMP/artifacts" >> "$GITHUB_ENV"
+      - name: Fetch the outputs of the nightly at this commit
+        if: needs.plan.outputs.inputs_from != ''
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staged-release-tui-macos
+          path: ${{ runner.temp }}/artifacts/in/release-tui-macos
+          run-id: ${{ needs.plan.outputs.inputs_from }}
+          github-token: ${{ github.token }}
+      - name: Build, sign, notarize and publish the macOS terminal client
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          export CARGO_TARGET_DIR="$HOME/.whelk-ci/cache/release-tui-macos/cargo-target"
+          export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+          bash scripts/ci-keychain.sh release-tui-macos --developer-id
+          KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          staged="$(bash scripts/staged-artifacts.sh staged release-tui-macos)"
+          mkdir -p build/dist build/meta
+          if [ -n "$staged" ]; then
+            cp "$staged/whelk-tui-macos-universal" build/dist/whelk-tui-macos-universal
+            codesign --verify --strict --verbose=2 build/dist/whelk-tui-macos-universal
+            echo "release-tui-macos: publishes the signed, notarized binary that run $WHELK_CI_INPUTS_FROM built from this commit."
+          else
+            cargo build --release --locked --manifest-path whelk-cli/Cargo.toml --target aarch64-apple-darwin
+            cargo build --release --locked --manifest-path whelk-cli/Cargo.toml --target x86_64-apple-darwin
+            lipo -create -output build/dist/whelk-tui \
+              "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/whelk" \
+              "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/whelk"
+            lipo -info build/dist/whelk-tui
+            build/dist/whelk-tui version | grep -q '^whelk '
+            codesign --force --timestamp --options=runtime \
+              --sign "Developer ID Application" build/dist/whelk-tui
+            codesign --verify --strict --verbose=2 build/dist/whelk-tui
+            ditto -c -k --keepParent build/dist/whelk-tui "$RUNNER_TEMP/whelk-tui.zip"
+            ASC_KEY_PATH="$KEY" NOTARY_WAIT_TIMEOUT=30m sh scripts/notarize.sh "$RUNNER_TEMP/whelk-tui.zip"
+            codesign --display --verbose=4 build/dist/whelk-tui 2>&1 | grep "Authority=Developer ID Application"
+            mv build/dist/whelk-tui build/dist/whelk-tui-macos-universal
+            bash scripts/staged-artifacts.sh keep build/dist/whelk-tui-macos-universal
+          fi
+          macos_sha="$(shasum -a 256 build/dist/whelk-tui-macos-universal | cut -d' ' -f1)"
+          echo "release-tui-macos: universal binary signed + notarized (sha256 $macos_sha)."
+          if [ -z "${WHELK_R2_BUCKET:-}" ] || [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "release-tui-macos: publish secrets absent; built but not published."; exec bash scripts/release-skip.sh release-tui-macos
+          fi
+          channel="${WHELK_CI_CHANNEL:?no channel follows from WHELK_CI_REF: run this job at main or at a beta, rc or live tag}"
+          version="$(sh scripts/xtask.sh lint-versions --print cli)"
+          release="$(python3 scripts/train.py release --ref "$WHELK_CI_REF" --version "$version" --build "$WHELK_CI_BUILD")"
+          macos_size="$(stat -f %z build/dist/whelk-tui-macos-universal)"
+          python3 scripts/channel-pointer.py --kind tui --fetch --channel "$channel" --version "$release" \
+            --platform macos-universal --sha "$macos_sha" --size "$macos_size" > build/dist/latest.json
+          ./scripts/publish-to-r2.sh "tui/${channel}" "$release" \
+            build/dist/whelk-tui-macos-universal "$macos_sha" build/dist/latest.json
+      - name: Keep the outputs
+        if: needs.plan.outputs.nightly == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staged-release-tui-macos
+          path: ${{ runner.temp }}/artifacts/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  release-libwhelk-linux:
+    name: release-libwhelk-linux
+    needs: plan
+    if: needs.plan.outputs.nightly == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container: docker.io/library/rust:1-bookworm
+    concurrency:
+      group: release-libwhelk-linux
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_PYPI_TOKEN: ${{ secrets.WHELK_PYPI_TOKEN }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the build tools
+        shell: bash
+        run: |
+          apt-get -o Acquire::Retries=5 update -qq
+          apt-get -o Acquire::Retries=5 install -y -qq python3-venv file binutils curl ca-certificates
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 30 https://deb.nodesource.com/setup_22.x | bash -
+          apt-get -o Acquire::Retries=5 install -y -qq nodejs
+          rustup toolchain install || rustup show
+      - name: Build and publish the Linux library
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          python3 scripts/require-changelog-entry.py || exit 1
+          python3 -m venv "$RUNNER_TEMP/zig" && "$RUNNER_TEMP/zig/bin/pip" install --quiet ziglang==0.13.0
+          export PATH="$RUNNER_TEMP/zig/bin:$PATH"
+          cargo install --locked cargo-zigbuild --version 0.24.1
+          cargo zigbuild --release --locked --manifest-path libwhelk/Cargo.toml --target x86_64-unknown-linux-gnu.2.28
+          mkdir -p build/dist build/meta
+          cp "${CARGO_TARGET_DIR:-target}/x86_64-unknown-linux-gnu/release/libwhelk.so" build/dist/libwhelk-linux-x86_64.so
+          cp "${CARGO_TARGET_DIR:-target}/x86_64-unknown-linux-gnu/release/libwhelk.a"  build/dist/libwhelk-linux-x86_64.a
+          cp libwhelk/include/libwhelk.h build/dist/libwhelk.h
+          file build/dist/libwhelk-linux-x86_64.so | grep -q "ELF 64-bit.*x86-64"
+          exports="$RUNNER_TEMP/libwhelk-linux-exports.txt"
+          nm -D build/dist/libwhelk-linux-x86_64.so > "$exports"
+          for sym in whelk_abi_version whelk_version whelk_string_free \
+                     whelk_fold_event_log whelk_decode_pairing_code whelk_parse_command; do
+            grep -q " T $sym\$" "$exports" \
+              || { echo "the Linux library does not export $sym"; exit 1; }
+          done
+          glibc="$(objdump -T build/dist/libwhelk-linux-x86_64.so | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -V | tail -1)"
+          [ "$(printf '%s\n2.28\n' "$glibc" | sort -V | tail -1)" = 2.28 ] \
+            || { echo "::error::libwhelk.so needs glibc $glibc, newer than the manylinux_2_28 tag allows"; exit 1; }
+          ./scripts/release-libwhelk-publish.sh linux
+
+  release-libwhelk-macos:
+    name: release-libwhelk-macos
+    needs: plan
+    if: needs.plan.outputs.nightly == 'true'
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 60
+    concurrency:
+      group: release-libwhelk-macos
+      cancel-in-progress: false
+    env:
+      WHELK_CI_SHA: ${{ github.sha }}
+      WHELK_CI_REF: ${{ github.ref }}
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+      WHELK_CI_KEYCHAIN: ${{ vars.WHELK_CI_KEYCHAIN }}
+      WHELK_CI_KEYCHAIN_PASS_FILE: ${{ vars.WHELK_CI_KEYCHAIN_PASS_FILE }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      WHELK_PYPI_TOKEN: ${{ secrets.WHELK_PYPI_TOKEN }}
+      WHELK_R2_BUCKET: ${{ secrets.WHELK_R2_BUCKET }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WHELK_MINISIGN_KEY: ${{ secrets.WHELK_MINISIGN_KEY }}
+      WHELK_MINISIGN_PASSWORD: ${{ secrets.WHELK_MINISIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build, sign, notarize and publish the macOS library
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "$WHELK_CI_REF"
+          export PATH="/opt/homebrew/bin:$HOME/.cargo/bin:$PATH"
+          python3 scripts/require-changelog-entry.py || exit 1
+          export CARGO_TARGET_DIR="$HOME/.whelk-ci/cache/release-libwhelk-macos/cargo-target"
+          bash scripts/ci-keychain.sh release-libwhelk-macos --developer-id
+          KEY="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          cargo build --release --locked --manifest-path libwhelk/Cargo.toml --target aarch64-apple-darwin
+          cargo build --release --locked --manifest-path libwhelk/Cargo.toml --target x86_64-apple-darwin
+          mkdir -p build/dist build/meta
+          lipo -create -output build/dist/libwhelk-macos-universal.dylib \
+            "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/libwhelk.dylib" \
+            "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/libwhelk.dylib"
+          lipo -create -output build/dist/libwhelk-macos-universal.a \
+            "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/libwhelk.a" \
+            "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/libwhelk.a"
+          lipo -info build/dist/libwhelk-macos-universal.dylib
+          cp libwhelk/include/libwhelk.h build/dist/libwhelk.h
+          codesign --force --timestamp --options=runtime \
+            --sign "Developer ID Application" build/dist/libwhelk-macos-universal.dylib
+          codesign --verify --strict --verbose=2 build/dist/libwhelk-macos-universal.dylib
+          ditto -c -k build/dist/libwhelk-macos-universal.dylib "$RUNNER_TEMP/libwhelk.zip"
+          ASC_KEY_PATH="$KEY" NOTARY_WAIT_TIMEOUT=30m sh scripts/notarize.sh "$RUNNER_TEMP/libwhelk.zip"
+          codesign --display --verbose=4 build/dist/libwhelk-macos-universal.dylib 2>&1 \
+            | grep "Authority=Developer ID Application"
+          shasum -a 256 build/dist/libwhelk-macos-universal.dylib | cut -d' ' -f1 > build/meta/macos-dylib.sha256
+          echo "release-libwhelk-macos: universal library signed + notarized ($(cat build/meta/macos-dylib.sha256))."
+          ./scripts/release-libwhelk-publish.sh macos
+
+  install-test-linux:
+    name: install-test-linux
+    needs: [plan, release-server]
+    if: needs.plan.outputs.nightly == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: docker.io/library/debian:bookworm-slim
+    env:
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+    steps:
+      - name: Install the test tools
+        shell: sh
+        run: |
+          apt-get -o Acquire::Retries=5 update -qq
+          apt-get -o Acquire::Retries=5 install -y -qq curl ca-certificates openssl python3 tar
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install fresh and upgrade from live
+        run: |
+          set -eu
+          WHELK_EXPECT_BUILD="${WHELK_CI_BUILD:?no build number for this run}" sh scripts/install-upgrade-test.sh nightly
+
+  install-test-macos:
+    name: install-test-macos
+    needs: [plan, release-server-macos]
+    if: needs.plan.outputs.nightly == 'true'
+    runs-on: [self-hosted, macOS, ARM64, whelk-release]
+    timeout-minutes: 30
+    env:
+      WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install fresh and upgrade from live
+        run: |
+          set -eu
+          WHELK_EXPECT_BUILD="${WHELK_CI_BUILD:?no build number for this run}" sh scripts/install-upgrade-test.sh nightly
+
+  deploy:
+    name: Deploy the web surfaces
+    needs: [plan, changelog-gate]
+    if: needs.plan.outputs.promote == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy.yml
+    with:
+      lanes: account site downloads relay demo
+      channel: ${{ needs.plan.outputs.channel }}
+    secrets: inherit
+
+  announce-release:
+    name: announce-release
+    needs: [plan, deploy]
+    if: needs.plan.outputs.promote == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Announce the release
+        run: |
+          set -uo pipefail
+          [ "${WHELK_CI_CHANNEL:-}" != "beta" ] || { echo "announce-release: a beta promotion announces nothing; live posts the entry."; exit 78; }
+          pip install --retries 5 --timeout 30 -q requests
+          previous="$RUNNER_TEMP/previous-changelog.html"
+          : > "$previous"
+          body="$RUNNER_TEMP/note.md"
+          python3 scripts/discord-release-note.py --since "$previous" > "$body" || true
+          if head -c 10 "$body" | grep -q '::notice::' || [ ! -s "$body" ]; then
+            cat "$body"; echo "announce-release: nothing new to announce."; exit 0
+          fi
+          if [ -z "${DISCORD_WEBHOOK:-}" ]; then
+            echo "announce-release: DISCORD_WEBHOOK absent; note prepared, not posted."; exit 78
+          fi
+          status=$(curl -s -o "$RUNNER_TEMP/discord-response" -w '%{http_code}' \
+            -X POST -H 'Content-Type: application/json' --max-time 20 \
+            --data "@$body" "$DISCORD_WEBHOOK" || echo 000)
+          if [ "$status" = "200" ] || [ "$status" = "204" ]; then
+            echo "announce-release: announced to Discord."
+          else
+            echo "announce-release: Discord returned $status; not announced (re-run when reachable)."
+            cat "$RUNNER_TEMP/discord-response" 2>/dev/null || true
+          fi
+          python3 scripts/x-release-post.py --since "$previous" || \
+            echo "announce-release: X post skipped (needs WHELK_X_* credentials)."

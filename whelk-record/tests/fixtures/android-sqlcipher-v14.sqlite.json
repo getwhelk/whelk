@@ -1,0 +1,147 @@
+{
+  "fixture": "android-sqlcipher-v14.sqlite",
+  "writer": "WhelkDatabase.open at SCHEMA_VERSION 14",
+  "commit": "8d6b4bfa161df9540b0789f925a59e0dd261ac69",
+  "key_bytes_hex": "0030557a9fc4e90033587da2c7ec11365b80a5caef14395e83a8cdf2173c6100",
+  "device_seed_hex": "0707070707070707070707070707070707070707070707070707070707070707",
+  "device_public_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+  "tables": {
+    "conversation": 3,
+    "event": 15,
+    "seal": 3,
+    "attachment": 2,
+    "server": 1,
+    "project": 1,
+    "projectFile": 1,
+    "preset": 1,
+    "mentionGrant": 1
+  },
+  "conversations": [
+    {
+      "id": "conv-armed",
+      "title": "Armed",
+      "created_at_ms": 1760000006123,
+      "updated_at_ms": 1791756893085,
+      "events": [
+        {
+          "seq": 0,
+          "timestamp_ms": 1791756893085,
+          "type": "agent_boundary",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 1,
+          "timestamp_ms": 1791756893085,
+          "type": "message_start",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 2,
+          "timestamp_ms": 1791756893085,
+          "type": "message_delta",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 3,
+          "timestamp_ms": 1791756893085,
+          "type": "message_end",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        }
+      ],
+      "seal": {
+        "state": "intact",
+        "signature": "signed"
+      }
+    },
+    {
+      "id": "conv-files",
+      "title": "With files",
+      "created_at_ms": 1760000005123,
+      "updated_at_ms": 1791756893074,
+      "events": [
+        {
+          "seq": 0,
+          "timestamp_ms": 1791756893074,
+          "type": "message_start",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 1,
+          "timestamp_ms": 1791756893074,
+          "type": "message_delta",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 2,
+          "timestamp_ms": 1791756893074,
+          "type": "message_end",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 3,
+          "timestamp_ms": 1791756893074,
+          "type": "done",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        }
+      ],
+      "seal": {
+        "state": "intact",
+        "signature": "signed"
+      }
+    },
+    {
+      "id": "conv-sealed",
+      "title": "Sealed",
+      "created_at_ms": 1760000004123,
+      "updated_at_ms": 1791756893058,
+      "events": [
+        {
+          "seq": 0,
+          "timestamp_ms": 1791756893058,
+          "type": "message_start",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 1,
+          "timestamp_ms": 1791756893058,
+          "type": "message_delta",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 2,
+          "timestamp_ms": 1791756893058,
+          "type": "message_end",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 3,
+          "timestamp_ms": 1791756893058,
+          "type": "message_start",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 4,
+          "timestamp_ms": 1791756893058,
+          "type": "message_delta",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 5,
+          "timestamp_ms": 1791756893058,
+          "type": "message_end",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        },
+        {
+          "seq": 6,
+          "timestamp_ms": 1791756893058,
+          "type": "done",
+          "device": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+        }
+      ],
+      "seal": {
+        "state": "intact",
+        "signature": "signed"
+      }
+    }
+  ]
+}

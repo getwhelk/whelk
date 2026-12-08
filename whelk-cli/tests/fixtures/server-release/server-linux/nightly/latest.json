@@ -1,0 +1,26 @@
+{
+  "version": "2026.11.0-1400",
+  "channel": "nightly",
+  "platforms": {
+    "whelk-llama-linux-aarch64.tar.gz": {
+      "url": "https://downloads.getwhelk.com/server-linux/nightly/2026.11.0-1400/whelk-llama-linux-aarch64.tar.gz",
+      "sha256": "4074c38fc02773a7839f61750179ce5025a9fd2236c40a1cf25bc68e701010bf",
+      "size": 468
+    },
+    "whelk-llama-linux-x86_64.tar.gz": {
+      "url": "https://downloads.getwhelk.com/server-linux/nightly/2026.11.0-1400/whelk-llama-linux-x86_64.tar.gz",
+      "sha256": "02a58298c91a73f150fe0057edcaf83b0076e60f41e2b823aec84284068a5047",
+      "size": 469
+    },
+    "whelk-server-linux-aarch64": {
+      "url": "https://downloads.getwhelk.com/server-linux/nightly/2026.11.0-1400/whelk-server-linux-aarch64",
+      "sha256": "7f601663af0066c69f85d0068bf9ed8c0f2b04be4fa32168949171dc4264ed88",
+      "size": 54
+    },
+    "whelk-server-linux-x86_64": {
+      "url": "https://downloads.getwhelk.com/server-linux/nightly/2026.11.0-1400/whelk-server-linux-x86_64",
+      "sha256": "78ece95792b795bac81da5db54d437e581cf49bd8e60f834536eea61774265f8",
+      "size": 53
+    }
+  }
+}

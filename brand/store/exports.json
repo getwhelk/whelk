@@ -1,0 +1,22 @@
+{
+  "app-store-event-card-1920x1080": {
+    "png_sha256": "4855b70e31a07caf94f853b5f127993b6af9aa32f73cbba1b5d1f14f3f0d1ebf",
+    "svg_sha256": "280efe5986365f6fb1ddd7086c30fba6a6aa1bae8c744ced2eecad2bfcc53bd7"
+  },
+  "app-store-event-details-1080x1920": {
+    "png_sha256": "8df0989ae0e4f6a50795d70e40cd2629cd85d11121f256bf7ac34343590e30d3",
+    "svg_sha256": "d13c804c8b2fcfd0084ebcc23a3f4998641d8492b24a872459162bfac38a41fd"
+  },
+  "app-store-header-3840x1646": {
+    "png_sha256": "7eb1f46dfe51a6af56b0b591f7d8dd0671897bddec7e328240f4c8a9a44f833c",
+    "svg_sha256": "2551e5536fe954a122bcc1ea66cca017dbb9f087eb446364ae419b393f43c65d"
+  },
+  "app-store-search-3840x2560": {
+    "png_sha256": "b11131390cffde092fa09b1d47ba36324286fcecb196fa734a55232eec94a0b9",
+    "svg_sha256": "a92f97ac7f62dae4a7106435753ccaa10c745904fa9c9721e8f0472ac1fb048a"
+  },
+  "play-feature-graphic-1024x500": {
+    "png_sha256": "fa94edabf3f25b287a6727b65dc390a9cdccc3aff5b06bec85ec433d9b71ffbe",
+    "svg_sha256": "47c5af5334463c086f950ac5b60f5de1199607ca0c0f8f1e0c2eff78a55b2279"
+  }
+}

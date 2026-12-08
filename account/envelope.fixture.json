@@ -1,0 +1,13 @@
+{
+  "_comment": [
+    "One sealed envelope. account/src/envelope.rs seals the org sub-key for",
+    "the buyer. whelk-core/src/envelope.rs opens it with the setup code, and",
+    "the Enterprise module calls that opener. Both sides derive the key with",
+    "PBKDF2-HMAC-SHA256 and use AES-256-GCM over salt || iv ||",
+    "ciphertext || tag, with empty AAD. The fixture pins the byte layout, so",
+    "a drift of the AAD or the layout on either side fails a test (RD-866)."
+  ],
+  "passphrase": "SETUP-CODE-1234",
+  "seed_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+  "envelope": "iwD8t76YTO3HHNPONjgJr+evp6UZxgqFHhi72nuF2npNAy9WvwLlvkpZOi73l71XTR12bxoARnEjjLXNhUya4ZSXqqKBh4b02jATjmILEMJIEExeHSq/ywyKploB9P1/Cw4y5hy+svcdtotv"
+}

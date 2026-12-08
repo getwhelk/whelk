@@ -1,0 +1,62 @@
+[rust]
+paths = ["eval-harness/**", "linux/Cargo.toml", "Cargo.toml", "Cargo.lock", ".cargo/config.toml", "rust-toolchain.toml", "libwhelk/**", "libwhelk-example/**", "mock-server/**", "xtask/**", "linux/src/theme.rs", "whelk-acp/**", "whelk-cli/**", "whelk-connectors/**", "whelk-core/**", "whelk-egress/**", "whelk-perimeter/**", "whelk-server/**", "whelk-server-client/**", "whelk-record/**", "whelk-sandbox/**", "whelk-speech/**", "whelk-sync-fold/**", "whelk-tools/**", "whelk-tui/**", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", "WhelkKit/Sources/WhelkKit/Events/SessionErrorCopy.swift", "Whelk/Views/ToolReviewView.swift", "android/app/src/main/res/values/strings.xml", "scripts/gen-bindings.sh", "scripts/build-shipped-crates.py", "scripts/test-rust-workspace.sh", "legal/shipped-crates.json", ".github/actions/setup-rust/**"]
+
+[bindings-fresh]
+paths = ["whelk-core/**", "whelk-record/**", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", "WhelkKit/Sources/WhelkKit/Events/SessionErrorCopy.swift", "scripts/gen-bindings.sh", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".github/actions/setup-rust/**"]
+
+[rust-record-macos]
+paths = ["whelk-record/**", "whelk-core/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml"]
+
+[rust-sandbox-macos]
+paths = ["whelk-sandbox/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml"]
+
+[macos-egress-confinement]
+paths = ["whelk-server/src/vm_sandbox.rs", "whelk-server/src/macos_runner.rs", "whelk-server/src/session_limits.rs", "whelk-sandbox/**", "whelk-egress/**"]
+
+[libwhelk-bindings]
+paths = ["libwhelk/**", "whelk-core/**", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".github/actions/setup-rust/**", ".github/actions/setup-workers/**"]
+
+[linux-client]
+paths = ["linux/**", "whelk-record/**", "whelk-server-client/**", "whelk-core/**", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", "android/app/src/main/res/values/strings.xml", "Whelk/Views/ConnectorsView.swift", "whelk-speech/**", "whelk-sync-fold/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo/config.toml", ".github/actions/setup-rust/**"]
+
+[swift-kit]
+paths = ["WhelkKit/**", "whelk-core/**", "whelk-record/**", "Cargo.toml", "Cargo.lock", "scripts/build-whelk-core-xcframework.sh"]
+
+[swift-ssh]
+paths = ["WhelkSSH/**", "WhelkKit/**", "whelk-core/**", "whelk-record/**", "Cargo.toml", "Cargo.lock", "scripts/build-whelk-core-xcframework.sh"]
+
+[apple]
+paths = ["Cargo.toml", "Cargo.lock", ".cargo/config.toml", "Whelk/**", "WhelkKit/**", "WhelkSSH/**", "WhelkShareExtension/**", "WhelkWidgets/**", "WhelkTunnel/**", "WhelkTests/**", "WhelkUITests/**", "project.yml", "whelk-core/**", "whelk-record/**", "mock-server/**", "scripts/build-whelk-core-xcframework.sh", "scripts/gen-bindings.sh", "scripts/build-wireguard-go.sh", "scripts/xcfilelists/**", "scripts/render-icons.swift", "scripts/verify-bundle.py", "scripts/xcodebuild-guarded.sh"]
+
+[apple-ui]
+paths = ["Cargo.toml", "Cargo.lock", ".cargo/config.toml", "Whelk/**", "WhelkKit/**", "WhelkSSH/**", "WhelkShareExtension/**", "WhelkWidgets/**", "WhelkTunnel/**", "WhelkTests/**", "WhelkUITests/**", "project.yml", "whelk-core/**", "whelk-record/**", "mock-server/**", "scripts/build-whelk-core-xcframework.sh", "scripts/gen-bindings.sh", "scripts/build-wireguard-go.sh", "scripts/xcfilelists/**", "scripts/render-icons.swift", "scripts/verify-bundle.py", "scripts/xcodebuild-guarded.sh"]
+
+[android]
+paths = ["Cargo.toml", "Cargo.lock", ".cargo/config.toml", "android/**", "whelk-core/**", "whelk-record/**", "scripts/build-whelk-core-android.sh", "scripts/gen-bindings.sh", "scripts/play-upload.sh", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", "Whelk/Resources/Fonts/**", ".github/actions/setup-android/**"]
+
+[android-lint]
+paths = ["Cargo.toml", "Cargo.lock", ".cargo/config.toml", "android/**", "whelk-core/**", "whelk-record/**", "scripts/build-whelk-core-android.sh", "scripts/gen-bindings.sh", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", "Whelk/Resources/Fonts/**", ".github/actions/setup-android/**"]
+
+[android-promises]
+paths = ["Cargo.toml", "Cargo.lock", ".cargo/config.toml", "android/**", "whelk-core/**", "whelk-record/**", "scripts/build-whelk-core-android.sh", "scripts/gen-bindings.sh", "scripts/android-promises.sh", "scripts/play-upload.sh", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", "Whelk/Resources/Fonts/**", ".github/actions/setup-android/**"]
+
+[relay]
+paths = ["relay/**", ".github/actions/setup-workers/**"]
+
+[account]
+paths = ["account/**", "whelk-core/src/envelope.rs", ".github/actions/setup-workers/**"]
+
+[downloads]
+paths = ["downloads/**", ".github/actions/setup-workers/**"]
+
+[demo]
+paths = ["demo/**", "whelk-server/contract/**", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", ".github/actions/setup-workers/**"]
+
+[eval]
+paths = ["eval/**"]
+
+[first-answer]
+paths = ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "whelk-cli/**", "whelk-core/**", "whelk-server/**", "whelk-record/**", "whelk-connectors/**", "whelk-tools/**", "whelk-sandbox/**", "whelk-acp/**", "whelk-server-client/**", "whelk-speech/**", "whelk-sync-fold/**", "whelk-tui/**", "scripts/time-first-answer.py", ".github/actions/setup-rust/**"]
+
+[mocks]
+paths = ["mock-server/**", "mock-server-api/**", "scripts/mock-server.sh", "Cargo.lock", "whelk-server/contract/**", "WhelkKit/Tests/WhelkKitTests/Fixtures/wire/**", ".github/actions/setup-workers/**"]

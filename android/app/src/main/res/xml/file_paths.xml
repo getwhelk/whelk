@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What the app is willing to hand to another app, and nothing else.
+
+  One entry: the directory an exported transcript is written to. A `content://`
+  URI is what makes an export of any size shareable, because an Intent's extras
+  travel through the Binder buffer, which is about 1 MB and shared across the
+  process, and a long conversation exceeds it. A stream has no such ceiling.
+
+  Under `cache/`, so the OS reclaims it and an export is not a second copy of the
+  record that outlives the share. Named rather than the whole cache, so a future
+  cache directory is not published by accident.
+-->
+<paths>
+    <cache-path name="exports" path="exports/" />
+    <cache-path name="camera" path="camera/" />
+</paths>

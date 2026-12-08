@@ -1,0 +1,82 @@
+{
+  "tools": [
+    {
+      "name": "home.get_states",
+      "source": "home",
+      "kind": "openapi",
+      "enabled": false,
+      "reads": true,
+      "description": "States.",
+      "version": 1,
+      "versions": [
+        {
+          "version": 1,
+          "kind": "origin",
+          "text": "States.",
+          "at": 1760000000,
+          "from": null,
+          "diff": [
+            {
+              "op": "add",
+              "text": "States."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scr.read",
+      "source": "scr",
+      "kind": "mcp",
+      "enabled": true,
+      "reads": null,
+      "description": "Read one task.",
+      "version": 2,
+      "versions": [
+        {
+          "version": 1,
+          "kind": "origin",
+          "text": "read as the server says it",
+          "at": 1760000000,
+          "from": null,
+          "diff": [
+            {
+              "op": "add",
+              "text": "read as the server says it"
+            }
+          ]
+        },
+        {
+          "version": 2,
+          "kind": "edit",
+          "text": "Read one task.",
+          "at": 1760000000,
+          "from": null,
+          "diff": [
+            {
+              "op": "remove",
+              "text": "read as the server says it"
+            },
+            {
+              "op": "add",
+              "text": "Read one task."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "home",
+      "title": "Home",
+      "document": "http://10.0.0.2/openapi.json",
+      "base_url": "http://10.0.0.2",
+      "credential": true,
+      "skipped": [
+        "PUT /upload: its request body is not JSON, and Whelk sends JSON only"
+      ],
+      "drafting": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "when": "2026-10-04T09:00:00.000Z",
+  "combos": [
+    {
+      "key": "whelk / builtin/example/Big-GGUF",
+      "harness": "whelk",
+      "model": "builtin/example/Big-GGUF",
+      "scores": [
+        { "taskId": "add-a-test", "score": 0.75, "passed": false, "results": [] },
+        {
+          "taskId": "scoped-refactor",
+          "score": 0.65,
+          "passed": false,
+          "results": []
+        }
+      ]
+    },
+    {
+      "key": "whelk / cloud/frontier",
+      "harness": "whelk",
+      "model": "cloud/frontier",
+      "scores": [
+        { "taskId": "add-a-test", "score": 1, "passed": true, "results": [] },
+        { "taskId": "scoped-refactor", "score": 0.9, "passed": true, "results": [] }
+      ]
+    }
+  ]
+}

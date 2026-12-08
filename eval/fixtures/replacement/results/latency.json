@@ -1,0 +1,16 @@
+{
+  "base": "http://127.0.0.1:41235/v1",
+  "model": "builtin/example/Big-GGUF",
+  "summary": {
+    "runs": 3,
+    "chatTtftMs": 900,
+    "chatTokensPerSecond": 16.4,
+    "chatWallMs": 12000,
+    "loopFirstTtftMs": 4000,
+    "loopLaterTtftMs": 2600,
+    "loopRequests": 4,
+    "loopWallMs": 40000,
+    "loopsFinished": 3
+  },
+  "runs": []
+}

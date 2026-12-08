@@ -1,0 +1,68 @@
+[package]
+name = "whelk-record"
+version = "1.0.0"
+edition = "2021"
+description = "The encrypted event log and the keyring, shared by every Rust client."
+# Never published: tenet 8. What ships is the binary that links this.
+publish = false
+
+[lib]
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+whelk-core = { path = "../whelk-core" }
+uniffi = { version = "0.32" }
+
+# **Exact, because this is the cryptography.** `rusqlite` here is SQLCipher and
+# a vendored OpenSSL, so a caret range would let the library that encrypts the
+# whole record move without a manifest edit. Tenet 7: pin it, and write down
+# why. Vendored because a distribution's build is not a pin and SQLCipher is
+# absent on most of them.
+rusqlite = { version = "=0.37.0", features = [
+    "bundled-sqlcipher-vendored-openssl",
+] }
+
+serde_json = "1"
+
+# The cryptography for a record archive, moved here from the Linux client so the
+# terminal client shares one implementation of the seal (RD-746). Both link this
+# crate, so the AES-256-GCM envelope and the PBKDF2 derivation live once. Tenet
+# 7: taken rather than hand-rolled, and pinned so a newer one is a visible edit.
+#
+# It adds a binding rather than a library: `rusqlite`'s
+# `bundled-sqlcipher-vendored-openssl` above already builds OpenSSL into the
+# binary, so the same trusted C now also seals an archive. `vendored` is stated
+# rather than inherited, because relying on Cargo's feature unification would let
+# a change to `rusqlite` silently drop this to whatever OpenSSL a distribution
+# ships, and an archive that unseals on one machine and not another is that
+# failure.
+openssl = { version = "=0.10.81", features = ["vendored"] }
+
+# NFC normalization of an archive passphrase, and nothing else (RD-746). Without
+# it a decomposed input source writes an archive that refuses the same words
+# retyped on the same machine, and nothing can recover it. Already in the lock
+# through `idna`, so this declares a crate the binary already carries. Not
+# cryptography, so tenet 7 does not govern it: the cryptography is OpenSSL's.
+icu_normalizer = "2"
+
+# The freedesktop credential store over D-Bus: the Keychain by another name.
+# Scoped off macOS, where there is no session bus to reach and the Keychain is
+# the store instead. It built there and failed at runtime, which is how a
+# notarized terminal client shipped with a record layer that could not open a
+# record.
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "ios", target_os = "android"))))'.dependencies]
+secret-service = { version = "5", features = ["rt-tokio-crypto-rust"] }
+
+# The Keychain, on the platform that has one. Tenet 7 asks for the established
+# maintained implementation rather than a hand-written one: reaching
+# Security.framework from Rust means unsafe CoreFoundation FFI and manual
+# retain/release around the key that encrypts the record, which is the class of
+# code this repository does not write itself. Exact-pinned like every other
+# security-sensitive dependency. Duncan's answer, in session, of three options.
+#
+# This does not reach the Apple client's record. That app is sandboxed, so its
+# file is under ~/Library/Containers/app.whelk.Whelk/Data/ and its Keychain
+# items carry the app's access group. A Rust client gets its own record here.
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "=3.7.0"
+security-framework-sys = "=2.17.0"

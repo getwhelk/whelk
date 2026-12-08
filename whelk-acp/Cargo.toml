@@ -1,0 +1,20 @@
+[package]
+name = "whelk-acp"
+version = "1.0.0"
+edition = "2021"
+description = "An Agent Client Protocol (ACP) client for Whelk Server: maps a registry agent's session updates (Claude Code, Codex, Gemini CLI, OpenCode) into Whelk SessionEvents, so every ACP agent is a Work backend without a bespoke adapter. Not yet linked into whelk-server: no crate depends on it, so its tests are unit-only until it is a build member (RD-865)."
+publish = false
+
+[dependencies]
+# The official ACP Rust SDK, from the protocol's own organization. The same
+# reasoning the connector framework applies to rmcp: ACP is a versioned,
+# evolving protocol with an initialize/capabilities handshake and its own
+# session model, not the "trivial framing" class SSE parsing falls into, so
+# hand-rolling it would mean tracking someone else's spec by hand forever.
+#
+# Pinned exact, and to 1.2.0 rather than the newest: 1.3.0 and 2.0.0 are both
+# inside the 7-day minimum release age every dependency here is held to.
+agent-client-protocol = "=1.2.0"
+# The event model the mapping targets. Native SessionEvents, same as the hub.
+whelk-core = { path = "../whelk-core" }
+serde_json = "1"

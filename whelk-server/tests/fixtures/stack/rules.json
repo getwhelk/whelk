@@ -1,0 +1,5 @@
+{
+  "rules": [
+    { "id": "NO_PUSH", "tool": "bash", "contains": "git push", "verdict": "ask", "why": "A push leaves this machine." }
+  ]
+}

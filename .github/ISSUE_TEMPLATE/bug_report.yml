@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a defect in an app, Whelk Server, libwhelk or the site.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the open and closed issues first. Report a security problem in private through SECURITY.md, not here.
+        Never paste a secret, an API key or a private conversation.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does the bug occur?
+      multiple: true
+      options:
+        - iPhone or iPad app
+        - macOS app
+        - Android app
+        - Linux app
+        - Terminal client
+        - Whelk Server
+        - libwhelk
+        - Site or docs
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The app or server version, or the commit.
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Inference engine
+      description: For example LM Studio, Ollama, mlx-lm, vLLM, llama.cpp, the on-device model or a cloud API.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Send ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Give the exact error text. Attach a screenshot or a log if you can.
+    validations:
+      required: true

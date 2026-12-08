@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "harnesses": {
+    "dsh": { "command": ["dsh", "acp"], "network": false }
+  }
+}

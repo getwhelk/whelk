@@ -1,0 +1,82 @@
+title = "Whelk gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "A fixed all-pattern secret that a seal round-trip test uses"
+condition = "AND"
+paths = ['''(^|/)account/src/tests/envelope\.rs$''']
+regexTarget = "line"
+regexes = ['''"00112233445566778899aabbccddeeff"\.repeat\(2\)''']
+
+[[allowlists]]
+description = "The mock server accepts the literal dev-token in its manual drive"
+condition = "AND"
+paths = ['''(^|/)mock-server-api/README\.md$''']
+regexTarget = "line"
+regexes = ['''Bearer dev-token''']
+
+[[allowlists]]
+description = "A test-only P-256 key that signs nothing outside the relay tests"
+condition = "AND"
+paths = ['''(^|/)relay/src/tests\.rs$''']
+regexes = ['''MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgHEhdNPzhv/yKcQuN''']
+
+[[allowlists]]
+description = "The script reads the token from gh at run time"
+condition = "AND"
+paths = ['''(^|/)scripts/prune-ghcr-untagged\.sh$''']
+regexTarget = "line"
+regexes = ['''-u "token:\$\(gh auth token\)"''']
+
+[[allowlists]]
+description = "Copy that names the PEM header of an SSH key file"
+condition = "AND"
+paths = ['''(^|/)Whelk/Resources/Localizable\.xcstrings$''']
+regexes = ['''^-----BEGIN OPENSSH PRIVATE KEY-----`''']
+
+[[allowlists]]
+description = "A fake bearer token that a session archive redaction test strips"
+condition = "AND"
+paths = ['''(^|/)whelk-core/src/session_archive\.rs$''']
+regexes = ['''^whk_secret_token_9$''']
+
+[[allowlists]]
+description = "SQLCipher keys of the fixture databases that adoption tests open"
+condition = "AND"
+paths = ['''(^|/)whelk-record/tests/fixtures/[a-z0-9-]+\.sqlite\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"key_bytes_hex"\s*:\s*"[0-9a-f]+",?$''']
+
+[[allowlists]]
+description = "Fixed all-pattern SQLCipher keys in record tests"
+condition = "AND"
+paths = [
+  '''(^|/)whelk-record/src/adopt/tests\.rs$''',
+  '''(^|/)whelk-record/src/store\.rs$''',
+]
+regexes = [
+  '''^00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff$''',
+  '''^0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef$''',
+  '''^fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210$''',
+]
+
+[[allowlists]]
+description = "Fake credentials that the redaction tests must strip"
+condition = "AND"
+paths = [
+  '''(^|/)whelk-server/src/redact\.rs$''',
+  '''(^|/)whelk-server/src/model\.rs$''',
+]
+regexes = [
+  '''^AKIAQWERTYUIOPASDFGH$''',
+  '''^ghp_8sDk2LmQ9vXc4RtY7uWb1NzE6hJ3pKa0FgTo$''',
+  '''^glpat-Zx8vQm2LkP9rTy4WbN1c$''',
+  '''^xoxb-2048123456-4096123456789-Qw3Er5Ty7Ui9Op$''',
+  '''^sk_live_51HxQwErTyUiOpAsDfGhJkLz$''',
+  '''^AIzaSyD4mQ8vXc2LkP9rTy4WbN1cZx8vQm2LkP9$''',
+  '''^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$''',
+  '''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U$''',
+  '''^-----BEGIN OPENSSH PRIVATE KEY-----\\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAAB\\n-----END OPENSSH PRIVATE KEY-----$''',
+]

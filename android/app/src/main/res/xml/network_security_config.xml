@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext is permitted here, and the real policy lives in code
+  (`app.whelk.core.security.ServerExposure`). That split is forced by the format,
+  not chosen.
+
+  Android matches `<domain>` entries by **DNS-label suffix**. There is no CIDR
+  support and no notion of an address prefix, so an entry like `192.168.` never
+  matches the host `192.168.1.50` — the platform tests the suffix candidates
+  `192.168.1.50`, `168.1.50`, `1.50`, `50`. An earlier version of this file tried
+  to enumerate the RFC 1918 and CGNAT ranges that way and, as a result, blocked
+  cleartext to every LAN server addressed by an IP: the first thing most people
+  type when adding LM Studio or Ollama. It errs safe, but it breaks the app's
+  primary use case, and it does so invisibly (a loopback test still passes).
+
+  So the rule that actually matters — plain HTTP is fine to a private, loopback
+  or tailnet host, and refused to a routable public one — is enforced by the
+  adapter before a request goes out, where it can be evaluated properly and
+  where the refusal can carry copy that says what to do about it.
+
+  Personal LLM servers on a LAN or a tailnet are plain HTTP far more often than
+  not, and that is exactly the deployment Whelk exists for.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

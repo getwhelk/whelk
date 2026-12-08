@@ -1,0 +1,52 @@
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Grazier Ventures"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "Whelk/**",
+  "WhelkWidgets/**",
+  "WhelkShareExtension/**",
+  "WhelkTunnel/**",
+  "WhelkTests/**",
+  "WhelkUITests/**",
+  "project.yml",
+  "android/app/**",
+  "linux/**",
+  "whelk-tui/**",
+  "whelk-cli/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Grazier Ventures"
+SPDX-License-Identifier = "LicenseRef-Whelk-BSL-1.1"
+
+[[annotations]]
+path = [
+  "Whelk/Resources/Fonts/*.ttf",
+  "site/fonts/*.woff2",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2018 The Fraunces Project Authors",
+  "2016 The Inter Project Authors",
+]
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = [
+  "WhelkSSH/Sources/CBCryptPBKDF/blowfish.c",
+  "WhelkSSH/Sources/CBCryptPBKDF/private/blf.h",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "1997 Niels Provos"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = "WhelkSSH/Sources/CBCryptPBKDF/bcrypt_pbkdf.c"
+precedence = "override"
+SPDX-FileCopyrightText = "2013 Ted Unangst"
+SPDX-License-Identifier = "ISC"

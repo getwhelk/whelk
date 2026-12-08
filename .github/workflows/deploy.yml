@@ -1,0 +1,266 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "wrangler.jsonc"
+      - "account/**"
+      - "relay/**"
+      - "demo/**"
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: The surface to deploy. staging deploys every web surface to the staging domain.
+        type: choice
+        options: [site, account, relay, demo, downloads, staging]
+  workflow_call:
+    inputs:
+      lanes:
+        description: The production surfaces to deploy, separated by spaces.
+        type: string
+        required: true
+      channel:
+        description: The release channel of the calling run.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash ci/step.sh {0}
+
+env:
+  WHELK_CI_SHA: ${{ github.sha }}
+  WHELK_CI_REF: ${{ github.ref }}
+  WHELK_CI_CHANNEL: ${{ inputs.channel || '' }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  STAGING_DOMAIN: ${{ secrets.STAGING_DOMAIN }}
+  SEATS_KV_ID: ${{ secrets.SEATS_KV_ID }}
+  SEATS_KV_ID_STAGING: ${{ secrets.SEATS_KV_ID_STAGING }}
+
+jobs:
+  deploy-relay:
+    name: deploy-relay
+    if: contains(format(' {0} {1} ', inputs.lanes, inputs.lane), ' relay ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    concurrency:
+      group: deploy-relay
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Deploy relay.getwhelk.com
+        run: |
+          set -euo pipefail
+          python3 scripts/render-wrangler.py
+          [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "deploy-relay: CLOUDFLARE_API_TOKEN not set; skipping."; exit 78; }
+          [ "${WHELK_CI_CHANNEL:-}" != "beta" ] || { echo "deploy-relay: a beta promotion leaves the relay alone; live deploys it."; exit 78; }
+          sh relay/ci.sh
+          scripts/note-production-gap.sh "${WHELK_CI_SHA:-HEAD}"
+          ( cd relay && npx --yes wrangler@4.112.0 deploy --env="" )
+          url="https://relay.getwhelk.com/wake"
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 -X POST "$url" \
+            -H 'content-type: application/json' -d '{"tokens":["a"],"event_id":"ci","expires_in":60}' || true)
+          [ "$code" = "401" ] || { echo "relay POST returned $code, not 401."; exit 1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$url" || true)
+          [ "$code" = "405" ] || { echo "relay GET returned $code, not 405."; exit 1; }
+          echo "deploy-relay: up and gating."
+
+  deploy-account:
+    name: deploy-account
+    if: contains(format(' {0} {1} ', inputs.lanes, inputs.lane), ' account ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    concurrency:
+      group: deploy-account
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Deploy account.getwhelk.com
+        run: |
+          set -euo pipefail
+          [ "${WHELK_CI_CHANNEL:-}" != "beta" ] || { echo "deploy-account: a beta promotion leaves the prod payment plane alone; live deploys it."; exit 78; }
+          python3 scripts/render-wrangler.py
+          [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "deploy-account: CLOUDFLARE_API_TOKEN not set; skipping."; exit 78; }
+          sh account/ci.sh
+          scripts/note-production-gap.sh "${WHELK_CI_SHA:-HEAD}"
+          ( cd account && npx --yes wrangler@4.112.0 deploy --env="" )
+          code=""
+          for _ in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://account.getwhelk.com/health" || echo 000)
+            [ "$code" = "200" ] && break; sleep 10
+          done
+          [ "$code" = "200" ] || { echo "account /health answered $code, not 200."; exit 1; }
+          echo "deploy-account: up."
+
+  deploy-site:
+    name: deploy-site
+    if: contains(format(' {0} {1} ', inputs.lanes, inputs.lane), ' site ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.22.2
+      - name: Deploy getwhelk.com
+        run: |
+          set -euo pipefail
+          python3 scripts/train.py stamp --ref "${WHELK_CI_REF:-}"
+          python3 scripts/require-changelog-entry.py || exit 1
+          python3 scripts/render-wrangler.py
+          [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "deploy-site: CLOUDFLARE_API_TOKEN not set; skipping."; exit 78; }
+          [ "${WHELK_CI_CHANNEL:-}" != "beta" ] || { echo "deploy-site: a beta promotion leaves getwhelk.com alone; live deploys it."; exit 78; }
+          scripts/note-production-gap.sh "${WHELK_CI_SHA:-HEAD}"
+          npx --yes wrangler@4.112.0 deploy --env=""
+          api="https://api.cloudflare.com/client/v4"
+          zone_id=$(curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "$api/zones?name=getwhelk.com&status=active" \
+            | python3 -c 'import sys,json; r=json.load(sys.stdin).get("result") or [{}]; print(r[0].get("id",""))' || true)
+          if [ -n "$zone_id" ]; then
+            curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              "$api/zones/$zone_id/purge_cache" --data '{"purge_everything":true}' >/dev/null || true
+          fi
+          for attempt in 1 2 3 4 5 6; do
+            timeout 60 python3 scripts/check-site-current.py --timeout 10 --no-annotate && exit 0
+            echo "deploy-site: attempt $attempt, getwhelk.com is not current yet (edge lag); waiting 20 s."
+            sleep 20
+          done
+          timeout 60 python3 scripts/check-site-current.py --timeout 10
+
+  deploy-demo:
+    name: deploy-demo
+    if: contains(format(' {0} {1} ', inputs.lanes, inputs.lane), ' demo ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    concurrency:
+      group: deploy-demo
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Deploy demo.getwhelk.com
+        run: |
+          set -euo pipefail
+          python3 scripts/render-wrangler.py
+          [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "deploy-demo: CLOUDFLARE_API_TOKEN not set; skipping."; exit 78; }
+          [ "${WHELK_CI_CHANNEL:-}" != "beta" ] || { echo "deploy-demo: a beta promotion leaves the demo alone; live deploys it."; exit 78; }
+          sh demo/ci.sh
+          scripts/note-production-gap.sh "${WHELK_CI_SHA:-HEAD}"
+          ( cd demo && npx --yes wrangler@4.112.0 deploy --env="" )
+          ( cd demo && npx --yes wrangler@4.112.0 deploy --config hub-wrangler.jsonc --env="" )
+          base="https://demo.getwhelk.com"
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$base/v1/models" || echo 000)
+          [ "$code" = "200" ] || { echo "demo /v1/models returned $code, not 200."; exit 1; }
+          body=$(curl -s --max-time 20 -X POST "$base/v1/chat/completions" -H 'content-type: application/json' \
+            -d '{"messages":[{"role":"user","content":"hello"}]}' || true)
+          grep -q '"id":"chatcmpl-demo' <<<"$body" || { echo "demo did not answer as the demo worker."; exit 1; }
+          grep -q "runs no model" <<<"$body" || { echo "demo reply no longer says it runs no model."; exit 1; }
+          echo "deploy-demo: up, answers /v1/models, still says it runs no model."
+
+  deploy-downloads:
+    name: deploy-downloads
+    if: contains(format(' {0} {1} ', inputs.lanes, inputs.lane), ' downloads ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    concurrency:
+      group: deploy-downloads
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Deploy downloads.getwhelk.com
+        run: |
+          set -euo pipefail
+          python3 scripts/render-wrangler.py
+          [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "deploy-downloads: CLOUDFLARE_API_TOKEN not set; skipping."; exit 78; }
+          [ "${WHELK_CI_CHANNEL:-}" != "beta" ] || { echo "deploy-downloads: a beta promotion leaves downloads.getwhelk.com alone; live deploys it."; exit 78; }
+          sh downloads/ci.sh
+          scripts/note-production-gap.sh "${WHELK_CI_SHA:-HEAD}"
+          ( cd downloads && npx --yes wrangler@4.112.0 deploy --env="" )
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://downloads.getwhelk.com/v2/" || echo 000)
+          [ "$code" = "200" ] || { echo "downloads /v2/ returned $code, not 200."; exit 1; }
+          echo "deploy-downloads: up, serving the OCI registry and the artifacts."
+
+  deploy-staging:
+    name: deploy-staging
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.lanes)
+      || inputs.lane == 'staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: staging
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Deploy every web surface to staging and check the Access gate
+        run: |
+          set -euo pipefail
+          python3 scripts/render-wrangler.py
+          [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "deploy-staging: CLOUDFLARE_API_TOKEN not set; skipping."; exit 78; }
+          ns="$(dig +short NS "$STAGING_DOMAIN" || true)"
+          printf '%s' "$ns" | grep -qi "ns.cloudflare.com" \
+            || { echo "$STAGING_DOMAIN does not resolve to Cloudflare nameservers yet: ${ns:-nothing}"; exit 1; }
+          python3 scripts/check-staging-routes.py
+          npx --yes wrangler@4.112.0 deploy --env staging
+          ( cd account && npx --yes wrangler@4.112.0 deploy --env staging )
+          ( cd relay && npx --yes wrangler@4.112.0 deploy --env staging )
+          ( cd demo && npx --yes wrangler@4.112.0 deploy --env staging )
+          ( cd demo && npx --yes wrangler@4.112.0 deploy --config hub-wrangler.jsonc --env staging )
+          bad=0
+          status_of() { local c; c="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$@" || true)"; printf '%s' "${c:-000}"; }
+          for host in "$STAGING_DOMAIN" "account.$STAGING_DOMAIN"; do
+            code="$(status_of "https://${host}/")"
+            case "$code" in
+              302|303|401|403) echo "${host}: ${code}, Access is turning an anonymous request away." ;;
+              000) echo "${host}: no answer yet (not deployed, or DNS not propagated)." ;;
+              *) echo "${host} answered ${code} anonymously, so Access is NOT in front of it and staging is public."; bad=1 ;;
+            esac
+          done
+          relay="$(status_of -X POST -H 'content-type: application/json' -d '{}' "https://relay.$STAGING_DOMAIN/wake")"
+          case "$relay" in
+            401) echo "relay.$STAGING_DOMAIN: 401 to an unauthenticated /wake, RELAY_TOKEN is holding." ;;
+            000) echo "relay.$STAGING_DOMAIN: no answer yet." ;;
+            302|303) echo "relay.$STAGING_DOMAIN redirected to an IdP; Access is in front and a bearer cannot complete that flow. Bypass it." ;;
+            *) echo "relay.$STAGING_DOMAIN answered ${relay} to an unauthenticated /wake; it must refuse with 401."; bad=1 ;;
+          esac
+          echo "demo.$STAGING_DOMAIN: $(status_of "https://demo.$STAGING_DOMAIN/") (documented bypass)."
+          echo "demo-hub.$STAGING_DOMAIN: $(status_of "https://demo-hub.$STAGING_DOMAIN/") (documented bypass)."
+          [ "$bad" -eq 0 ] || { echo "deploy-staging: fix the Access configuration before using this environment."; exit 1; }
+          echo "deploy-staging: deployed to $STAGING_DOMAIN and the Access gate is in place."

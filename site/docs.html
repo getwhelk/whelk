@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI &amp; Agents. Documentation</title>
+<meta name="description" content="Set up Whelk with the AI models you run yourself: install the app, configure chat and coding agents, and scale to a server and a team on hardware you own.">
+<meta property="og:title" content="Whelk: Private AI &amp; Agents. Documentation">
+<meta property="og:description" content="How to point Whelk at your own inference server, what every feature and setting does, and exactly what leaves your device.">
+<meta property="og:url" content="https://getwhelk.com/docs">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/docs">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Documentation</a>
+    </nav>
+  </header>
+
+
+  <main id="main">
+    <div class="docs-layout">
+      <nav class="docs-nav" aria-label="Documentation">
+        <details class="docs-fold">
+        <summary>All pages</summary>
+        <a class="docs-search" href="/docs/search">Search the documentation</a>
+        <p class="docs-group">Start</p>
+        <ol>
+          <li><a href="/docs" aria-current="page">Overview</a></li>
+        </ol>
+        <p class="docs-group">Install and connect</p>
+        <ol>
+          <li><a href="/docs/install">Install the app</a></li>
+          <li><a href="/docs/connect">Connect a model server</a></li>
+        </ol>
+        <p class="docs-group">Use Whelk</p>
+        <ol>
+          <li><a href="/docs/use">Chat, Work and connectors</a></li>
+          <li><a href="/docs/network">Network and privacy</a></li>
+        </ol>
+        <p class="docs-group">Run Whelk Server</p>
+        <ol>
+          <li><a href="/docs/server">Run Whelk Server</a></li>
+          <li><a href="/docs/enterprise">Install Enterprise</a></li>
+        </ol>
+        <p class="docs-group">Build on Whelk</p>
+        <ol>
+          <li><a href="/protocol">The protocol</a></li>
+        </ol>
+        <p class="docs-group">Help</p>
+        <ol>
+          <li><a href="/docs/troubleshoot">When something goes wrong</a></li>
+        </ol>
+        </details>
+      </nav>
+      <header class="docs-head">
+        <p class="plate-no">Documentation</p>
+        <h1>Set up and run Whelk</h1>
+        <p class="lede">
+          Whelk is a set of apps and a server. The apps talk to models that
+          you run. They never download or bundle a model. Whelk Server can
+          download a model that you select, check it, and serve it with the
+          <code>llama-server</code> that it carries. Run Whelk Server, in beta,
+          on a machine that you own, for all the capabilities. Or connect one
+          app directly to your model server. No Whelk service is in the path.
+        </p>
+      </header>
+      <nav class="docs-toc" aria-label="On this page">
+        <details class="docs-fold">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#choose">Start where you are</a></li>
+          <li><a href="#get-started">Get started</a></li>
+          <li><a href="#finished">What is finished, and what is not</a></li>
+          <li><a href="#concepts">The four ideas the app is built on</a></li>
+          <li><a href="#three-ways">Three ways to a working Whelk</a></li>
+          <li><a href="#open-source">What is open, and what each license allows</a>
+            <ol>
+              <li><a href="#which-license-covers-what">Which license covers what</a></li>
+              <li><a href="#the-license-questions">The license questions people ask</a></li>
+              <li><a href="#community-and-enterprise">The community server, and Enterprise</a></li>
+              <li><a href="#contributing">Contributions</a></li>
+            </ol>
+          </li>
+        </ol>
+        </details>
+      </nav>
+      <article class="docs-body">
+
+    <section id="choose">
+      <p class="plate-no">Start here</p>
+      <h2>Start where you are</h2>
+      <p>
+        There are six paths. Select the path for your role and for what you
+        have now. Whelk Server is the first choice. Run it on a machine that
+        you own, and one address configures your models, agents and connectors
+        for every device. The other paths connect an app directly to a model
+        server that you run, or to the server that another person runs. Each
+        path goes through parts of the documentation, and no path asks for an account.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>One person, with Whelk Server</dt>
+          <dd>You own a computer that can run a model. You want to use it on
+          your phone, tablet or laptop, with agents and connectors.
+            <ol class="steps">
+              <li><span><a href="/docs/install#install">Get the app</a> for your platform.</span></li>
+              <li><span><a href="/docs/server#server">Run Whelk Server</a> on the computer.</span></li>
+              <li><span><a href="/docs/server#adding-it-to-the-app">Add it to the app</a>.</span></li>
+              <li><span><a href="/docs/use#chat">Start a chat</a>. Then, if you want one, <a href="/docs/use#work">drive a coding agent</a>.</span></li>
+            </ol>
+          </dd>
+        </div>
+        <div class="note-entry">
+          <dt>One person, one model server</dt>
+          <dd>If you do not run Whelk Server, connect one app directly to your
+          model server. Server features, such as connectors, schedules and
+          sync, need Whelk Server. You need no account.
+            <ol class="steps">
+              <li><span><a href="/docs/install#install">Get the app</a> for your platform.</span></li>
+              <li><span><a href="/docs/connect#prerequisites">Check what you need</a>: a model server, and the same network.</span></li>
+              <li><span><a href="/docs/connect#servers">Start your model server</a>, whichever one you run.</span></li>
+              <li><span><a href="/docs/connect#addressing">Find its address</a> on your network.</span></li>
+              <li><span><a href="/docs/connect#adding">Add it to the app</a>.</span></li>
+              <li><span><a href="/docs/use#chat">Start a chat</a>. Then, if you want one, <a href="/docs/use#work">drive a coding agent</a>.</span></li>
+            </ol>
+          </dd>
+        </div>
+        <div class="note-entry">
+          <dt>Set up Whelk for a group</dt>
+          <dd>You set up Whelk for other people. You want to know what it is
+          and how it runs. Whelk is free. Enterprise adds governance, and
+          you buy it by the seat.
+            <ol class="steps">
+              <li><span><a href="#finished">See what is finished</a> and what is not finished.</span></li>
+              <li><span><a href="/docs/server#server">Run Whelk Server</a> on a machine you own.</span></li>
+              <li><span><a href="/docs/network#topologies">Decide where each piece runs</a>.</span></li>
+              <li><span><a href="/docs/network#perimeter">Reach it from anywhere</a> over a private network.</span></li>
+              <li><span><a href="/docs/server#hardening-the-server-you-run">Harden the server</a> before other people use it.</span></li>
+              <li><span><a href="/docs/use#team">Share the setup</a> with the people who use it.</span></li>
+            </ol>
+          </dd>
+        </div>
+        <div class="note-entry">
+          <dt>Sent here by another person</dt>
+          <dd>A person set up Whelk and sent you here. The roster that they
+          shared connects the app to the correct servers.
+            <ol class="steps">
+              <li><span><a href="/docs/install#install">Get the app</a> for your platform.</span></li>
+              <li><span><a href="/docs/use#sharing-the-roster">Import the shared roster</a>. It points the app at the correct server.</span></li>
+              <li><span><a href="/docs/use#what-a-shared-row-says">Read what a shared row says</a>. Then you know what it contains and what it does not contain.</span></li>
+              <li><span><a href="/docs/use#chat">Start a chat</a>. Then, if you want one, <a href="/docs/use#work">drive a coding agent</a>.</span></li>
+            </ol>
+          </dd>
+        </div>
+        <div class="note-entry">
+          <dt>Configure it all yourself</dt>
+          <dd>You want to control each setting: several servers, the routing
+          between them, and work that runs on a schedule.
+            <ol class="steps">
+              <li><span><a href="/docs/connect#prerequisites">Check what you need</a>.</span></li>
+              <li><span><a href="/docs/connect#servers">Start your model servers</a>: one for chat, and, if you want it, one for images.</span></li>
+              <li><span><a href="/docs/connect#configure">Configure the connection</a>, and <a href="/docs/use#settings">every setting</a>.</span></li>
+              <li><span><a href="/docs/use#reference">Control which model answers</a> each turn.</span></li>
+              <li><span><a href="/docs/use#trying-several-servers-in-order">Chain servers as fallbacks</a>.</span></li>
+              <li><span><a href="/docs/server#loops-and-schedules">Run a loop, or one on a schedule</a>.</span></li>
+            </ol>
+          </dd>
+        </div>
+        <div class="note-entry">
+          <dt>Inference in the cloud</dt>
+          <dd>Your model server runs on a cloud box that you rent, on GCP, AWS or
+          Azure. The box has a public address. Thus, the task is to keep the
+          serving port off the public internet and to reach it privately.
+            <ol class="steps">
+              <li><span><a href="/docs/server#server">Run Whelk Server</a> on the box. Then one address gives models, agents and connectors.</span></li>
+              <li><span><a href="/docs/network#setting-up-the-network">Set up the server's own private network</a>. The public address of the box makes its endpoint reachable, so your devices connect to it.</span></li>
+              <li><span><a href="/docs/network#binding-safely">Bind the serving port</a> to that network, never to <code>0.0.0.0</code>.</span></li>
+              <li><span><a href="/docs/network#topologies">Decide where each piece runs</a>.</span></li>
+              <li><span><a href="/docs/server#hardening-the-server-you-run">Harden the box</a>.</span></li>
+              <li><span><a href="/docs/connect#adding">Point the app at it</a>.</span></li>
+            </ol>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="get-started">
+      <p class="plate-no">Start</p>
+      <h2>Get started</h2>
+      <p>
+        Whelk has three layers. The first layer is the clients that you
+        install. The second layer is the infra that you run, which is Whelk
+        Server. The third layer is the inference that the server reaches, which
+        is your own model servers. The <a href="/features#stack">platform
+        page</a> shows all three layers and the status of each part. If you run
+        Whelk Server on a machine that you own, it configures your models, your
+        agents and your connectors for every device at one address. The work
+        then continues while your laptop is closed. Whelk Server is the first
+        choice. If you do not run it, connect one app directly to a model
+        server on your network. On each path, you do not need an account.
+      </p>
+    </section>
+
+    <section id="finished">
+      <p class="plate-no">Maturity</p>
+      <h2>What is finished, and what is not</h2>
+      <p>Whelk is young. This is the true status of each part.</p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Never negotiable</dt>
+          <dd>The record and its promises. The event log is append-only. It is
+          encrypted at rest, and you can move it between all clients. There is
+          no telemetry, no account, and no third party in the request path.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Settled</dt>
+          <dd>Available: the iPhone, iPad and Mac apps, chat with your own
+          servers, the wire format of the record, the arming of a conversation
+          to an agent, approvals and diffs, and the data that leaves the
+          device.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Still moving</dt>
+          <dd>In beta: Whelk Server and its connectors, agents over ACP, the
+          private network, the Android client, and parts of the interface.
+          Some parts are not finished, and fixes come quickly.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Newest</dt>
+          <dd>In beta: the Linux client and the terminal client. Both are
+          native. Both run on the same core and hold the same encrypted,
+          append-only record. Both install from the downloads below. Neither is
+          in a package manager yet, so each is a signed file that you download
+          and check.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Next</dt>
+          <dd>In development: apps on libwhelk, through a client for the Whelk
+          Server that you run. This client is not released. Planned: the Windows
+          client. A frontier cloud model
+          still gives better answers to the most difficult reasoning prompts.
+          Each open-weight release makes that difference smaller. On each turn,
+          you can use the badged cloud escape hatch to remove the difference.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>What costs money</dt>
+          <dd>Only Enterprise seats cost money. Whelk Server is Apache-2.0. The
+          apps are free for personal and internal non-commercial use. Commercial
+          use of the apps needs a Whelk commercial license, and each Enterprise
+          seat includes one. A seat costs $25 each month, or $250 each year. No
+          tier meters usage. <a href="/pricing">The pricing page</a> has the
+          details.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="concepts">
+      <p class="plate-no">Concepts</p>
+      <h2>The four ideas the app is built on</h2>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>One surface, armable</dt>
+          <dd>Each conversation is a chat. If you arm a conversation, the same
+          conversation becomes an agent session in place. It keeps its
+          transcript. If you have an agent server with a workspace, a new
+          conversation opens armed, so it can work immediately. There is no
+          second app and no mode to select.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The record only appends</dt>
+          <dd>A conversation is a log of events, not a list of messages. The app
+          folds all that you see from this log. If the connection stops, the
+          app keeps the part of the reply that arrived.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The on-device model is a row</dt>
+          <dd>It is in the roster next to the servers that you run. On each
+          turn, the app asks it the same question: can you do this turn. If the
+          turn is too long for it, or if the model is not downloaded, the turn
+          moves to a server. The transcript shows which server answered.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The cloud is an escape hatch</dt>
+          <dd>Add a cloud API with your own key. The transcript shows a badge on
+          each turn that leaves your network. No part of the local path
+          assumes that a cloud exists. The cloud is opt-in, per server, and
+          visible.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="three-ways">
+      <p class="plate-no">Setup</p>
+      <h2>Three ways to a working Whelk</h2>
+      <p>
+        Whelk Server is the first choice: one address gives models, agents
+        and connectors. You can also connect an app directly to a model server.
+        Then you get chat, but the server features, such as connectors,
+        schedules and sync, are not available.
+      </p>
+      <ol class="steps">
+        <li><span><strong>A Whelk Server.</strong><span class="soon">in beta</span>
+            One address configures your models, your agents and your connectors
+            in one step. The server is the only endpoint that the app talks to.
+            It runs on a machine that you own.</span></li>
+        <li><span><strong>Servers, one at a time.</strong> Add a model server
+            yourself. Then, if you want one, add a server for images. The rest of
+            this part of the page describes this path.</span></li>
+        <li><span><strong>The on-device model.</strong> On Apple devices with
+            Apple Intelligence, and on the Android Play build with Gemini Nano,
+            the app can answer with the model that the system supplies. Linux,
+            the terminal client and the Android build without Google code have
+            no on-device model.</span></li>
+      </ol>
+      <p class="note">
+        On each path, the app keeps your conversations on your device. It talks
+        only to the endpoints that you configured, and it does not ask who you
+        are. No Whelk service is in the path.
+      </p>
+    </section>
+
+    <section id="open-source">
+      <p class="plate-no">Open source</p>
+      <h2>What is open, and what each license allows</h2>
+      <p>
+        Whelk is open core. The platform is open source, and the apps are
+        source-available. The source is public at
+        <a href="https://github.com/getwhelk/whelk" rel="noreferrer">github.com/getwhelk/whelk</a>.
+        Read the source to check what Whelk says about your data. You can also
+        monitor the network.
+      </p>
+
+      <h3 id="which-license-covers-what">Which license covers what</h3>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Apache-2.0: the platform</dt>
+          <dd>Whelk Server and its tools, connectors and sandbox; the shared
+          core that each client runs on; libwhelk and its Python, Bun and Node
+          bindings; and the client libraries that read and write the record.
+          Use it, change it, sell it, and build a product on it. The license
+          tells you to keep its notices, and gives you its patent rights.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Business Source License 1.1: the apps</dt>
+          <dd>The iPhone, iPad and Mac app, the Android app, the Linux app and
+          the terminal client. You can read the source, build
+          it, change it, and run it. Personal use and internal use that is not commercial use
+          are fully free. All other production or commercial use needs a Whelk
+          commercial license.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Commercial: Enterprise</dt>
+          <dd>A separate module, sold by the seat. It is not in the repository,
+          and its source is never published.</dd>
+        </div>
+      </dl>
+      <p>
+        <code>LICENSING.md</code> in the repository maps each path to its
+        license. <code>REUSE.toml</code> gives the same map in a form that a
+        license scanner reads. Code from other authors keeps its own license.
+        Each app lists each of these licenses, under Licenses in Settings or in
+        About.
+      </p>
+
+      <h3 id="the-license-questions">The license questions people ask</h3>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Can I use the apps at work?</dt>
+          <dd>Yes, for internal use that is not commercial use, and at no cost.
+          All other production or commercial use needs a commercial license. If
+          you are not sure which use applies to you, write to
+          <a href="mailto:sales@getwhelk.com">sales@getwhelk.com</a> and ask.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Can I run Whelk Server for my company?</dt>
+          <dd>Yes. The server is Apache-2.0, so it has no use restriction. The
+          restriction applies to the apps, not to the platform that they run
+          on.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>What is the change date?</dt>
+          <dd>Four years after the first release of a version of an app, that
+          version becomes Apache-2.0. Then the restrictions above end for that
+          version. Each release has its own date. Thus, an old version becomes
+          open while new versions are still under the Business Source
+          License.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Can I fork an app?</dt>
+          <dd>Yes. You can change an app and share it, under the
+          same license. A
+          build that you distribute must have its own name and its own icon. The
+          licenses cover code, and give no right to the Whelk name, the mark or
+          the logo. <code>TRADEMARK.md</code> tells you what you can do without
+          permission.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Can I build a product on libwhelk?</dt>
+          <dd>Yes. libwhelk and its bindings are Apache-2.0, and this includes
+          commercial products.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Where do I buy a commercial license?</dt>
+          <dd>Each Enterprise seat includes a commercial license. Buy seats at
+          <a href="https://account.getwhelk.com/">account.getwhelk.com</a>. For
+          a question, write to
+          <a href="mailto:sales@getwhelk.com">sales@getwhelk.com</a>.</dd>
+        </div>
+      </dl>
+
+      <h3 id="community-and-enterprise">The community server, and Enterprise</h3>
+      <p>
+        The community server is the full server. It is not a trial and not a
+        reduced edition, and it never stops. All that this page
+        describes runs on it. No flag, setting or key in it unlocks more
+        capabilities.
+      </p>
+      <p>
+        Enterprise adds commercial governance and support for an organization:
+        org policy, an audit log with export, admin pages for the seat roster,
+        and the commercial license for the apps. It is a separately licensed
+        module that the open server loads through a plugin interface. The
+        server loads it only when a signed license and the module are both
+        present. Enterprise counts only seats.
+        <a href="/docs/enterprise">Install Enterprise</a> tells you how to buy
+        and load it.
+      </p>
+
+      <h3 id="contributing">Contributions</h3>
+      <p>
+        Contributions are open on GitHub. Open an issue or a pull request at
+        <a href="https://github.com/getwhelk/whelk" rel="noreferrer">github.com/getwhelk/whelk</a>.
+        <code>CONTRIBUTING.md</code> tells you how to build, test and send a
+        change. A contribution needs the contributor license agreement in
+        <code>CLA.md</code>. Report a vulnerability privately to
+        <a href="mailto:security@getwhelk.com">security@getwhelk.com</a>, not
+        in a public issue.
+      </p>
+    </section>
+
+    <section class="close-note">
+      <p>If a step here does not work, it is important to
+      <em>know</em> about it.</p>
+      <div class="actions">
+        <a class="action outline" href="mailto:support@getwhelk.com?subject=Help%20with%20Whelk">Email support</a>
+        <a class="action outline" href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Ask in the Discord</a>
+        <span class="quiet"><a href="/support">What to include</a></span>
+      </div>
+    </section>
+
+    <section class="docs-moved" aria-labelledby="moved">
+      <h2 id="moved">Sections that moved</h2>
+      <p>These sections are now on their own pages.</p>
+      <ul>
+        <li id="install"><a href="/docs/install#install">Get the app</a></li>
+        <li id="prerequisites"><a href="/docs/connect#prerequisites">What you need</a></li>
+        <li id="servers"><a href="/docs/connect#servers">Start your model server</a></li>
+        <li id="lm-studio-1234"><a href="/docs/connect#lm-studio-1234">LM Studio :1234</a></li>
+        <li id="ollama-11434"><a href="/docs/connect#ollama-11434">Ollama :11434</a></li>
+        <li id="mlx-lm-8081"><a href="/docs/connect#mlx-lm-8081">mlx-lm :8081</a></li>
+        <li id="vllm-8000"><a href="/docs/connect#vllm-8000">vLLM :8000</a></li>
+        <li id="unsloth-desktop"><a href="/docs/connect#unsloth-desktop">Unsloth Desktop</a></li>
+        <li id="llamacpp-8080"><a href="/docs/connect#llamacpp-8080">llama.cpp :8080</a></li>
+        <li id="anything-else-any"><a href="/docs/connect#anything-else-any">Anything else :any</a></li>
+        <li id="addressing"><a href="/docs/connect#addressing">Find your server's address</a></li>
+        <li id="adding"><a href="/docs/connect#adding">Add the server</a></li>
+        <li id="configure"><a href="/docs/connect#configure">Configuration</a></li>
+        <li id="chat"><a href="/docs/use#chat">What the chat surface does</a></li>
+        <li id="work"><a href="/docs/use#work">Drive a coding agent</a></li>
+        <li id="setting-up-opencode"><a href="/docs/use#setting-up-opencode">Set up OpenCode</a></li>
+        <li id="setting-up-pi-over-ssh"><a href="/docs/use#setting-up-pi-over-ssh">Set up pi over SSH</a></li>
+        <li id="when-the-connection-drops"><a href="/docs/use#when-the-connection-drops">When the connection drops</a></li>
+        <li id="which-one-to-use"><a href="/docs/use#which-one-to-use">Which one to use</a></li>
+        <li id="what-approval-does-and-does-not-do"><a href="/docs/use#what-approval-does-and-does-not-do">What an approval does, and what it does not</a></li>
+        <li id="connectors"><a href="/docs/use#connectors">What a connector may reach</a></li>
+        <li id="how-to-use-one"><a href="/docs/use#how-to-use-one">How to use one</a></li>
+        <li id="what-is-available"><a href="/docs/use#what-is-available">What is available</a></li>
+        <li id="where-your-credentials-live"><a href="/docs/use#where-your-credentials-live">Where your credentials live</a></li>
+        <li id="when-a-connector-breaks"><a href="/docs/use#when-a-connector-breaks">When a connector breaks</a></li>
+        <li id="why-this-does-not-contradict-the-promise"><a href="/docs/use#why-this-does-not-contradict-the-promise">Why this does not contradict the promise</a></li>
+        <li id="connecting-an-account"><a href="/docs/use#connecting-an-account">Connect an account</a></li>
+        <li id="registering-an-app-with-a-provider"><a href="/docs/use#registering-an-app-with-a-provider">Register an app with a provider</a></li>
+        <li id="what-a-connector-may-reach"><a href="/docs/use#what-a-connector-may-reach">What a connector may reach</a></li>
+        <li id="settings"><a href="/docs/use#settings">Every setting, and what it changes</a></li>
+        <li id="reference"><a href="/docs/use#reference">Which model answers, and what happens when it cannot</a></li>
+        <li id="the-three-task-types"><a href="/docs/use#the-three-task-types">The three task types</a></li>
+        <li id="what-a-pinned-rule-resolves-to"><a href="/docs/use#what-a-pinned-rule-resolves-to">What a pinned rule resolves to</a></li>
+        <li id="when-a-turn-moves-or-cannot-run"><a href="/docs/use#when-a-turn-moves-or-cannot-run">When a turn moves, or cannot run</a></li>
+        <li id="trying-several-servers-in-order"><a href="/docs/use#trying-several-servers-in-order">Try several servers in order</a></li>
+        <li id="scaling"><a href="/docs/server#scaling">Scale up</a></li>
+        <li id="server"><a href="/docs/server#server">Run Whelk Server</a></li>
+        <li id="installing-the-server"><a href="/docs/server#installing-the-server">Install it</a></li>
+        <li id="starting-it"><a href="/docs/server#starting-it">Start it</a></li>
+        <li id="one-address-for-everything"><a href="/docs/server#one-address-for-everything">One address for everything</a></li>
+        <li id="keeping-it-running"><a href="/docs/server#keeping-it-running">Keep it on after a reboot</a></li>
+        <li id="what-the-sandbox-needs"><a href="/docs/server#what-the-sandbox-needs">What the sandbox needs from your kernel</a></li>
+        <li id="running-it-in-docker"><a href="/docs/server#running-it-in-docker">Run it in Docker</a></li>
+        <li id="proxmox-and-hypervisors"><a href="/docs/server#proxmox-and-hypervisors">Proxmox, and other hypervisors</a></li>
+        <li id="running-it-on-a-nas"><a href="/docs/server#running-it-on-a-nas">Run it on a NAS</a></li>
+        <li id="adding-it-to-the-app"><a href="/docs/server#adding-it-to-the-app">Add it to the app</a></li>
+        <li id="configuration"><a href="/docs/server#configuration">Every setting</a></li>
+        <li id="turning-capabilities-on"><a href="/docs/server#turning-capabilities-on">Turn capabilities on</a></li>
+        <li id="the-mcp-gateway-and-connectors"><a href="/docs/server#the-mcp-gateway-and-connectors">The MCP gateway, and connectors</a></li>
+        <li id="being-told-when-an-agent-has-a-question"><a href="/docs/server#being-told-when-an-agent-has-a-question">Know when an agent has a question</a></li>
+        <li id="gotchas"><a href="/docs/server#gotchas">Common errors</a></li>
+        <li id="what-the-transcript-is-made-of"><a href="/docs/server#what-the-transcript-is-made-of">What the transcript is made of</a></li>
+        <li id="how-a-permission-works"><a href="/docs/server#how-a-permission-works">How a permission works</a></li>
+        <li id="what-the-server-refuses-to-do"><a href="/docs/server#what-the-server-refuses-to-do">What the server refuses to do</a></li>
+        <li id="loops-and-schedules"><a href="/docs/server#loops-and-schedules">Loops, and a loop on a schedule</a></li>
+        <li id="hardening-the-server-you-run"><a href="/docs/server#hardening-the-server-you-run">Harden the server you run</a></li>
+        <li id="perimeter"><a href="/docs/network#perimeter">Reach your machine from anywhere</a></li>
+        <li id="setting-up-the-network"><a href="/docs/network#setting-up-the-network">Your server's own network</a></li>
+        <li id="tailscale-instead"><a href="/docs/network#tailscale-instead">Tailscale, if you already have it</a></li>
+        <li id="binding-safely"><a href="/docs/network#binding-safely">Bind the server safely</a></li>
+        <li id="when-the-network-blips"><a href="/docs/network#when-the-network-blips">When the network stops for a short time</a></li>
+        <li id="topologies"><a href="/docs/network#topologies">Where to run each piece</a></li>
+        <li id="how-much-memory"><a href="/docs/network#how-much-memory">How much memory</a></li>
+        <li id="team"><a href="/docs/use#team">Share a setup with other people</a></li>
+        <li id="sharing-the-roster"><a href="/docs/use#sharing-the-roster">Share the roster</a></li>
+        <li id="what-a-shared-row-says"><a href="/docs/use#what-a-shared-row-says">What a shared row says</a></li>
+        <li id="sharing-presets"><a href="/docs/use#sharing-presets">Share presets</a></li>
+        <li id="what-a-team-can-ask-for"><a href="/docs/use#what-a-team-can-ask-for">What a team can ask for</a></li>
+        <li id="seats-and-licenses"><a href="/docs/use#seats-and-licenses">Seats and licenses</a></li>
+        <li id="verifying"><a href="/docs/install#verifying">Check that a download is the one that was built</a></li>
+        <li id="the-signature-on-a-digest"><a href="/docs/install#the-signature-on-a-digest">The signature on a digest</a></li>
+        <li id="the-mac-disk-image"><a href="/docs/install#the-mac-disk-image">The Mac disk image</a></li>
+        <li id="the-android-download"><a href="/docs/install#the-android-download">The Android download</a></li>
+        <li id="what-cannot-be-checked-this-way"><a href="/docs/install#what-cannot-be-checked-this-way">What this does not prove</a></li>
+        <li id="custody"><a href="/docs/network#custody">What leaves the device, and when</a></li>
+        <li id="nothing-leaves"><a href="/docs/network#nothing-leaves">How to check that nothing leaves your devices</a></li>
+        <li id="checks-you-can-do-today"><a href="/docs/network#checks-you-can-do-today">The checks you can do today</a></li>
+        <li id="what-an-armed-session-can-reach"><a href="/docs/network#what-an-armed-session-can-reach">What an armed Work session can reach</a></li>
+        <li id="the-approval-each-action-needs"><a href="/docs/network#the-approval-each-action-needs">The approval that each action needs</a></li>
+        <li id="where-the-record-lives"><a href="/docs/network#where-the-record-lives">Where the record lives</a></li>
+        <li id="when-a-turn-goes-to-a-cloud-provider"><a href="/docs/network#when-a-turn-goes-to-a-cloud-provider">When a turn goes to a cloud provider</a></li>
+        <li id="failures"><a href="/docs/troubleshoot#failures">What each error means</a></li>
+      </ul>
+    </section>
+        <nav class="docs-pager" aria-label="Previous and next">
+        <a class="docs-next" href="/docs/install" rel="next"><span class="docs-step">Next</span>Install the app</a>
+      </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

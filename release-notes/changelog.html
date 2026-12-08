@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI Platform. Changelog</title>
+<meta name="description" content="What changed in each Whelk release, and when. Newest first.">
+<meta property="og:title" content="Whelk: Private AI Platform. Changelog">
+<meta property="og:description" content="What changed in each Whelk release, and when.">
+<meta property="og:url" content="https://getwhelk.com/changelog">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Whelk changelog" href="/changelog.xml">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+
+  <main>
+    <p class="plate-no">Changelog</p>
+    <h1>Every release, on the <em>record</em>.</h1>
+    <p class="lede">
+      Each release is entered here with the date it shipped and what changed
+      in it. Entries are kept, never edited away, so the
+      history of the app reads the same way its conversations do.
+    </p>
+    <p>
+      Follow it as a <a href="/changelog.xml">feed</a>. No account, and nothing
+      that reports you read it.
+    </p>
+
+    <!--
+      New entries are inserted directly below this marker by
+      scripts/changelog-entry.py, newest first. The draft it writes is prose to
+      edit, not copy to ship: read it before merging. See the file header.
+    -->
+    <!-- changelog:insert -->
+    <!-- changelog:entry v2588.0.0 -->
+    <section class="plate-section" id="v2588-0-0">
+      <p class="plate-no">v2588.0.0</p>
+      <h2>15 November 2026</h2>
+      <p>
+        This release connects the agent to the apps you already use, and makes
+        Work something you can watch on every device. Read your Google
+        Workspace and your Notion from a session. See what the agent did in a
+        run trace. Sync keeps pace across your devices, and chat turns on only
+        when your own server is ready.
+      </p>
+
+      <h3>Connect your apps</h3>
+      <ol class="steps">
+        <li><span>Whelk Server reaches Google Workspace: read your Gmail, your
+            Calendar and your Docs from a session. Every call is badged and runs
+            on the server you own.</span></li>
+        <li><span>Notion is built in. Search and read your pages and databases,
+            and create or append with one approval. It runs inside the server,
+            with nothing extra to install.</span></li>
+        <li><span>Browse a catalog of signed plugins and add one with a
+            tap.</span></li>
+      </ol>
+
+      <h3>Chat</h3>
+      <ol class="steps">
+        <li><span>A redesigned composer and session options, and a cleaner
+            transcript: typography, an empty state, jump to latest, and smoother
+            streaming.</span></li>
+        <li><span>A tool approval sits inline with the call that needs it. One
+            honest banner stands in for a spotty connection.</span></li>
+      </ol>
+
+      <h3>Work</h3>
+      <ol class="steps">
+        <li><span>Start a Work session with or without a workspace, or clone a
+            repository into one.</span></li>
+        <li><span>Open a run trace on every client to see what the agent
+            did.</span></li>
+        <li><span>Attach a screenshot from the Mac menu-bar Quick Chat to a
+            turn. Your Mac wakes when a Work session needs an
+            answer.</span></li>
+      </ol>
+
+      <h3>Sync and reliability</h3>
+      <ol class="steps">
+        <li><span>Cross-device sync is near realtime and shows its status on
+            every client. A conversation title follows you across
+            devices.</span></li>
+        <li><span>Chat turns on only when your server is reachable, signed in
+            and serving a model. The server survives a reboot after you install
+            it.</span></li>
+      </ol>
+
+      <h3>Under the hood</h3>
+      <ol class="steps">
+        <li><span>Point Codex or OpenCode at Whelk Server as their
+            model.</span></li>
+        <li><span>Requests route by difficulty through a complexity ladder, and
+            units follow your device locale, overridable in
+            settings.</span></li>
+      </ol>
+    </section>
+
+    <!-- changelog:entry v2026.11.2 -->
+    <section class="plate-section" id="v2026-11-2">
+      <p class="plate-no">v2026.11.2</p>
+      <h2>2 November 2026</h2>
+      <p>
+        This release shortens the path from nothing to a working agent. Stand up
+        Whelk Server, scan a code from your app, and you are talking to a model
+        on hardware you own. Work gains branches, background jobs and two
+        sessions side by side. Connectors turn on from the app. Your memory is
+        yours to read and to forget.
+      </p>
+
+      <h3>From zero to a working agent</h3>
+      <ol class="steps">
+        <li><span>Whelk Server finds a reachable address on its own and shows a
+            pairing code and a QR. There is no bind address to hand-edit and no
+            token to read from a file.</span></li>
+        <li><span>Pair a device by scanning that code. There is no address to
+            type.</span></li>
+        <li><span>Whelk Server serves a model on every tier, gives the model the
+            current date, time and time zone, and keeps itself up to
+            date.</span></li>
+        <li><span>Reach the server you run from outside your network, and wake
+            your phone with a push that carries no content.</span></li>
+      </ol>
+
+      <h3>Work</h3>
+      <ol class="steps">
+        <li><span>A Work session runs in its own git worktree, so two sessions
+            never touch the same files.</span></li>
+        <li><span>List, switch and create a branch from any client. Push a
+            branch to your forge behind a permission card.</span></li>
+        <li><span>Run a long command as a background job, and read its output as
+            it runs.</span></li>
+        <li><span>Accept or reject an edit one hunk at a time.</span></li>
+        <li><span>Let the agent update the workspace from upstream, behind a
+            permission card.</span></li>
+        <li><span>Show two sessions side by side on iPad, Mac, Linux, iPhone Duo
+            and Android tablets.</span></li>
+      </ol>
+
+      <h3>Connectors</h3>
+      <ol class="steps">
+        <li><span>Turn a connector on from the admin page or from any client.
+            Add your own web search, through Cloudflare or your own SearXNG, and
+            add your own MCP servers.</span></li>
+      </ol>
+
+      <h3>Memory</h3>
+      <ol class="steps">
+        <li><span>See every fact the agent kept, and forget any one of them.
+            Forgetting a memory also forgets everything derived from it, on every
+            client.</span></li>
+      </ol>
+
+      <h3>Steadier</h3>
+      <ol class="steps">
+        <li><span>A Work turn no longer stalls when the context fills. It stays
+            inside the model's window and keeps its task through every
+            compaction.</span></li>
+      </ol>
+    </section>
+
+    <!-- changelog:entry v2026.10.0 -->
+    <section class="plate-section" id="v2026-10-0">
+      <p class="plate-no">v2026.10.0</p>
+      <h2>6 October 2026</h2>
+      <p>
+        Your history now follows you between your own devices, through your own
+        server, sealed so the server cannot read it. Whelk Server carries an
+        engine of its own. Every client wears the new identity, and Tuck
+        arrives.
+      </p>
+
+      <h3>Your devices, one record</h3>
+      <ol class="steps">
+        <li><span>Turn on sync to carry chat history, settings and presets
+            between your devices. It is off until you turn it on, and it moves
+            only through the Whelk Server you run.</span></li>
+        <li><span>The record is sealed on your devices before it leaves them.
+            The server keeps a copy for a device that was offline, and it cannot
+            read that copy.</span></li>
+        <li><span>Link a new device from one you already use, and check the
+            six-digit code both of them show.</span></li>
+        <li><span>A chat answer that drops when the connection does resumes
+            where it stopped, on iPhone, iPad, Mac and Android.</span></li>
+      </ol>
+
+      <h3>Work</h3>
+      <ol class="steps">
+        <li><span>A Work session can start child sessions for parallel work.
+            Every client shows them under the session that started
+            them.</span></li>
+        <li><span>Watch a command's output as it runs, and read the diff of
+            each edit, on every client.</span></li>
+        <li><span>Set a checkpoint and rewind the workspace to it, on every
+            client.</span></li>
+        <li><span>Start a session from a git remote, a base and a branch. It
+            builds, tests and commits with the workspace's own toolchain, inside
+            the sandbox.</span></li>
+        <li><span>A session asks for approval only where the reach of the
+            action needs it. A read is free.</span></li>
+        <li><span>A session drives Chrome and Safari through their own
+            connectors, and asks before each action that is not a
+            read.</span></li>
+        <li><span>A long session stays inside its model's context window, and
+            keeps its task through every compaction.</span></li>
+      </ol>
+
+      <h3>iPhone, iPad, Mac and Android</h3>
+      <ol class="steps">
+        <li><span>Drag a message out of the transcript into another app, and
+            drop text into the composer.</span></li>
+        <li><span>On iPhone Duo and Android foldables, the chat splits at a
+            tabletop fold. The draft and the scroll position stay where they
+            were.</span></li>
+        <li><span>Tuck is an optional app icon on iPhone, iPad and Android.
+            The mark stays the default.</span></li>
+        <li><span>The licenses and third-party notices are in the app, on every
+            client.</span></li>
+        <li><span>The first-run setup flow on Apple reads in every language the
+            app speaks.</span></li>
+      </ol>
+
+      <h3>Whelk Server</h3>
+      <ol class="steps">
+        <li><span>Whelk Server carries llama.cpp's llama-server, so it can
+            serve a GGUF model with nothing else installed. An engine you
+            installed yourself still wins.</span></li>
+        <li><span>Pull a model you choose from Hugging Face. The server checks
+            its SHA-256 before it serves it.</span></li>
+        <li><span>The server holds a chat answer while a client is away, so the
+            client picks it up on return.</span></li>
+        <li><span>A session and its queue of turns survive a restart of the
+            server.</span></li>
+        <li><span>The server has one name everywhere, Whelk Server. An update
+            moves an older install to it in place.</span></li>
+        <li><span>The steps from install to a first answer are fewer, and the
+            docs have a quickstart for a Mac and for a Linux GPU
+            machine.</span></li>
+      </ol>
+
+      <h3>Linux and the terminal</h3>
+      <ol class="steps">
+        <li><span>Dictate and capture a meeting on the device, with a Whisper
+            model you bring.</span></li>
+        <li><span>The AppImage starts on Ubuntu 24.04 and carries no GPL-only
+            library.</span></li>
+        <li><span>The terminal draws answers with their line breaks and
+            markdown, and a turn can be stopped.</span></li>
+      </ol>
+
+      <h3>The identity</h3>
+      <ol class="steps">
+        <li><span>Every client and the site move to warm paper and near-black
+            ink, with a tide green accent and an orange mark for an armed
+            session and Work.</span></li>
+        <li><span>Tuck appears in first run and in the empty screens.</span></li>
+        <li><span>Whelk is open core. Whelk Server and the core are Apache-2.0,
+            the apps are source-available, and the source opens at
+            launch.</span></li>
+      </ol>
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v2026.9.0-stable.20260901 -->
+    <section class="plate-section" id="v2026-9-0-stable-20260901">
+      <p class="plate-no">v2026.9.0-stable.20260901</p>
+      <h2>1 September 2026</h2>
+      <p>
+        Two and a half weeks since 1.0. The server has one name and a page to
+        configure it from. A terminal client arrived, on the same record as the
+        rest. Every client now seals what it writes.
+      </p>
+
+      <h3>Whelk Server</h3>
+      <ol class="steps">
+        <li><span>One server product, and its name is Whelk Server. Every client
+            says it, in every language it speaks.</span></li>
+        <li><span>Configure the server from a page in a browser, instead of SSH
+            and a text editor.</span></li>
+        <li><span>The server updates itself. It checks a signature over the
+            build's digest before it installs anything, and a timer can do it
+            unattended once you turn one on.</span></li>
+        <li><span>Turn on a liveness route at /healthz with WHELK_HEALTHZ, so a
+            monitor can ask whether the server is up without an
+            account.</span></li>
+        <li><span>The Linux install keeps the service running with nobody logged
+            in.</span></li>
+        <li><span>A Work session belongs to the seat that started it.</span></li>
+        <li><span>The download is checked against its signature before it
+            installs.</span></li>
+        <li><span>Groundwork for Enterprise, which is in testing and not sold: a
+            seat is leased by the server you run, from a signed license. The
+            chain is signed from the license to the seat.</span></li>
+      </ol>
+
+      <h3>The terminal client</h3>
+      <ol class="steps">
+        <li><span>A terminal client, on the same core and the same record as
+            every other one. It holds its own encrypted log rather than reading
+            a server's.</span></li>
+        <li><span>The whelk command opens it. The same binary carries the
+            scriptable one-shots and the operator surface for a
+            server.</span></li>
+        <li><span>Arm a session and drive an agent from the terminal, search the
+            record, attach a file, and read an artifact.</span></li>
+        <li><span>Presets, projects and connectors, and the conversation's
+            persona sent with the turn.</span></li>
+        <li><span>The Mac app downloaded from getwhelk.com carries the terminal
+            client inside it.</span></li>
+      </ol>
+
+      <h3>Linux</h3>
+      <ol class="steps">
+        <li><span>Whelk sits in the tray, and a quick chat opens from
+            it.</span></li>
+        <li><span>The record writes out as a passphrase-encrypted archive and
+            reads back in.</span></li>
+        <li><span>An artifact renders isolated, with no network.</span></li>
+        <li><span>Groundwork for Enterprise, which is in testing and not sold: an
+            organization's policy is stored and enforced, and a seat license is
+            held on the device.</span></li>
+        <li><span>A new conversation scoped to a project arms itself.</span></li>
+      </ol>
+
+      <h3>Apple: iPhone, iPad and Mac</h3>
+      <ol class="steps">
+        <li><span>A conversation opens at its last message.</span></li>
+        <li><span>The model you choose pins the route, so the answer comes from
+            what you picked.</span></li>
+        <li><span>The composer bar runs to the bottom of the screen.</span></li>
+        <li><span>A long press opens a menu on a conversation, a message, the
+            composer, a code block and the app mark. Nothing lives only in that
+            menu: every item is a second door onto something already
+            reachable.</span></li>
+        <li><span>The Mac draws its menu bar item as the whelk mark.</span></li>
+        <li><span>The Enterprise seat screens, still in testing, read in the
+            language the app is set to.</span></li>
+      </ol>
+
+      <h3>Android</h3>
+      <ol class="steps">
+        <li><span>The app speaks the eight languages its core already
+            did.</span></li>
+        <li><span>A connector surface, so a session can be given the tools it
+            needs from the phone.</span></li>
+        <li><span>The conversation list groups by the same day rule every other
+            client uses.</span></li>
+      </ol>
+
+      <h3>Chat and Work</h3>
+      <ol class="steps">
+        <li><span>Reach a file or a folder on this device with @, from every
+            composer. The record says what the mention pulled into the turn, so
+            a transcript read later is still true.</span></li>
+        <li><span>Search what a message says, on every client.</span></li>
+        <li><span>A Work session continues on another device. The clients share
+            one session registry, so a session started in one place is picked up
+            in another.</span></li>
+        <li><span>A tool card says what the call was given, not only what it was
+            called.</span></li>
+        <li><span>First run configures the provider you chose, and offers a
+            first message to send.</span></li>
+        <li><span>A model's answer renders as the blocks it is made of.</span></li>
+        <li><span>Arming says what it could cost, before it is armed.</span></li>
+        <li><span>Every client seals the record. The device signs the head of
+            the chain, so an edited log is provable rather than
+            suspected.</span></li>
+      </ol>
+
+      <h3>Buying and licenses</h3>
+      <ol class="steps">
+        <li><span>Teams has since been withdrawn, so the seat price listed here
+            at the time no longer applies. Enterprise seats are the one paid
+            offer.</span></li>
+      </ol>
+
+      <h3>The website</h3>
+      <ol class="steps">
+        <li><span>The website makes no third-party request, and a content
+            security policy holds it there.</span></li>
+      </ol>
+
+      <h3>Connectors</h3>
+      <ol class="steps">
+        <li><span>A connector's authorization page opens in a browser, and a
+            connector can be asked whether it is signed in without arming
+            anything.</span></li>
+        <li><span>An MCP server an operator brings runs in a sandbox. Its
+            network stays denied unless the operator opened it.</span></li>
+      </ol>
+
+      <h3>The shared core</h3>
+      <ol class="steps">
+        <li><span>libwhelk: a stable C ABI over the core, with bindings for
+            Python, JavaScript and Node. The Python and Bun bindings need no
+            dependency at all, because each language already has its own way to
+            call a C library.</span></li>
+        <li><span>A developers page says what is there and how to call
+            it.</span></li>
+      </ol>
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v2026.8.0-stable.20260831 -->
+    <section class="plate-section" id="v2026-8-0-stable-20260831">
+      <p class="plate-no">v2026.8.0-stable.20260831</p>
+      <h2>31 August 2026</h2>
+      <p>
+        A second App Store submission of 2026.8.0 for the Mac. One change from
+        27 August, and nothing a person sees.
+      </p>
+
+      <h3>Apple: iPhone, iPad and Mac</h3>
+      <ol class="steps">
+        <li><span>The Mac App Store build declares the camera, which the app
+            already names for the pairing scanner, so the store accepts
+            it.</span></li>
+      </ol>
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v2026.8.0-stable.20260827 -->
+    <section class="plate-section" id="v2026-8-0-stable-20260827">
+      <p class="plate-no">v2026.8.0-stable.20260827</p>
+      <h2>27 August 2026</h2>
+      <p>
+        The 2026.8 train, built for the App Store. It carries the work on main
+        up to 15 August, and the fixes the Mac review asked for.
+      </p>
+
+      <h3>Apple: iPhone, iPad and Mac</h3>
+      <ol class="steps">
+        <li><span>First run asks before it answers. Nothing is selected when
+            the setup flow opens, and no provider is ticked for
+            you.</span></li>
+        <li><span>The setup flow finishes only when there is a server to write,
+            so a blank address no longer ends with an empty roster.</span></li>
+        <li><span>A new chat shows its message and the reply as they arrive,
+            rather than an empty transcript until it is opened
+            again.</span></li>
+        <li><span>The conversation filter matches titles by the same rule as
+            every other client, so one search gives one answer.</span></li>
+        <li><span>Code is highlighted by the shared core, the same way on every
+            client.</span></li>
+        <li><span>On the Mac, New Window reopens the main window after it is
+            closed.</span></li>
+        <li><span>On the Mac, Record a Meeting can reach the
+            microphone.</span></li>
+        <li><span>The license screen is gone from Settings. The app sells
+            nothing and takes no license.</span></li>
+      </ol>
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v1.0.0-beta.20260814 -->
+    <section class="plate-section" id="v1-0-0-beta-20260814">
+      <p class="plate-no">v1.0.0-beta.20260814</p>
+      <h2>14 August 2026</h2>
+      <p>
+        The same day as 1.0, one change later. Every channel that 1.0 named
+        now has a way in.
+      </p>
+
+      <h3>Apple: iPhone, iPad and Mac</h3>
+      <ol class="steps">
+        <li><span>The Mac app's direct download publishes: the disk image, its
+            checksum and the Homebrew cask.</span></li>
+      </ol>
+
+      <h3>Whelk Server</h3>
+      <ol class="steps">
+        <li><span>Install the server from a signed build: the container image,
+            the Linux binaries or the signed macOS binary. Each carries a
+            digest and a signature over it.</span></li>
+        <li><span>The macOS service installer and the compose file publish
+            beside the server, each with its own digest.</span></li>
+      </ol>
+
+      <h3>The website</h3>
+      <ol class="steps">
+        <li><span>Install links for TestFlight and Google Play, and the
+            Homebrew cask and the container pull written down.</span></li>
+        <li><span>The server documentation has one install section, with the
+            command for each way in and how to check what you
+            downloaded.</span></li>
+        <li><span>No page promises a schedule.</span></li>
+      </ol>
+
+      <h3>Buying and licenses</h3>
+      <ol class="steps">
+        <li><span>Teams was badged as in testing in this build. Teams has
+            since been withdrawn. Enterprise seats are the one paid
+            offer.</span></li>
+      </ol>
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v1.0.0-stable.20260814 -->
+    <section class="plate-section" id="v1-0-0-stable-20260814">
+      <p class="plate-no">v1.0.0-stable.20260814</p>
+      <h2>14 August 2026</h2>
+      <p>
+        Whelk 1.0, on iPhone, iPad, Mac and Android. A fourth client arrives,
+        the server can become the one endpoint a client talks to, and every
+        connector states what it is allowed to reach.
+      </p>
+
+      <h3>Linux</h3>
+      <ol class="steps">
+        <li><span>A Linux client: native GTK4 and libadwaita, on the same core
+            and the same record as every other client, holding its own encrypted
+            log keyed from the desktop's own secret store.</span></li>
+        <li><span>The same five-step first run, and a server roster to point it
+            at what you run.</span></li>
+        <li><span>Presets, projects, search, attachments, settings, and
+            conversations that rename, pin and delete.</span></li>
+        <li><span>Arm a conversation and drive an agent from the
+            desktop.</span></li>
+        <li><span>Published through three channels.</span></li>
+      </ol>
+
+      <h3>Whelk Server</h3>
+      <ol class="steps">
+        <li><span>The server can be the one endpoint a client talks to. It proxies
+            inference, so the key for a cloud model sits on the machine you run
+            rather than on the device in your pocket.</span></li>
+        <li><span>A loop can be given a budget in money, and it stops with a
+            reason when the budget runs out.</span></li>
+        <li><span>A tool call is judged against behavior rules before it runs,
+            and the operator's own checks run at the same gate.</span></li>
+        <li><span>An MCP server an operator brings is hosted, bound to its own
+            host.</span></li>
+        <li><span>What a session has spent shows in the usage
+            dashboard.</span></li>
+        <li><span>The server publishes a Linux binary, so the install script can
+            be used.</span></li>
+      </ol>
+
+      <h3>Apple: iPhone, iPad and Mac</h3>
+      <ol class="steps">
+        <li><span>First run offers the on-device model on its first
+            step.</span></li>
+      </ol>
+
+      <h3>Chat and Work</h3>
+      <ol class="steps">
+        <li><span>Stop, switch and ask, from the composer.</span></li>
+        <li><span>Arm a loop from the conversation, with /loop.</span></li>
+        <li><span>A local server is found from every client, and llama.cpp is
+            recognized by name.</span></li>
+        <li><span>A server failure that fits no category still carries a reason,
+            so the client says something true about it.</span></li>
+      </ol>
+
+      <h3>Android</h3>
+      <ol class="steps">
+        <li><span>The core strings speak the eight shipped
+            languages.</span></li>
+        <li><span>On the Play build, first run offers the on-device model on its
+            first step.</span></li>
+        <li><span>The server exposure verdict is drawn on Android, as it already
+            was on Apple.</span></li>
+      </ol>
+
+      <h3>Connectors</h3>
+      <ol class="steps">
+        <li><span>Every connector declares the hosts it is allowed to reach, and
+            it is held to them.</span></li>
+        <li><span>A session asks before it starts spending with a
+            connector.</span></li>
+        <li><span>The everyday tools that need no account are
+            included.</span></li>
+        <li><span>A brought endpoint that takes another connector's id is
+            refused.</span></li>
+      </ol>
+
+      <h3>Buying and licenses</h3>
+      <ol class="steps">
+        <li><span>Checkout has since been removed, along with Teams. The account
+            sells nothing today.</span></li>
+      </ol>
+
+      <h3>The website</h3>
+      <ol class="steps">
+        <li><span>Redesigned light-first, with one page shape and the five-step
+            first run shown on both clients.</span></li>
+        <li><span>Real screenshots of the app, at the aspect ratio the device
+            draws.</span></li>
+        <li><span>A page for manufacturing and export control.</span></li>
+      </ol>
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v1.0.0-beta.20260810 -->
+    <section class="plate-section" id="v1-0-0-beta-20260810">
+      <p class="plate-no">v1.0.0-beta.20260810</p>
+      <h2>10 August 2026</h2>
+      <p>
+        The first build on the 1.0 line. A week of work on the record, the
+        Android client, and the way a download can be checked.
+      </p>
+
+      <h3>Chat and the record</h3>
+      <ol class="steps">
+        <li><span>Every message carries its time, relative and absolute, on
+            every client, read from the log row rather than from the fold that
+            never saw it.</span></li>
+        <li><span>A new conversation says what will answer it, instead of
+            opening on a blank canvas.</span></li>
+        <li><span>The keyboard can be put away, so it no longer covers half the
+            transcript.</span></li>
+        <li><span>Take the whole record with you. It exports as a
+            passphrase-encrypted archive and reads back into any client, in one
+            transaction, so an import that fails partway leaves nothing
+            behind.</span></li>
+        <li><span>A prompt that waited on a usage limit and never left is
+            recorded as failed, rather than sitting in the log as though it had
+            been sent.</span></li>
+        <li><span>The artifact gallery refreshes its titles along with its
+            artifacts.</span></li>
+        <li><span>A preset keeps its provenance, so a client can say where it
+            came from, and its export stamp is minted at the resolution the file
+            carries.</span></li>
+      </ol>
+
+      <h3>macOS</h3>
+      <ol class="steps">
+        <li><span>New Chat and the sidebar actions are out of the toolbar
+            overflow, where the Mac was hiding them.</span></li>
+      </ol>
+
+      <h3>Android</h3>
+      <ol class="steps">
+        <li><span>A diff renders for approval, so an armed session can be
+            answered from the phone.</span></li>
+        <li><span>Choose the model a server answers with, from the server
+            list.</span></li>
+        <li><span>The on-device model is offered on first run, as it already was
+            on Apple.</span></li>
+        <li><span>The build says which channel it came from, and what leaving it
+            costs. The direct download and the Play build are signed by
+            different keys, so moving between them takes the record with
+            it.</span></li>
+      </ol>
+
+      <h3>Enterprise, in testing</h3>
+      <ol class="steps">
+        <li><span>Groundwork for Enterprise, which is in testing and not sold: a
+            seat arrives by invite, authorized by a signed license, and an
+            invitee has a way in on first run on both clients.</span></li>
+      </ol>
+
+      <h3>Whelk Server</h3>
+      <ol class="steps">
+        <li><span>Whelk Server ships as a signed, notarized Mac
+            binary.</span></li>
+      </ol>
+
+      <h3>Custody</h3>
+      <ol class="steps">
+        <li><span>Release artifacts publish to a download host that needs no
+            account, with the build's own digest in a file beside each
+            one.</span></li>
+        <li><span>Passphrase-protected SSH keys are opened by OpenBSD's own
+            bcrypt_pbkdf and Blowfish. The versions written here are
+            deleted.</span></li>
+        <li><span>An embeddings endpoint that leaves the device is badged like
+            any other cloud model.</span></li>
+        <li><span>The documentation states what Whelk Server does with a model's
+            instructions, and no longer claims a control it does not
+            have.</span></li>
+      </ol>
+
+      <h3>Reading and contrast</h3>
+      <ol class="steps">
+        <li><span>Explanatory sentences are drawn in the foreground color on
+            both clients, metadata clears the WCAG contrast floor, and three
+            unlabeled icons carry labels.</span></li>
+      </ol>
+      <!-- Not rendered: engineering, CI, gates, site and documentation.
+           Promote anything worth a reader knowing.
+
+           Dropped rather than held, because a comment still ships to the
+           browser and these would read as false there: "Record that Duncan
+           pulled the sampling lever", and the two subjects naming the
+           readiness and sampling documents. That rule was reversed on
+           2026-08-10 and those documents are deleted.
+
+           Reworded here: the staging hostname is not named, a raw path scope
+           is dropped, and the hub's source line no longer reads as though a
+           release had published it. It never did, which tenet 8 is exact
+           about.
+
+           Already published in the 3 August entry: the weekly fix and the
+           Teams repricing.
+
+           - Add the ninth industry page, science and labs
+           - Add a demo endpoint that runs no model
+           - Make the arming test say which failure it hit
+           - Record that the shared Cloudflare token stays as it is
+           - Make main deploy to staging, and production a promotion branch
+           - Record where the Android signing key lives, and check it is the key
+           - Stop the gate check doubling a failed status code, and ignore key files
+           - Point staging at the live zone, and let wrangler make the records
+           - Run every service a second time in a staging environment, behind Access
+           - Correct the play signing pin to the certificate Play actually uses
+           - Measure what CI costs per job, and say why per run is a lie
+           - Finish the Blacksmith migration, and gate the part that was missed
+           - Ground the homepage in the product, not the thesis
+           - Check the play pin against Play, not against the other pin
+           - Release a named commit, and give the train a release branch
+           - Record both Android signing pins, so a release can run
+           - Say whether the mock still answers when a seeded test cannot reach it
+           - Write every test stub through one helper, and retry a busy exec
+           - Report an outage to the roadmap, not to GitHub issues
+           - Take the upstream Plex face and MPL text, and route three addresses
+           - Migrate the workflows to Blacksmith runners
+           - Retry the demo check on a body that is not the Worker's
+           - Ask a file's size before reading it, and count the gated tools
+           - Populate retry_after in the shared wire fixture
+           - Say which request stalled, and prove the event loop is alive
+           - Delete the store-screenshot machinery, and make the mock identify itself
+           - Pin swift-crypto and swift-nio to a point, like everything else
+           - Answer no on export compliance until Whelk is BIS-certified
+           - Split a long paragraph on characters in doc_qa, not on bytes
+           - Ask git which surfaces ship, instead of listing directories
+           - Describe the permission scope and the board as they are
+           - Declare the encryption the app actually contains
+           - Stop the deploy lane failing on an edge that has not caught up
+           - Say the same thing in every footer, and put the community in it
+           - Put the eight industries in the header, one click from every page
+           - Ask the site whether it is serving what main holds
+           - Stop an apostrophe in a comment from killing the nightly gate
+           - Fail where the signing fault is, not nine steps later
+           - Give the other timestamp columns one type on every client
+           - Make the mock server's death leave evidence
+           - Give the event log's timestamp one type on every client
+           - Refuse the hub's source to a public bucket, before any release ran it
+           - Repair a preset whose export time lost the second-boundary race
+           - Close the follow-ups deferred at the last three merges
+           - Say that the hub ships an image, because it does
+           - Size the adapter polls for a loaded runner, and name the timeout
+           - Say that an Apple device backup holds the record, because it does
+           - Publish the acceptable use policy, scoped to what Whelk runs
+           - Stop asserting the Play enrollment blocker as a live fact
+           - Take the hub's secrets out of its own environment
+           - Document the presets a roster code carries, which shipped undocumented
+           - One mapper for a connector's attribution, not two that agree today
+           - Name the Android channel where the boundary is the claim
+           - Carry a team's presets in the roster code
+           - Cover the "always" answer, which had no case of any kind
+           - Scrub every inherited descriptor, and aim the group kill at a live pid
+           - Prove the colophon gate still asks for every required route
+           - Record that the Android application id window is closed, not open
+           - Write the four documentation items the 1.0 docs row still named as open
+           - Cover every wiring line in the colophon gate with a case
+           - Hold the site to the Ledger accent budget, in a gate
+           - Keep the SSH connection alive across the checks this hook runs
+           - Say which of three things the nightly did, and fail only the bad one
+           - Stop the nightly reading checks that say nothing about the commit
+           - Take CodeQL off the critical path, and close what it was right about
+           - Cancel the lanes still running once a cheap one has failed
+           - Deny the syscalls that read another process without ptrace
+           - Say what the license service does, where the site said no server exists
+           - Print the failing assertions, which the tail has never shown
+           - Seed the mock server for the tests that are not about onboarding
+           - Spell it in American, everywhere it is not a contract
+           - Put the sections in the nav, cut the home page, and spell it in American
+           - Restructure the site: three pages, one chrome, and a gate on the header
+           - Reconcile the product tenets with what 1.0 actually ships
+           - Hold every colophon to one link set, and fix the two that drifted
+           - Re-audit the review findings, and close the one that had landed
+           - Dispatch each platform once per build, not once per run
+           - Move every artifact to 1.0.0, and hold versions to semver
+           - Head a nightly's notes "Changes since", not "in the last ... ago"
+           - Record v0.2.0-beta.20260803 in the site changelog
+           - Point the repo's own URLs at getwhelk/whelk
+           - Bump actions/setup-java from 5.6.0 to 5.7.0 in the actions group
+           - Bump the actions group with 3 updates
+      -->
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v0.2.0-beta.20260803 -->
+    <section class="plate-section" id="v0-2-0-beta-20260803">
+      <p class="plate-no">v0.2.0-beta.20260803</p>
+      <h2>3 August 2026</h2>
+      <p>Android ships with the weekly release.</p>
+      <h3>Android</h3>
+      <ol class="steps">
+        <li><span>The Android build ships with the weekly release, and the
+            weekly reports what it actually shipped rather than calling a
+            finished release failed.</span></li>
+      </ol>
+
+      <h3>Buying and licenses</h3>
+      <ol class="steps">
+        <li><span>Teams pricing was published in this build. Teams has since
+            been withdrawn. Enterprise seats are the one paid offer.</span></li>
+      </ol>
+    </section>
+    <!-- /changelog:entry -->
+
+    <!-- changelog:entry v0.2.0-beta.20260727 -->
+    <section class="plate-section" id="v0-2-0-beta-20260727">
+      <p class="plate-no">v0.2.0-beta.20260727</p>
+      <h2>27 July 2026</h2>
+      <p>
+        The first build entered here, and the first one cut by the weekly
+        release. It covers everything up to this point rather than a single
+        week. Every entry after it is one week of work.
+      </p>
+
+      <h3>Chat</h3>
+      <ol class="steps">
+        <li><span>Replies stream token by token, with markdown, fenced code and
+            syntax highlighting, tables and inline LaTeX. Reasoning models show
+            their thinking as it arrives, kept in a separate disclosure.</span></li>
+        <li><span>Attach photos, images, PDFs and text files from the picker,
+            the composer, or any app's share sheet. Document text is extracted
+            on device.</span></li>
+        <li><span>Dictate a turn and hear the reply read back. Recognition runs
+            on device, and Whelk declines rather than falling back to a server
+            with your voice.</span></li>
+        <li><span>Generate images against an image server you configure. Whelk
+            connects to it and never runs a diffusion model itself.</span></li>
+        <li><span>Record both sides of a call on a Mac, transcribed on device
+            and turned into notes by your own model.</span></li>
+        <li><span>Start from a preset, a named prompt and model set that can be
+            handed to someone else as a file. Pin a standing prompt and files to
+            a project. Fork a new conversation from any turn.</span></li>
+        <li><span>Where Apple Intelligence is ready, answer with the system
+            model and no server at all.</span></li>
+        <li><span>Eight languages, compiled into the app at build time. No
+            runtime translation service, so no text is sent anywhere to be
+            read.</span></li>
+      </ol>
+
+      <h3>Work</h3>
+      <ol class="steps">
+        <li><span>Drive OpenCode over HTTP, or pi over SSH on any host you reach
+            with a key you control. Agent backends sit in the same roster as
+            your chat servers.</span></li>
+        <li><span>An agent that wants to run a command or change a file parks
+            the turn and shows you the exact command, or the diff, and the host
+            it would run on. Nothing is auto-approved.</span></li>
+        <li><span>Tool results keep their shape. A diff renders as a diff, and
+            terminal output keeps its command and its exit code.</span></li>
+        <li><span>A Live Activity tracks a running session: which session, which
+            host, how long, and whether it is working or waiting for you. It
+            carries no content by construction.</span></li>
+        <li><span>A session that parks on a question can wake the app, once you
+            turn that on. It is off until you do, and the push itself carries
+            nothing.</span></li>
+        <li><span>A server refusing on a usage limit no longer loses what you
+            wrote. The prompt waits in the transcript with the time your server
+            reopens, and sends itself then.</span></li>
+      </ol>
+
+      <h3>Custody</h3>
+      <ol class="steps">
+        <li><span>The event log is encrypted at rest, under a key held in your
+            Keychain. A database written before this is converted in place the
+            first time it is opened.</span></li>
+        <li><span>No account, no telemetry, no analytics, no crash reporter and
+            no third-party service. The app opens a connection to the endpoints
+            you configure and to nothing else.</span></li>
+        <li><span>Cloud models are opt-in, and badged in the transcript whenever
+            a turn leaves your network.</span></li>
+      </ol>
+
+      <p class="note">
+        Whelk Server, its connectors and scheduled loops are not in this
+        build. They are recorded here when they ship.
+      </p>
+    </section>
+    <!-- /changelog:entry -->
+
+    <section class="close-note">
+      <p>Nothing here is edited away. The history of the app
+      is kept the way its <em>conversations</em> are.</p>
+      <div class="actions">
+        <span class="quiet"><a href="/changelog.xml">Follow the feed</a></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

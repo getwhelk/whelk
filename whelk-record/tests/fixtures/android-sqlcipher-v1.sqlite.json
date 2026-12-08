@@ -1,0 +1,39 @@
+{
+  "fixture": "android-sqlcipher-v1.sqlite",
+  "writer": "the version 1 shape of MigrationTest.writeVersion1, with events",
+  "commit": "8d6b4bfa161df9540b0789f925a59e0dd261ac69",
+  "key_bytes_hex": "0030557a9fc4e90033587da2c7ec11365b80a5caef14395e83a8cdf2173c6100",
+  "device_seed_hex": "0707070707070707070707070707070707070707070707070707070707070707",
+  "device_public_key": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
+  "tables": {
+    "conversation": 5,
+    "event": 2,
+    "server": 1
+  },
+  "conversations": [
+    {
+      "id": "old-1",
+      "title": "written by v1",
+      "created_at_ms": 10,
+      "updated_at_ms": 20,
+      "events": [
+        {
+          "seq": 0,
+          "timestamp_ms": 1700000000000,
+          "type": "message_start",
+          "device": ""
+        },
+        {
+          "seq": 1,
+          "timestamp_ms": 1700000000001,
+          "type": "message_delta",
+          "device": ""
+        }
+      ],
+      "seal": {
+        "state": "unsealed",
+        "signature": "unsigned"
+      }
+    }
+  ]
+}

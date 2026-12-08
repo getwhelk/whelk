@@ -1,0 +1,24 @@
+[package]
+name = "whelk-server-client"
+version = "1.0.0"
+edition = "2021"
+description = "Whelk Server's streaming client, shared by every Rust client."
+# Never published: tenet 8. What ships is the binary that links this.
+publish = false
+
+[dependencies]
+whelk-core = { path = "../whelk-core" }
+
+# **The same exact pin the three binaries already carry.** A turn sent from the
+# terminal, from the TUI and from the window has to behave the same, and that
+# holds because they now send it through one crate rather than through three
+# copies of one at the same version.
+ureq = { version = "=3.4.0", features = ["rustls", "json"] }
+
+serde_json = "1"
+
+[features]
+# A Whelk Server in a thread, for the tests of the crates that talk to one.
+# Off in every shipped build; `whelk-tui`, `whelk-cli` and `linux` turn it on as a
+# dev-dependency only.
+fake = []

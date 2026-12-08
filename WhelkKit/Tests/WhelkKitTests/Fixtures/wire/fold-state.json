@@ -1,0 +1,177 @@
+{
+  "messages": [
+    {
+      "id": "m1",
+      "role": "assistant",
+      "model": "qwen3",
+      "server": "http://hub.local:41235",
+      "supersedes": "m0",
+      "segments": [
+        {
+          "Text": "an answer"
+        },
+        {
+          "Reasoning": "some thinking"
+        },
+        {
+          "ToolCall": {
+            "id": "t1",
+            "name": "read_file",
+            "arguments": "{\"path\":\"a.txt\"}",
+            "status": "completed",
+            "result": "the bytes",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "a part"
+              }
+            ],
+            "model_view": {
+              "fields": [
+                "items.title"
+              ],
+              "file": ".whelk/results/s1/t1.txt",
+              "redacted": [
+                {
+                  "rule": "github-token",
+                  "count": 1
+                }
+              ]
+            },
+            "source": {
+              "connector_id": "github",
+              "badged": true
+            }
+          }
+        }
+      ],
+      "stop_reason": "natural",
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 22,
+        "total_tokens": 33
+      },
+      "error": {
+        "code": "rate_limited",
+        "message": "a sentence a reader still renders",
+        "underlying": "429",
+        "message_id": "m1",
+        "retry_after": 30,
+        "message_key": "rate_limited",
+        "message_args": {
+          "seconds": "30"
+        }
+      },
+      "started_at_ms": 1700000000000,
+      "first_delta_at_ms": 1700000000500,
+      "ended_at_ms": 1700000001000,
+      "output_tokens": 42,
+      "mentions": [
+        {
+          "message_id": "m1",
+          "mention": "@src",
+          "root": "/w",
+          "text": "the injected text",
+          "files": [
+            {
+              "path": "a.txt",
+              "bytes": 12,
+              "truncated": true
+            }
+          ],
+          "limit": "bytes"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "armed": true,
+      "harness": "whelk_daemon",
+      "host": "http://hub.local:41235",
+      "workspace": "/w",
+      "session_id": "s1",
+      "seeded_from_transcript": true,
+      "after_message_count": 1
+    }
+  ],
+  "turn_error": {
+    "code": "server",
+    "message": "the turn failed",
+    "underlying": "500",
+    "retry_after": 5,
+    "message_key": "unknown",
+    "message_args": {
+      "host": "hub.local"
+    }
+  },
+  "pending_permission": {
+    "request_id": "p1",
+    "tool_call_id": "t1",
+    "title": "Read a.txt",
+    "detail": "outside the workspace",
+    "options": [
+      {
+        "id": "allow",
+        "label": "Allow",
+        "kind": "allow"
+      }
+    ],
+    "kind": "read",
+    "patterns": [
+      "*.txt"
+    ],
+    "always_scope": [
+      "repo"
+    ],
+    "working_directory": "/w",
+    "agent": "claude"
+  },
+  "queued_prompts": [
+    {
+      "id": "q1",
+      "text": "later",
+      "reason": "follow_up",
+      "not_before": 1700000001,
+      "state": "failed"
+    }
+  ],
+  "phase": {
+    "state": "awaiting_approval"
+  },
+  "councils": [
+    {
+      "council_id": "c1",
+      "seats": [
+        {
+          "server": "gpu-box",
+          "model": "qwen3-30b",
+          "exposure": "local"
+        },
+        {
+          "server": "anthropic",
+          "model": "claude",
+          "exposure": "cloud"
+        }
+      ],
+      "chairman": "gpu-box",
+      "opinions": [
+        {
+          "server": "http://hub.local:41235",
+          "message_id": "m1"
+        }
+      ],
+      "rankings": [
+        {
+          "ranker": "gpu-box",
+          "ranked": [
+            "anthropic",
+            "gpu-box"
+          ]
+        }
+      ],
+      "reviewed": true,
+      "done": true
+    }
+  ]
+}

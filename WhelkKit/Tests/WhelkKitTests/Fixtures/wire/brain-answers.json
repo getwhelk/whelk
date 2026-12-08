@@ -1,0 +1,235 @@
+{
+  "answers": [
+    {
+      "name": "a recall result is an org brain answer",
+      "tool": "brain.recall",
+      "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"3f2a9c1d\", \"text\": \"The release train cuts on the 1st.\", \"label\": \"open\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"github\", \"at\": \"2026-09-30T10:00:00Z\", \"agent\": \"whelk-server ingest\", \"url\": \"https://github.com/acme/app/issues/12\"}]}], \"entities\": []}",
+      "expect": {
+        "facts": [
+          {
+            "id": "3f2a9c1d",
+            "text": "The release train cuts on the 1st.",
+            "label": "open",
+            "valid_at": "2026-09-30T10:00:00Z",
+            "sources": [
+              {
+                "source": "github",
+                "at": "2026-09-30T10:00:00Z",
+                "agent": "whelk-server ingest",
+                "url": "https://github.com/acme/app/issues/12"
+              }
+            ]
+          }
+        ],
+        "entities": []
+      }
+    },
+    {
+      "name": "a related result carries its entities",
+      "tool": "brain.related",
+      "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"0badc0de\", \"text\": \"Payroll moves to Gusto in Q4.\", \"label\": \"finance\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"session\", \"at\": \"2026-10-01T08:30:00Z\", \"seat\": \"alice\", \"agent\": \"qwen3-30b\"}]}], \"entities\": [{\"name\": \"Payroll\", \"label\": \"finance\", \"summary\": \"The payroll system.\"}]}",
+      "expect": {
+        "facts": [
+          {
+            "id": "0badc0de",
+            "text": "Payroll moves to Gusto in Q4.",
+            "label": "finance",
+            "valid_at": "2026-09-30T10:00:00Z",
+            "sources": [
+              {
+                "source": "session",
+                "at": "2026-10-01T08:30:00Z",
+                "seat": "alice",
+                "agent": "qwen3-30b"
+              }
+            ]
+          }
+        ],
+        "entities": [
+          {
+            "name": "Payroll",
+            "label": "finance",
+            "summary": "The payroll system."
+          }
+        ]
+      }
+    },
+    {
+      "name": "another tool is never an org brain answer",
+      "tool": "github.list_issues",
+      "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"3f2a9c1d\", \"text\": \"The release train cuts on the 1st.\", \"label\": \"open\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"github\", \"at\": \"2026-09-30T10:00:00Z\", \"agent\": \"whelk-server ingest\", \"url\": \"https://github.com/acme/app/issues/12\"}]}], \"entities\": []}",
+      "expect": null
+    },
+    {
+      "name": "a result without the org brain mark is not an answer",
+      "tool": "brain.recall",
+      "result": "{\"facts\": []}",
+      "expect": null
+    },
+    {
+      "name": "a failure sentence is not an answer",
+      "tool": "brain.recall",
+      "result": "The brain is not reachable.",
+      "expect": null
+    },
+    {
+      "name": "a write result is not an answer",
+      "tool": "brain.remember",
+      "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"3f2a9c1d\", \"text\": \"The release train cuts on the 1st.\", \"label\": \"open\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"github\", \"at\": \"2026-09-30T10:00:00Z\", \"agent\": \"whelk-server ingest\", \"url\": \"https://github.com/acme/app/issues/12\"}]}], \"entities\": []}",
+      "expect": null
+    },
+    {
+      "name": "an earlier value carries its end date and a confidence",
+      "tool": "brain.recall",
+      "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"0badc0de\", \"text\": \"Payroll moved to Gusto.\", \"label\": \"finance\", \"valid_at\": \"2026-07-01T00:00:00Z\", \"invalid_at\": \"2026-10-01T00:00:00Z\", \"confidence\": 0.82, \"sources\": [{\"source\": \"session\", \"at\": \"2026-07-01T00:00:00Z\", \"seat\": \"alice\"}]}], \"entities\": []}",
+      "expect": {
+        "facts": [
+          {
+            "id": "0badc0de",
+            "text": "Payroll moved to Gusto.",
+            "label": "finance",
+            "valid_at": "2026-07-01T00:00:00Z",
+            "invalid_at": "2026-10-01T00:00:00Z",
+            "confidence": 0.82,
+            "sources": [
+              {
+                "source": "session",
+                "at": "2026-07-01T00:00:00Z",
+                "seat": "alice"
+              }
+            ]
+          }
+        ],
+        "entities": []
+      }
+    },
+    {
+      "name": "an abstaining answer names no fact and says why",
+      "tool": "brain.recall",
+      "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [], \"entities\": [], \"abstained\": true, \"reason\": \"No fact cleared the confidence threshold.\"}",
+      "expect": {
+        "facts": [],
+        "entities": [],
+        "abstained": true,
+        "reason": "No fact cleared the confidence threshold."
+      }
+    }
+  ],
+  "citations": [
+    {
+      "name": "each marker maps to its fact in order of first use",
+      "text": "Payroll moves [b:0badc0de]. The train cuts on the 1st [b:3f2a9c1d]. Again [b:0badc0de].",
+      "calls": [
+        {
+          "name": "brain.recall",
+          "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"3f2a9c1d\", \"text\": \"The release train cuts on the 1st.\", \"label\": \"open\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"github\", \"at\": \"2026-09-30T10:00:00Z\", \"agent\": \"whelk-server ingest\", \"url\": \"https://github.com/acme/app/issues/12\"}]}], \"entities\": []}"
+        },
+        {
+          "name": "brain.related",
+          "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"0badc0de\", \"text\": \"Payroll moves to Gusto in Q4.\", \"label\": \"finance\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"session\", \"at\": \"2026-10-01T08:30:00Z\", \"seat\": \"alice\", \"agent\": \"qwen3-30b\"}]}], \"entities\": [{\"name\": \"Payroll\", \"label\": \"finance\", \"summary\": \"The payroll system.\"}]}"
+        }
+      ],
+      "expect": ["0badc0de", "3f2a9c1d"]
+    },
+    {
+      "name": "a marker with no fact is not a citation",
+      "text": "See [b:ffffffff] and [b:3f2a9c1d].",
+      "calls": [
+        {
+          "name": "brain.recall",
+          "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"3f2a9c1d\", \"text\": \"The release train cuts on the 1st.\", \"label\": \"open\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"github\", \"at\": \"2026-09-30T10:00:00Z\", \"agent\": \"whelk-server ingest\", \"url\": \"https://github.com/acme/app/issues/12\"}]}], \"entities\": []}"
+        }
+      ],
+      "expect": ["3f2a9c1d"]
+    },
+    {
+      "name": "a short or long marker is not a citation, and the case of the id does not matter",
+      "text": "See [b:3f2a9c] and [b:3f2a9c1dz] and [b:3F2A9C1D].",
+      "calls": [
+        {
+          "name": "brain.recall",
+          "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"3f2a9c1d\", \"text\": \"The release train cuts on the 1st.\", \"label\": \"open\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"github\", \"at\": \"2026-09-30T10:00:00Z\", \"agent\": \"whelk-server ingest\", \"url\": \"https://github.com/acme/app/issues/12\"}]}], \"entities\": []}"
+        }
+      ],
+      "expect": ["3f2a9c1d"]
+    },
+    {
+      "name": "a fact from another tool is not a citation",
+      "text": "See [b:3f2a9c1d].",
+      "calls": [
+        {
+          "name": "github.list_issues",
+          "result": "{\"org_brain\": true, \"cite\": \"x\", \"facts\": [{\"id\": \"3f2a9c1d\", \"text\": \"The release train cuts on the 1st.\", \"label\": \"open\", \"valid_at\": \"2026-09-30T10:00:00Z\", \"sources\": [{\"source\": \"github\", \"at\": \"2026-09-30T10:00:00Z\", \"agent\": \"whelk-server ingest\", \"url\": \"https://github.com/acme/app/issues/12\"}]}], \"entities\": []}"
+        }
+      ],
+      "expect": []
+    }
+  ],
+  "source_lines": [
+    {
+      "name": "an ingested source names the source, the day, the agent and the link",
+      "source": {
+        "source": "github",
+        "at": "2026-09-30T10:00:00Z",
+        "agent": "whelk-server ingest",
+        "url": "https://github.com/acme/app/issues/12"
+      },
+      "expect": "github · 2026-09-30 · whelk-server ingest · https://github.com/acme/app/issues/12"
+    },
+    {
+      "name": "a seat write names the seat before the agent",
+      "source": {
+        "source": "session",
+        "at": "2026-10-01T08:30:00Z",
+        "seat": "alice",
+        "agent": "qwen3-30b"
+      },
+      "expect": "session · 2026-10-01 · alice"
+    },
+    {
+      "name": "a bare source is the source alone",
+      "source": {
+        "source": "workspace"
+      },
+      "expect": "workspace"
+    }
+  ],
+  "validity": [
+    {
+      "name": "a current value with no dates reads as current",
+      "valid_at": null,
+      "invalid_at": null,
+      "expect": { "current": true, "label": "Current" }
+    },
+    {
+      "name": "a current value shows the day it began",
+      "valid_at": "2024-01-05T09:00:00Z",
+      "invalid_at": null,
+      "expect": { "current": true, "label": "Current since 2024-01-05" }
+    },
+    {
+      "name": "an earlier value shows its day range",
+      "valid_at": "2024-01-05T09:00:00Z",
+      "invalid_at": "2025-03-01T00:00:00Z",
+      "expect": { "current": false, "label": "2024-01-05 to 2025-03-01" }
+    },
+    {
+      "name": "an earlier value with no start shows only its end",
+      "valid_at": null,
+      "invalid_at": "2025-03-01T00:00:00Z",
+      "expect": { "current": false, "label": "Until 2025-03-01" }
+    }
+  ],
+  "abstain": [
+    {
+      "name": "an abstain keeps the brain's own reason",
+      "reason": "No fact cleared the confidence threshold.",
+      "expect": "No fact cleared the confidence threshold."
+    },
+    {
+      "name": "an abstain with no reason falls back to a plain sentence",
+      "reason": null,
+      "expect": "The org brain has no answer."
+    }
+  ]
+}

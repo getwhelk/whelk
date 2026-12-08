@@ -1,0 +1,4 @@
+{
+  "_comment": "The wire protocol number the hub and every client must agree on. Six implementations declare it: whelk-server/src/http.rs (PROTOCOL), whelk-server-client/src/lib.rs (PROTOCOL), WhelkKit's WhelkHubAdapter (expectedProtocol), android/core's WhelkHubAdapter (EXPECTED_PROTOCOL), mock-server/src/server_api.rs (PROTOCOL) and demo/hub/src/lib.rs (PROTOCOL). Each has a test that asserts its own constant equals this file, and every lane that carries one of those tests watches this fixture directory in ci.yml's Scope job, so neither a constant nor this file can drift without a lane going red. Bump this only when the wire format changes in a way an older client cannot read, and expect every client to refuse an unbumped hub until it is updated.",
+  "protocol": 1
+}

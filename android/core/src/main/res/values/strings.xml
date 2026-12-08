@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Error copy lives in the :core module, not :app, for the same reason it lives in
+  WhelkKit rather than the app target on Apple: error events persist in the log,
+  so the sentence the user reads is written at emit time by the layer that
+  detected the failure.
+
+  Voice: the language of custody. Short clauses, the mechanism then the
+  consequence, and always the real numbers. No em dashes anywhere.
+-->
+<resources>
+    <string name="error_invalid_base_url">That server address doesn\'t look like a URL. Try something like http://mac-studio.local:1234.</string>
+    <string name="error_http_auth">The server rejected your API key. Check it in server settings.</string>
+    <string name="error_seat_required">You need an Enterprise seat for this. Redeem an invite, then try again.</string>
+    <string name="error_server_answer_unreadable">The server\'s answer could not be read. Check the server\'s logs.</string>
+    <string name="error_http_not_found">No chat endpoint at this address. Is it an OpenAI-compatible server, and is the path just the host and port?</string>
+    <string name="error_http_other">The server returned an error (HTTP %1$d). Check the server\'s logs.</string>
+    <string name="error_network_timeout">The server took too long to respond. Is a model loaded?</string>
+    <string name="error_network_lost">The connection dropped mid-response. Your partial reply is saved.</string>
+    <string name="error_cleartext_public">This address is on the public internet and uses plain HTTP, so everything sent to it (your prompts, any API key) would travel unencrypted. Use HTTPS, or reach the server over your LAN, a VPN or Tailscale.</string>
+    <!-- The exposure notice (RD-611). The same three sentences the Apple client
+         shows, rendered here rather than stored: the classification is the
+         portable thing and the copy is what the reader adds.
+
+         **Its own keys, and not the `error_*` ones above.** Those are read by
+         `AdapterError.userMessage` and by `ImageGeneration`, and `userMessage`
+         is written into a persisted event's `message` fallback. Reusing them
+         made the live refusal disagree with the same event re-read from the log,
+         which renders `reason_cleartext_to_public_host`, and split this client's
+         error copy from Apple's, where the notice and the error sentence are two
+         strings on purpose. A reason is rendered by the reader, so its copy is
+         one thing on every client or it is nothing. -->
+    <string name="exposure_cleartext_public">Whelk won\'t send to this server. It is reached over plain HTTP on a public address, so everything sent (prompts, tool output, any API key) would travel unencrypted, on a link that also runs code on that host. Use HTTPS, or reach it over a VPN, Tailscale or your LAN instead.</string>
+    <string name="exposure_ambiguous_host">Whelk won\'t send to this server. The address writes the host as a number, so Whelk can\'t tell whether it stays on your network. Write the host in full, like 192.168.1.50 or mac-studio.local, or use HTTPS.</string>
+    <string name="exposure_tunneled">This server is reached through a public tunnel service, which decrypts everything on its way through. Prompts, tool output and any API key are readable by that service. Tailscale or a VPN reaches the same machine without a third party in the path.</string>
+    <string name="error_ambiguous_host">This address writes the host as a number, so Whelk can\'t tell whether it stays on your network. Write the host in full, like 192.168.1.50 or mac-studio.local, or use HTTPS.</string>
+    <string name="error_network_other">Can\'t reach your server. Is it running, and is your VPN connected?</string>
+    <string name="error_not_speaking_sse">The server answered but not with a chat stream. Double-check the address points at an OpenAI-compatible endpoint.</string>
+    <string name="error_connectivity_timeout">No network path to your server. Is your VPN connected?</string>
+    <string name="error_rate_limited_unstated">That server is refusing new requests for now, and didn\'t say for how long.</string>
+    <string name="error_rate_limited_until">That server is refusing new requests until %1$s.</string>
+    <string name="error_unclassified">Something went wrong talking to the server.</string>
+    <string name="error_stream_unreadable">The response couldn\'t be read.</string>
+    <string name="error_unclassified_cloud">Something went wrong talking to the cloud server.</string>
+    <string name="error_unclassified_agent">Something went wrong talking to the agent server.</string>
+    <!--
+      Image generation against a user-configured server. Word for word the Apple
+      client's, because the same server answers both and the same failure should
+      read the same way.
+    -->
+    <string name="image_not_configured">No image server is configured. Add one in Settings.</string>
+    <string name="image_invalid_endpoint">That image server address doesn\'t look like a URL. Try something like http://mac-studio.local:7860.</string>
+    <string name="image_http">The image server returned an error (HTTP %1$s). Check the server\'s logs.</string>
+    <string name="image_no_image">The image server answered but sent no image. Is a model loaded?</string>
+    <string name="image_transport">Can\'t reach your image server. Is it running, and is your VPN connected?</string>
+    <string name="error_log_unreadable">This conversation can\'t be read. Its record is intact on disk, so nothing is lost; reopening the app may help.</string>
+    <!--
+      A server whose wire this build cannot read. Three sentences because the advice
+      differs: updating the wrong side costs the person time and leaves the server
+      just as unusable. Same wording as the Apple client, which is the point: the
+      message is persisted in the event log and read on whichever device opens the
+      conversation next. The numbers stay in the copy because they are the
+      specificity that makes it believable, and what a support conversation needs.
+    -->
+    <string name="error_protocol_hub_unknown">The server at %1$s is older than this app, and doesn\'t say which version of the connection it speaks. Update the server, then try again.</string>
+    <string name="error_protocol_hub_behind">The server at %1$s speaks version %2$d of the connection, and this app speaks %3$d. Update the server, then try again.</string>
+    <string name="error_protocol_app_behind">The server at %1$s speaks version %2$d of the connection, and this app speaks %3$d. Update the app, then try again.</string>
+    <string name="error_on_device_unavailable">The on-device model isn\'t available on this device. Pick a server instead.</string>
+    <!--
+      The unavailable sentence above is platform-adapted on purpose, and this one
+      is not. Apple says "Turn on Apple Intelligence in Settings, or pick a
+      server", which names something Android does not have, so that clause is a
+      forced divergence and the rest of the sentence matches. The interrupted
+      case names nothing platform-specific, so it is the Apple sentence exactly.
+      Both are persisted in the event log, so both live here rather than in :app.
+    -->
+    <string name="error_on_device_interrupted">The on-device model couldn\'t finish this response.</string>
+
+    <!--
+      Written into a SessionEvent, so persisted, so here rather than in :app.
+      The Apple twins live in WhelkKit for the same reason. Two catalogs are two
+      files a translator works separately, so a non-English build could store two
+      different sentences for one event, in a log that is never rewritten.
+    -->
+    <string name="repair_cut_off">This response was cut off: Whelk closed while it was streaming. What arrived is saved. Send again to retry.</string>
+    <string name="repair_no_reply">Whelk closed before the model replied. Send again to ask.</string>
+    <string name="agent_send_failed">Couldn\'t send that to the agent. The conversation still has a workspace, so try again when the server is reachable.</string>
+    <string name="agent_answer_failed">Couldn\'t send your answer to the server. The agent is still waiting, so try again.</string>
+    <string name="agent_missing_backend">This conversation has a workspace, but its Work backend is no longer in your servers. Add it back, or continue as a chat.</string>
+    <string name="agent_arm_failed">Couldn\'t start a session on that server. It answered, but not with a session. Check the workspace path and try again.</string>
+    <!--
+      An unreachable hub is a different failure from one that answered badly, and
+      the sentence above describes the second. One sentence per mechanism, because
+      only one of the three involves waiting: a refused connection and a name that
+      does not resolve both fail at once, so naming a duration there would be a
+      fiction, and the real numbers are the trust signal.
+
+      All three are the Apple copy, word for word.
+
+      agent_timed_out used to be a written-down divergence, on the reading that
+      Apple could tell its two bounds apart. It cannot: URLError.timedOut covers
+      the connect bound as well as the read one, so a host that silently drops
+      packets reaches Apple's sentence having accepted nothing, exactly as one
+      SocketTimeoutException does here. Apple's wording was the over-claim, not
+      this one, so the careful sentence is now the shared sentence and there is
+      no divergence left to record. It names the silence and the duration and
+      claims neither bound.
+    -->
+    <string name="agent_refused">Nothing is listening at %1$s. The address is reachable, so check the agent is actually running there.</string>
+    <string name="agent_unknown_host">Can\'t find %1$s. Check the name is right, and that your VPN is connected if the machine is on one.</string>
+    <string name="agent_timed_out">No answer from the agent at %1$s after %2$d seconds. Check it is running and that the address can be reached from this device.</string>
+    <!-- No route to the server at all, which is a different thing to check from a
+         refusal or a name that will not resolve. Persisted, so it lives here. -->
+    <string name="agent_no_network">No network path to %1$s. Is your VPN connected?</string>
+
+    <!--
+      Written into a SessionError when a turn cannot be routed, so persisted,
+      so here. Found by the copy lint only once it resolved a resource through
+      the one-hop helper that reads it: the reference at the call site is
+      `unroutableMessage(reason)`, which names no resource at all.
+    -->
+    <!-- Composer command refusals (RD-619). The core returns a key and its
+         values, never a sentence: prose minted there would be English on a
+         German phone, on both clients. -->
+    <string name="command_unknown">There is no /%1$s command. There are /loop, /stop, /model, /spend, /folder and /net.</string>
+    <string name="command_unknown_flag">/loop has no --%1$s. It takes --iterations, --until and --spend.</string>
+    <string name="command_flag_needs_value">--%1$s needs a value after it.</string>
+    <string name="command_iterations_range">--iterations takes a whole number from 1 to %1$s.</string>
+    <string name="command_spend_amount">--spend takes an amount like 2.50, not \"%1$s\".</string>
+    <string name="command_prompt_required">/loop needs something to do, after any flags.</string>
+    <string name="command_unclosed_quote">--%1$s has an opening quote and no closing one.</string>
+    <string name="command_needs_hub">A loop runs on a Whelk Server session. Add a workspace first.</string>
+    <string name="command_loop_armed_free">Loop set for %1$s turns. No paid calls.</string>
+    <string name="command_loop_armed_capped">Loop set for %1$s turns, up to %2$s in paid calls.</string>
+    <string name="command_loop_already_running">A loop is already running on this session. Stop it first.</string>
+    <string name="command_takes_no_arguments">/%1$s takes nothing after it.</string>
+    <string name="command_model_required">/model needs the id of a model, as the picker shows it.</string>
+    <string name="command_folder_name_required">/folder forget needs the name of a folder, as /folder lists it.</string>
+    <string name="command_unknown_net_action">/net has no %1$s. It takes status, join, leave and open.</string>
+    <string name="net_title">Private network</string>
+    <string name="net_explains">One address for this device on a network only your own devices are on. Your server hands it out, and the key stays here.</string>
+    <string name="net_tailscale_collides">Do not run this and Tailscale on the same device. Both hand out addresses from 100.64.0.0/10, so whichever route wins takes the other network with it, and the failure looks like Tailscale breaking.</string>
+    <string name="net_join">Join</string>
+    <string name="net_leave">Leave</string>
+    <string name="net_open">Open the port</string>
+    <string name="net_off">Not on a private network. /net join asks your server for an address.</string>
+    <string name="net_joined">On the private network as %1$s, reaching your server at %2$s.</string>
+    <string name="net_no_server">This device has no Whelk Server, so there is no private network to join.</string>
+    <string name="net_key_unreadable">This device\'s private network key cannot be read, so it published nothing. Leaving the private network and joining again mints a new one.</string>
+    <string name="net_tunnel_refused">The server gave this device an address and the tunnel did not come up, so it left again rather than holding one it cannot use.</string>
+    <string name="net_consent_wanted">Android asks before any app may build a network tunnel. Whelk cannot join without it.</string>
+    <string name="net_consent_refused">Android was not given permission to build the tunnel, so this device did not join. Press Join to be asked again.</string>
+    <string name="net_consent_from_settings">Android must ask for permission to build the tunnel, and only a screen can ask. Open Settings and press Join there.</string>
+    <string name="net_answer_incomplete">The server answered without an address, so this device did not join. Check that it is running a private network.</string>
+    <string name="net_server_unreachable">The server could not be reached, so nothing was asked of it.</string>
+    <string name="net_router_silent">The router was asked and said nothing this build understands.</string>
+    <string name="net_port_opened">%1$s opened %2$s, so this server can be reached from outside.</string>
+    <string name="command_unknown_folder_action">/folder has no %1$s. It takes add, list and forget.</string>
+    <string name="folder_none_granted">No folders yet. /folder add lets \@ reach one.</string>
+    <string name="folder_reachable">\@ can reach: %1$s</string>
+    <string name="folder_not_granted">\@%1$s is not a folder this device may reach.</string>
+    <string name="folder_forgotten">\@%1$s no longer reaches anything.</string>
+    <string name="folder_granted">\@%1$s now reaches that folder.</string>
+    <string name="folder_not_kept">That folder was granted for this run only, so it was not kept.</string>
+    <string name="folder_name_taken">\@%1$s already names another folder. Forget that one first.</string>
+    <string name="folder_add_opens_picker">/folder add opens the folder picker here. A typed path cannot be read on this platform.</string>
+    <string name="snapshot_limit_bytes">truncated: larger than one mention may carry</string>
+    <string name="snapshot_limit_files">truncated: more files than one mention may carry</string>
+    <string name="snapshot_limit_binary">some files left out because they are not text</string>
+    <string name="snapshot_limit_excluded">some folders left out, such as version-control directories</string>
+    <string name="snapshot_limit_unknown">some of the folder was left out</string>
+    <string name="command_model_next_turn">The next turn of this session uses %1$s.</string>
+    <string name="command_not_on_hub">This conversation is not connected to a Whelk Server.</string>
+    <string name="command_loop_stopped">Loop stopped.</string>
+    <string name="command_no_loop_running">No loop is running on this conversation.</string>
+    <string name="command_spend_session">%1$s spent this session.</string>
+    <string name="command_spend_with_loop">%1$s spent this session. Loop cap %2$s, %3$s used.</string>
+    <string name="command_spend_unsupported">This server does not report what a session has spent.</string>
+    <string name="command_model_switched">This conversation now uses %1$s.</string>
+    <string name="command_model_unknown">%1$s does not offer %2$s.</string>
+    <string name="command_no_server">There is no server configured to run a model.</string>
+    <string name="command_loop_failed">The loop did not start: %1$s</string>
+    <string name="unroutable_no_server">No server is configured yet. Add one in Settings, then send this again.</string>
+    <string name="unroutable_no_model_known">%1$s has no model yet. Choose a model to start.</string>
+    <string name="unroutable_on_device_unavailable">Routing is set to on device only, and this device has no on-device model. Change it in Settings to use a server.</string>
+    <string name="unroutable_on_device_not_downloaded">Routing is set to on device only, and the system has not finished fetching the on-device model. Try again later, or switch to a server.</string>
+    <string name="unroutable_on_device_too_long">Routing is set to on device only, and this conversation is longer than the on-device model accepts. Switch to a server to continue it.</string>
+    <string name="unroutable_unknown">This turn couldn\'t be routed to a model.</string>
+
+    <!--
+      Names an HTML artifact whose document carries neither a title nor a heading.
+      In :core because the fold that builds the gallery lives behind the store, and
+      the crate has no string catalogs, so the name is passed in. The Apple twin is
+      the same sentence in WhelkKit's catalog.
+    -->
+    <string name="artifact_untitled">Untitled artifact</string>
+
+    <!--
+      The speaker labels in an exported transcript. The only copy in the exported
+      file, and here because `:core` builds the file. The core crate formats it
+      and has no string catalogs, so these are passed in, the same way the log
+      repair copy is.
+
+      "Assistant" names the model only when the message records no model name. A
+      message that names one uses that instead, because "qwen3-30b" says more.
+    -->
+    <string name="export_speaker_you">You</string>
+    <string name="export_speaker_assistant">Assistant</string>
+    <string name="export_speaker_system">System</string>
+    <string name="export_speaker_result">Result</string>
+
+    <!-- Placement moved a turn off the row the person chose. Their own
+         sentences rather than the refusal copy, which ends in advice that is
+         already done ("or pick a server"): Whelk picked one. Word for word the
+         Apple client's, because one person can read both. -->
+    <string name="moved_on_device_too_long">Answered by %1$s. This turn is longer than the on-device model takes.</string>
+    <string name="moved_on_device_not_downloaded">Answered by %1$s. The on-device model hasn\'t downloaded yet.</string>
+    <string name="moved_on_device_unsupported">Answered by %1$s. The on-device model isn\'t available.</string>
+    <string name="moved_no_server">Answered by %1$s.</string>
+    <string name="conversation_group_today">Today</string>
+    <string name="conversation_group_yesterday">Yesterday</string>
+    <string name="conversation_group_previous_seven_days">Previous 7 Days</string>
+    <string name="conversation_group_previous_thirty_days">Previous 30 Days</string>
+    <string name="conversation_group_pinned">Pinned</string>
+</resources>

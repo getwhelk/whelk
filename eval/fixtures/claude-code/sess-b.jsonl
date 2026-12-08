@@ -1,0 +1,4 @@
+{"type": "user", "sessionId": "sess-b", "cwd": "/work/whelk", "gitBranch": "main", "timestamp": "2026-09-02T09:00:00Z", "message": {"role": "user", "content": [{"type": "text", "text": "What does the replay scorer do?"}]}}
+{"type": "assistant", "sessionId": "sess-b", "cwd": "/work/whelk", "timestamp": "2026-09-02T09:00:10Z", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "r1", "name": "Read", "input": {"file_path": "/work/whelk/eval/replay-scorer.ts"}}]}}
+{"type": "user", "sessionId": "sess-b", "cwd": "/work/whelk", "gitBranch": "main", "timestamp": "2026-09-02T09:10:00Z", "message": {"role": "user", "content": [{"type": "text", "text": "Claim WHK-9002 and start it."}]}}
+{"type": "assistant", "sessionId": "sess-b", "cwd": "/work/whelk", "timestamp": "2026-09-02T09:10:10Z", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "r2", "name": "mcp__scriptorium__task_claim", "input": {"id": "WHK-9002"}}]}}

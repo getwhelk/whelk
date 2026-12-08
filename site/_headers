@@ -1,0 +1,15 @@
+# A Content-Security-Policy the browser enforces, so the zero-third-party
+# promise holds no matter what the edge injects. script-src 'none' refuses
+# any script: the site ships none of its own, and Cloudflare's Web Analytics
+# beacon (static.cloudflareinsights.com) is a script, so it never loads.
+# connect-src 'self' refuses its telemetry POST as well. font-src 'self'
+# keeps the fonts self-hosted, the same line the app holds.
+#
+# style-src keeps 'unsafe-inline' for one inline style attribute, docs.html's
+# numbered-step counter-reset. There are no <style> blocks in the site, so a
+# reader may think this grant is dead and tighten it, which would drop the
+# counters. It is load-bearing.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

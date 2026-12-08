@@ -1,0 +1,74 @@
+# Whelk Server as a systemd **user** service.
+#
+# A user service, not a system one, and for the same reason the macOS side is a
+# LaunchAgent rather than a LaunchDaemon: Whelk Server runs an agent that edits your
+# files, reaches your VPN and holds your tokens. It is you, running as you. A
+# root service acting on a home directory is a larger blast radius for no gain.
+#
+# Install it with packaging/install-systemd.sh, which fills the two placeholders
+# below and generates a token. It is written this way rather than shipped ready
+# to run because a unit with a real path in it is a unit that only works on the
+# machine it was written on.
+#
+#   systemctl --user status whelk-server
+#   journalctl --user -u whelk-server -f
+#
+# Survives logout only if lingering is on, which the installer turns on where it
+# can, and prints this where the account may not enable it itself:
+#   loginctl enable-linger "$USER"
+# Without it, systemd stops the user manager at logout and takes the server with
+# it, so an armed session would not outlive the ssh connection that started it.
+
+[Unit]
+Description=Whelk Server
+Documentation=https://getwhelk.com/docs
+# No After=network-online.target, deliberately. In a **user** manager that
+# target is generally never reached, because nothing in the user session
+# activates it, so ordering against it buys nothing and reads as though it
+# does.
+
+[Service]
+Type=simple
+# The environment file holds the bearer token, so it is read by systemd rather
+# than written into this unit: a unit file is world-readable and lands in
+# backups, and a token in it would be both.
+# An absolute path, filled in by install-systemd.sh with the file it just
+# wrote, like __BINARY__ above. So the write path and the read path are the same
+# string rather than two expressions that ought to agree.
+#
+# This used to be `%E/whelk/server.env`, which was wrong twice. %E expands from the
+# **user manager's** environment, which comes from environment.d and PAM and
+# never from a shell rc file, so an installer reading its own shell disagreed
+# with it for anyone who exports XDG_CONFIG_HOME in .zshrc. And %E only exists
+# from systemd 250: Ubuntu 22.04 ships 249 and Debian 11 ships 247, so on the
+# exact machines a homelab hub runs on it was an unknown specifier in a
+# mandatory EnvironmentFile.
+EnvironmentFile=__ENV_FILE__
+ExecStart=__BINARY__
+WorkingDirectory=__WORKING_DIR__
+Restart=on-failure
+RestartSec=5
+
+# Hardening, and only the parts that do not fight the sandbox.
+#
+# The server's whole purpose is running an agent that reads and writes real files,
+# so the aggressive options are wrong here rather than merely unnecessary:
+#   ProtectHome=      would hide the directories the agent exists to work in.
+#   ProtectSystem=strict  would make everything read-only, including the event
+#                     log, and the server would not start.
+#   PrivateNetwork=   would cut the VPN and the model endpoint at once.
+#   NoNewPrivileges=  would make every `sudo -n wg set` the private network runs
+#                     fail, so no device could be given an address or have one
+#                     taken away. The sudoers grant `whelk server net enable` writes
+#                     is the one privilege the server has, and this would void it.
+# Each is left out on purpose. A unit that has to be loosened before the product
+# works teaches the next person to loosen all of it.
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=default.target

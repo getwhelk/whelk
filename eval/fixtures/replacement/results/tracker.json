@@ -1,0 +1,19 @@
+{
+  "model": "lab/small",
+  "when": "2026-10-04T10:00:00.000Z",
+  "summary": [
+    {
+      "capability": "chat",
+      "meanScore": 0.95,
+      "probes": 3,
+      "goodEnough": true
+    },
+    {
+      "capability": "tool-loop",
+      "meanScore": 0.7,
+      "probes": 3,
+      "goodEnough": false
+    }
+  ],
+  "scores": []
+}

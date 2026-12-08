@@ -1,0 +1,14 @@
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "Checking both.\n", "role": "assistant"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "<tool"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "_call>\n{\"name\": \"read_file\", \"argu"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "ments\": {\"path\": \"a.txt\"}}\n</tool"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "_call>\n<tool_call>\n{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"TODO\\\"}\"}\n</tool_call>\nDone."}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+
+data: [DONE]
+

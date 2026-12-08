@@ -1,0 +1,1487 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Whelk</string>
+
+
+    <!-- Wake notification. It says only that something is waiting, because that
+         is all the wake carries: the real question is pulled over your own
+         gateway when you open the conversation. -->
+    <string name="wake_channel_name">Work sessions</string>
+    <string name="wake_title">A session is waiting</string>
+    <string name="wake_body">An agent is waiting on a question. Whelk is reading it from your server and will show its choices here.</string>
+
+    <!-- Settings: wakes. -->
+    <string name="wake_settings_title">Wake me when a session waits</string>
+    <string name="wake_off">Off. Nothing reaches this device when an agent parks on a question.</string>
+    <string name="wake_no_distributor">No distributor installed. UnifiedPush needs one app to hold the connection, such as ntfy. Install it, point it at your own server, then turn this on.</string>
+    <string name="wake_registered">On. Whelk Server sends a content-free wake straight to the endpoint your distributor gave it. Whelk then reads the parked question from your server and shows it as a notification, with its choices as buttons you can answer without opening the app.</string>
+    <string name="wake_notifications_blocked">Notifications are turned off for Whelk, so a wake will arrive and show nothing. Turn them on in Android settings.</string>
+    <string name="wake_pending">Asking the distributor for an endpoint.</string>
+    <!-- The endpoint exists and no server has accepted it. States the mechanism,
+         then the consequence, as failure copy must. -->
+    <string name="wake_unconfirmed">Not every server has accepted this device yet. Whelk keeps trying while it has a network. A session parked on a server that has not accepted will not reach you.</string>
+    <string name="wake_turn_on">Turn on</string>
+    <string name="wake_turn_off">Turn off</string>
+    <string name="arm_model_leaves_device">leaves your device</string>
+    <string name="wake_choose_distributor">Which app holds the connection</string>
+    <string name="wake_no_server">No Whelk Server on this device yet, so there is nowhere to send a wake. Add one under Servers, then turn this on.</string>
+    <!-- Shown when a picked file could not be attached. The count is what makes
+         it actionable: the user picked several and needs to know how many are
+         missing, not merely that something went wrong. -->
+    <plurals name="attachment_refused">
+        <item quantity="one">One file was not attached. It is over 10 MB or its contents could not be read.</item>
+        <item quantity="other">%d files were not attached. They are over 10 MB or their contents could not be read.</item>
+    </plurals>
+    <string name="armed_images_withheld">The model of this session takes text only, so the images were not sent. Pick a model that takes images with /model, or describe the picture.</string>
+    <!-- Refused because the turn is already carrying as many files as it can.
+         Names the limit, so the user knows what to do rather than only that
+         something did not work. -->
+    <plurals name="attachment_over_limit">
+        <item quantity="one">One file was not attached. A turn carries at most %2$d files. Send these, then attach the rest.</item>
+        <item quantity="other">%1$d files were not attached. A turn carries at most %2$d files. Send these, then attach the rest.</item>
+    </plurals>
+    <!-- Screen-reader description for an attached image with no filename.
+         Never null: a null description marks an image decorative and removes
+         it from the reader entirely. -->
+    <string name="attachment_image">Attached image</string>
+    <string name="permission_always_scope">Allowing for this session covers %1$s</string>
+    <!-- Label for an attached file the sharing app gave no name for. -->
+    <string name="attachment_unnamed">Attached file</string>
+    <!-- Screen-reader labels for controls whose visible form is a glyph or a
+         bare word. Each names what the control does, not what it looks like. -->
+    <string name="a11y_attach">Attach a file</string>
+    <string name="a11y_send">Send</string>
+    <string name="a11y_generate_image">Generate an image from the prompt</string>
+    <string name="images_section">Images</string>
+    <string name="images_server_hint">http://127.0.0.1:7860</string>
+    <string name="images_server_label">Image server address</string>
+    <string name="images_server_help">Where images are generated. Leave it empty and the composer offers nothing to generate with.</string>
+    <string name="images_model_label">Image model</string>
+    <string name="images_model_placeholder">Model name, if the server needs one</string>
+    <string name="a11y_remove_attachment">Remove %1$s</string>
+    <string name="a11y_arm">Add a workspace to this chat</string>
+    <string name="a11y_disarm">Remove the workspace from this chat</string>
+    <string name="a11y_changes">Show the file changes this session has made</string>
+    <!-- The overflow control in the chat header is a single glyph, so it says
+         nothing at all to a reader without this. -->
+    <string name="a11y_conversation_options">Chat options</string>
+    <!-- "Recorded on this device" rather than "written": the stored value is
+         when this device appended the row, not when the turn happened. A
+         replayed armed session appends its whole gap at the reconnect instant,
+         so "written" dated a twenty-minute-old turn to a minute ago. The Apple
+         client says the same sentence for the same reason. -->
+    <string name="a11y_message_time">Recorded on this device %1$s.</string>
+    <string name="a11y_message_time_hint">Shows the exact date and time.</string>
+    <!-- The empty-conversation line. Two a translator cannot infer:
+         `empty_transcript_armed_unknown` is the armed case where the harness and
+         host are both empty, which is why it is not the `armed` string with a
+         blank value; and `empty_transcript_router` is deliberately vague because
+         the router picks the model at send time and naming one here would name a
+         machine the turn may not reach. -->
+    <string name="empty_transcript_title">Nothing on the record yet.</string>
+    <string name="record_opening">Opening your record.</string>
+    <string name="transcript_opening">Opening this chat.</string>
+    <string name="empty_transcript_armed">%1$s answers here.</string>
+    <string name="empty_transcript_armed_unknown">This chat answers here.</string>
+    <string name="empty_transcript_work_hint">The agent reads and writes files in the workspace on your server. Point it at a folder, or clone a repo.</string>
+    <string name="work_set_workspace">Point at a folder or clone a repo</string>
+    <string name="empty_transcript_router">Whelk picks where this goes when you send.</string>
+    <string name="empty_transcript_no_server">Add a server in Settings, and this chat has somewhere to go.</string>
+    <string name="empty_transcript_no_model">%1$s has no model yet. Choose one to start.</string>
+    <string name="empty_transcript_route">%1$s on %2$s answers here.</string>
+    <string name="a11y_turn_options">Options for this turn</string>
+    <string name="a11y_replying">Replying</string>
+    <!-- The reasoning block's own label is one word, and the word alone does not
+         say that the block can be opened or that anything is happening. -->
+    <string name="a11y_thinking">Model is thinking</string>
+    <string name="a11y_reasoning_expanded">Thought process, expanded</string>
+    <string name="a11y_reasoning_collapsed">Thought process, collapsed, tap to show</string>
+    <!-- The tool-call dot conveys its outcome by color alone, and the text
+         beside it is the tool's name rather than its status. -->
+    <string name="a11y_tool_completed">Finished</string>
+    <string name="tool_model_saw_fields">Only these fields of the result reached the model.</string>
+    <string name="tool_model_saw_file">Only a workspace file path and the first lines reached the model.</string>
+    <string name="tool_model_saw_redacted">These rules removed text before the result reached the model.</string>
+    <string name="a11y_tool_failed">Failed</string>
+    <string name="a11y_tool_cancelled">Canceled</string>
+    <string name="a11y_tool_running">Running</string>
+    <string name="tool_waiting_permission">waiting on permission</string>
+    <string name="brain_badge">Org brain, on your server</string>
+    <string name="brain_cited">Cited from the org brain, on your server</string>
+    <!-- A refusal the user reads on screen, never written to the log, so it
+         belongs here rather than in :core. -->
+    <string name="disarm_turn_in_progress">The agent still runs. Stop the turn first.</string>
+
+    <!-- The setup flow could not write what it was told. Shown on the review
+         step, which stays on screen because the completed flag is what
+         dismisses it and a failure does not set one. The reason is the
+         record's own, kept whole rather than replaced by a generic sentence:
+         "database or disk is full" is the thing the person can act on. -->
+    <string name="setup_not_saved">Your setup was not saved: %1$s</string>
+
+    <!-- Seeded into the composer of the chat first run opens. A suggestion, not
+         something the person wrote, so it is never persisted to the record. -->
+    <string name="setup_starter">Explain what stays on this machine, and what leaves it.</string>
+
+    <!-- Removing a server. The consequence carries the real numbers, because a
+         sentence saying "some conversations" has made the decision for the user. -->
+    <string name="server_remove">Remove</string>
+    <string name="server_health_no_model">No model</string>
+    <string name="roster_shared_by">Shared by %1$s</string>
+    <string name="policy_roster_locked">The code that added these servers keeps this list fixed. Ask whoever shared it to change it.</string>
+    <!-- `policy_no_cloud` was here. It said a team had turned cloud models off.
+         The `allow_cloud` of a pairing code still decides nothing: adding a
+         cloud server with your own key is your opt-in. Only the signed policy
+         of an organization turns cloud models off, and the `policy_managed_*`
+         sentences below name that organization. -->
+    <string name="policy_managed_servers">%1$s manages the server list, so it can\'t be changed here.</string>
+    <string name="policy_managed_no_cloud">%1$s turned off cloud models, so cloud servers can\'t be used here.</string>
+    <string name="policy_cloud_send_refused">%1$s turned off cloud models, so this chat can\'t be sent to %2$s. Pick a server on your own network.</string>
+    <string name="policy_managed_connectors">%1$s allows only some connectors. The others stay off.</string>
+    <string name="policy_managed_autonomy">%1$s limits what the agent can do without asking, so looser approval settings are off.</string>
+    <string name="policy_retention_label">Conversation history</string>
+    <plurals name="policy_managed_retention">
+        <item quantity="one">%1$s keeps conversations for %2$d day. Older conversations are deleted from this device.</item>
+        <item quantity="other">%1$s keeps conversations for %2$d days. Older conversations are deleted from this device.</item>
+    </plurals>
+
+    <string name="server_remove_title">Remove %1$s?</string>
+    <string name="server_remove_counting">Checking what uses this server.</string>
+    <string name="server_remove_unused">No chat uses this server. Removing it changes nothing else.</string>
+    <!-- Plurals, not format strings: "1 conversations point at this server"
+         breaks the grammar on the exact numbers this dialog treats as the trust
+         signal. The armed case is two sentences, each its own key and each
+         pluralised on its own count, because Android selects a quantity per
+         resource and one sentence cannot be right for both numbers. Two
+         sentences is not a concatenated sentence.
+
+         The armed case reuses `server_remove_used` as its head sentence and adds
+         `server_remove_armed_note` after it. It had a head of its own, which
+         ended up byte-identical: two resources saying the same thing are two
+         things to translate and two things that can drift apart. -->
+    <plurals name="server_remove_used">
+        <item quantity="one">One conversation points at this server. It keeps its transcript, and it cannot send until you give it another server.</item>
+        <item quantity="other">%1$d conversations point at this server. They keep their transcripts, and they cannot send until you give them another server.</item>
+    </plurals>
+    <plurals name="server_remove_armed_note">
+        <item quantity="one">One of them uses it, so it also loses the host its session runs on. Add a workspace to it again.</item>
+        <item quantity="other">%1$d of them use it, so they also lose the host their sessions run on. Add a workspace to them again.</item>
+    </plurals>
+    <string name="server_remove_cancel">Keep it</string>
+    <string name="server_remove_confirm">Remove the server</string>
+    <!-- The record could not be opened. Shown instead of the app, because a
+         conversation typed into a database thrown away on quit is a record the
+         app promised to keep and did not. -->
+    <string name="record_write_refused">This device refused to write to the chat record, so the reply stopped part way through and what you see is incomplete. Check free storage, then try again.</string>
+    <string name="record_unreadable_title">The record could not be opened</string>
+    <string name="record_unreadable_body">Whelk keeps your chats in one encrypted file on this device. It is there, and this launch could not read it. Nothing has been deleted.</string>
+    <string name="record_unreadable_advice">This usually means the device is out of storage, or the key that unlocks the file is no longer available. Free some space and try again first.</string>
+    <string name="record_from_newer_build">A newer version of Whelk wrote this record, so this version cannot read it safely. The record is intact. Update Whelk to open it.</string>
+    <string name="record_key_rejected">The key that unlocks this record is not in the keystore, or the file is damaged. This can happen after a restore. Try again first.</string>
+    <string name="record_no_space">The device is out of storage, so Whelk did not change the record. Free some space and try again.</string>
+    <string name="record_adoption_refused">Whelk could not bring this record up to date, so it left the record as it was. The record is intact. Update Whelk, then try again.</string>
+    <string name="record_unreadable_detail">What the system reported</string>
+    <string name="record_retry">Try again</string>
+    <string name="record_reset">Start a new record</string>
+    <string name="record_reset_confirm">Delete every chat on this device? This cannot be undone.</string>
+    <string name="record_reset_do_it">Delete and start over</string>
+    <string name="record_reset_cancel">Cancel</string>
+    <string name="record_reset_warning">Starting a new record deletes every chat on this device, and there is no undo here. Servers and settings are kept. If sync was on, your server and your other devices keep their copies.</string>
+
+    <!-- The haptic cue and the switch that turns it off, matching the Apple
+         client's single Haptics toggle. -->
+    <string name="haptics_section">Feedback</string>
+    <string name="haptics_label">Haptics</string>
+    <string name="haptics_on">On</string>
+
+    <!-- Failure sentences, keyed by the wire's `message_key` rather than stored
+         as text in the log. Word for word the Apple client's sentences: one
+         spelling per failure, because one log is read by both. Whole sentences
+         with the values interpolated, never concatenations. -->
+    <string name="reason_invalid_base_url">That server address doesn\'t look like a URL. Try something like http://mac-studio.local:1234.</string>
+    <string name="reason_api_key_rejected">The server rejected your API key. Check it in server settings.</string>
+    <string name="reason_seat_required">You need a seat for this. Join with an invite, then try again.</string>
+    <string name="reason_no_chat_endpoint">No chat endpoint at this address. Is it an OpenAI-compatible server, and is the path just the host and port?</string>
+    <string name="reason_server_error_status">The server returned an error (HTTP %1$s). Check the server\'s logs.</string>
+    <string name="reason_model_slow_to_respond">The server took too long to respond. Is a model loaded?</string>
+    <string name="reason_connection_dropped">The connection dropped mid-response. Your partial reply is saved.</string>
+    <string name="reason_answer_gone">The server no longer holds the rest of this answer. What arrived is saved. Send the prompt again for a new answer.</string>
+    <string name="reason_upstream_retrying">The model server did not answer. Trying again in %1$s s (attempt %2$s of %3$s).</string>
+    <string name="reason_ssh_unreachable">Can\'t reach this host over SSH. Is it online, and are you on the right network or VPN?</string>
+    <string name="reason_ssh_key_rejected">SSH rejected your key for this host. Check the username and that this key is authorized.</string>
+    <string name="reason_ssh_host_key_changed">This host\'s SSH key changed since you first connected. If you didn\'t expect this, do not proceed: it could be a machine-in-the-middle.</string>
+    <string name="reason_pi_launch_failed">Connected over SSH, but couldn\'t start pi on the host. Is `pi` installed and on PATH there?</string>
+    <string name="reason_ssh_connection_dropped">Lost the SSH connection to the pi agent before it finished. Your reply so far is saved.</string>
+    <string name="chat_tail_wait">The server is not answering. Whelk tries again in %1$d s (try %2$d), and keeps the session.</string>
+    <string name="chat_reconnecting">The connection dropped. Reconnecting to the server to resume the answer.</string>
+    <string name="chat_queued_for_network">Waiting for the network. This message sends when the server can be reached.</string>
+    <!-- Android does not have App Transport Security, but it reads logs written
+         by clients that do, so the sentence has to exist here to render one. -->
+    <string name="reason_transport_security_blocked">The system blocked an insecure connection to this server. Use HTTPS, or reach the server over your LAN or VPN.</string>
+    <string name="reason_server_unreachable">Can\'t reach your server. Is it running, and is your VPN connected?</string>
+    <string name="reason_not_a_chat_stream">The server answered but not with a chat stream. Double-check the address points at an OpenAI-compatible endpoint.</string>
+    <string name="reason_frame_too_large">The server sent one reply frame larger than %1$s MB without ending it, so Whelk stopped reading rather than run out of memory. Check the server is sending a chat stream and not something else.</string>
+    <string name="reason_no_network_path">No network path to your server. Is your VPN connected?</string>
+    <string name="reason_cleartext_to_public_host">This address is on the public internet and uses plain HTTP, so everything sent to it (your prompts, any API key) would travel unencrypted. Use HTTPS, or reach the server over your LAN, a VPN or Tailscale.</string>
+    <string name="reason_ambiguous_host_literal">This address writes the host as a number, so Whelk can\'t tell whether it stays on your network. Write the host in full, like 192.168.1.50 or mac-studio.local, or use HTTPS.</string>
+    <string name="reason_agent_refused">Nothing is listening at %1$s. The address is reachable, so check the agent is actually running there.</string>
+    <string name="reason_agent_unknown_host">Can\'t find %1$s. Check the name is right, and that your VPN is connected if the machine is on one.</string>
+    <string name="reason_agent_timed_out">No answer from the agent at %1$s after %2$s seconds. Check it is running and that the address can be reached from this device.</string>
+    <string name="reason_agent_no_network">No network path to %1$s. Is your VPN connected?</string>
+    <string name="reason_protocol_hub_unknown_version">The server at %1$s is older than this app, and doesn\'t say which version of the connection it speaks. Update the server, then try again.</string>
+    <string name="reason_protocol_hub_behind">The server at %1$s speaks version %2$s of the connection, and this app speaks %3$s. Update the server, then try again.</string>
+    <string name="reason_protocol_client_behind">The server at %1$s speaks version %2$s of the connection, and this app speaks %3$s. Update the app, then try again.</string>
+    <string name="reason_rate_limited">That server is refusing new requests for now, and didn\'t say for how long.</string>
+    <string name="reason_rate_limited_until">That server is refusing new requests until %1$s.</string>
+    <string name="reason_turn_cut_off">This reply stopped part way through because Whelk closed. What arrived is saved.</string>
+    <string name="reason_turn_never_started">Whelk closed before this reply started, so nothing was received. Send it again.</string>
+    <!--
+      Six reasons whose producers used to store only their sentence, so each
+      stayed in the writing device's language in a log that is never rewritten.
+
+      Five are the Apple copy word for word. reason_on_device_unavailable is the
+      one forced divergence, and it is the same one :core's
+      error_on_device_unavailable already records: Apple says "Turn on Apple
+      Intelligence in Settings", which names something this platform does not
+      have. One reason rendering two sentences is exactly what a reason is for.
+
+      The three "reported an error" sentences differ only in what the backend is
+      called, and they are three reasons rather than one with an argument naming
+      it. An argument would carry either a noun phrase resolved on the writing
+      device, which is the bug these fix, or a second vocabulary inside the
+      argument map that no fixture pins.
+    -->
+    <string name="reason_stream_unreadable">The response couldn\'t be read.</string>
+    <string name="reason_armed_tail_stopped_hub_unreachable">The server stopped answering, so this session is no longer being followed. Open it again to reconnect.</string>
+    <string name="reason_armed_tail_stopped_writes_failing">This device could not record what the server sent, so following stopped rather than losing events. The record is unchanged.</string>
+    <string name="reason_armed_tail_stopped_undecodable_frame">The server sent something this version of Whelk cannot read, so following stopped rather than showing a transcript that may be wrong.</string>
+    <string name="reason_on_device_interrupted">The on-device model couldn\'t finish this response.</string>
+    <string name="reason_on_device_unavailable">The on-device model isn\'t available on this device. Pick a server instead.</string>
+    <string name="reason_agent_reported_error">The agent reported an error.</string>
+    <string name="reason_agent_server_reported_error">The agent server reported an error.</string>
+    <string name="reason_cloud_model_reported_error">The cloud model reported an error.</string>
+    <!-- Managing a conversation from the list: search, pin and delete. The same
+         three the Apple client offers, and in the same order. Apple reaches them
+         by swipe and by context menu; a long press is the Android idiom for the
+         same thing. -->
+    <string name="conversation_list_title">Chats</string>
+    <plurals name="conversation_count">
+        <item quantity="one">%1$d conversation</item>
+        <item quantity="other">%1$d conversations</item>
+    </plurals>
+    <string name="conversation_status_armed">Armed</string>
+    <string name="conversation_status_working">Working</string>
+    <string name="conversation_status_waiting">Waiting for you</string>
+    <string name="conversation_search">Search chats</string>
+    <string name="conversation_search_none">No chat matches %1$s.</string>
+    <string name="conversation_search_messages">Messages</string>
+    <string name="conversation_search_failed">The record could not be searched. Try again.</string>
+    <string name="conversation_search_truncated">Searched the %1$d most recent chats.</string>
+    <string name="conversation_group_pinned">Pinned</string>
+    <string name="conversation_pinned">Pinned</string>
+    <string name="conversation_actions">Manage %1$s</string>
+    <string name="conversation_pin">Pin</string>
+    <string name="conversation_unpin">Unpin</string>
+    <string name="conversation_delete">Delete</string>
+    <string name="conversation_delete_title">Delete %1$s?</string>
+    <string name="conversation_delete_body">This deletes the chat from this device, and there is no undo. If sync is on, your server and your other devices keep their copies.</string>
+    <string name="conversation_delete_armed">This chat has a workspace. If you delete it here, a turn already on the server does not stop.</string>
+    <string name="conversation_delete_confirm">Delete the chat</string>
+    <string name="conversation_delete_cancel">Keep it</string>
+
+    <!-- Sharing the transcript as markdown, from the same menu the Apple client
+         keeps it in. The file itself is formatted by whelk-core, so both clients
+         export one conversation as one file; the speaker labels inside it live in
+         the core module's strings, beside the code that builds the file. -->
+    <string name="export_share_markdown">Share as Markdown</string>
+    <string name="export_share_title">Share this chat</string>
+    <!-- Names an untitled conversation in the exported file's heading. -->
+    <string name="export_untitled">Chat</string>
+    <!-- The export refused. It states the mechanism and then what it means, and
+         it does not offer a partial file: a transcript that looks whole and is
+         not would be handed to someone else. -->
+    <string name="export_failed">This chat\'s record can\'t be read, so there is nothing to export. Nothing was shared.</string>
+    <!-- The record read fine and the file did not, which is a different failure
+         and a different thing to try. -->
+    <string name="export_write_failed">Whelk couldn\'t write the export file. Check free storage, then try again.</string>
+    <string name="export_no_chooser">No app on this device can receive the transcript, so nothing was shared.</string>
+    <!-- Renaming. The title is the only handle a person has for finding a
+         conversation again, and until now only the app set it: from the first
+         message, from a summary, from an attachment's filename. A generated title
+         is often wrong for what the conversation became, and search over titles
+         nobody can correct makes that worse rather than better. -->
+    <string name="conversation_rename">Rename</string>
+    <string name="conversation_open_beside">Open beside</string>
+    <string name="pane_close">Close this pane</string>
+    <string name="pane_divider">Pane divider</string>
+    <string name="conversation_rename_title">Rename this chat</string>
+    <string name="conversation_rename_body">The title is how you find this chat again. It changes nothing in the transcript.</string>
+    <string name="conversation_rename_placeholder">What this chat is about</string>
+    <string name="conversation_rename_confirm">Rename it</string>
+    <string name="conversation_rename_cancel">Cancel</string>
+
+    <!-- Forking. A branch is a prefix of this conversation's log in a new
+         conversation, so the original is never touched. Which events it carries is
+         decided in whelk-core, so a branch taken here and one taken on a Mac hold
+         the same turns.
+
+         Two refusals, because they are different news: a turn that has not
+         finished is worth waiting for, and a record that cannot be read is not.
+         Telling someone the first when the second happened sends them to wait for
+         something that will never arrive. -->
+    <string name="fork_from_here">Fork from here</string>
+    <string name="fork_turn_unfinished">That turn can\'t be forked yet. Wait for it to finish.</string>
+    <string name="fork_failed">This chat\'s record can\'t be read, so there is nothing to fork. Nothing was changed.</string>
+
+    <!-- The artifact gallery. An artifact is one HTML block a reply produced: a
+         self-contained document the app can render without reaching anything.
+
+         The isolation sentence is the Apple client's word for word, and it is
+         stated rather than assumed: a person looking at a rendered document has
+         no way to tell what it tried to load, so the app says what it will not
+         let it do. -->
+    <string name="artifact_gallery">Artifacts</string>
+    <string name="artifact_gallery_empty_title">No artifacts yet</string>
+    <string name="artifact_gallery_empty">When a reply contains an HTML block, it appears here and renders in a preview that never reaches the network.</string>
+    <string name="artifact_open_conversation">Chat</string>
+    <string name="artifact_isolated">This preview cannot reach the network.</string>
+    <string name="back">Back</string>
+    <string name="board_title">Board</string>
+    <string name="board_empty">No cards yet. When an agent in this project pins a card, it shows here.</string>
+
+    <!-- Sessions on your server (RD-168, RD-840): browse and attach to a live server session. "Server" is the product noun on every client; "hub" is the retired name. -->
+    <string name="sessions_title">Sessions on your server</string>
+    <string name="sessions_empty">No live sessions. When a session runs on the Whelk Server you run, it appears here to attach to.</string>
+    <string name="sessions_unreachable">Whelk could not reach your server. Is it still running?</string>
+    <string name="sessions_no_model">no model</string>
+    <string name="sessions_turns">%1$d turns</string>
+    <string name="sessions_looping">looping</string>
+    <string name="sessions_waiting">waiting for you</string>
+    <string name="sessions_working">working</string>
+    <string name="sessions_done">done</string>
+    <string name="sessions_idle">idle</string>
+    <string name="sessions_subagent">subagent</string>
+    <string name="sessions_attach_failed">This session could not be attached. Is your server still reachable?</string>
+    <string name="sessions_loading">Reading your server…</string>
+    <string name="sessions_no_server">This device holds no Whelk Server, so there are no sessions to list. Add one in Settings, or paste a pairing code there.</string>
+    <string name="sessions_retry">Try again</string>
+    <string name="sessions_share">Share read-only link</string>
+    <string name="sessions_unshare">Stop sharing</string>
+    <string name="sessions_shared">Shared</string>
+    <string name="sessions_share_failed">Whelk could not change sharing for this session. Is your server still reachable?</string>
+    <string name="watch_title_fallback">Shared session</string>
+    <string name="watch_read_only">Read-only. You can follow this session, not prompt it.</string>
+    <string name="watch_opening">Opening the shared session…</string>
+    <string name="watch_not_found">This link is for a Whelk Server you have not added, or its owner stopped sharing it.</string>
+    <string name="watch_unshared">The owner stopped sharing this session.</string>
+    <string name="watch_empty">Nothing has happened in this session yet.</string>
+    <string name="turn_retry">Retry</string>
+    <string name="turn_cancelled">You stopped this turn.</string>
+    <string name="turn_retry_at">Retry at %1$s</string>
+    <string name="turn_retries_at">Retries at %1$s</string>
+    <string name="turn_continue_on">Continue on %1$s</string>
+    <string name="turn_continue_on_cloud">Continue on %1$s, a cloud model</string>
+    <string name="turn_enable_connector">Turn on %1$s</string>
+
+    <string name="onboarding_invited">Were you sent a pairing code?</string>
+    <string name="onboarding_invite_action">Paste the code</string>
+
+    <!-- The masthead link beside Artifacts. A literal until the gallery landed
+         next to it, which made the two spellings visible side by side. -->
+    <string name="settings">Settings</string>
+
+    <!--
+      Presets. A preset is a starting configuration: copied into a new
+      conversation and then forgotten, so editing one never reaches back into
+      chats already started from it. That is what keeps it distinct from a
+      Project, which is a place several conversations share.
+    -->
+    <string name="presets_title">Presets</string>
+    <string name="presets_empty">No presets yet. A preset saves a system prompt, a model and a set of connectors so you can start the same kind of chat again.</string>
+    <string name="presets_new">New preset</string>
+    <string name="presets_import">Import a preset file</string>
+    <string name="presets_untitled">Untitled</string>
+    <string name="presets_author">From %1$s</string>
+    <string name="presets_edit">Edit</string>
+    <string name="presets_share">Share</string>
+    <string name="presets_delete">Delete</string>
+    <string name="presets_name">Name</string>
+    <string name="presets_name_hint">Code reviewer</string>
+    <string name="presets_prompt">System prompt</string>
+    <string name="seal_rewritten">Seal broken: an entry in this chat was changed after it was written.</string>
+    <string name="seal_removed">Seal broken: an entry is missing from this chat.</string>
+    <string name="seal_reordered">Seal broken: this chat\'s entries are out of order.</string>
+    <string name="seal_forged">Seal broken: this chat was signed by a device, and the signature no longer matches.</string>
+    <string name="seal_meaning">A seal shows that this device wrote each entry and that nothing changed it since. It does not show that a reply is correct. An edit to the record breaks it, and so can a restore from an old backup or a fault in Whelk.</string>
+    <string name="seal_keep_reading">Keep reading</string>
+    <string name="seal_export_as_is">Export as is</string>
+    <string name="seal_start_sealed_copy">Start a new sealed chat from here</string>
+    <string name="seal_copy_nothing_finished">No message in this chat finished, so there is nothing to copy. The record is unchanged.</string>
+    <string name="seal_copy_failed">Part of this chat could not be read, so it was not copied. The record is unchanged.</string>
+    <string name="settings_default_prompt_label">Default system prompt</string>
+    <string name="settings_default_prompt_hint">Used unless a chat overrides it</string>
+    <string name="presets_prompt_hint">How this kind of chat should start</string>
+    <string name="presets_model">Model</string>
+    <string name="presets_model_hint">Leave empty to use whichever model the chat would otherwise pick</string>
+    <string name="presets_connectors">Connectors, separated by commas</string>
+    <string name="presets_save">Save</string>
+    <string name="presets_cancel">Cancel</string>
+    <string name="presets_imported">Preset added.</string>
+    <string name="presets_import_failed">That file is not a Whelk preset.</string>
+    <string name="presets_import_outdated">That preset is from a newer version of Whelk. Update the app to use it.</string>
+    <string name="seat_section">Server seat</string>
+    <string name="seat_absent">You have no seat on a server. Whelk works fully without one. If someone sent you an invite, pair with their Whelk Server first, then join.</string>
+    <string name="seat_join">Join a server</string>
+    <string name="seat_org">Organization: %1$s</string>
+    <string name="seat_seats">Seat of %1$s</string>
+    <string name="seat_holder">Held by %1$s</string>
+    <string name="seat_renews">Renews %1$s</string>
+    <string name="seat_grace_warning">This seat expired. It keeps working until %1$s. Ask your operator for a new invite before then.</string>
+    <plurals name="seat_pre_lapse">
+        <item quantity="one">This seat renews in %1$d day. If it does not, this device loses the seat, and Whelk keeps working.</item>
+        <item quantity="other">This seat renews in %1$d days. If it does not, this device loses the seat, and Whelk keeps working.</item>
+    </plurals>
+    <string name="seat_invalid">This seat has lapsed. Ask whoever runs the server to remove the seat and send a fresh invite, then join again.</string>
+    <string name="join_team_title">Join a server</string>
+    <string name="join_team_intro">Enter the invite you were sent. A seat is free. Your Whelk Server leases it and this device checks it.</string>
+    <string name="join_team_code">Invite code</string>
+    <string name="join_team_name">Your name</string>
+    <string name="join_team_server">Whelk Server</string>
+    <string name="join_team_no_server">Pair with the Whelk Server that sent the invite first, then come back to join.</string>
+    <string name="join_team_apply">Join</string>
+    <string name="join_team_failed">Whelk could not join the server. Check the code and that your Whelk Server is reachable, then try again.</string>
+    <string name="join_team_refused">That invite is refused or has expired. Ask whoever runs the server for a new invite.</string>
+    <string name="seat_invite">Invite someone to your server</string>
+    <string name="invite_title">Invite someone to your server</string>
+    <string name="invite_intro">Send this code, link or QR to the person you invite. Anyone who holds it can join your server, so send it only to them.</string>
+    <string name="invite_send_link">Send the invite link</string>
+    <string name="invite_making">Making the invite…</string>
+    <string name="invite_failed">Whelk couldn\'t make an invite. Check that your Whelk Server is reachable, then try again.</string>
+    <!--
+      Pairing. Paste, or tap a whelk://pair link, which opens the pair screen
+      with the code read (AndroidManifest). There is no scanner today: the
+      convenient decoder is Google code the foss channel is checked against, and
+      a non-Google one (ZXing core with CameraX) is a decision still open in
+      RD-937, so no sentence here promises a scan.
+
+      Every refusal is the Apple client\'s sentence. pair_cloud_key never blames
+      the person holding the code: the key belongs to whoever made it, and they
+      are the one who needs to know it was in there.
+    -->
+    <string name="pair_carries">Carries</string>
+    <string name="pair_share">Share your servers</string>
+    <!-- The preset library a roster code can carry.
+
+         Off by default, and the difference from the servers is deliberate: a
+         server is an address, and a preset is a system prompt somebody wrote.
+         Sharing an address tells a colleague where a machine is. Sharing a
+         persona hands over something you composed, and that is a choice rather
+         than a consequence of sharing your roster. -->
+    <string name="pair_share_presets">Include my presets</string>
+    <string name="pair_share_presets_on">On</string>
+    <!-- The sender's side of a refusal. Deliberately not the read path's
+         wording: "That pairing code names more servers than Whelk will accept"
+         is about somebody else's code, and this is about your own roster. -->
+    <string name="pair_share_too_large">You have more servers or presets than one code can carry. Remove a few, turn off the presets, or share them in two codes.</string>
+    <string name="pair_share_refused">Your roster could not be written as a code.</string>
+    <string name="pair_presets_need_update">This code\'s presets need a newer version of Whelk. The servers were added. Update the app and paste it again.</string>
+    <string name="pair_some_presets_need_update">Some of this code\'s presets need a newer version of Whelk, so they were not added. The servers and the rest were. Update the app and paste it again.</string>
+    <!-- Said after an apply. A code that carried presets and installed none
+         reads exactly like a code that carried none, which is the same reason
+         the seat outcome is said out loud. -->
+    <plurals name="pair_presets_installed">
+        <item quantity="one">One preset was added.</item>
+        <item quantity="other">%1$d presets were added.</item>
+    </plurals>
+    <string name="pair_malformed">That doesn\'t look like a Whelk pairing code. Copy it again, including the part that starts whelk.</string>
+    <string name="pair_unsupported_version">That pairing code is for a newer version of Whelk. Update the app to use it.</string>
+    <string name="pair_no_usable_url">That pairing code has no usable server address. Regenerate it on the device that made it.</string>
+    <string name="pair_unsupported_kind">That pairing code names a kind of server this version of Whelk doesn\'t run (%1$s). Update the app, or pair a server it knows.</string>
+    <string name="pair_cloud_key">That pairing code carries a cloud API key, which Whelk refuses to accept: a key in a code is billed to whoever made it. Ask for a code without one, and add your own key here.</string>
+    <string name="pair_too_many">That pairing code names more servers or addresses than Whelk will accept from one code.</string>
+    <string name="pair_unreachable">%1$s did not answer, so it was not added.</string>
+    <!--
+      Said after an apply, not before it. A code can name a server this build has
+      no case for, and skipping it is right: coercing the kind would point an
+      HTTP adapter at an SSH address. What was wrong was saying nothing, so a
+      code adding fewer rows than it named left the person to notice.
+    -->
+    <string name="pair_apply_unsupported">%1$s is a kind of server this version of Whelk doesn\'t run, so it was not added. Update the app to add it.</string>
+
+    <!-- The seat a pairing code carried. Said out loud in every case: a code
+         that carried a license and installed nothing reads exactly like a code
+         that carried none. -->
+    <!-- The dialog that reports an apply worth stopping for. -->
+    <string name="pair_outcome_title">Pairing code applied</string>
+    <string name="pair_outcome_dismiss">Done</string>
+
+    <!--
+      Sharing. A link rather than a QR: drawing one needs an encoder and this
+      channel does without one, and a link is one tap into any messaging app.
+      Apple renders a QR from the identical string, so either platform can take
+      it.
+    -->
+    <string name="pair_share_label">Share yours</string>
+    <string name="pair_share_intro">Send your servers to somebody as a link. They paste it here, or scan it if they are on an iPhone.</string>
+    <string name="pair_share_withheld">%1$s will travel without its key. A cloud API key is billed to you, so whoever receives this adds their own.</string>
+    <!-- A count and a noun, so the grammar follows the count rather than being
+         hand-built. "Add 1 servers" is what a %s in a plural noun gives you. -->
+    <plurals name="pair_add">
+        <item quantity="one">Add this server</item>
+        <item quantity="other">Add these %1$d servers</item>
+    </plurals>
+    <plurals name="pair_added">
+        <item quantity="one">Added the server.</item>
+        <item quantity="other">Added %1$d servers.</item>
+    </plurals>
+
+    <string name="on_device_add">Add it to the roster</string>
+
+    <string name="a11y_voice_start">Start voice mode</string>
+    <string name="a11y_voice_stop">Stop listening</string>
+    <string name="voice_no_on_device_model">This device has no on-device speech model, and Whelk won\'t send your voice off the device. Voice mode is unavailable here.</string>
+    <string name="voice_no_microphone">Whelk needs the microphone to hear you. Grant it in Settings, then try again.</string>
+    <string name="voice_failed">The recognizer stopped. Try again.</string>
+
+    <!--
+      Projects. A project is a place: editing its prompt or its files changes
+      what every conversation in it sends next. A preset is a starting
+      configuration copied once and then forgotten. The two must not be
+      conflated, so the copy never calls a project a preset.
+    -->
+    <string name="projects_title">Projects</string>
+    <string name="projects_empty">No projects yet. A project pins a system prompt and files that every chat in it carries.</string>
+    <string name="projects_new">New project</string>
+    <string name="projects_empty_create">Create a project</string>
+    <string name="projects_untitled">Untitled</string>
+    <plurals name="projects_file_count">
+        <item quantity="one">1 pinned file</item>
+        <item quantity="other">%1$d pinned files</item>
+    </plurals>
+    <string name="projects_name_hint">Whelk</string>
+    <string name="projects_prompt_hint">What every chat in this project should know</string>
+    <string name="projects_files">Pinned files</string>
+    <string name="projects_files_note">Text only. Every chat in this project carries these, so keep them short enough to ride every turn.</string>
+    <string name="projects_add_file">Pin this file</string>
+    <string name="projects_remove_file">Remove</string>
+    <string name="projects_file_body_hint">Paste the file\'s text</string>
+
+    <!--
+      Which build this is, and what moving to the other one costs.
+
+      The two channels share one application id and one signing config, and
+      Play App Signing re-signs the play upload with the key enrolled for the
+      app. Where that key differs from the direct-download key, the certificates
+      differ, Android refuses to install one APK over the other, and the move is
+      an uninstall.
+
+      channel_switch said "can" while enrollment was an open question. It is
+      settled: Duncan compared the Play Console app signing certificate against
+      the WHELK_KEYSTORE_PATH fingerprint on 2026-08-05 and they differ, so Play
+      App Signing holds a Google-generated key. The certificates do not match,
+      Android does refuse the install, and the sentence says so.
+
+      It could not have gone the other way. Play App Signing is mandatory for an
+      app bundle and the key is fixed when the first release is created, and
+      app.whelk.Whelk published to the internal track on 2026-07-29. The key was
+      already set before the decision was taken.
+
+      The last clause is the only actionable half, so it is the one that was
+      added: share what you want to keep first. A warning with nothing to do
+      about it is a warning people scroll past.
+
+      An uninstall removes app data whatever allowBackup says. allowBackup=false
+      and data_extraction_rules refusing cloud backup and device transfer are
+      what mean there is no copy to restore from afterwards, and the event log
+      is the whole record.
+
+      The person most likely to move is the one who installed from Play, read
+      the privacy writing, and wants the channel with no Google code in it. That
+      decision costs them every conversation, and until this section existed
+      nothing said so anywhere.
+
+      channel_play and channel_foss name the build and claim nothing else.
+      Whether a build has Google code in it is a tenet-1 promise and belongs to
+      HAS_NANO_TIER, which the Privacy section above reads. Keep the two apart:
+      one class of claim asserted off two different fields is drift waiting to
+      happen, and the screen picks these with a `when` over both flavor names
+      rather than an else, so a flavor added later says nothing instead of
+      inheriting the reassuring answer.
+
+      channel_backup is the half of channel_switch that never depended on the
+      signing key. The certificates being different is why moving between the
+      channels costs the record; allowBackup=false, data_extraction_rules
+      excluding every domain from cloud backup AND device transfer, a log keyed
+      from this device's keystore, and no archive are why a wipe or a new phone
+      costs it too. Nothing in the app said the second thing, and
+      docs/release-artifacts.md concedes the gap in the same words.
+
+      Mechanism first, then consequence, which is the failure-copy rule.
+
+      channel_export says what Whelk can do and what it cannot, in that order.
+      Markdown is a copy of the text and not the record: nothing reads it back
+      in, and calling it a backup would be the more useful sentence and the
+      false one. It names the control "Share as Markdown", which is what
+      export_share_markdown calls it: this is the sentence sending somebody to
+      find that item before they wipe the app.
+    -->
+    <string name="channel_title">This build</string>
+    <string name="channel_play">This is the Play build.</string>
+    <string name="channel_foss">This is the direct download build.</string>
+    <string name="channel_switch">The two builds install separately, and Android refuses to install one over the other. Moving to the other build removes Whelk and every chat on this device. Export your record, or turn on sync, before you move.</string>
+    <string name="channel_backup">Android does not back up or transfer Whelk\'s record. Export your record, or turn on sync, so a wipe or an uninstall does not take it.</string>
+    <string name="channel_export">Export your record writes an archive that Whelk can import on the other build. Share as Markdown keeps only the text.</string>
+
+    <!--
+      What a preset's provenance says, one sentence per verdict the core
+      returns. The Apple client renders the same set from its own catalog: the
+      decision is `presetProvenanceNote` in :core and the words are the reader's,
+      which is the rule persisted errors already follow.
+
+      Nothing is said for a preset written here and never shared. A badge on
+      every locally-made preset is noise, and noise is what teaches people to
+      stop reading the badge that matters.
+
+      preset_provenance_signed is unreachable today and is written anyway.
+      Nothing distributes a key yet, so the core reports a well-formed signature
+      as intact rather than signed, which is it declining to claim a
+      verification nobody performed.
+
+      preset_provenance_rejected never says "a key that does not match". The
+      core reaches that verdict from two places and only one of them compared a
+      key: a signature that is not base64url at all is refused before any key is
+      considered, and with no key distributed that is the only branch a person
+      can reach today. The consequence is the same either way and only the
+      mechanism differs, so the sentence states the consequence.
+    -->
+    <string name="preset_provenance_unrecorded">Nothing records where this came from.</string>
+    <string name="preset_provenance_altered">Edited since it was written. This is not the original.</string>
+    <string name="preset_provenance_team">From a shared code. Unchanged since it was written.</string>
+    <string name="preset_provenance_file">From a file. Unchanged since it was written.</string>
+    <string name="preset_provenance_signed">Signed by %1$s.</string>
+    <string name="preset_provenance_rejected">This signature could not be verified. Treat it as unverified.</string>
+
+    <string name="a11y_meeting_start">Record a meeting</string>
+    <string name="a11y_meeting_stop">Stop recording</string>
+    <string name="meeting_not_summarized">The meeting was not summarized. The transcript is in the composer.</string>
+
+    <!-- Taking the record off the device, and putting one back. The Apple
+         mirror is RecordArchiveSection.swift, and the copy is the same because
+         both read from the same decisions in whelk-core/src/archive.rs. -->
+    <string name="archive_section">Your record</string>
+    <string name="archive_footer">An archive holds every chat, project and server, with the log behind each turn. It is encrypted with a passphrase you choose. API keys stay in the keystore and never go in the file.</string>
+    <string name="archive_export">Export your record</string>
+    <string name="archive_import">Import a record</string>
+    <string name="archive_export_title">Choose a passphrase</string>
+    <!-- Stated before the file exists, not after. Nothing can recover it: the
+         key is derived from these words and is stored nowhere. -->
+    <string name="archive_export_warning">Nothing can open the archive without this passphrase, and nothing can recover it.</string>
+    <string name="archive_export_confirm">Export</string>
+    <string name="archive_import_title">Passphrase</string>
+    <string name="archive_import_message">The passphrase this archive was written with.</string>
+    <string name="archive_import_confirm">Import</string>
+    <string name="archive_passphrase">Passphrase</string>
+    <string name="archive_passphrase_again">Passphrase again</string>
+    <string name="archive_passphrase_required">An archive needs a passphrase. Nothing else protects the file.</string>
+    <string name="archive_passphrase_mismatch">The two passphrases are different. Nothing was written.</string>
+    <string name="archive_export_done">Your record was written to that file.</string>
+    <!-- Names the conversation and says what to do. The refusal is right: an
+         archive is often the last copy, so one written with events silently
+         missing looks whole and is not. What was wrong was a sentence naming
+         nothing anybody could act on. -->
+    <string name="archive_export_failed">Your record could not be read, so nothing was written.</string>
+    <!-- The sealed bytes did not survive to the file picker's callback, which
+         means the activity was recreated between sealing and writing. Nothing
+         is written, and saying so beats writing a file the passphrase will not
+         open. -->
+    <string name="archive_export_lost">That export was interrupted, so nothing was written. Try it again.</string>
+    <!-- The three import failures stay apart, because each sends somebody
+         somewhere different: to another file, to their passphrase, or to a
+         newer build. -->
+    <string name="archive_import_not_an_archive">That file is not a Whelk archive.</string>
+    <string name="archive_import_wrong_passphrase">That passphrase does not open this archive, or the file is damaged.</string>
+    <string name="archive_import_newer_build">This archive was written by a newer version of Whelk. Update the app to read it.</string>
+    <string name="archive_import_unreadable">That file could not be read, so nothing was imported.</string>
+    <!-- "So nothing was imported" is true again, and it was not before. The import
+         used to write projects, then servers, then one conversation at a time, each
+         in its own transaction, so a failure on the fifth conversation left four of
+         them on the device and this sentence had to send somebody to go and look.
+         The whole restore now runs in one whelk-record transaction, so a throw
+         anywhere leaves the record untouched. The named failures above happen at the
+         seal or the version, before any write; this one is the catch-all and also
+         covers a throw partway through, and both leave the same state behind now.
+         The Apple mirror carries the same sentence. -->
+    <string name="archive_import_failed">That archive could not be read, so nothing was imported.</string>
+    <string name="archive_import_empty">That archive holds no chats, so nothing was added.</string>
+    <!-- Three plurals rather than one sentence, because no single <plurals> can
+         vary on three quantities and "1 conversations" is the first thing a
+         person sees after restoring a device they just lost. The Apple mirror
+         splits the same way. The pieces are joined with a space, so each stands
+         on its own. -->
+    <plurals name="archive_import_conversations">
+        <item quantity="one">%1$d conversation</item>
+        <item quantity="other">%1$d conversations</item>
+    </plurals>
+    <plurals name="archive_import_projects">
+        <item quantity="one">%1$d project</item>
+        <item quantity="other">%1$d projects</item>
+    </plurals>
+    <plurals name="archive_import_servers">
+        <item quantity="one">%1$d server</item>
+        <item quantity="other">%1$d servers</item>
+    </plurals>
+    <string name="archive_import_counts">%1$s, %2$s and %3$s were added.</string>
+    <!-- The keys are named because an archive carries none: leaving that to the
+         first turn that fails is how a restore feels broken. -->
+    <plurals name="archive_import_keys_needed">
+        <item quantity="one">%1$d of those servers needs its API key again, because keys never travel in an archive.</item>
+        <item quantity="other">%1$d of those servers need their API key again, because keys never travel in an archive.</item>
+    </plurals>
+    <!-- Counted rather than dropped in silence. An event this build cannot
+         decode is a turn missing from a conversation the summary just said was
+         added, and naming it sends somebody to update the app. -->
+    <plurals name="archive_import_events_dropped">
+        <item quantity="one">%1$d event could not be read by this build, so that turn is missing.</item>
+        <item quantity="other">%1$d events could not be read by this build, so those turns are missing.</item>
+    </plurals>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <!-- Tenet 4: a turn that leaves your network is always labeled as one. -->
+    <string name="cloud_badge">Cloud</string>
+
+    <!--
+      Connectors (RD-651). Word for word with ConnectorsView.swift: one product,
+      and a sentence that differs between clients is a difference in what Whelk
+      says a connector does.
+    -->
+    <string name="done">Done</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="mention_no_matches">Nothing in the workspace matches.</string>
+    <string name="mention_showing_some">Showing %1$d of %2$d matches.</string>
+    <string name="connectors_title">Connectors</string>
+    <string name="start_council">Start a council</string>
+    <string name="council_start">Start</string>
+    <string name="council_peer_review">Peer review</string>
+    <string name="council_chairman">Chairman</string>
+    <string name="council_needs_prompt">Type a prompt, then start the council.</string>
+    <string name="council_no_endpoints">This server has no endpoints to fan to.</string>
+    <string name="council_cost_summary">%1$d model calls, %2$d leaving the perimeter.</string>
+    <string name="council_label">Council</string>
+    <string name="council_synthesis">Synthesis</string>
+    <string name="council_waiting">Waiting for an answer.</string>
+    <string name="connectors_none">This server offers no connectors yet.</string>
+    <string name="connectors_load_failed">Whelk could not load connectors. Is the agent server still reachable?</string>
+    <string name="connectors_catalog_failed">Whelk could not load this server\'s connectors. Is it still reachable?</string>
+    <string name="connectors_footer">You turn connectors on per chat. A badged connector reaches an external service. Its calls are marked in the transcript. Changes apply on the next turn.</string>
+    <string name="connectors_read_only">This chat has no workspace, so these are what the server offers. Add a workspace, and you can turn on each one for it.</string>
+    <string name="connector_tier_unsigned">Unsigned</string>
+    <string name="connector_tier_community">Community</string>
+    <string name="connector_tier_verified">Verified</string>
+    <!-- "can charge", so the count never changes the verb. At one paid
+         connector "1 of this server's connectors charge" does not agree, and a
+         modal does not inflect, so one wording is grammatical at every count on
+         Apple, Android and Linux alike. A plurals entry here would need a form
+         per quantity in every language the app ships, for a number the sentence
+         already prints a word earlier. -->
+    <string name="arm_exposure_capped">%1$d of this server\'s connectors can charge for a call. No paid call runs until you set a spend cap on a loop, so adding a workspace spends nothing.</string>
+    <string name="arm_exposure_uncapped">%1$d of this server\'s connectors can charge for a call, and the dearest one call costs %2$s. The loop\'s spend cap is what bounds the total.</string>
+    <string name="connector_leaves_your_network">Leaves your network</string>
+    <string name="connector_preset_left_off">This chat\'s preset asked for this. It reaches an external service, so it was left off for you to turn on.</string>
+    <string name="connector_preset_did_not_take">This chat\'s preset asked for this, and turning it on did not take. Turn it on here.</string>
+    <string name="connectors_preset_not_offered">This chat\'s preset also asked for %1$s, which this server does not offer.</string>
+    <string name="connector_reach_declared">Reaches %1$s</string>
+    <string name="connector_reach_declared_sentence">Whelk Server refuses any other host.</string>
+    <string name="connector_reach_configured">Reaches the endpoint set on your server</string>
+    <string name="connector_reach_configured_sentence">The server\'s operator sets the address, and a model cannot change it.</string>
+    <string name="connector_reach_caller_named">Reaches the host each call names</string>
+    <string name="connector_reach_caller_named_sentence">Each call runs inside the permission you give, and Whelk Server refuses a private address.</string>
+    <string name="connector_reach_none">Opens no connection itself</string>
+    <string name="connector_reach_none_sentence">Whelk opens no network connection for it, and a connector that runs as its own program makes its own calls.</string>
+    <!--
+      A connector's sign-in state, word for word with `auth_sentence` in
+      linux/src/window.rs. Prose rather than a gate, so a state a newer server adds
+      reads as itself instead of being folded into a wrong one.
+    -->
+    <string name="connector_auth_not_required">Ready. It signs in to nothing.</string>
+    <string name="connector_auth_connected">Connected.</string>
+    <string name="connector_auth_needs_auth">Sign in to it on the server before using it.</string>
+    <!-- RD-681. A phone cannot finish the flow: the redirect is loopback on the
+         hub, so the browser that completes it has to be running there. This
+         client shows the address and copies it. -->
+    <string name="connector_sign_in">Sign in on the server</string>
+    <string name="connector_details">Details</string>
+    <string name="connector_auth_url_title">Open this on the server</string>
+    <string name="connector_auth_url_body">Open this address in a browser on the machine running your server. It works once, and it expires.</string>
+    <string name="connector_auth_url_copy">Copy the address</string>
+    <string name="connector_auth_url_copied">Copied.</string>
+    <string name="connector_auth_url_failed">The server could not be asked where to sign in. Is it still reachable?</string>
+    <string name="connector_auth_needs_setup">The server has no client id for it yet, so whoever runs the server has to register it.</string>
+    <string name="connector_auth_error">The server could not read its credentials. Sign in to it again on the server.</string>
+    <string name="connector_auth_unknown">The server reports its state as \"%1$s\", which this build does not know.</string>
+    <string name="connector_toggle_failed_on">The server couldn\'t enable it. Is it still reachable?</string>
+    <string name="connector_toggle_failed_off">The server couldn\'t disable it. Is it still reachable?</string>
+    <string name="connectors_brought_title">Brought to this server</string>
+    <string name="connectors_brought_footer">An operator added these to the server. They reach an agent through this server\'s MCP gateway, so they cannot be turned on for this chat. Whelk did not review them.</string>
+    <string name="connectors_gateway_off">This server\'s MCP gateway is off, so nothing reaches them yet.</string>
+    <string name="connectors_plugins_title">Installed plugins</string>
+    <string name="connectors_plugins_footer">An operator installed these on the server. Each reaches its own service when a chat uses it. Its tier says who signed it.</string>
+    <string name="connector_unverified">Unverified</string>
+    <string name="connector_reaches_host">Reaches this host, and no other:</string>
+    <string name="connector_host_unreadable">Whelk could not read this address well enough to name a host.</string>
+    <string name="connector_runs_on_the_hub">Runs on the server:</string>
+    <string name="connector_unbounded">Whelk does not bound where this one connects.</string>
+    <string name="connector_unknown_transport">This server reports a kind this version of Whelk does not know.</string>
+    <string name="connectors_mcp_title">MCP servers</string>
+    <string name="connectors_mcp_footer">These serve this session its MCP tools. A tool call asks before it runs, unless the server marks the tool a free read.</string>
+    <string name="connectors_mcp_on">On</string>
+    <string name="connectors_mcp_off">Off</string>
+    <string name="plugin_store_title">Plugin store</string>
+    <string name="plugin_store_none">This server offers no plugins yet.</string>
+    <string name="plugin_store_load_failed">Whelk could not load the plugin store. Is the server still reachable?</string>
+    <string name="plugin_store_footer">The operator installs a plugin on the server. Each plugin reaches its own service when a chat uses it. Its tier says who signed it.</string>
+    <string name="plugin_installed">Installed</string>
+    <string name="plugin_publisher">Publisher</string>
+    <string name="plugin_trust">Trust</string>
+    <string name="plugin_reaches">Reaches these hosts, and no other:</string>
+    <string name="plugin_reaches_nothing">This plugin declares no host it reaches.</string>
+    <string name="plugin_install">Install</string>
+    <string name="plugin_remove">Remove</string>
+    <string name="plugin_install_failed">The server could not install this plugin. The operator installs a plugin, so you may not have that right.</string>
+    <string name="plugin_remove_failed">The server could not remove this plugin. The operator removes a plugin, so you may not have that right.</string>
+    <string name="plugin_license_apache">Apache 2.0. It is free to use.</string>
+    <string name="plugin_license_bsl">Business Source License. It is free for personal and internal use.</string>
+    <string name="plugin_license_enterprise">This plugin needs Enterprise. A seat is the only item that costs money.</string>
+    <string name="plugin_license_unknown">The server reports its license as \"%1$s\", which this build does not know.</string>
+    <string name="conversation_settings">Chat settings</string>
+    <string name="conversation_settings_server">Server</string>
+    <string name="conversation_settings_model">Model</string>
+    <string name="source_count">%d sources</string>
+    <string name="add_to_session">Add to session</string>
+    <string name="add_to_session_camera">Camera</string>
+    <string name="add_to_session_photos">Photo Library</string>
+    <string name="add_to_session_files">Files</string>
+    <string name="add_to_session_project">Add a workspace</string>
+    <string name="add_to_session_permission">Permission</string>
+    <string name="add_to_session_devices">Devices</string>
+    <string name="add_to_session_research">Research</string>
+    <string name="add_to_session_connectors">Connectors</string>
+    <string name="add_to_session_skills">Skills</string>
+    <string name="add_to_session_memory">Memory</string>
+    <string name="add_to_session_not_yet">Not available yet.</string>
+    <string name="add_to_session_coming_soon">Coming soon</string>
+    <string name="add_to_session_add_server_first">Add an agent server first.</string>
+    <string name="conversation_settings_effort">Effort</string>
+    <string name="effort_low">Low</string>
+    <string name="effort_medium">Medium</string>
+    <string name="effort_high">High</string>
+    <string name="conversation_settings_automatic">Automatic</string>
+    <string name="conversation_settings_prompt">System prompt</string>
+    <string name="conversation_settings_prompt_hint">Uses the app default when empty</string>
+    <string name="conversation_settings_refresh">Refresh models</string>
+    <string name="conversation_settings_save">Save</string>
+    <string name="conversation_settings_cancel">Cancel</string>
+    <string name="routing_rules_section">Model Routing</string>
+    <string name="routing_task_general">General</string>
+    <string name="routing_task_code">Code</string>
+    <string name="routing_task_research">Research</string>
+    <string name="routing_last_used">Last used</string>
+    <string name="routing_rules_footer">Pin the server and model each kind of message goes to. With automatic model selection on, a message is sorted here, on this device, by what it asks. An unpinned kind goes to the chat\'s own server, or else to the first of: a model server you run, the on-device model, a cloud provider. It takes that server\'s default model, or else your last-used model.</string>
+    <string name="routing_rules_hub_footer">With automatic model selection on, a message is sorted here, on this device, and sent to its route on your Whelk Server: whelk/general, whelk/code or whelk/research, with failover among its upstreams.</string>
+    <string name="settings_approvals_footer">Kept on this device. A Work session starts at this level, and you can change it each time you add a workspace.</string>
+    <string name="settings_approvals_section">Approvals</string>
+    <string name="settings_automatic_routing_detail">On, a message the chat does not pin goes to your Whelk Server first, then a model server you run, then the on-device model, and a cloud provider last. Off, it goes to the chat\'s own server and model.</string>
+    <string name="settings_automatic_routing_on">On</string>
+    <string name="settings_automatic_routing">Automatic model selection</string>
+    <string name="privacy_capture_label">Block screenshots and screen recordings</string>
+    <string name="privacy_capture_on">On</string>
+    <string name="privacy_capture_note">On by default, on every screen, including the recents thumbnail. Off, the screen can be captured, as it always can on iOS and macOS, which give an app no way to refuse.</string>
+    <string name="close">Close</string>
+    <string name="save">Save</string>
+    <string name="add_server_test">Test</string>
+    <string name="new_chat">New chat</string>
+    <string name="composer_stop">Stop</string>
+    <string name="composer_placeholder">Message</string>
+    <string name="arm_confirm">Add</string>
+    <string name="changes">Changes</string>
+    <string name="documents">Documents</string>
+    <string name="document_preview">Preview</string>
+    <string name="document_markdown">Markdown</string>
+    <string name="document_revision">Revision %1$d of %2$d</string>
+    <string name="document_revisions">Revision %1$d</string>
+    <string name="diff_changes_label">CHANGES</string>
+    <string name="field_optional">Optional</string>
+    <string name="usage_title">Usage</string>
+    <string name="licenses_title">Licenses</string>
+    <string name="licenses_third_party">Third-party software</string>
+    <string name="add_server_whelk">Whelk Server</string>
+    <string name="settings_add_server">Add a server</string>
+    <string name="settings_approve_partner">Approve a partner app</string>
+    <string name="settings_usage_detail">Tokens, latency and estimated spend</string>
+    <string name="arm_title">Add a workspace</string>
+    <string name="arm_with_agent">Add a workspace</string>
+    <string name="arm_no_backend">No Work backend yet.</string>
+    <string name="arm_no_backend_detail">Add a Whelk Server in Settings, then add a workspace to a chat.</string>
+    <string name="arm_workspace_hint">A path on the server, not on this phone. Give each context its own in Projects.</string>
+    <string name="attachment_text_not_read">text not read</string>
+    <string name="message_you">YOU</string>
+    <string name="message_owner">OWNER</string>
+    <string name="message_tokens">%1$d tokens</string>
+    <string name="footer_detail_show">Show model and token detail</string>
+    <string name="footer_detail_hide">Hide model and token detail</string>
+    <string name="footer_stopped">stopped</string>
+    <string name="footer_length_limit">hit length limit</string>
+    <string name="tool_exit_code">exit %1$d</string>
+    <string name="permission_on_host">on %1$s</string>
+    <string name="permission_sending">Sending your answer</string>
+    <string name="message_answering">Answering</string>
+    <string name="local_servers_none">No server answered. Type an address above, or start your server and look again.</string>
+    <string name="setup_tagline">Your AI, on your machines, in your record.</string>
+    <string name="setup_hub_address">Whelk Server address</string>
+    <string name="setup_hub_token">Whelk Server token</string>
+    <string name="setup_hub_workspace">Workspace on the server</string>
+    <string name="setup_provider_port">Port %1$s</string>
+    <string name="setup_provider_address">%1$s address</string>
+    <string name="setup_provider_key">%1$s API key</string>
+    <string name="setup_task_general_detail">Everyday questions and writing.</string>
+    <string name="setup_task_code_detail">Reading and writing code, and driving an agent.</string>
+    <string name="add_server_whelk_detail">chat, agents and connectors</string>
+    <string name="add_server_checking">Checking.</string>
+    <string name="add_server_reachable">Reachable. %1$d models.</string>
+    <string name="add_server_default_model_hint">What this server answers with unless a chat says otherwise.</string>
+    <string name="approve_partner_title">Approve a partner</string>
+    <string name="approve_partner_scan">The partner app scans this once to run inference on %1$s.</string>
+    <string name="approve_partner_irrevocable">A grant cannot be recalled before it expires. Turn on Renewable to keep the option to revoke it.</string>
+    <string name="approve_partner_renewable">Renewable</string>
+    <string name="approve_partner_renewable_detail">The partner app can renew this grant before it expires, so it lasts until you revoke it.</string>
+    <string name="approve_partner_renewable_result">The partner app can renew this grant, so it lasts until you revoke it. Revoke it under Renewable grants below.</string>
+    <string name="approve_partner_grants">Renewable grants</string>
+    <string name="approve_partner_no_grants">No renewable grant is live on this server.</string>
+    <string name="approve_partner_revoke">Revoke</string>
+    <string name="approve_partner_revoke_title">Revoke the grant for %1$s?</string>
+    <string name="approve_partner_revoke_body">The partner app loses access at once and cannot renew. This cannot be undone.</string>
+    <string name="approve_partner_grants_failed">The renewable grants could not be read.</string>
+    <string name="approve_partner_intro">Mint a grant so a partner app runs inference on %1$s.</string>
+    <string name="approve_partner_name">The partner app\'s name</string>
+    <string name="approve_partner_reading">Reading the server\'s models…</string>
+    <string name="approve_partner_no_models">The server serves no models.</string>
+    <string name="conversations_empty">No chats yet.</string>
+    <string name="conversations_empty_detail">Start a chat and ask anything. Your record stays on this device.</string>
+    <string name="conversations_empty_start">Start a chat</string>
+    <string name="conversation_none_selected">No chat selected.</string>
+    <string name="conversation_none_selected_detail">Pick a chat, or start a new chat.</string>
+    <string name="a11y_conversation_list_more">More</string>
+    <string name="first_answer">First answer, from a model you run.</string>
+    <string name="move_offer_message">A cloud provider answered this turn. Move to a model you run, on this device or on your network.</string>
+    <string name="move_offer_add">Add a server</string>
+    <string name="move_offer_dismiss">Not now</string>
+    <string name="add_server_kind_label">What\'s running it</string>
+    <string name="add_server_address_label">Address</string>
+    <string name="add_server_name_label">Name</string>
+    <string name="add_server_default_model_label">Default model</string>
+    <string name="approve_partner_field">Partner</string>
+    <string name="approve_partner_rate">Calls a minute, 0 for no limit</string>
+    <string name="approve_partner_expires">Expires in hours</string>
+    <string name="approve_partner_models">Models the partner may call</string>
+    <string name="settings_servers">Servers</string>
+    <string name="settings_where_turns_run">Where turns run</string>
+    <string name="settings_wakes">Wakes</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_servers_footer">Every endpoint Whelk talks to, in one list. A Whelk Server is one address you run: it answers chat, runs Work in its workspace, and routes each task to a model of its own. A runtime you run or a cloud provider is a direct path, with no server between, and its models appear in the same picker. Work runs without a Whelk Server on an opencode serve instance, or on pi over SSH. Adding a server does not move your chats. Turn on sync below to carry history between your devices, encrypted so the server cannot read it.</string>
+    <string name="settings_your_server">Your Whelk Server</string>
+    <string name="settings_your_server_footer">Health shows whether your server is reachable, which model is ready, and the disk the models use. Connectors and tools set what Work may reach, each off until you turn it on. A partner grant lets another app run inference on your server. The operator of the server also manages models here.</string>
+    <string name="settings_default_prompt_footer">Empty by default. Each new chat starts with this text, until that chat sets its own.</string>
+    <string name="settings_appearance_footer">Appearance follows the system by default. Diff colors and the text size apply across the app.</string>
+    <string name="settings_diff_palette">Diff colors</string>
+    <string name="diff_palette_default">Default</string>
+    <string name="diff_palette_colorblind">Colorblind: blue and orange</string>
+    <string name="diff_palette_high_contrast">High contrast</string>
+    <string name="settings_units">Units</string>
+    <string name="units_automatic">Automatic</string>
+    <string name="units_metric">Metric</string>
+    <string name="units_imperial">Imperial</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_help">Help</string>
+    <string name="usage_cloud_spend">Estimated cloud spend</string>
+    <string name="usage_connector_spend">Connector spend</string>
+    <string name="arm_clone_label">Clone a repo</string>
+    <string name="arm_workspace_label">Workspace on that machine</string>
+    <string name="arm_workspace_source_configured">the server\'s workspace</string>
+    <string name="arm_workspace_source_recent">a recent session</string>
+    <string name="arm_model_label">Model (optional)</string>
+    <string name="arm_model_optional_hint">Leave empty to use this server\'s default model. Set one only to pin it.</string>
+    <string name="arm_mcp_servers_label">MCP servers</string>
+    <string name="arm_mcp_servers_hint">Each server you turn on adds its tools to this session. None is added unless you turn it on.</string>
+    <string name="arm_mcp_servers_unread">This server\'s MCP servers could not be read. The session can still start without them.</string>
+    <string name="arm_approval_label">Approval</string>
+    <string name="arm_rung_every_action">Asks before: Every action</string>
+    <string name="arm_rung_writes">Asks before: Every change</string>
+    <string name="arm_rung_leaves_workspace">Asks before: Leaving the workspace</string>
+    <string name="arm_rung_network_only">Asks before: Reaching the network</string>
+    <string name="arm_rung_every_action_meaning">Every tool call asks first, reads included.</string>
+    <string name="arm_rung_writes_meaning">Reads run. Each edit, command and network call asks first.</string>
+    <string name="arm_rung_leaves_workspace_meaning">Reads, edits, builds and tests in the workspace run. A command, a path outside it, or the network asks first.</string>
+    <string name="arm_rung_network_only_meaning">Everything on this server runs. Only a call that reaches the network asks first.</string>
+    <string name="arm_tools_granted">The workspace grants these tools: read and edit files, run commands, build and test, and search.</string>
+    <string name="arm_model_field">Model</string>
+    <string name="chat_waiting_usage_window">Waiting on the server\'s usage window</string>
+    <string name="permission_label">Permission</string>
+    <string name="reversibility_read">Reads</string>
+    <string name="reversibility_reversible">Reversible</string>
+    <string name="reversibility_wide">Wide effect</string>
+    <string name="reversibility_hard">Hard to undo</string>
+    <string name="reversibility_never">Not allowed</string>
+    <string name="local_servers_title">On your network</string>
+    <string name="setup_providers_intro">Turn on the model servers you run, and give each one its address.</string>
+    <string name="setup_approvals_note">Kept on this device and shown in Settings. A Work session starts at this level, and you can change it each time you add a workspace.</string>
+    <string name="setup_default_model_note">A chat starts on the default. Routing can pick a better one per message.</string>
+    <string name="setup_summary_intro">What is set now, and what is noted for when there is somewhere to put it.</string>
+    <string name="judge_good">Mark good</string>
+    <string name="judge_bad">Mark bad</string>
+    <string name="judge_correct">Correct…</string>
+    <string name="correct_title">Correct the answer</string>
+    <string name="correct_hint">What the answer should have been</string>
+    <string name="correct_record">Record the correction</string>
+    <string name="correct_dismiss">Not now</string>
+    <string name="judge_failed">Your verdict could not be recorded (%1$s). Try again.</string>
+    <string name="rewind_to_checkpoint">Rewind to checkpoint</string>
+    <string name="rewind_turn">Turn %1$d</string>
+    <string name="rewind_none">This session has no checkpoints yet.</string>
+    <string name="rewind_load_failed">Whelk could not load checkpoints. Is the agent server still reachable?</string>
+    <string name="rewind_done">The workspace is rewound to the checkpoint.</string>
+    <string name="rewind_failed">Whelk could not rewind the workspace: %1$s</string>
+    <string name="rewind_warning">Rewinding discards changes made since the checkpoint.</string>
+    <string name="sync_section">Cross-device sync</string>
+    <string name="sync_explain">Move your chat history, settings and presets between your own devices through a server you run. Server addresses and keys stay on each device.</string>
+    <string name="sync_key_note">The key stays on your devices. The server keeps a copy it cannot read.</string>
+    <string name="sync_needs_server">Sync needs a Whelk Server you run. Add one first.</string>
+    <string name="sync_toggle_label">Sync this device</string>
+    <string name="sync_on">On</string>
+    <string name="sync_link_device">Link a device</string>
+    <string name="sync_invite_join_title">Join your sync circle</string>
+    <string name="sync_invite_join_body">Another of your devices already syncs chats through this server. Link this device to share its history, sealed end to end.</string>
+    <string name="sync_invite_join_action">Link this device</string>
+    <string name="sync_invite_start_title">Sync across your devices</string>
+    <string name="sync_invite_start_body">Keep chats, settings and presets in step across your own devices, sealed end to end through the server you run.</string>
+    <string name="sync_invite_start_action">Turn on sync</string>
+    <string name="sync_invite_dismiss">Not now</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_now_done">Synced.</string>
+    <string name="sync_now_failed">Whelk could not reach your server. Is it running?</string>
+    <string name="sync_now_no_key">Turn sync on first to make a key.</string>
+    <string name="sync_status_up_to_date">Up to date</string>
+    <string name="sync_status_off">Sync is off</string>
+    <string name="sync_status_syncing">Syncing</string>
+    <string name="sync_status_offline">Offline. Whelk cannot reach your server. Sync resumes when it is back.</string>
+    <string name="sync_status_no_key">Link a device to start a sync circle, then sync.</string>
+    <string name="sync_last_synced">Last synced %1$s</string>
+    <string name="sync_last_synced_never">Not synced yet</string>
+    <string name="sync_pending_send">%1$d waiting to send</string>
+    <string name="sync_link_title">Link a device</string>
+    <string name="sync_link_intro">Move the sync key to another device. One device shows a code. The other enters it.</string>
+    <string name="sync_link_show">Show a code</string>
+    <string name="sync_link_enter">Enter a code</string>
+    <string name="sync_link_working">Working.</string>
+    <string name="sync_link_show_intro">Scan this QR code on the other device, or give it the link id.</string>
+    <string name="sync_link_id_label">Link id</string>
+    <string name="sync_link_id_hint">Link id</string>
+    <string name="sync_link_show_waiting">Wait for the other device to connect.</string>
+    <string name="sync_link_enter_intro">Enter the link id the other device shows.</string>
+    <string name="sync_link_scan">Scan a QR code</string>
+    <string name="sync_link_scan_hint">Point the camera at the QR code the other device shows.</string>
+    <string name="sync_link_scan_stop">Stop scanning</string>
+    <string name="sync_link_scan_denied">Camera access is off. Turn it on for Whelk in the system settings, or type the link id.</string>
+    <string name="sync_link_scan_settings">Open settings</string>
+    <string name="sync_link_scan_unavailable">This device has no camera to scan with. Type the link id instead.</string>
+    <string name="sync_link_connect">Connect</string>
+    <string name="sync_link_compare">Check that both devices show the same code. Confirm only when they match.</string>
+    <string name="sync_link_code_label">Confirmation code</string>
+    <string name="sync_link_codes_match">The codes match</string>
+    <string name="sync_link_done">The devices are linked. The key moved across.</string>
+    <string name="sync_link_finish">Done</string>
+    <string name="sync_link_no_server">Sync needs a Whelk Server you run. Add one first.</string>
+    <string name="sync_link_no_key">This device has no sync key yet. Turn sync on first.</string>
+    <string name="sync_link_crypto">The link could not be made. Start over.</string>
+    <string name="sync_link_out_of_order">The pairing steps came out of order. Start over.</string>
+    <string name="sync_link_timed_out">The other device did not connect in time. Start over.</string>
+    <string name="sync_link_transport">Whelk could not reach your server. Is it running?</string>
+    <string name="sync_link_start_over">Start over</string>
+    <string name="app_icon_section">App icon</string>
+    <string name="app_icon_mark">The mark</string>
+    <string name="app_icon_tuck">Tuck</string>
+    <string name="app_icon_footnote">The mark is the default. When the icon switches, Android may close Whelk, and your launcher may move the icon or take it off the home screen.</string>
+    <string name="setup_step_counter">Step %1$s / %2$s</string>
+    <string name="setup_title_welcome">Your private AI</string>
+    <string name="setup_title_hub">Connect your Whelk Server</string>
+    <string name="setup_title_providers">Add the model servers you run</string>
+    <string name="setup_title_approvals">Set what needs your approval</string>
+    <string name="setup_title_model">Choose a default, and how to route</string>
+    <string name="setup_title_review">Review, and start your first chat</string>
+    <string name="setup_welcome_body">Ask anything, drive real work, keep every word of it. Whelk talks to the models you choose, and the record stays on this device unless you turn on sync.</string>
+    <string name="setup_promise_models_title">Answer with a model you run</string>
+    <string name="setup_promise_models_detail">On this device, a local runtime, or a badged cloud key. No server is required.</string>
+    <string name="setup_promise_agent_title">Add a server when you want</string>
+    <string name="setup_promise_agent_detail">A Whelk Server brings your agents and connectors. It is a choice, never a gate.</string>
+    <string name="setup_promise_default_title">Your record stays here</string>
+    <string name="setup_promise_default_detail">On this device, until you turn on sync.</string>
+    <string name="setup_welcome_footer">No account at any step. Nothing leaves this device until you test a server you named.</string>
+    <string name="setup_open_whelk">Open Whelk</string>
+    <string name="setup_continue">Continue</string>
+    <string name="setup_hub_intro">Whelk Server is one address that answers for every model, agent and connector you run. It is optional: you can add servers yourself instead.</string>
+    <string name="setup_hub_discovered_title">Use a Whelk Server on your network</string>
+    <string name="setup_hub_manual_title">Enter a Whelk Server address</string>
+    <string name="setup_hub_discovered_detail">One on your network, reached at an address you know.</string>
+    <string name="setup_hub_manual_detail">For a server reached over a VPN or by name.</string>
+    <string name="setup_hub_workspace_note">The directory the agent may read and write, as an absolute path on the server. Leave it empty and chats open as plain chats until you set one.</string>
+    <string name="setup_testing">Testing</string>
+    <string name="setup_test_empty">Enter the address first, like %1$s.</string>
+    <string name="setup_test_unreadable">That address can\'t be read. It needs a host and a port, like %1$s.</string>
+    <string name="setup_test_reached_hub">Reached %1$s %2$s</string>
+    <string name="setup_test_no_answer">No answer. Check the address and that the server is running.</string>
+    <string name="setup_no_hub_yet">No Whelk Server yet</string>
+    <string name="setup_provider_direct_title">Use a model server or provider directly</string>
+    <string name="setup_on_device_title">Use the model on this device</string>
+    <string name="setup_provider_direct_detail">LM Studio, Ollama, mlx-lm, vLLM or llama.cpp. Add a cloud key later, in Settings.</string>
+    <string name="setup_on_device_detail">Answers offline. Short turns only, and you can add a server later.</string>
+    <string name="setup_configured">Configured</string>
+    <string name="setup_recommended">Recommended</string>
+    <string name="setup_routing">Routing</string>
+    <string name="setup_routing_classify_detail">Classification happens here. No message is sent anywhere to decide where it goes.</string>
+    <string name="setup_routing_default_detail">Every message goes to the default, whatever it asks.</string>
+    <string name="setup_noted">Noted</string>
+    <string name="setup_approvals_every_action">Approve every action</string>
+    <string name="setup_approvals_every_action_detail">Every tool call parks and waits, including reading a file.</string>
+    <string name="setup_approvals_changes">Approve file changes and commands</string>
+    <string name="setup_approvals_changes_detail">Reading is automatic. Writing a file or running a command waits for you.</string>
+    <string name="setup_approvals_workspace">Work inside the workspace</string>
+    <string name="setup_approvals_workspace_detail">Reading and editing inside the workspace run on their own. A command, or anything that leaves the workspace, asks first.</string>
+    <string name="setup_routing_classify">Classify each message here, and route by rule</string>
+    <string name="setup_routing_default">Always use the default model</string>
+    <string name="setup_not_chosen">Not chosen</string>
+    <string name="setup_on_device_summary">The model on this device</string>
+    <string name="setup_none_configured">None configured</string>
+    <string name="setup_found_on_network">Found on your network</string>
+    <string name="setup_not_set">Not set</string>
+    <string name="setup_title_answer">Choose how Whelk answers</string>
+    <string name="setup_title_start">Start your first chat</string>
+    <string name="setup_answer_intro">Pick how Whelk answers. No server is required. You can add one any time in Settings.</string>
+    <string name="setup_answers">Answers</string>
+    <string name="setup_address_server">Server address</string>
+    <string name="setup_run_server">Run a Whelk Server?</string>
+    <string name="setup_run_server_detail">One address answers for every model, agent and connector you run. It is the recommended path.</string>
+    <string name="setup_other_ways">Other ways to answer</string>
+    <string name="setup_pair">Scan or paste a code</string>
+    <string name="setup_pair_detail">One door for a device you own and for an invite to another device. Scan the code, paste it, or find a server on your network and type its address.</string>
+    <string name="setup_cloud_key_title">Use a cloud model with your own key</string>
+    <string name="setup_cloud_key_detail">Anthropic (Claude). Your prompts go to Anthropic, badged on each turn.</string>
+    <string name="setup_cloud_key_label">Your Anthropic API key</string>
+    <string name="setup_cloud_key_hint">Your Anthropic API key</string>
+    <string name="setup_cloud_key_note">Whelk sends your prompts to Anthropic when you use this key. No Whelk service is in the path. Switch to a local model or your own server any time in Settings.</string>
+    <string name="setup_cloud_summary">Anthropic (Claude, cloud)</string>
+    <string name="setup_direct_summary">A model server you run</string>
+    <string name="setup_agent_title">Enter an agent address (opencode)</string>
+    <string name="setup_agent_field_label">Agent server URL</string>
+    <string name="setup_agent_add">Add agent</string>
+    <string name="setup_agent_summary">An agent backend</string>
+    <string name="setup_review_intro">This is how Whelk will answer. Open a chat and ask.</string>
+    <string name="setup_review_defaults_note">Approvals, the default model and routing use the recommended defaults. Change them any time in Settings.</string>
+    <plurals name="setup_test_reached_models">
+        <item quantity="one">Reached the server. %d model.</item>
+        <item quantity="other">Reached the server. %d models.</item>
+    </plurals>
+    <plurals name="setup_configured_directly">
+        <item quantity="one">%d configured directly</item>
+        <item quantity="other">%d configured directly</item>
+    </plurals>
+    <string name="child_sessions_label">Child sessions</string>
+    <string name="child_session_open_failed">The child session could not be opened. Is your Whelk Server still reachable?</string>
+    <string name="a11y_child_session_open">Open this child session</string>
+    <string name="child_status_done">Done</string>
+    <string name="child_status_failed">Failed</string>
+    <string name="child_status_cancelled">Cancelled</string>
+    <string name="child_status_stopped">Stopped</string>
+    <string name="waiting_entry_description">Waiting for you, %1$d</string>
+    <string name="waiting_empty">Nothing is waiting. When a session asks for an approval or an answer, it shows up here.</string>
+    <string name="waiting_open_session">Open the session</string>
+    <string name="waiting_label_send">Send</string>
+    <string name="waiting_label_post">Post</string>
+    <string name="waiting_label_push">Push</string>
+    <string name="waiting_label_open_pr">Open a PR</string>
+    <string name="waiting_label_merge">Merge</string>
+    <string name="waiting_label_fetch">Fetch</string>
+    <string name="waiting_label_answer">Answer</string>
+    <string name="waiting_label_approve">Approve</string>
+    <string name="waiting_no_session">That answer couldn\'t be delivered. The session\'s connection is gone, so open the chat to reconnect it.</string>
+    <plurals name="waiting_unreadable">
+        <item quantity="one">%1$d session could not be read. Open it to see why.</item>
+        <item quantity="other">%1$d sessions could not be read. Open them to see why.</item>
+    </plurals>
+    <string name="changes_not_a_repo">This workspace is not a git repository yet. Start one to track changes, or clone a repo when you set up the workspace.</string>
+    <string name="changes_init">Initialize a repository</string>
+    <string name="changes_commit_message">Commit message</string>
+    <string name="changes_commit">Commit</string>
+    <string name="changes_update">Update from upstream</string>
+    <string name="changes_accept_hunk">Accept hunk</string>
+    <string name="changes_reject_hunk">Reject hunk</string>
+    <string name="changes_find_branch">Find a branch or worktree</string>
+    <string name="changes_switch">Switch</string>
+    <string name="changes_new_branch_name">New branch name</string>
+    <string name="changes_new_branch">Branch</string>
+    <string name="changes_new_worktree">Worktree</string>
+    <string name="changes_none">No changes. The session\'s workspace matches its last commit.</string>
+    <string name="changes_load_failed">Couldn\'t load changes. Is the agent server still reachable?</string>
+    <string name="follow_up_queued">Queued. It goes next.</string>
+    <string name="follow_up_held">Your server holds it. It runs after this turn.</string>
+    <string name="follow_up_failed">Not sent. Your server didn\'t take it.</string>
+    <string name="work_turn_activity">Activity</string>
+    <string name="work_turn_tools">tools: %1$d</string>
+    <string name="work_turn_failed">failed: %1$d</string>
+    <string name="work_turn_stopped">Stopped</string>
+    <string name="answer_copy">Copy</string>
+    <string name="answer_share">Share</string>
+    <string name="connector_access">Access</string>
+    <string name="connector_access_read">Read only</string>
+    <string name="connector_access_write">Read and write</string>
+    <string name="connector_access_note">With Read only, Whelk Server hides each write tool and refuses each write call. The token from the service can still write.</string>
+    <string name="connector_access_failed">The server couldn\'t save the access. Is it still reachable?</string>
+    <string name="tools_title">Tools</string>
+    <string name="tools_settings_button">Review tools</string>
+    <string name="tools_settings_note">Turn on, edit and roll back each tool that a brought MCP server or an OpenAPI source offers to Work sessions.</string>
+    <string name="tools_off">Off</string>
+    <string name="tools_on">On</string>
+    <string name="tools_sources">OpenAPI sources</string>
+    <string name="tools_rule">A tool on an MCP server that your server already had at the upgrade stays on. A new tool, a tool on a server added later, and each tool from an OpenAPI source start off. Add an OpenAPI source on your server\'s admin page. Its credential stays on the server.</string>
+    <string name="tools_drafting">Your model is drafting the descriptions.</string>
+    <string name="tools_pick">Review a tool, edit what it tells the model, and turn it on.</string>
+    <string name="tools_load_failed">Whelk could not read the tools. Is your server still reachable?</string>
+    <string name="tools_change_failed">The server did not take that change. Is it still reachable?</string>
+    <string name="tools_enabled">On for Work sessions</string>
+    <string name="tools_enabled_note">Each call still goes through your approval ladder and the decision audit. Turning a tool off removes it from every session at the next turn.</string>
+    <string name="tools_description">What the model reads</string>
+    <string name="tools_save">Save as a new version</string>
+    <string name="tools_versions">Versions</string>
+    <string name="tools_rollback">Roll back to this version</string>
+    <string name="tools_refresh">Refresh</string>
+    <string name="tools_kind_openapi">OpenAPI</string>
+    <string name="tools_kind_mcp">MCP server</string>
+    <string name="tools_reads">%1$s, reads</string>
+    <string name="tools_changes">%1$s, changes data</string>
+    <string name="tools_version_origin">Version %1$d, from the source, %2$s</string>
+    <string name="tools_version_draft">Version %1$d, drafted by your model, %2$s</string>
+    <string name="tools_version_edit">Version %1$d, edited, %2$s</string>
+    <string name="tools_version_rollback">Version %1$d, back to version %2$d, %3$s</string>
+    <string name="health_show">Check server health</string>
+    <string name="health_hide">Hide server health</string>
+    <string name="health_checking">Checking the server.</string>
+    <string name="health_reachable">The server is reachable.</string>
+    <string name="health_down">The server is not reachable.</string>
+    <string name="health_answers">The server answers, but it did not give its health.</string>
+    <string name="health_locked_fix">Unlock the Mac that runs Whelk Server, then check again.</string>
+    <string name="health_retry">Check again</string>
+    <string name="health_model_ready">%1$s is ready.</string>
+    <string name="health_model_ready_unnamed">A model is ready.</string>
+    <string name="health_model_not_ready">No model is ready yet.</string>
+    <string name="health_version">Version %1$s</string>
+    <string name="health_channel">Channel %1$s</string>
+    <string name="health_disk">Models use %1$s. %2$s is free.</string>
+    <string name="health_disk_budget">The budget is %1$s.</string>
+    <string name="health_disk_no_budget">No disk budget is set.</string>
+    <string name="health_update_available">An update is available: %1$s.</string>
+    <string name="health_update_note">Run whelk server update on the machine that runs Whelk Server. It restarts the server.</string>
+    <string name="health_auto_update_on">Automatic updates are on.</string>
+    <string name="health_auto_update_off">Automatic updates are off.</string>
+    <string name="models_title">Models</string>
+    <string name="models_member_note">Only the operator of this server manages models.</string>
+    <string name="models_none_available">This server lists no model.</string>
+    <string name="models_active">Active model: %1$s</string>
+    <string name="models_pulled">Pulled</string>
+    <string name="models_none_pulled">No model is pulled yet.</string>
+    <string name="models_verified">SHA-256 verified</string>
+    <string name="models_unverified">Not verified</string>
+    <string name="models_use">Use this model</string>
+    <string name="models_delete">Delete</string>
+    <string name="models_delete_title">Delete %1$s?</string>
+    <string name="models_delete_body">Whelk Server removes the files from its disk. You can pull the model again.</string>
+    <string name="models_available">On this server</string>
+    <string name="models_pull_title">Pull a model</string>
+    <string name="models_pull_repo_hint">owner/name</string>
+    <string name="models_pull_quant_hint">Quant (optional)</string>
+    <string name="models_pull">Pull</string>
+    <string name="models_pull_progress">%1$s: %2$s of %3$s</string>
+    <string name="models_pull_failed">%1$s failed: %2$s</string>
+    <string name="models_budget_title">Disk budget in GB</string>
+    <string name="models_budget_hint">No budget</string>
+    <string name="models_budget_saved">Saved. Restart Whelk Server to apply the budget.</string>
+    <string name="models_budget_invalid">Enter a whole number of gigabytes, or leave it empty for no budget.</string>
+    <string name="models_switch_saved">Saved. Restart Whelk Server to use %1$s.</string>
+    <string name="setup_show">Set up connectors and MCP servers</string>
+    <string name="setup_hide">Hide setup</string>
+    <string name="setup_member_note">This server offers no connectors yet. The operator turns connectors on and off on the server.</string>
+    <string name="setup_member_connectors_footer">These are the connectors this server has. The operator turns them on and off on the server. Turn an enabled one on for a chat from its Connectors panel.</string>
+    <string name="setup_connectors_title">Connectors</string>
+    <string name="setup_state_ready">Ready</string>
+    <string name="setup_state_needs_setup">Needs setup</string>
+    <string name="setup_state_needs_auth">Needs sign in</string>
+    <string name="setup_state_broken">Not available</string>
+    <string name="setup_third_party">Reaches a third party.</string>
+    <string name="setup_node_missing">Node is not installed on the server. Install Node, then restart Whelk Server.</string>
+    <string name="setup_step">%1$d. %2$s</string>
+    <string name="setup_github_token_hint">GitHub personal access token</string>
+    <string name="setup_saved">Saved. Restart the server to apply it.</string>
+    <string name="setup_github_connected">GitHub is connected.</string>
+    <string name="setup_check_ok">Check passed.</string>
+    <string name="setup_check_failed">Check failed.</string>
+    <string name="setup_detect_none">No browser found on the server.</string>
+    <string name="setup_detect_facts">Node: %1$s. safaridriver: %2$s.</string>
+    <string name="setup_found">found</string>
+    <string name="setup_missing">missing</string>
+    <string name="setup_secret_set">(set)</string>
+    <string name="setup_check">Check</string>
+    <string name="setup_github_connect">Connect GitHub</string>
+    <string name="setup_detect">Detect</string>
+    <string name="setup_memory_view">View memories</string>
+    <string name="setup_memory_hide">Hide memories</string>
+    <string name="setup_memory_empty">No memories yet. The agent saves a memory when you ask it to remember something.</string>
+    <string name="setup_memory_note">Forget removes a memory and anything the agent derived from it.</string>
+    <string name="setup_memory_derived">derived</string>
+    <string name="setup_memory_forget">Forget</string>
+    <string name="setup_memory_forgot_one">Forgot the memory.</string>
+    <string name="setup_memory_forgot_derived">Forgot the memory and %1$d derived.</string>
+    <string name="setup_brain_view">View org brain</string>
+    <string name="setup_brain_hide">Hide org brain</string>
+    <string name="setup_brain_empty">No memories in the org brain yet.</string>
+    <string name="setup_brain_note">These memories live on this server and everyone on it shares them. Forget removes a memory for everyone, and you cannot undo it.</string>
+    <string name="setup_brain_forget">Forget</string>
+    <string name="setup_brain_forgot">Forgot the memory from the org brain.</string>
+    <string name="setup_brain_confirm_title">Forget this memory for everyone?</string>
+    <string name="setup_brain_confirm_message">This removes the memory from the org brain for everyone on this server. You cannot undo it.</string>
+    <string name="setup_style_view">View writing style</string>
+    <string name="setup_style_hide">Hide writing style</string>
+    <string name="setup_style_note">An agent reads this when it drafts a message, so a draft matches your voice. Rebuild reads a fresh sample of your sent mail. A draft still needs your approval before it sends.</string>
+    <string name="setup_style_off">The writing-style profile is off. Set WHELK_SERVER_STYLE_PROFILE on this server to turn it on.</string>
+    <string name="setup_style_placeholder">Your writing style</string>
+    <string name="setup_style_built">Built from %1$d sent messages.</string>
+    <string name="setup_style_edited">Edited style guidance.</string>
+    <string name="setup_style_rebuild">Rebuild from sent mail</string>
+    <string name="setup_style_rebuilt">Built the profile from %1$d sent messages.</string>
+    <string name="setup_style_saved">Saved your writing-style profile.</string>
+    <string name="setup_style_deleted">Deleted the writing-style profile.</string>
+    <string name="setup_style_empty_warn">Write the style guidance, or delete the profile instead.</string>
+    <string name="setup_style_delete">Delete</string>
+    <string name="setup_style_delete_title">Delete the writing-style profile?</string>
+    <string name="setup_style_delete_message">This removes the profile from this server. An agent no longer uses it to draft. You can rebuild it from your sent mail.</string>
+    <string name="setup_mcp_title">MCP servers</string>
+    <string name="setup_mcp_none">No MCP servers yet.</string>
+    <string name="setup_mcp_seats">Seats apply.</string>
+    <string name="setup_mcp_remove">Remove</string>
+    <string name="setup_mcp_restart">Saved. Restart the server to apply it.</string>
+    <string name="setup_mcp_add">Add an MCP server</string>
+    <string name="setup_mcp_id_hint">Name</string>
+    <string name="setup_mcp_url_hint">URL</string>
+    <string name="setup_mcp_bearer_hint">Bearer token (optional)</string>
+    <string name="setup_mcp_seats_label">Count seats</string>
+    <string name="setup_mcp_add_button">Add server</string>
+    <string name="add_flow_network_looking">Looking on your network.</string>
+    <string name="add_flow_network_look_again">Look again</string>
+    <string name="add_flow_network_empty">No server answered on this device\'s own ports. A server on another machine needs its address below.</string>
+    <string name="add_flow_code_label">Have a code?</string>
+    <string name="add_flow_code_placeholder">Paste the pairing code or whelk:// link</string>
+    <string name="add_flow_code_continue">Continue</string>
+    <string name="add_flow_code_footer">Scan the QR another paired device shows, or paste its pairing code or whelk:// link. An invite to someone\'s server works here too. Whelk tries the server\'s addresses in order and connects to the first that answers.</string>
+    <string name="add_flow_address_label">By address</string>
+    <string name="add_flow_kind_runtime">A local runtime</string>
+    <string name="add_flow_kind_cloud">A cloud provider</string>
+    <string name="add_flow_address_footer">A Whelk Server, a local runtime you run, or a cloud provider you point Whelk at. Whelk Server is a choice, not a requirement.</string>
+    <string name="pair_share_note">Hands somebody your servers in one scan, with no account and no signup. Cloud API keys never travel in a code.</string>
+    <string name="add_flow_kind_opencode">Another agent backend</string>
+    <string name="add_flow_opencode_note">Point Whelk at an opencode serve instance to drive Work sessions. No API key needed.</string>
+    <string name="pair_intro">Paste a pairing code or a whelk://pair link. It adds the servers it names, and nothing else. Pairing does not move chat history between your devices.</string>
+    <string name="settings_cat_whelk_server">Whelk Server</string>
+    <string name="settings_cat_inference">Inference</string>
+    <string name="settings_cat_models">Models</string>
+    <string name="settings_cat_agents">Agents</string>
+    <string name="settings_cat_devices">Devices &amp; Sync</string>
+    <string name="settings_cat_data_privacy">Privacy &amp; Data</string>
+    <string name="settings_cat_appearance">Appearance</string>
+    <string name="settings_cat_about">About</string>
+    <string name="help_close">Close</string>
+    <string name="whelk_server_help">A server you run. It answers chat, runs Work, and serves its own models.</string>
+    <string name="inference_help">Where answers are computed: on this device, a runtime you run, or a cloud provider.</string>
+    <string name="agents_backends_help">The backend that runs the agent: opencode, pi over SSH, or a Whelk Server.</string>
+    <string name="images_generation_label">Image generation</string>
+    <string name="models_which_answers">Which model answers</string>
+    <string name="agents_where_work_runs">Where Work runs</string>
+    <string name="agents_starting_instructions">Starting instructions</string>
+    <string name="whelk_this_server">This server</string>
+    <string name="add_whelk_server">Add a Whelk Server</string>
+    <string name="choose_a_model">Choose a model</string>
+    <string name="add_inference_source">Add a source</string>
+    <string name="add_work_backend">Add a Work backend</string>
+    <string name="models_empty">Add an inference source to choose which model answers.</string>
+    <string name="arm_failed_plain_chat">%1$s answered this as a chat. %2$s</string>
+    <string name="reason_connector_off">The agent needed the %1$s connector, which is off. Turn it on to answer this, or ask something else.</string>
+    <string name="agent_manage">Manage agents</string>
+    <string name="agent_section_title">Agents</string>
+    <string name="agent_section_footer">Each agent keeps its own instructions, memory and habits on this server.</string>
+    <string name="agent_none">No agents on this server yet.</string>
+    <string name="agent_new_name">New agent name</string>
+    <string name="agent_add">Add agent</string>
+    <string name="agent_add_header">Add an agent</string>
+    <string name="agent_unfinished">The change did not finish. Check your server, then try again.</string>
+    <string name="agent_instructions">Instructions</string>
+    <string name="agent_instructions_save">Save instructions</string>
+    <string name="agent_instructions_footer">The agent follows these standing instructions on every turn.</string>
+    <string name="agent_instructions_saved">Saved the instructions.</string>
+    <string name="agent_memory">Memory</string>
+    <string name="agent_memory_empty">No memory yet.</string>
+    <string name="agent_memory_new">Add a fact to remember</string>
+    <string name="agent_memory_add">Remember</string>
+    <string name="agent_memory_footer">Facts the agent carries across chats. Forget removes one and cannot be undone.</string>
+    <string name="agent_habits">Habits</string>
+    <string name="agent_habits_empty">No habits yet.</string>
+    <string name="agent_habits_footer">A habit runs on the server, on a schedule, even while every app is closed.</string>
+    <string name="agent_habit_pause">Pause</string>
+    <string name="agent_habit_resume">Resume</string>
+    <string name="agent_habit_run">Run now</string>
+    <string name="agent_habit_running">Running the habit now.</string>
+    <string name="agent_cadence_hourly">Every hour</string>
+    <string name="agent_cadence_daily">Every day</string>
+    <string name="agent_cadence_weekdays">Every weekday</string>
+    <string name="agent_cadence_weekly">Every week</string>
+    <string name="agent_last_posted">Last run: posted a finding</string>
+    <string name="agent_last_quiet">Last run: nothing to report</string>
+    <string name="agent_last_skipped">Last run: skipped</string>
+    <string name="trace_title">Run trace</string>
+    <string name="trace_open">View trace</string>
+    <string name="trace_loading">Loading the trace.</string>
+    <string name="trace_empty">This session has no turns yet.</string>
+    <string name="trace_footer">A read-only record of each turn, its tool calls and any revert.</string>
+    <string name="trace_unreachable">The trace did not load. Check your server, then try again.</string>
+    <string name="trace_turn">Turn %1$d</string>
+    <string name="trace_stop_reason">Stopped: %1$s</string>
+    <string name="trace_tokens">prompt %1$d, completion %2$d, total %3$d</string>
+    <string name="trace_tools">Tool calls</string>
+    <string name="trace_reverts">Reverts</string>
+    <string name="trace_duration">%1$d ms</string>
+    <string name="trace_approval">asked you</string>
+    <string name="sync_failed_auth">This device\'s access to %1$s expired, or the server was set up again. Add the server again to restore sync.</string>
+    <string name="sync_failed_status">%1$s refused the sync and answered %2$d. Check the server, then try again.</string>
+    <string name="sync_failed_unreadable">%1$s sent a sync answer this device could not read. Update Whelk Server and this app, then try again.</string>
+    <string name="sync_failed_on_device">Sync failed on this device, not on the server. (%1$s) Try again.</string>
+    <string name="tool_result_image">Tool result image, %1$s</string>
+    <string name="tool_result_image_undecodable">Can\'t show this %1$s image. The data did not decode. Open the raw result to read it.</string>
+    <string name="scroll_to_latest">Scroll to the latest message</string>
+    <string name="devices_loading">Reading the device list…</string>
+    <string name="devices_no_server">Add a Whelk Server to see the devices it can wake for this session.</string>
+    <string name="devices_failed">The server did not answer. Check that it is on, then try again.</string>
+    <string name="devices_empty">No device has turned on wake for this server.</string>
+    <string name="devices_intro">The devices this server can wake for the session.</string>
+    <string name="skills_loading">Reading the skills…</string>
+    <string name="skills_no_server">Add a Whelk Server to turn on the skills it offers for this session.</string>
+    <string name="skills_failed">The server did not answer. Check that it is on, then try again.</string>
+    <string name="skills_empty">This server offers no skills.</string>
+    <string name="skills_intro">Turn on the skills for this session. Skills apply when the session starts.</string>
+    <string name="device_kind_apple">Apple device</string>
+    <string name="device_kind_android">Android or desktop device</string>
+    <string name="device_kind_unknown">Device</string>
+    <string name="while_away_header">While you were away</string>
+</resources>

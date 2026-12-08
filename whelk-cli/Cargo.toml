@@ -1,0 +1,51 @@
+[package]
+name = "whelk-cli"
+version = "2026.11.2"
+edition = "2021"
+description = "whelk: the scriptable one-shots and the hub operator surface."
+# Never published: tenet 8. What ships is the signed binary.
+publish = false
+
+[[bin]]
+name = "whelk"
+path = "src/main.rs"
+
+[dependencies]
+whelk-core = { path = "../whelk-core" }
+whelk-record = { path = "../whelk-record" }
+
+# `whelk` with nothing after it opens the terminal client, so the one command a
+# person types is the client rather than a usage screen. Linked as a library so
+# there is one implementation of the client and one binary to install, instead
+# of this binary looking for another one on PATH.
+#
+# `default-features = false` drops whelk-tui's `speech` feature, so this binary
+# carries no whisper.cpp or ALSA. `whelk` installs beside Whelk Server on a
+# headless host that has no microphone, and the server image would otherwise
+# need the whole audio toolchain cross-compiled for arm64. Voice lives in the
+# standalone terminal client (whelk-tui), which keeps the feature on by default.
+whelk-tui = { path = "../whelk-tui", default-features = false }
+
+# **The same pin and the same features the Linux client takes.** One blocking
+# HTTP client in the Rust tree, so the SSE framing and the timeouts behave the
+# same wherever a turn is sent from.
+ureq = { version = "=3.4.0", features = ["rustls", "json"] }
+serde_json = "1"
+qrcode = { version = "=0.14.1", default-features = false }
+
+# Verify the minisign signature over a hub download's digest before install
+# (RD-819). Tenet 7: a binary that installs itself as a service and runs is the
+# class where a wrong provenance check ships. The minisign author's own crate,
+# verify-only and pure Rust. Exact-pinned per the dependency policy.
+minisign-verify = "=0.2.5"
+
+# getifaddrs, to find the tailnet address (CGNAT 100.64.0.0/10) from the
+# interface list without the `tailscale` CLI, which a non-login SSH shell drops
+# from PATH (WHK-1715). nix wraps the getifaddrs syscall, so there is no unsafe
+# here. Unix only: whelk-cli ships on macOS and Linux.
+[target.'cfg(unix)'.dependencies]
+nix = { version = "=0.31.3", features = ["net"] }
+
+[dev-dependencies]
+# The fake Whelk Server the tests arm, send and answer against.
+whelk-server-client = { path = "../whelk-server-client", features = ["fake"] }

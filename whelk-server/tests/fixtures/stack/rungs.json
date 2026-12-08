@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "default": "writes",
+  "rungs": {
+    "network_only": { "also_parks": ["shell"] }
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "whelk-egress"
+version = "1.0.0"
+edition = "2021"
+description = "The egress boundary: the host allowlist guard (egress_guard) and the userspace CONNECT proxy (egress_proxy) that holds a subprocess to its declared hosts and refuses loopback, private ranges and the metadata address. Standard library only, so it also builds as the tiny whelk-egress-proxy binary that runs as a container sidecar."
+publish = false
+
+[[bin]]
+name = "whelk-egress-proxy"
+path = "src/bin/whelk-egress-proxy.rs"
+
+[features]
+async-resolve = ["dep:tokio"]
+
+[dependencies]
+whelk-perimeter = { path = "../whelk-perimeter" }
+tokio = { version = "1", features = ["net"], optional = true }

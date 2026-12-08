@@ -1,0 +1,9 @@
+module whelk_coreFFI {
+    header "whelk_coreFFI.h"
+    export *
+}
+
+module whelk_recordFFI {
+    header "whelk_recordFFI.h"
+    export *
+}

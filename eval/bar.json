@@ -1,0 +1,95 @@
+{
+  "about": "The bar that a certified local model must reach, for each job Whelk does, to replace the cloud escape hatch for that job. replacement.ts reads it. The bar is the floor, or the cloud score less the margin when a cloud result is in the reports, whichever is higher.",
+  "jobs": [
+    {
+      "job": "chat",
+      "floor": 0.9,
+      "margin": 0.05,
+      "sources": [
+        { "eval": "tracker", "part": "chat" },
+        { "eval": "corpus", "part": "chat" }
+      ],
+      "speed": [
+        {
+          "metric": "chatTokensPerSecond",
+          "min": 10,
+          "reason": "A person reads about 5 tokens a second. Twice that keeps the answer ahead of the reader on a long reply."
+        },
+        {
+          "metric": "chatTtftMs",
+          "max": 3000,
+          "reason": "A chat with no first token after 3 seconds reads as a stall, and the person sends the turn again."
+        }
+      ],
+      "reason": {
+        "floor": "The same 90% that tracker.ts and corpus/scorecard.ts use for chat. A chat answer is read once and trusted, so one wrong answer in ten is the most a replacement can give.",
+        "margin": "A local model may trail the cloud by 5 points and still replace it. A smaller margin is inside the noise of a judged grader on a corpus of this size."
+      }
+    },
+    {
+      "job": "coding",
+      "floor": 0.8,
+      "margin": 0.05,
+      "sources": [
+        { "eval": "replay", "part": "coding" },
+        { "eval": "corpus", "part": "coding" }
+      ],
+      "speed": [
+        {
+          "metric": "chatTokensPerSecond",
+          "min": 15,
+          "reason": "At about 16 tokens a second a coding task took 35 to 50 minutes (WHK-1267), near the 60-minute turn of the coding eval. A slower model does not finish a task in one turn."
+        }
+      ],
+      "reason": {
+        "floor": "The same 80% that replay.ts and corpus/scorecard.ts use for coding. Every check of a coding task is objective, so 80% is a task that works and lost one check, such as a sandbox denial.",
+        "margin": "The same 5 points as chat, for the same reason."
+      }
+    },
+    {
+      "job": "tool_use",
+      "floor": 0.8,
+      "margin": 0.05,
+      "sources": [
+        { "eval": "tracker", "part": "tool-loop" },
+        { "eval": "corpus", "part": "flow" }
+      ],
+      "speed": [
+        {
+          "metric": "loopLaterTtftMs",
+          "max": 2000,
+          "reason": "Each request after the first in a tool loop repeats the same prefix. Above 2 seconds the engine does not reuse its prompt cache, and a ten-call loop loses 20 seconds or more (WHK-1142)."
+        }
+      ],
+      "reason": {
+        "floor": "The same 80% that tracker.ts uses for the tool loop. The probes inject an error and a dead end, so 80% is a model that recovers from most of them.",
+        "margin": "The same 5 points as chat, for the same reason."
+      }
+    },
+    {
+      "job": "tool_schema",
+      "key": ["model", "engine", "version", "flags"],
+      "floor": 0.98,
+      "margin": 0.05,
+      "sources": [{ "eval": "schema-accuracy", "part": "tool-call" }],
+      "speed": [],
+      "reason": {
+        "key": "The same model reads the schema differently by configuration. Ubicloud measured Kimi K2.6 at 92% on vLLM defaults and at 100% with constrained decoding on. Thus the bar keys on the full configuration: the model, the engine, the engine version and the flags. It never keys on the model name alone.",
+        "floor": "A tool call that fails the schema breaks the turn, or it needs the server retry path (WHK-1801). The bar sits above the 92% that vLLM defaults give, so a configuration that ships without constrained decoding reads below bar. Constrained decoding reaches 100%.",
+        "margin": "The same 5 points as chat, for the same reason."
+      }
+    },
+    {
+      "job": "review",
+      "floor": 0.8,
+      "margin": 0.05,
+      "sources": [],
+      "speed": [],
+      "reason": {
+        "floor": "The same 80% as coding, because a review finding is a claim about code that a person acts on.",
+        "margin": "The same 5 points as chat, for the same reason.",
+        "sources": "No eval measures model code review yet. Until one does, this job is not measured, and no model meets its bar."
+      }
+    }
+  ]
+}

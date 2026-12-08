@@ -1,0 +1,24 @@
+{
+  "_comment": "The named MCP servers contract (WHK-1269). `entries` is WHELK_SERVER_MCP_SERVERS as the operator writes it, with SCRIPTORIUM_TOKEN set and NOTES_TOKEN not set. `listing` is the exact answer to GET /mcp/servers for those entries: whelk-server builds it and asserts equality. Every client parses `listing` with its own reader and asserts `parsed`. A person picks `picked`, in any order, and every client sends `mcp_servers` on POST /session in the order of `listing`, with an unready server left out.",
+  "entries": "scriptorium=https://scriptorium.example/mcp|SCRIPTORIUM_TOKEN,notes=http://10.0.0.5:8080/mcp|NOTES_TOKEN",
+  "listing": {
+    "servers": [
+      { "name": "scriptorium", "healthy": true },
+      {
+        "name": "notes",
+        "healthy": false,
+        "problem": "the bearer variable NOTES_TOKEN is not set on the server, so this server cannot connect to `notes`. Set NOTES_TOKEN and restart the server."
+      }
+    ]
+  },
+  "parsed": [
+    { "name": "scriptorium", "healthy": true, "problem": null },
+    {
+      "name": "notes",
+      "healthy": false,
+      "problem": "the bearer variable NOTES_TOKEN is not set on the server, so this server cannot connect to `notes`. Set NOTES_TOKEN and restart the server."
+    }
+  ],
+  "picked": ["notes", "scriptorium"],
+  "mcp_servers": ["scriptorium"]
+}

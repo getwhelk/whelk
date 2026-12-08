@@ -1,0 +1,68 @@
+{
+  // The demo Work endpoint: the hub session surface for App Store review,
+  // deployed apart from the chat demo Worker in this same directory. The chat
+  // Worker's promise is that no binding could hold anything, and its config
+  // says so; this Worker needs one binding, so the promise is stated here in
+  // its exact size rather than borrowed from next door.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whelk-demo-hub",
+  "main": "hub/build/index.js",
+  "compatibility_date": "2026-01-01",
+  // The Worker is the Rust crate in `hub/`, built to wasm by workers-rs, and
+  // `DemoSession` is the Durable Object class it exports under the same name.
+  "build": {
+    "command": "cargo install -q worker-build --version 0.8.7 --locked && worker-build --release hub --locked",
+    "watch_dir": ["hub/src", "completions/src"]
+  },
+  // A custom domain rather than a zone route, for the reason the chat demo
+  // uses one: the subdomain is new, the custom domain is what creates the
+  // record, and it keeps the endpoint off the shared workers.dev hostname.
+  "routes": [{ "pattern": "demo-hub.getwhelk.com", "custom_domain": true }],
+  // One Durable Object class holds a demo session in memory while a reviewer
+  // has it open, because the permission round-trip needs the answer to reach
+  // the stream it unblocks, and two requests to a plain Worker may land on two
+  // isolates. It never touches its storage API, so nothing survives the
+  // object: the log of a session dies when the object idles out. The class is
+  // declared as a SQLite class because that is the migration Cloudflare
+  // requires, not because anything is written. No KV, no D1, no queues, and
+  // no observability logs, for the chat demo's stated reason: this endpoint
+  // receives typed text, and a log would be a record of what a person typed.
+  "durable_objects": {
+    "bindings": [{ "name": "SESSIONS", "class_name": "DemoSession" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DemoSession"] }],
+  // A rate-limit binding, per client IP (RD-761). It holds a request count in a
+  // ten-second window and nothing else, so it does not touch the promise above:
+  // a counter is not a record of typed text. The Durable Object duration is the
+  // costlier axis here, so the limit is lower than the chat demo's.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 30, "period": 10 }
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+
+  // Staging, behind the same reasoning as the chat demo: the same Worker on a
+  // different hostname, and it needs the same Access bypass because the app
+  // talks to it as an API rather than a person opening a page.
+  "env": {
+    "staging": {
+      "name": "whelk-demo-hub-staging",
+      "routes": [
+        { "pattern": "demo-hub.__STAGING_DOMAIN__", "custom_domain": true }
+      ],
+      "durable_objects": {
+        "bindings": [{ "name": "SESSIONS", "class_name": "DemoSession" }]
+      },
+      "observability": { "enabled": false }
+    }
+  }
+  // The bearer token is the word "demo", written in the App Review notes and
+  // in `hub/src/lib.rs` as a constant. It is not a secret and it is not access
+  // control: it is the same shape a real pairing carries, so the app's
+  // pairing flow works unchanged.
+}

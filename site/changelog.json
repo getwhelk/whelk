@@ -1,0 +1,72 @@
+{
+  "_generated": "xtask build-changelog-feed from release-notes/changelog.html. Do not edit: this file is gated by --check.",
+  "source": "https://getwhelk.com/changelog",
+  "releases": [
+    {
+      "version": "v2588.0.0",
+      "date": "2026-11-15",
+      "url": "https://getwhelk.com/changelog#v2588-0-0",
+      "summary": "This release connects the agent to the apps you already use, and makes Work something you can watch on every device. Read your Google Workspace and your Notion from a session. See what the agent did in a run trace. Sync keeps pace across your devices, and chat turns on only when your own server is ready."
+    },
+    {
+      "version": "v2026.11.2",
+      "date": "2026-11-02",
+      "url": "https://getwhelk.com/changelog#v2026-11-2",
+      "summary": "This release shortens the path from nothing to a working agent. Stand up Whelk Server, scan a code from your app, and you are talking to a model on hardware you own. Work gains branches, background jobs and two sessions side by side. Connectors turn on from the app. Your memory is yours to read and to forget."
+    },
+    {
+      "version": "v2026.10.0",
+      "date": "2026-10-06",
+      "url": "https://getwhelk.com/changelog#v2026-10-0",
+      "summary": "Your history now follows you between your own devices, through your own server, sealed so the server cannot read it. Whelk Server carries an engine of its own. Every client wears the new identity, and Tuck arrives."
+    },
+    {
+      "version": "v2026.9.0-stable.20260901",
+      "date": "2026-09-01",
+      "url": "https://getwhelk.com/changelog#v2026-9-0-stable-20260901",
+      "summary": "Two and a half weeks since 1.0. The server has one name and a page to configure it from. A terminal client arrived, on the same record as the rest. Every client now seals what it writes."
+    },
+    {
+      "version": "v2026.8.0-stable.20260831",
+      "date": "2026-08-31",
+      "url": "https://getwhelk.com/changelog#v2026-8-0-stable-20260831",
+      "summary": "A second App Store submission of 2026.8.0 for the Mac. One change from 27 August, and nothing a person sees."
+    },
+    {
+      "version": "v2026.8.0-stable.20260827",
+      "date": "2026-08-27",
+      "url": "https://getwhelk.com/changelog#v2026-8-0-stable-20260827",
+      "summary": "The 2026.8 train, built for the App Store. It carries the work on main up to 15 August, and the fixes the Mac review asked for."
+    },
+    {
+      "version": "v1.0.0-beta.20260814",
+      "date": "2026-08-14",
+      "url": "https://getwhelk.com/changelog#v1-0-0-beta-20260814",
+      "summary": "The same day as 1.0, one change later. Every channel that 1.0 named now has a way in."
+    },
+    {
+      "version": "v1.0.0-stable.20260814",
+      "date": "2026-08-14",
+      "url": "https://getwhelk.com/changelog#v1-0-0-stable-20260814",
+      "summary": "Whelk 1.0, on iPhone, iPad, Mac and Android. A fourth client arrives, the server can become the one endpoint a client talks to, and every connector states what it is allowed to reach."
+    },
+    {
+      "version": "v1.0.0-beta.20260810",
+      "date": "2026-08-10",
+      "url": "https://getwhelk.com/changelog#v1-0-0-beta-20260810",
+      "summary": "The first build on the 1.0 line. A week of work on the record, the Android client, and the way a download can be checked."
+    },
+    {
+      "version": "v0.2.0-beta.20260803",
+      "date": "2026-08-03",
+      "url": "https://getwhelk.com/changelog#v0-2-0-beta-20260803",
+      "summary": "Android ships with the weekly release."
+    },
+    {
+      "version": "v0.2.0-beta.20260727",
+      "date": "2026-07-27",
+      "url": "https://getwhelk.com/changelog#v0-2-0-beta-20260727",
+      "summary": "The first build entered here, and the first one cut by the weekly release. It covers everything up to this point rather than a single week. Every entry after it is one week of work."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+data: {"choices":[{"index":0,"delta":{"role":"assistant","content":""}}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"Weights "}}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"stay "}}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"in "}}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"memory."}}]}
+
+data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: {"choices":[],"usage":{"prompt_tokens":40,"completion_tokens":5,"prompt_tokens_details":{"cached_tokens":32}}}
+
+data: [DONE]
+

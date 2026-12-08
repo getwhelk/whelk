@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI Platform. Privacy policy</title>
+<meta name="description" content="What Whelk holds, what it never holds, and exactly what leaves your device.">
+<meta property="og:title" content="Whelk: Private AI Platform. Privacy policy">
+<meta property="og:description" content="What Whelk holds, what it never holds, and exactly what leaves your device.">
+<meta property="og:url" content="https://getwhelk.com/privacy">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/privacy">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div>
+        <p class="plate-no">Privacy policy</p>
+        <h1>Whelk cannot see your work.</h1>
+        <p class="lede">
+          A cloud AI app says it does not log your prompts. That is a promise,
+          and nobody outside it can check it. Whelk makes a claim you can test:
+          it runs on hardware you own, and it keeps working with the internet
+          unplugged.
+        </p>
+        <p>
+          This policy is short because the architecture is short. Conversations,
+          prompts, files and model outputs stay on the devices and networks you
+          control. A cloud provider is an exit you choose, and it carries a badge
+          while it runs. There is no account to create, and nothing is contacted
+          to make the app work.
+        </p>
+        <p>Last updated: 13 November 2026.</p>
+      </div>
+    </section>
+
+    <section class="plate-section">
+      <h2>What Whelk never receives</h2>
+      <p>
+        Prompts, conversations, model outputs, attachments, connected-tool data,
+        model endpoint addresses and API keys, and the contents of your network.
+        None of it reaches Whelk, and there is no Whelk service in the path of
+        any of it.
+      </p>
+      <p>
+        The heading is about Whelk rather than about your device on purpose. Your
+        own Apple backup is the one place a copy exists, it is yours, and it is
+        described below.
+      </p>
+      <p>
+        Inference runs on endpoints you configure: your own hardware, or a
+        provider account that is yours. When Whelk talks to one, the traffic goes
+        from your device to that endpoint. Whelk is not in the middle of it and
+        cannot read it.
+      </p>
+      <p>
+        The conversation record is an encrypted SQLite file on the device, keyed
+        from the platform keystore. Keys and endpoint credentials are held in the
+        platform keychain. Nothing syncs to Whelk, and there is no iCloud
+        container: Whelk holds no copy of the record anywhere.
+      </p>
+      <p>
+        <strong>Your own encrypted Apple backup is the exception, and it is
+        deliberate.</strong> The record is included in an encrypted device
+        backup, as an encrypted file, and the key that opens it is included
+        alongside. Both halves depend on the backup being an encrypted one:
+        that is the condition the Keychain class carries, and it is the case
+        the decision was made for.
+      </p>
+      <p>
+        It is a choice rather than an oversight. Keeping the key on one device
+        would mean a restored phone held a database nobody could open, so
+        upgrading your phone would destroy your history. The copy is yours, in
+        your backup, under your Apple account, and Whelk cannot read it.
+      </p>
+      <p>
+        Android is the other way, because it can be. Both Android builds refuse
+        cloud backup and device transfer outright, so no copy exists and a new
+        phone starts empty.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>There is no account</h2>
+      <p>
+        Whelk has no sign-up, no login and no user record. Installing the app and
+        using it requires nothing from Whelk at all. This is a property of the
+        product rather than a setting, so there is no account data to hold,
+        export or delete.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>What buying Enterprise seats processes</h2>
+      <p>
+        Whelk is free for personal use, and using it buys nothing. The one thing
+        for sale is Enterprise seats, at account.getwhelk.com. Buying them is
+        the only time Whelk processes anything about a payment, and it never
+        touches the app, the record or a model.
+      </p>
+      <p>
+        Stripe takes the payment. The card number, the billing address and the
+        payer's email address go to Stripe and stay there. Whelk never sees the
+        card number.
+      </p>
+      <p>
+        The account keeps what a license needs: the organization name given at
+        checkout, or the payer's email address when no name is given, the seat
+        count, the subscription, the issued license and the keys and pull token
+        that come with it. It emails the license to the payer. It keeps no
+        conversation, no prompt, no device and no list of who holds a seat.
+      </p>
+      <p>
+        There is still no sign-in. The account has no login, no password, no
+        cookie and no analytics, and the buyer gets a license, not a user
+        record.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>A license is checked on the device, not by a server</h2>
+      <p>
+        A Whelk license is a signed token. The app verifies the signature against
+        a key built into the app itself. Nothing is contacted to validate it,
+        when it is entered or ever after, so the app keeps working with no
+        network at all.
+      </p>
+      <p>
+        The apps make no license check-in and no periodic refresh. An
+        Enterprise seat renews against the organization's own Whelk
+        Server, inside its network. A server that holds a pull token asks the
+        license service for a renewed license every six hours. That request
+        carries the pull token and nothing about the devices. There is no seat
+        telemetry, and no record anywhere of which device a license is installed
+        on.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>No telemetry, no analytics, no crash reports</h2>
+      <p>
+        Whelk collects no usage data. There is no analytics library in any of
+        the apps, no crash reporter, no session recording and no feature-usage
+        counter. There is no opt-in that turns any of this on, because none of it
+        is built.
+      </p>
+      <p>
+        The apps do not check for updates. The App Store, Google Play and the
+        Homebrew cask handle updates, under their own terms. Whelk Server fetches
+        one when you ask it to, by hand or on the opt-in timer, from
+        <code>downloads.getwhelk.com</code>, a host of Whelk's that keeps
+        standard edge logs and nothing else.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>The one exception, and which download it applies to</h2>
+      <p>
+        The Android app is published on two channels, and they are not the same
+        on this point.
+      </p>
+      <p>
+        The <strong>Google Play</strong> build includes Google's ML Kit, which is
+        the only public route to the on-device Gemini Nano model. ML Kit brings
+        Google's own data-transport component, which reports to Google under
+        Google's terms rather than Whelk's. Whelk neither receives nor can see
+        that traffic.
+      </p>
+      <p>
+        The <strong>direct download</strong> build contains no Google service
+        library at all. That is checked mechanically on every build, against both
+        the compiled classpath and the shipped package, rather than asserted.
+        This build has no Gemini Nano tier, which is the trade.
+      </p>
+      <p>
+        <strong>Switching between the two costs the record.</strong> The builds
+        are signed by different keys, so Android refuses to install one over the
+        other. Moving from Play to the direct download means uninstalling first,
+        and on Android an uninstall takes every conversation with it: this app
+        refuses Android's cloud backup and its device transfer, so there is
+        nothing to restore from. Choose the channel before you have a record
+        worth keeping, and share what you want to keep before you move.
+      </p>
+      <p>
+        Apple builds contain neither. On-device inference there uses Apple's own
+        framework, on the device.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>Optional connections you choose</h2>
+      <p>
+        Some features reach services outside your network only when you turn them
+        on and supply the details.
+      </p>
+      <ul class="surfaces">
+        <li>
+          <strong>Cloud model providers.</strong> Pointing Whelk at Anthropic,
+          OpenAI or any other API sends your prompts to that provider under its
+          terms. The app badges these so it is never ambiguous. Nothing in the
+          local-first core assumes they exist.
+        </li>
+        <li>
+          <strong>Connectors and tools.</strong> A connector you configure talks
+          to the service you configured it for, from your device or your server.
+          Some need no configuring and reach a fixed host: Weather and Places
+          reach <code>api.open-meteo.com</code> and
+          <code>geocoding-api.open-meteo.com</code>, Exchange rates reach
+          <code>api.frankfurter.dev</code>, Web search and Deep research reach
+          the SearXNG you run, and Notion and Google Drive fetch their MCP
+          servers from <code>registry.npmjs.org</code> the first time they are
+          used. Each answer from one of these is badged.
+        </li>
+        <li>
+          <strong>Wake notifications.</strong> If a server needs to wake a phone,
+          it sends a content-free signal that says only that something is
+          waiting. On <strong>Apple</strong> it goes through a relay Whelk runs,
+          which holds the Apple key that cannot ship in an app and stores
+          nothing. On <strong>Android</strong> there is no relay: your server posts
+          straight to the push distributor you chose, so no Whelk service is in
+          that path and Google is not in it unless you picked a distributor that
+          uses them.
+        </li>
+        <li>
+          <strong>Model downloads.</strong> When you ask Whelk Server for a
+          model, it downloads the files from <code>huggingface.co</code> and
+          checks them against their published SHA-256 before it serves the model.
+          Nothing about your conversations goes with the request.
+        </li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <h2>Check it yourself</h2>
+      <p>
+        None of this asks for trust. Unplug the internet: the app opens, the
+        record reads, and a model on this machine or on your network still
+        answers. So does the model on the device, where it has one. Watch your own router: the app connects to
+        the endpoints you configured, plus the Google Play exception above, and
+        nothing else. Check each download against its signed digest. Read the
+        permission card before an agent acts. Read
+        <a href="https://github.com/getwhelk/whelk" rel="noreferrer">the source</a>
+        to see that the app does what this page says.
+        <a href="/docs/network#nothing-leaves">The documentation lists every check</a>,
+        what an armed Work session can reach, and the approval each action
+        needs.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>This website</h2>
+      <p>
+        The site is static HTML and one stylesheet. No JavaScript, no cookies, no
+        analytics, and no requests to anyone else's servers. Fonts are served
+        from this domain rather than a font network. The hosting provider,
+        Cloudflare, handles the request as part of serving the page.
+      </p>
+      <p>
+        The community is a Discord server, and the pages here link to it. A link
+        is not a request: nothing on this site loads from Discord, so a visitor
+        who does not follow it is not seen by them. Every one of those links
+        carries <code>rel="noreferrer"</code>, so following it does not tell
+        Discord which page you came from either. Following it puts you on a
+        service Discord runs, under Discord's terms and privacy policy, and what
+        happens there is between you and Discord. That server holds no
+        conversation, no prompt, no model call and no part of the record, and
+        joining it is not an account for Whelk, which still has none.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>Sharing, and what is never done</h2>
+      <p>
+        Purchase information is shared only with Stripe, which takes the
+        payment for Enterprise seats. Cloudflare hosts this site and the license
+        service. Anything Whelk does hold may be disclosed where
+        the law requires it, or transferred with notice if the business is
+        sold.
+      </p>
+      <p>
+        Personal information is never sold and never shared for cross-context
+        behavioral advertising, as those terms are defined by the CCPA and CPRA.
+        No model is trained on anything belonging to a person who uses Whelk.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>Retention</h2>
+      <p>
+        No purchase is made, so no organization name, seat count or billing
+        record is held. Email addresses are not retained at all.
+      </p>
+      <p>
+        Request deletion, or ask what is held, at
+        <a href="mailto:privacy@getwhelk.com">privacy@getwhelk.com</a>.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>Your rights</h2>
+      <p>
+        California residents have the right to know, delete, correct and port
+        their personal information, and not to be discriminated against for
+        exercising those rights. Write to
+        <a href="mailto:privacy@getwhelk.com">privacy@getwhelk.com</a>.
+      </p>
+      <p>
+        Whelk is not directed to children under 13 and does not knowingly collect
+        their information.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>Security, and reporting a problem</h2>
+      <p>
+        The record is encrypted at rest on every platform, keyed from the
+        platform keystore: the Keychain on Apple devices and for the terminal
+        client on a Mac, the hardware keystore on Android, and the Secret
+        Service on Linux, for the app and the terminal client. Secrets
+        are held in the same place. Traffic to
+        an endpoint you configure uses TLS unless you deliberately configure
+        otherwise. No system is perfectly secure.
+      </p>
+      <p>
+        Report a vulnerability to
+        <a href="mailto:security@getwhelk.com">security@getwhelk.com</a>.
+        Reports are read, and a reply is sent.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>Changes, and how to reach a person</h2>
+      <p>
+        Changes are posted here with a new date. A material change is posted on
+        this page before it takes effect.
+      </p>
+      <p>
+        The <a href="/aup">acceptable use policy</a> states the rules for the
+        services described here. It reaches anybody who uses them.
+      </p>
+      <p>
+        Grazier Ventures LLC, doing business as Whelk, a Wyoming limited liability
+        company. Write to
+        <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>. Legal
+        notices go to
+        <a href="mailto:legal@getwhelk.com">legal@getwhelk.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

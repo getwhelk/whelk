@@ -1,0 +1,26 @@
+# Pairing codes both clients decode, and must decode the same way.
+#
+# The format moved into whelk-core so it is written once. This file is what
+# holds the two sides to it: the Swift suite and the Rust suite read the same
+# codes and assert the same servers come out. Without it, `PairingBlob`
+# delegating to the core is a claim rather than a fact.
+#
+# **The version-1 codes matter most.** Every QR already stuck to a machine is
+# one of these. They must keep pairing exactly as they did, and a change that
+# broke them would be invisible until somebody scanned an old sticker.
+#
+# One case per line: <description>\t<code>
+#
+# The last case carries a seat license, under the wire key `licence`. That
+# spelling is not a typo and does not move: it shipped in
+# v0.2.0-beta.20260803, `Wire` accepts unknown keys, and the field defaults,
+# so a rename would drop the license from every existing code in silence.
+# Every other test round-trips through the encoder, where both sides move
+# together, so this line is what actually holds the key.
+
+v1 opencode, one url	eyJ2ZXJzaW9uIjoxLCJ1cmxzIjpbImh0dHA6Ly9tYWMubG9jYWw6NDA5NiJdfQ
+v1 named, token, daemon kind	eyJ2ZXJzaW9uIjoxLCJuYW1lIjoiSHViIiwidXJscyI6WyJodHRwOi8vaHViLmxvY2FsOjQxMjM1IiwiaHR0cDovLzEwMC42NC4wLjI6NDEyMzUiXSwidG9rZW4iOiJ0b2siLCJraW5kIjoid2hlbGtfZGFlbW9uIn0
+v1 mixed schemes, one usable	eyJ2ZXJzaW9uIjoxLCJ1cmxzIjpbImZpbGU6Ly8vZXRjL3Bhc3N3ZCIsImh0dHA6Ly9vay5sb2NhbDoxMjM0Il19
+v2 roster, two servers	eyJ2ZXJzaW9uIjoyLCJsYWJlbCI6IkFjbWUiLCJzZXJ2ZXJzIjpbeyJuYW1lIjoiU3R1ZGlvIiwidXJscyI6WyJodHRwOi8vbWFjLmxvY2FsOjEyMzQiXX0seyJuYW1lIjoiSHViIiwidXJscyI6WyJodHRwOi8vaHViLmxvY2FsOjQxMjM1Il0sImtpbmQiOiJ3aGVsa19kYWVtb24iLCJ0b2tlbiI6InQifV19
+v2 entry with no kind	eyJ2ZXJzaW9uIjoyLCJzZXJ2ZXJzIjpbeyJ1cmxzIjpbImh0dHA6Ly9tYWMubG9jYWw6MTIzNCJdfV19
+v2 roster with a seat license	eyJ2ZXJzaW9uIjoyLCJsYWJlbCI6IkFjbWUiLCJzZXJ2ZXJzIjpbeyJuYW1lIjoiU3R1ZGlvIiwidXJscyI6WyJodHRwOi8vbWFjLXN0dWRpby5sb2NhbDo3Nzc3Il0sImtpbmQiOiJ3aGVsa19kYWVtb24ifV0sImxpY2VuY2UiOiJ3aGVsay10ZWFtcy4xLmV5SjJaWEp6YVc5dUlqb3hMQ0owWldGdElqb2lRV050WlNJc0luTmxZWFJ6SWpvMUxDSnpaV0YwSWpveExDSnBjM04xWldSZllYUWlPakUzT0RVMk1qSXhOVFFzSW1WNGNHbHlaWE5mWVhRaU9qRTRNVGN4TlRneE5UUjkuTUVRQ0lHdDNlSTRGVXVYaXU1SHZ0d01UNlMyNjlsTndFLWJqanlsamVSUUZMNXNTQWlCVktiQmJZRVFYZV81WWo0WjZTWkp0RGFwY25EVmVvRXdKeUtKZmlaTEZodyJ9

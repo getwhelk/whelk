@@ -1,0 +1,578 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      select:
+        description: The check jobs to run, separated by spaces. Empty selects the jobs from the diff.
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ inputs.select || 'diff' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash ci/step.sh {0}
+
+env:
+  WHELK_CI_SHA: ${{ github.sha }}
+  WHELK_CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+
+jobs:
+  changes:
+    name: Select the check jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      rust: ${{ steps.select.outputs.rust }}
+      bindings-fresh: ${{ steps.select.outputs.bindings-fresh }}
+      rust-record-macos: ${{ steps.select.outputs.rust-record-macos }}
+      rust-sandbox-macos: ${{ steps.select.outputs.rust-sandbox-macos }}
+      macos-egress-confinement: ${{ steps.select.outputs.macos-egress-confinement }}
+      libwhelk-bindings: ${{ steps.select.outputs.libwhelk-bindings }}
+      linux-client: ${{ steps.select.outputs.linux-client }}
+      swift-kit: ${{ steps.select.outputs.swift-kit }}
+      swift-ssh: ${{ steps.select.outputs.swift-ssh }}
+      apple: ${{ steps.select.outputs.apple }}
+      apple-ui: ${{ steps.select.outputs.apple-ui }}
+      android: ${{ steps.select.outputs.android }}
+      android-lint: ${{ steps.select.outputs.android-lint }}
+      android-promises: ${{ steps.select.outputs.android-promises }}
+      relay: ${{ steps.select.outputs.relay }}
+      account: ${{ steps.select.outputs.account }}
+      downloads: ${{ steps.select.outputs.downloads }}
+      demo: ${{ steps.select.outputs.demo }}
+      eval: ${{ steps.select.outputs.eval }}
+      first-answer: ${{ steps.select.outputs.first-answer }}
+      mocks: ${{ steps.select.outputs.mocks }}
+      changed_paths: ${{ steps.select.outputs.changed_paths }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select the jobs from the diff
+        id: select
+        env:
+          SELECT: ${{ inputs.select }}
+        run: |
+          if [ -n "${SELECT:-}" ]; then
+            python3 scripts/ci-changes.py --select "$SELECT"
+          else
+            python3 scripts/ci-changes.py --base "$WHELK_CI_BASE" --head HEAD
+          fi
+
+  lint:
+    name: lint
+    if: ${{ !inputs.select }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: lint
+      - name: Run the gates
+        run: bash scripts/gates.sh
+      - name: Lint the workflows
+        run: bash scripts/actionlint.sh
+
+  rust:
+    name: rust
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          nextest: "true"
+          cache-key: rust
+      - name: Test the workspace
+        env:
+          WHELK_CI_CHANGED_PATHS: ${{ github.event_name == 'pull_request' && needs.changes.outputs.changed_paths || '' }}
+        run: |
+          set -euo pipefail
+          if [ -n "${WHELK_CI_CHANGED_PATHS:-}" ]; then
+            read -ra changed <<<"$WHELK_CI_CHANGED_PATHS"
+            sel="$(python3 scripts/changed-rust-crates.py --paths "${changed[@]}" 2>/dev/null || true)"
+            if [ -n "$sel" ] && [ "$sel" != "--workspace --exclude whelk-linux" ]; then
+              export WHELK_RUST_SELECTION="$sel"
+              echo "rust: scoped to the crates the diff can break: $sel"
+            fi
+          fi
+          ./scripts/test-rust-workspace.sh
+          python3 scripts/build-shipped-crates.py --self-test
+          python3 scripts/build-shipped-crates.py --check
+          echo "rust: fmt+clippy+test clean."
+
+  bindings-fresh:
+    name: bindings-fresh
+    needs: changes
+    if: needs.changes.outputs.bindings-fresh == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: bindings
+      - name: Regenerate the bindings
+        run: |
+          set -euo pipefail
+          ./scripts/gen-bindings.sh
+          if ! git diff --quiet; then
+            echo "bindings-fresh: generated bindings are stale. Run scripts/gen-bindings.sh and commit." >&2
+            git diff --stat
+            exit 1
+          fi
+          echo "bindings-fresh: bindings match the exported surface."
+
+  rust-record-macos:
+    name: rust-record-macos
+    needs: changes
+    if: needs.changes.outputs.rust-record-macos == 'true'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: record-macos
+      - name: Test whelk-record on macOS
+        run: |
+          set -euo pipefail
+          cd whelk-record
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          echo "rust-record-macos: fmt+clippy+test clean."
+
+  rust-sandbox-macos:
+    name: rust-sandbox-macos
+    needs: changes
+    if: needs.changes.outputs.rust-sandbox-macos == 'true'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: sandbox-macos
+      - name: Test whelk-sandbox on macOS
+        run: |
+          set -euo pipefail
+          cd whelk-sandbox
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          echo "rust-sandbox-macos: fmt+clippy+test clean."
+
+  macos-egress-confinement:
+    name: macos-egress-confinement
+    needs: changes
+    if: needs.changes.outputs.macos-egress-confinement == 'true'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: egress-macos
+      - name: Prove the egress boundary
+        run: |
+          set -euo pipefail
+          if [ -z "${WHELK_SERVER_MACOS_IMAGE:-}" ]; then
+            echo "macos-egress-confinement: skipped, no macOS image on this host (set WHELK_SERVER_MACOS_IMAGE to prove the boundary; see WHK-1925)."
+            exit 0
+          fi
+          cargo test -p whelk-server --lib \
+            vm_sandbox::tests::a_confined_run_cannot_reach_an_off_allowlist_host \
+            -- --ignored --exact --nocapture
+          echo "macos-egress-confinement: the off-allowlist host was refused and the on-allowlist host was reachable."
+
+  libwhelk-bindings:
+    name: libwhelk-bindings
+    needs: changes
+    if: needs.changes.outputs.libwhelk-bindings == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Test the Python, JS and Node bindings
+        run: |
+          set -euo pipefail
+          cargo build --manifest-path libwhelk/Cargo.toml
+          export WHELK_LIBRARY="${CARGO_TARGET_DIR:-target}/debug/libwhelk.so"
+          python3 libwhelk/python/tests/test_whelk.py
+          python3 libwhelk/python/tests/test_partner.py
+          bun test libwhelk/js
+          ( cd libwhelk/node && npm install && npm test )
+          echo "libwhelk-bindings: python + js + node clean."
+
+  linux-client:
+    name: linux-client
+    needs: changes
+    if: needs.changes.outputs.linux-client == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: linux-client
+          packages: >-
+            build-essential libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base
+            gstreamer1.0-plugins-good gstreamer1.0-pipewire
+      - name: Build and test the Linux client
+        run: |
+          set -euo pipefail
+          cd linux
+          cargo build
+          cargo test
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          echo "linux-client: build+test+fmt+clippy clean."
+
+  swift-kit:
+    name: swift-kit
+    needs: changes
+    if: needs.changes.outputs.swift-kit == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: apple-kit
+      - name: Test WhelkKit
+        run: |
+          set -euo pipefail
+          sh scripts/build-whelk-core-xcframework.sh debug
+          cd WhelkKit
+          swift test
+          echo "swift-kit: WhelkKit tests passed."
+
+  swift-ssh:
+    name: swift-ssh
+    needs: changes
+    if: needs.changes.outputs.swift-ssh == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: apple-ssh
+      - name: Test WhelkSSH
+        run: |
+          set -euo pipefail
+          sh scripts/build-whelk-core-xcframework.sh debug
+          cd WhelkSSH
+          swift test
+          echo "swift-ssh: WhelkSSH tests passed."
+
+  apple:
+    name: apple
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26"
+          cache: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: apple
+      - name: Build the app and run WhelkTests
+        run: |
+          set -euo pipefail
+          python3 scripts/lint-swift-format.py
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
+                            aarch64-apple-darwin x86_64-apple-darwin
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen
+          xcodegen generate
+          sh scripts/build-whelk-core-xcframework.sh debug
+          status=0
+          tests_result="$RUNNER_TEMP/whelk-tests.xcresult"
+          sh scripts/xcodebuild-guarded.sh 1500 -project Whelk.xcodeproj -scheme WhelkTests \
+            -destination 'platform=macOS' \
+            -clonedSourcePackagesDirPath .spm-packages \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath "$tests_result" \
+            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO test | tail -30 || status=$?
+          if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$tests_result"; exit "$status"; fi
+          uibuild_result="$RUNNER_TEMP/ui-build.xcresult"
+          sh scripts/xcodebuild-guarded.sh 1500 -project Whelk.xcodeproj -scheme Whelk \
+            -destination 'generic/platform=iOS Simulator' \
+            -clonedSourcePackagesDirPath .spm-packages \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath "$uibuild_result" \
+            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO build-for-testing | tail -30 || status=$?
+          if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$uibuild_result"; exit "$status"; fi
+          echo "apple: app build, WhelkTests and the UI test build clean."
+
+  apple-ui:
+    name: apple-ui
+    needs: changes
+    if: needs.changes.outputs.apple-ui == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26"
+          cache: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: apple-ui
+      - name: Run WhelkUITests on the simulator
+        run: |
+          set -euo pipefail
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
+                            aarch64-apple-darwin x86_64-apple-darwin
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen
+          xcodegen generate
+          sh scripts/build-whelk-core-xcframework.sh debug
+          trap 'sh scripts/mock-server.sh stop' EXIT
+          sh scripts/mock-server.sh start
+          status=0
+          e2e_result="$RUNNER_TEMP/e2e.xcresult"
+          ios_destination="$(sh scripts/ios-sim-destination.sh)"
+          echo "apple-ui: $ios_destination"
+          sh scripts/xcodebuild-guarded.sh 2700 -project Whelk.xcodeproj -scheme Whelk \
+            -destination "$ios_destination" \
+            -clonedSourcePackagesDirPath .spm-packages \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath "$e2e_result" \
+            -collect-test-diagnostics never \
+            -parallel-testing-enabled YES -parallel-testing-worker-count 3 \
+            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO test | tail -60 || status=$?
+          if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$e2e_result"; exit "$status"; fi
+          echo "apple-ui: WhelkUITests clean on the simulator."
+
+  android:
+    name: android
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-android
+      - name: Build, unit test and assemble
+        run: |
+          set -euo pipefail
+          WHELK_ANDROID_ABIS=x86_64 ./scripts/build-whelk-core-android.sh debug
+          ( cd android && ./gradlew \
+              ktlintCheck \
+              :core:testDebugUnitTest \
+              :app:testFossDebugUnitTest \
+              :core:assembleDebugAndroidTest \
+              :app:assembleFossDebugAndroidTest \
+              :app:assembleFossDebug \
+              :app:assemblePlayDebug )
+          echo "android: core .so built + gradle unit/assemble clean."
+
+  android-lint:
+    name: android-lint
+    needs: changes
+    if: needs.changes.outputs.android-lint == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-android
+      - name: Run Android Lint
+        run: |
+          set -euo pipefail
+          WHELK_ANDROID_ABIS=x86_64 ./scripts/build-whelk-core-android.sh debug
+          ( cd android && ./gradlew :core:lintDebug :app:lintFossDebug )
+          echo "android-lint: gradle lint clean."
+
+  android-promises:
+    name: android-promises
+    needs: changes
+    if: needs.changes.outputs.android-promises == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-android
+      - name: Check the Android promises
+        run: sh scripts/android-promises.sh
+
+  relay:
+    name: relay
+    needs: changes
+    if: needs.changes.outputs.relay == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Test the relay
+        run: sh relay/ci.sh
+
+  account:
+    name: account
+    needs: changes
+    if: needs.changes.outputs.account == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Test the account service
+        run: sh account/ci.sh
+
+  downloads:
+    name: downloads
+    needs: changes
+    if: needs.changes.outputs.downloads == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Test the downloads Worker
+        run: sh downloads/ci.sh
+
+  demo:
+    name: demo
+    needs: changes
+    if: needs.changes.outputs.demo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Test the demo endpoint
+        run: sh demo/ci.sh
+
+  eval:
+    name: eval
+    needs: changes
+    if: needs.changes.outputs.eval == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: docker.io/oven/bun:1.3.12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the latency tests
+        run: |
+          set -euo pipefail
+          cd eval
+          bun test
+          echo "eval: latency tests clean."
+
+  first-answer:
+    name: first-answer
+    needs: changes
+    if: needs.changes.outputs.first-answer == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          cache-key: first-answer
+      - name: Time the path to a working agent
+        run: |
+          set -euo pipefail
+          cargo build --locked -p whelk-server -p whelk-cli
+          target="${CARGO_TARGET_DIR:-target}/debug"
+          python3 scripts/time-first-answer.py --server "$target/whelk-server" --whelk "$target/whelk"
+
+  mocks:
+    name: mocks
+    needs: changes
+    if: needs.changes.outputs.mocks == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-workers
+      - name: Test the mock contract
+        run: sh mock-server-api/ci.sh
+
+  checks:
+    name: checks
+    if: always()
+    needs: [changes, lint, rust, bindings-fresh, rust-record-macos, rust-sandbox-macos, macos-egress-confinement, libwhelk-bindings, linux-client, swift-kit, swift-ssh, apple, apple-ui, android, android-lint, android-promises, relay, account, downloads, demo, eval, first-answer, mocks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every selected job to pass
+        shell: bash
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | python3 -c '
+          import json, sys
+          bad = {name: job["result"] for name, job in json.load(sys.stdin).items()
+                 if job["result"] not in ("success", "skipped")}
+          for name, result in bad.items():
+              print(f"::error::{name} ended {result}.")
+          sys.exit(1 if bad else 0)
+          '

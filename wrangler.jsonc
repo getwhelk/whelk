@@ -1,0 +1,53 @@
+// getwhelk.com — static marketing site served as Worker assets (no code).
+// Deploy: bunx wrangler deploy   (see site/ for the content)
+{
+  "name": "getwhelk",
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Zone routes rather than custom domains: the zone already has proxied
+  // records (parked), and routes intercept at the edge without touching DNS.
+  "routes": [
+    { "pattern": "getwhelk.com/*", "zone_name": "getwhelk.com" },
+    { "pattern": "www.getwhelk.com/*", "zone_name": "getwhelk.com" }
+  ],
+
+  // **Staging, on the staging domain, behind Cloudflare Access.** Duncan's
+  // choice of 2026-08-09: a Worker runs on the public edge and has no tailnet
+  // interface, so the gate is an Access policy on the zone rather than a VPN.
+  //
+  // The assets are the same `./site` directory, deliberately. A staging site
+  // built from different content would be a second source of truth for the
+  // thing the gates already hold, and what this environment is for is reading
+  // the real pages before they are public.
+  //
+  // **The pages still say getwhelk.com.** Every absolute link, the canonical
+  // URLs and the colophon name production, because `xtask lint-colophon` holds
+  // them there. So this serves the production site at an unlisted hostname; it
+  // does not simulate a second deployment of it.
+  "env": {
+    "staging": {
+      "name": "getwhelk-staging",
+      // **Custom domains, not zone routes, and this differs from production
+      // deliberately.**
+      //
+      // A zone route only fires for a hostname that already has a proxied DNS
+      // record. Production has them because `getwhelk.com` was parked and
+      // proxied before the Worker existed, which is what the comment above
+      // records. A zone imported from a registrar carries parking records that
+      // are not proxied, or none, so the same shape here would deploy cleanly
+      // and then never serve a request: the one failure in this whole
+      // environment that is silent.
+      //
+      // `custom_domain` makes wrangler create the proxied record as part of the
+      // deploy, which is what the three subdomains already do. It costs nothing
+      // and removes a manual step that had to be got right without feedback.
+      "routes": [
+        { "pattern": "__STAGING_DOMAIN__", "custom_domain": true },
+        { "pattern": "www.__STAGING_DOMAIN__", "custom_domain": true }
+      ]
+    }
+  }
+}

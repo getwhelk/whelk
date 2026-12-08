@@ -1,0 +1,5 @@
+{"roles":["user","assistant","user","assistant"],"keep":3,"supersedes":3}
+{"roles":["system","user","assistant","user"],"keep":4,"supersedes":null}
+{"roles":["user","assistant","tool","assistant"],"keep":1,"supersedes":3}
+{"roles":["system","assistant"],"keep":null,"supersedes":null}
+{"roles":[],"keep":null,"supersedes":null}

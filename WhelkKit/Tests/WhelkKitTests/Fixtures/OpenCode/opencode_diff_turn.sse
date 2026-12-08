@@ -1,0 +1,122 @@
+data: {"type":"server.connected","properties":{}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f835284fe001qQ59AqnZL8vyyK","role":"user","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","time":{"created":1784614651134},"agent":"build","model":{"providerID":"lm-studio","modelID":"qwen3-coder-next-mlx"}}}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"type":"text","text":"Change caption.txt so the line reads: whelks grow their own shells, and so does this app. Use your tools.","messageID":"msg_f835284fe001qQ59AqnZL8vyyK","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","id":"prt_f835284ff0013FV1SLVtXLiZZf"},"time":1784614651140}}
+
+data: {"type":"session.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"ses_07cad7f2affe7Mkq2C8ja8gsFr","slug":"mighty-pixel","projectID":"d3df63cd7e255a0dc6a28c1ee572abbf3a2a0775","directory":"/tmp/opencode-capture/project","path":"","title":"New session - 2026-07-21T06:17:30.069Z","version":"1.14.29","time":{"created":1784614650069,"updated":1784614651140}}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"busy"}}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f83528523001L2OJYVZEwWLj8g","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614651171},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr"}}}
+
+data: {"type":"session.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"ses_07cad7f2affe7Mkq2C8ja8gsFr","slug":"mighty-pixel","projectID":"d3df63cd7e255a0dc6a28c1ee572abbf3a2a0775","directory":"/tmp/opencode-capture/project","path":"","title":"New session - 2026-07-21T06:17:30.069Z","version":"1.14.29","summary":{"additions":0,"deletions":0,"files":0},"time":{"created":1784614650069,"updated":1784614651288}}}}
+
+data: {"type":"session.diff","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","diff":[]}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"role":"user","time":{"created":1784614651134},"agent":"build","model":{"providerID":"lm-studio","modelID":"qwen3-coder-next-mlx"},"id":"msg_f835284fe001qQ59AqnZL8vyyK","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","summary":{"diffs":[]}}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"busy"}}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352b27c001kxPH4Ow4eN42ea","messageID":"msg_f83528523001L2OJYVZEwWLj8g","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","snapshot":"8a383108b837029465c772347ad68c7ce7e2d24a","type":"step-start"},"time":1784614662780}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352b27e001sFEMKneHwecI2m","messageID":"msg_f83528523001L2OJYVZEwWLj8g","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"tool","tool":"read","callID":"282049379","state":{"status":"pending","input":{},"raw":""}},"time":1784614662782}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"type":"tool","tool":"read","callID":"282049379","state":{"status":"running","input":{"filePath":"/tmp/opencode-capture/project/caption.txt"},"raw":"","time":{"start":1784614664137}},"id":"prt_f8352b27e001sFEMKneHwecI2m","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","messageID":"msg_f83528523001L2OJYVZEwWLj8g"},"time":1784614664137}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"type":"tool","tool":"read","callID":"282049379","state":{"status":"completed","input":{"filePath":"/tmp/opencode-capture/project/caption.txt"},"output":"<path>/tmp/opencode-capture/project/caption.txt</path>\n<type>file</type>\n<content>\n1: whelks grow their own shells\n\n(End of file - total 1 lines)\n</content>","metadata":{"preview":"whelks grow their own shells","truncated":false,"loaded":[]},"title":"caption.txt","time":{"start":1784614664137,"end":1784614664145}},"id":"prt_f8352b27e001sFEMKneHwecI2m","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","messageID":"msg_f83528523001L2OJYVZEwWLj8g"},"time":1784614664145}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352b7da0010PPSFnFQUT63Qc","reason":"tool-calls","snapshot":"8a383108b837029465c772347ad68c7ce7e2d24a","messageID":"msg_f83528523001L2OJYVZEwWLj8g","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"step-finish","tokens":{"total":18600,"input":18507,"output":93,"reasoning":0,"cache":{"write":0,"read":0}},"cost":0},"time":1784614664185}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f83528523001L2OJYVZEwWLj8g","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"total":18600,"input":18507,"output":93,"reasoning":0,"cache":{"write":0,"read":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614651171},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","finish":"tool-calls"}}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f83528523001L2OJYVZEwWLj8g","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"total":18600,"input":18507,"output":93,"reasoning":0,"cache":{"write":0,"read":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614651171,"completed":1784614664211},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","finish":"tool-calls"}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"busy"}}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f8352b8140012cJ8tyynOtuBoD","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614664212},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr"}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"busy"}}}
+
+data: {"type":"session.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"ses_07cad7f2affe7Mkq2C8ja8gsFr","slug":"mighty-pixel","projectID":"d3df63cd7e255a0dc6a28c1ee572abbf3a2a0775","directory":"/tmp/opencode-capture/project","path":"","title":"New session - 2026-07-21T06:17:30.069Z","version":"1.14.29","summary":{"additions":0,"deletions":0,"files":0},"time":{"created":1784614650069,"updated":1784614664256}}}}
+
+data: {"type":"session.diff","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","diff":[]}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"role":"user","time":{"created":1784614651134},"agent":"build","model":{"providerID":"lm-studio","modelID":"qwen3-coder-next-mlx"},"summary":{"diffs":[]},"id":"msg_f835284fe001qQ59AqnZL8vyyK","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr"}}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352ba7d001I7bZlMIATJMaMf","messageID":"msg_f8352b8140012cJ8tyynOtuBoD","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","snapshot":"8a383108b837029465c772347ad68c7ce7e2d24a","type":"step-start"},"time":1784614664829}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352ba7e0014KjhlOWGfKPYMk","messageID":"msg_f8352b8140012cJ8tyynOtuBoD","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"tool","tool":"edit","callID":"677599663","state":{"status":"pending","input":{},"raw":""}},"time":1784614664830}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"type":"tool","tool":"edit","callID":"677599663","state":{"status":"running","input":{"filePath":"/tmp/opencode-capture/project/caption.txt","oldString":"whelks grow their own shells","newString":"whelks grow their own shells, and so does this app."},"raw":"","time":{"start":1784614666818}},"id":"prt_f8352ba7e0014KjhlOWGfKPYMk","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","messageID":"msg_f8352b8140012cJ8tyynOtuBoD"},"time":1784614666818}}
+
+data: {"type":"file.edited","properties":{"file":"/tmp/opencode-capture/project/caption.txt"}}
+
+data: {"type":"file.watcher.updated","properties":{"file":"/tmp/opencode-capture/project/caption.txt","event":"change"}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"type":"tool","tool":"edit","callID":"677599663","state":{"metadata":{"diff":"Index: /tmp/opencode-capture/project/caption.txt\n===================================================================\n--- /tmp/opencode-capture/project/caption.txt\n+++ /tmp/opencode-capture/project/caption.txt\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","filediff":{"file":"/tmp/opencode-capture/project/caption.txt","patch":"Index: /tmp/opencode-capture/project/caption.txt\n===================================================================\n--- /tmp/opencode-capture/project/caption.txt\n+++ /tmp/opencode-capture/project/caption.txt\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","additions":1,"deletions":1},"diagnostics":{}},"status":"running","input":{"filePath":"/tmp/opencode-capture/project/caption.txt","oldString":"whelks grow their own shells","newString":"whelks grow their own shells, and so does this app."},"time":{"start":1784614666823}},"id":"prt_f8352ba7e0014KjhlOWGfKPYMk","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","messageID":"msg_f8352b8140012cJ8tyynOtuBoD"},"time":1784614666823}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"type":"tool","tool":"edit","callID":"677599663","state":{"status":"completed","input":{"filePath":"/tmp/opencode-capture/project/caption.txt","oldString":"whelks grow their own shells","newString":"whelks grow their own shells, and so does this app."},"output":"Edit applied successfully.","metadata":{"diagnostics":{},"diff":"Index: /tmp/opencode-capture/project/caption.txt\n===================================================================\n--- /tmp/opencode-capture/project/caption.txt\n+++ /tmp/opencode-capture/project/caption.txt\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","filediff":{"file":"/tmp/opencode-capture/project/caption.txt","patch":"Index: /tmp/opencode-capture/project/caption.txt\n===================================================================\n--- /tmp/opencode-capture/project/caption.txt\n+++ /tmp/opencode-capture/project/caption.txt\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","additions":1,"deletions":1},"truncated":false},"title":"caption.txt","time":{"start":1784614666823,"end":1784614666826}},"id":"prt_f8352ba7e0014KjhlOWGfKPYMk","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","messageID":"msg_f8352b8140012cJ8tyynOtuBoD"},"time":1784614666827}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352c252001Zowr9dXMEY9HJ4","reason":"tool-calls","snapshot":"ff144d932bfc9f4fa24c55e57f0601d1296459df","messageID":"msg_f8352b8140012cJ8tyynOtuBoD","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"step-finish","tokens":{"total":18854,"input":18723,"output":131,"reasoning":0,"cache":{"write":0,"read":0}},"cost":0},"time":1784614666915}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f8352b8140012cJ8tyynOtuBoD","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"total":18854,"input":18723,"output":131,"reasoning":0,"cache":{"write":0,"read":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614664212},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","finish":"tool-calls"}}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352c2c4001mthHxSN69TvsEt","messageID":"msg_f8352b8140012cJ8tyynOtuBoD","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"patch","hash":"8a383108b837029465c772347ad68c7ce7e2d24a","files":["/tmp/opencode-capture/project/caption.txt"]},"time":1784614666948}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f8352b8140012cJ8tyynOtuBoD","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"total":18854,"input":18723,"output":131,"reasoning":0,"cache":{"write":0,"read":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614664212,"completed":1784614666949},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","finish":"tool-calls"}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"busy"}}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f8352c2c6001bkU3RPRTYnet5J","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614666950},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr"}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"busy"}}}
+
+data: {"type":"session.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"ses_07cad7f2affe7Mkq2C8ja8gsFr","slug":"mighty-pixel","projectID":"d3df63cd7e255a0dc6a28c1ee572abbf3a2a0775","directory":"/tmp/opencode-capture/project","path":"","title":"New session - 2026-07-21T06:17:30.069Z","version":"1.14.29","summary":{"additions":1,"deletions":1,"files":1},"time":{"created":1784614650069,"updated":1784614667017}}}}
+
+data: {"type":"session.diff","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","diff":[{"file":"caption.txt","patch":"Index: caption.txt\n===================================================================\n--- caption.txt\t\n+++ caption.txt\t\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","additions":1,"deletions":1,"status":"modified"}]}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"role":"user","time":{"created":1784614651134},"agent":"build","model":{"providerID":"lm-studio","modelID":"qwen3-coder-next-mlx"},"summary":{"diffs":[{"file":"caption.txt","patch":"Index: caption.txt\n===================================================================\n--- caption.txt\t\n+++ caption.txt\t\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","additions":1,"deletions":1,"status":"modified"}]},"id":"msg_f835284fe001qQ59AqnZL8vyyK","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr"}}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352c413001hRfro40qHqjoPh","messageID":"msg_f8352c2c6001bkU3RPRTYnet5J","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","snapshot":"ff144d932bfc9f4fa24c55e57f0601d1296459df","type":"step-start"},"time":1784614667283}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352c414001l7luapeMlI8o3z","messageID":"msg_f8352c2c6001bkU3RPRTYnet5J","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"text","text":"","time":{"start":1784614667284}},"time":1784614667284}}
+
+data: {"type":"message.part.delta","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","messageID":"msg_f8352c2c6001bkU3RPRTYnet5J","partID":"prt_f8352c414001l7luapeMlI8o3z","field":"text","delta":"Done"}}
+
+data: {"type":"message.part.delta","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","messageID":"msg_f8352c2c6001bkU3RPRTYnet5J","partID":"prt_f8352c414001l7luapeMlI8o3z","field":"text","delta":"."}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352c414001l7luapeMlI8o3z","messageID":"msg_f8352c2c6001bkU3RPRTYnet5J","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"text","text":"Done.","time":{"start":1784614667284,"end":1784614667286}},"time":1784614667286}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","part":{"id":"prt_f8352c418001jnspULm46fHqbm","reason":"stop","snapshot":"ff144d932bfc9f4fa24c55e57f0601d1296459df","messageID":"msg_f8352c2c6001bkU3RPRTYnet5J","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","type":"step-finish","tokens":{"total":18873,"input":18870,"output":3,"reasoning":0,"cache":{"write":0,"read":0}},"cost":0},"time":1784614667343}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f8352c2c6001bkU3RPRTYnet5J","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"total":18873,"input":18870,"output":3,"reasoning":0,"cache":{"write":0,"read":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614666950},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","finish":"stop"}}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"msg_f8352c2c6001bkU3RPRTYnet5J","parentID":"msg_f835284fe001qQ59AqnZL8vyyK","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/tmp/opencode-capture/project"},"cost":0,"tokens":{"total":18873,"input":18870,"output":3,"reasoning":0,"cache":{"write":0,"read":0}},"modelID":"qwen3-coder-next-mlx","providerID":"lm-studio","time":{"created":1784614666950,"completed":1784614667373},"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","finish":"stop"}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"busy"}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","status":{"type":"idle"}}}
+
+data: {"type":"session.idle","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr"}}
+
+data: {"type":"session.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"id":"ses_07cad7f2affe7Mkq2C8ja8gsFr","slug":"mighty-pixel","projectID":"d3df63cd7e255a0dc6a28c1ee572abbf3a2a0775","directory":"/tmp/opencode-capture/project","path":"","title":"New session - 2026-07-21T06:17:30.069Z","version":"1.14.29","summary":{"additions":1,"deletions":1,"files":1},"time":{"created":1784614650069,"updated":1784614667407}}}}
+
+data: {"type":"session.diff","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","diff":[{"file":"caption.txt","patch":"Index: caption.txt\n===================================================================\n--- caption.txt\t\n+++ caption.txt\t\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","additions":1,"deletions":1,"status":"modified"}]}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr","info":{"role":"user","time":{"created":1784614651134},"agent":"build","model":{"providerID":"lm-studio","modelID":"qwen3-coder-next-mlx"},"summary":{"diffs":[{"file":"caption.txt","patch":"Index: caption.txt\n===================================================================\n--- caption.txt\t\n+++ caption.txt\t\n@@ -1,1 +1,1 @@\n-whelks grow their own shells\n\\ No newline at end of file\n+whelks grow their own shells, and so does this app.\n\\ No newline at end of file\n","additions":1,"deletions":1,"status":"modified"}]},"id":"msg_f835284fe001qQ59AqnZL8vyyK","sessionID":"ses_07cad7f2affe7Mkq2C8ja8gsFr"}}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"server.heartbeat","properties":{}}
+

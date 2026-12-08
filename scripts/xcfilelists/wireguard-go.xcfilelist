@@ -1,0 +1,2 @@
+$(SRCROOT)/project.yml
+$(SRCROOT)/scripts/build-wireguard-go.sh

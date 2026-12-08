@@ -1,0 +1,5 @@
+{"type":"holographic_frame","frame_id":"f1","payload":{"x":1}}
+{"type":"from_the_future","message_id":"m1","depth":3,"confidence":0.5,"final":true,"cause":null}
+{"type":"sidecar_attached","sources":[{"id":"s1","title":"one"},{"id":"s2","title":"two"}]}
+{"type":"bare_tag"}
+{"type":"nested_deep","a":{"b":{"c":{"d":["e",{"f":2}]}}}}

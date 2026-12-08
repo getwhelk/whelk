@@ -1,0 +1,12 @@
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "Wrap a call in <tool_call> tags.\n", "role": "assistant"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "<tool_call>\n<function=read_file>\n<parameter=path>\na.txt\n</function>\n</tool_call>\n"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "<tool_call>{\"name\": 5}</tool_call>\n"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "<tool_call>\n<function=bash>\n<parameter=command>\nls"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+
+data: [DONE]
+

@@ -1,0 +1,25 @@
+[package]
+name = "whelk-tools"
+version = "1.0.0"
+edition = "2021"
+description = "The agent tool implementations for Whelk Server: read_file/list_dir/grep/glob (read path) and write_file/edit_file/bash (mutating, permission-gated). File tools are pure + workspace-jailed; bash runs inside whelk-sandbox (OS-level isolation, docs/server-api.md §8)."
+publish = false
+
+[dependencies]
+# The tool contract is JSON (OpenAI function-calling args in, a result string
+# out), so the tools decode their args with serde. `grep` and `glob` walk the
+# workspace with `ignore` and match with `regex`; `bash` runs inside the OS
+# sandbox rather than on the host.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ignore = "0.4.33"
+regex = "1"
+whelk-sandbox = { path = "../whelk-sandbox" }
+# **For the path jail, and nothing else.** `resolve_in_workspace` used to
+# live here, and it is the one function in this crate that four other
+# callers need: a mention resolving against a granted folder on a phone, a
+# desktop and a terminal has the same question to answer, and tenet 7 says a
+# security boundary gets one implementation rather than five that agree
+# today. It moved to `whelk_core::mention::resolve_within` and this
+# delegates.
+whelk-core = { path = "../whelk-core" }

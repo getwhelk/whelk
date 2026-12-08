@@ -1,0 +1,14 @@
+data: {"id":"chatcmpl-tc55aa","object":"chat.completion.chunk","created":1753040400,"model":"qwen/qwen3-30b-a3b-2507","system_fingerprint":"qwen/qwen3-30b-a3b-2507","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-tc55aa","object":"chat.completion.chunk","created":1753040400,"model":"qwen/qwen3-30b-a3b-2507","system_fingerprint":"qwen/qwen3-30b-a3b-2507","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_8LkVrH2m","type":"function","function":{"name":"get_weather","arguments":""}}]},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-tc55aa","object":"chat.completion.chunk","created":1753040400,"model":"qwen/qwen3-30b-a3b-2507","system_fingerprint":"qwen/qwen3-30b-a3b-2507","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"city"}}]},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-tc55aa","object":"chat.completion.chunk","created":1753040400,"model":"qwen/qwen3-30b-a3b-2507","system_fingerprint":"qwen/qwen3-30b-a3b-2507","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\": \"Port"}}]},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-tc55aa","object":"chat.completion.chunk","created":1753040400,"model":"qwen/qwen3-30b-a3b-2507","system_fingerprint":"qwen/qwen3-30b-a3b-2507","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"land\"}"}}]},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-tc55aa","object":"chat.completion.chunk","created":1753040401,"model":"qwen/qwen3-30b-a3b-2507","system_fingerprint":"qwen/qwen3-30b-a3b-2507","choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"tool_calls"}]}
+
+data: [DONE]
+

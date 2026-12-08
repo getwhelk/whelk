@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Keeps Whelk Server running, because an armed session depends on it.
+
+  A turn continues on the server while the app is closed, and continues when you
+  pick up a different device. Both are only true while this process is alive, so
+  a server that dies on reboot stops being the thing the feature promises, quietly.
+
+  A LaunchAgent, not a LaunchDaemon, and that is deliberate. A LaunchDaemon runs
+  as root before anyone logs in. This process executes an agent's commands and
+  holds credentials in the login keychain, so it must run as the person who owns
+  them and with no more authority than they have.
+
+  Secrets are not in this file. ProgramArguments reads them from
+  ~/.config/whelk/server.env, which you chmod 600. A token written here would be
+  copied into every backup of your home directory and read by anything that can
+  see the plist.
+-->
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.whelk.server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/sh</string>
+      <string>-c</string>
+      <!-- The environment file is sourced rather than listed as
+           EnvironmentVariables so the token stays in one file you control. `set
+           -a` exports what it defines without each line needing `export`. It is
+           required, not optional: starting with the built-in token would be a
+           worse failure than not starting. -->
+      <string>set -a; . "$HOME/.config/whelk/server.env"; set +a; exec "__BINARY__"</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Restart it if it exits, but not if it exits cleanly: a server you stopped
+         on purpose should stay stopped. -->
+    <key>KeepAlive</key>
+    <dict>
+      <key>SuccessfulExit</key>
+      <false/>
+    </dict>
+
+    <!-- Ten seconds between restarts. Without this a server that cannot start,
+         a missing environment file being the likely reason, is relaunched as
+         fast as launchd can manage and fills the log. -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <!-- Where the process starts, not what the agent can reach. A session's
+         workspace is the directory named when a conversation is armed, and that
+         is what scopes the agent. This only has to be somewhere stable. -->
+    <key>WorkingDirectory</key>
+    <string>__WORKING_DIR__</string>
+
+    <!-- Both streams, so a refusal at startup is readable. The server says why
+         it will not bind, and that sentence is the whole diagnosis. -->
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/whelk-server.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/whelk-server.log</string>
+
+    <!-- Not ProcessType Background: that tier is throttled for CPU and I/O, and
+         this process drives a model and runs an agent's tools. -->
+    <key>ProcessType</key>
+    <string>Interactive</string>
+  </dict>
+</plist>

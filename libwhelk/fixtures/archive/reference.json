@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "exported_at_ms": 0,
+  "session": {
+    "id": "ses_1",
+    "workspace": "/w",
+    "model": "whelk/code",
+    "policy": "writes",
+    "created_at_ms": 0
+  },
+  "prompts": [
+    "list",
+    "thanks"
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "at": 0,
+      "event": {
+        "type": "message_start",
+        "message_id": "a1",
+        "role": "assistant",
+        "model": "m"
+      }
+    },
+    {
+      "seq": 1,
+      "at": 1,
+      "event": {
+        "type": "message_delta",
+        "message_id": "a1",
+        "channel": "text",
+        "text": "three files"
+      }
+    },
+    {
+      "seq": 2,
+      "at": 2,
+      "event": {
+        "type": "message_end",
+        "message_id": "a1",
+        "stop_reason": "natural"
+      }
+    },
+    {
+      "seq": 3,
+      "at": 3,
+      "event": {
+        "type": "verdict",
+        "message_id": "a1",
+        "verdict": "corrected",
+        "correction": "three files, two empty"
+      }
+    },
+    {
+      "seq": 4,
+      "at": 4,
+      "event": {
+        "type": "message_start",
+        "message_id": "a2",
+        "role": "assistant",
+        "model": "m"
+      }
+    },
+    {
+      "seq": 5,
+      "at": 5,
+      "event": {
+        "type": "message_delta",
+        "message_id": "a2",
+        "channel": "text",
+        "text": "ok"
+      }
+    },
+    {
+      "seq": 6,
+      "at": 6,
+      "event": {
+        "type": "message_end",
+        "message_id": "a2",
+        "stop_reason": "natural"
+      }
+    }
+  ]
+}

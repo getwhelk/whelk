@@ -1,0 +1,24 @@
+[package]
+name = "whelk-mock"
+version = "1.0.0"
+edition = "2021"
+description = "The scripted inference server and Whelk Server that the client tests run against."
+publish = false
+
+[[bin]]
+name = "whelk-mock"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "sync", "time"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+tokio-stream = "0.1"
+bytes = "1"
+serde_json = "1"
+regex = "1"
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+ureq = { version = "=3.4.0", features = ["json"] }

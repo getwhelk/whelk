@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbf7f0;
+  --surface: #f1efea;
+  --fg: #1a1b1e;
+  --fg-2: #5f5d59;
+  --accent: #17726b;
+  --hairline: #e0ddd6;
+  --status-fail: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1b1e;
+    --surface: #232428;
+    --fg: #fbf7f0;
+    --fg-2: #a5a39e;
+    --accent: #4fb3a8;
+    --hairline: #303136;
+    --status-fail: #f08a7e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 .25rem; }
+h2 {
+  font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  margin: 2rem 0 .75rem; padding-bottom: .4rem; border-bottom: 1px solid var(--hairline);
+}
+p { margin: .25rem 0 .75rem; }
+.muted { color: var(--fg-2); font-size: .86rem; }
+.notice {
+  border: 1px solid var(--hairline); border-left: 2px solid var(--accent);
+  background: var(--surface); padding: .6rem .75rem; font-size: .88rem;
+}
+.error { color: var(--status-fail); font-size: .88rem; }
+.row { padding: .85rem 0; border-bottom: 1px solid var(--hairline); }
+.row .muted { margin: .1rem 0 .45rem; }
+label {
+  display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .8rem; letter-spacing: .02em;
+}
+input {
+  width: 100%; padding: .45rem .55rem; border: 1px solid var(--hairline); border-radius: 0;
+  background: var(--bg); color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem;
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+button {
+  margin-top: 1rem; padding: .5rem .9rem; border: 1px solid var(--fg); border-radius: 0;
+  background: var(--fg); color: var(--bg); font: inherit; font-size: .9rem; cursor: pointer;
+}
+pre {
+  background: var(--surface); border: 1px solid var(--hairline); padding: .6rem .75rem;
+  overflow-x: auto; margin: .4rem 0;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; }

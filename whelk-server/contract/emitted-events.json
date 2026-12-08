@@ -1,0 +1,132 @@
+{
+  "_comment": [
+    "The hub's event contract, loaded by both sides so they cannot drift.",
+    "",
+    "whelk-server/tests/integration.rs drives a real daemon and asserts against this,",
+    "in the_event_stream_matches_the_published_contract.",
+    "mock-server/tests/server_api.rs drives the mock and asserts the same file.",
+    "The mock exists to be written against, so a mock that is wrong about the wire",
+    "produces a client that is wrong about the wire, and every local test agrees",
+    "with it because the mock is what the tests run against.",
+    "",
+    "That is not hypothetical. The mock used to echo a mid-turn steer back as a",
+    "user message_start/delta/end, and mock-server-api/README.md documented the echo as the",
+    "contract. The Apple client was written against it and dropped the user's",
+    "steer from the record on every device (#230). Nothing caught it because",
+    "nothing compared the two."
+  ],
+  "_may_emit_comment": [
+    "Every tag the hub can put on the wire, not only the ones today's tests",
+    "reach. A contract narrower than the wire is the same drift as one wider than",
+    "it: a client that trusts this list as complete will not handle a",
+    "permission_resolved a real session streams.",
+    "",
+    "Both suites assert emitted is a subset of this, so a scenario that reaches a",
+    "new event fails until the list is right rather than passing by not looking."
+  ],
+  "may_emit": [
+    "message_start",
+    "message_delta",
+    "message_end",
+    "tool_call_start",
+    "tool_call_update",
+    "tool_call_output",
+    "tool_call_end",
+    "tool_call_output",
+    "child_session_start",
+    "child_session_end",
+    "child_session_waiting",
+    "permission_request",
+    "permission_resolved",
+    "prompt_queued",
+    "prompt_dequeued",
+    "turn_accepted",
+    "error",
+    "done",
+    "verdict"
+  ],
+  "never_emits": {
+    "user_role_message": {
+      "claim": "No event carries role 'user'. POST /session/:id/message is the one route for a first turn and for a mid-turn steer, and the hub writes neither into its log: the app records the user's side of the record itself.",
+      "source": "whelk-server/src/http.rs, the `message` handler"
+    },
+    "agent_boundary": {
+      "claim": "The arm/disarm divider is the app writing to its own log, so the hub never streams it. Emitting it here would double the boundary marker.",
+      "source": "docs/server-api.md section 6"
+    }
+  },
+  "terminal_ordering": {
+    "claim": "`done` is always the last event of a generation attempt, so an aborted turn is message_end(cancelled) then done, never message_end alone.",
+    "last_event": "done"
+  },
+  "replay_from_start": -1,
+  "steer": {
+    "claim": "A mid-turn POST /session/:id/message answers { ok: true } and enqueues the text; the worker runs it as the next turn once the current one ends, announced by a fresh turn_accepted. A body with a queue_id also gets prompt_dequeued { queue_id, outcome: sent } right before that turn_accepted, so the app can write the user turn in its place. No `steered` field: the hub never had one, and a client built against it read a shape the server does not send.",
+    "source": "whelk-server/src/http.rs, the `message` handler; whelk-server/src/session.rs, the inbox"
+  },
+  "permission_request": {
+    "claim": "The card the hub emits before a gated tool runs. `detail` is the field the clients render for the command or the diff; `patterns`, `always_scope`, `working_directory` and `agent` are optional.",
+    "source": "whelk-server/src/model.rs, permission_request_event",
+    "required": [
+      "request_id",
+      "tool_call_id",
+      "title",
+      "detail",
+      "kind",
+      "options"
+    ],
+    "options": [
+      {
+        "id": "once",
+        "label": "Allow once",
+        "kind": "allow"
+      },
+      {
+        "id": "always",
+        "label": "Allow for this session",
+        "kind": "allow_always"
+      },
+      {
+        "id": "always_kind",
+        "label": "Allow all bash for this session",
+        "kind": "allow_always"
+      },
+      {
+        "id": "reject",
+        "label": "Reject",
+        "kind": "deny"
+      }
+    ]
+  },
+  "abort_with_a_card_up": {
+    "claim": "An abort or a DELETE while a permission_request is unanswered emits permission_resolved { resolution: \"turn_ended\" } for it before message_end(cancelled) and done, so a client that parked the card learns why it vanished.",
+    "source": "whelk-server/src/session.rs, withdraw"
+  },
+  "responses": {
+    "claim": "The bodies a client is built against, beyond the events.",
+    "message": {
+      "ok": true
+    },
+    "permissions": {
+      "ok": true
+    },
+    "delete": {
+      "torn_down": "true when the session existed and was torn down"
+    },
+    "session": {
+      "fields": [
+        "session_id",
+        "workspace",
+        "model",
+        "looping",
+        "loop_remaining",
+        "loop_total",
+        "scheduled",
+        "awaiting_you",
+        "turns",
+        "policy"
+      ],
+      "source": "whelk-server/src/session.rs, SessionSummary; `interval_secs`, `created_by` and `parent_id` appear when set"
+    }
+  }
+}

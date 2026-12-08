@@ -1,0 +1,19 @@
+# Scheduled publish jobs that may self-skip their publish without reding the
+# nightly, because a credential is not yet provisioned on the builder. Each
+# entry is a tracked exception.
+#
+# scripts/release-skip.sh reads this file. A listed lane exits 78 (a known,
+# tracked skip). A lane that is not listed and self-skips its publish exits
+# non-zero, so the run goes red and the missing publish is seen.
+#
+# xtask lint-workflows validates each entry: `name` must be a scheduled publish
+# job of release.yml, `reason` says why the credential is absent, and `task` names the WHK
+# task that tracks the provisioning.
+#
+# The Mac builder fleet is uniformly provisioned (WHK-1771), so this list is
+# empty: any credential self-skip in a scheduled publish lane reds the nightly.
+#
+# [[lane]]
+# name = "release-xxx"
+# reason = "why the credential is absent"
+# task = "WHK-nnnn"

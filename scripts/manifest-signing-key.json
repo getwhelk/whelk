@@ -1,0 +1,6 @@
+{
+  "_comment": "The public half of the key that signs every published digest. Duncan minted the pair on 2026-08-10 and holds the private half; CI carries it as WHELK_MINISIGN_KEY and WHELK_MINISIGN_PASSWORD, which are write-only. This file is the pin: publish-to-r2.sh verifies its own signature against it before uploading, and xtask lint-manifest-key refuses a site that shows a different key. Rotating it means minting a new pair, replacing both secrets, and changing this value and the site in one commit, which strands every signature made before the change. minisign format: base64, 42 bytes, 'Ed' then an 8-byte key id then the 32-byte Ed25519 key.",
+  "public_key": "RWQof2d6E1vZlPwcvChl4E4FDMiPP8Y35oFnpKxk8r9wOrVUFwfYmi9k",
+  "key_id": "94D95B137A677F28",
+  "algorithm": "Ed25519 (minisign)"
+}

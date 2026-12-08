@@ -1,0 +1,188 @@
+{
+  // The commercial control plane. Deployed apart from the site and the relay
+  // because it is a third trust surface: the site is public static assets, the
+  // relay holds an APNs key and no state, and this holds the license signing
+  // key and the only customer records Whelk keeps.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whelk-account",
+  "main": "build/index.js",
+  "compatibility_date": "2026-01-01",
+
+  // The Worker is the Rust crate in this directory, built to wasm by
+  // workers-rs. `cargo install` is a no-op when that worker-build is already
+  // present, so `wrangler deploy` from this directory is the whole deploy.
+  //
+  // The brand faces and their two OFL license texts are compiled into the
+  // wasm from `site/fonts/` (`src/fonts.rs`), so there is one copy of each
+  // binary in the repository and no assets pipeline. OFL 1.1 asks for the
+  // notice with every copy of the Font Software, so `/fonts/` serves the
+  // license texts beside the faces.
+  //
+  // No trailing comma anywhere in this file: `src/tests/email.rs` reads it,
+  // strips the line comments and parses the rest as strict JSON, so a comma
+  // JSONC allows fails the suite.
+  "build": {
+    "command": "cargo install -q worker-build --version 0.8.7 --locked && worker-build --release --locked",
+    "watch_dir": "src"
+  },
+
+  // A custom domain, like the relay: the subdomain is new, so this is what
+  // creates the DNS record, and it keeps the service off the workers.dev
+  // hostname that every Worker on the account shares.
+  "routes": [{ "pattern": "account.getwhelk.com", "custom_domain": true }],
+
+  // What this holds, stated here because a binding is how a promise weakens by
+  // configuration rather than by code.
+  //
+  // SEATS maps a Stripe subscription to the seats bought under it, so a
+  // renewal can reissue and a cancellation can stop reissuing.
+  //
+  // Delivery is built now, and it holds **no email at all**, which is better
+  // than the steady state this comment used to describe. The address is read
+  // off the Stripe event and handed straight to the send. It is never written
+  // here, so "held for the minimum time" turned out to be no time.
+  "kv_namespaces": [{ "binding": "SEATS", "id": "__SEATS_KV_ID__" }],
+
+  // MODULES holds the signed Enterprise module that a paying operator
+  // downloads with the pull token from `GET /module/<platform>`. Keys are
+  // `enterprise/<version>/<platform>` and `enterprise/latest/<platform>`, each
+  // with a `.sig` beside it. The platforms are linux-x86_64, linux-aarch64 and
+  // macos-aarch64. The bucket is private: only this Worker reads it, and only
+  // for a subscription that is paid and current.
+  "r2_buckets": [{ "binding": "MODULES", "bucket_name": "whelk-enterprise-modules" }],
+
+  // **SEAT_COUNTER is the only thing in this service that must be exactly
+  // right under concurrency**, and it is the reason a Durable Object is here at
+  // all. One instance per Stripe subscription, addressed by
+  // `idFromName(subscription)`.
+  "durable_objects": {
+    "bindings": [{ "name": "SEAT_COUNTER", "class_name": "SeatCounter" }]
+  },
+
+  // **`new_sqlite_classes`, not `new_classes`.** The SQLite-backed storage
+  // backend is the one available without a paid Workers plan. A
+  // migration tag is append-only in the same way a database migration is: this
+  // one is `v1` for ever, and a later change adds `v2` beside it rather than
+  // editing this.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SeatCounter"] }],
+
+  // Outbound transactional mail: the license handover and a warning that a
+  // card failed. Cloudflare Email Sending, which is on the
+  // Workers Paid plan and in beta.
+  //
+  // **The binding is the credential.** Cloudflare authenticates the Worker, so
+  // there is no API key in the secrets below and none to leak. It is also the
+  // whole of what `email::can_send` asks: a deploy without this cannot
+  // send, so the webhook refuses to issue.
+  //
+  // Before the first send, and not in this file: the sending subdomain needs
+  // SPF, DKIM and DMARC, or a receipt lands in spam at the exact moment
+  // somebody has paid.
+  "send_email": [{ "name": "EMAIL" }],
+
+  // Configuration that is not a credential, so it lives here where a change to
+  // it is reviewed rather than typed into a console.
+  //
+  // **POSTAL_ADDRESS** is the address every transactional message carries in its
+  // footer. `email::can_send` checks it beside the binding, so while it read
+  // `POSTAL_ADDRESS_BEFORE_FIRST_SEND` the webhook refused to issue: a deploy
+  // that cannot send a correct message must not issue a license into it. It is not a
+  // flag. It is printed verbatim under every message, so it has to be an address
+  // a person could post a letter to.
+  //
+  // Duncan supplied the registered entity's address on 2026-08-04.
+
+  "vars": {
+    "POSTAL_ADDRESS": "1301 N Broadway STE 32033 Los Angeles, CA 90012"
+  },
+
+  // Off, like the relay's. Request logs from a billing endpoint would be a
+  // record of who bought what and when, which is exactly the thing this service
+  // exists to hold as little of as possible.
+  "observability": {
+    "enabled": false
+  },
+
+  // **Staging, behind Cloudflare Access on the staging domain.** Duncan's choice
+  // of 2026-08-09.
+  //
+  // **Nothing here is shared with production, and that is the point.** This
+  // service holds the license signing key and the only customer records Whelk
+  // keeps, so a staging deploy reaching production state would be the incident
+  // the environment exists to make impossible.
+  //
+  // `SEATS` takes its own namespace, created on 2026-08-09 with
+  // `wrangler kv namespace create SEATS --env staging`. Copying production's id
+  // here would point staging at real customers, and `src/tests/email.rs` asserts the
+  // two differ so that cannot happen by a paste.
+  //
+  // `SEAT_COUNTER` needs its own `migrations` block because a migration tag is
+  // scoped to a Worker name, and this is a different Worker. It is `v1` here for
+  // the same reason it is `v1` there, and it is append-only in the same way.
+  //
+  // `POSTAL_ADDRESS` is the same address, because it is the registered entity's
+  // and does not change with the environment. `can_send` therefore answers true
+  // here, so the delivery path is exercisable.
+  "env": {
+    "staging": {
+      "name": "whelk-account-staging",
+      "routes": [{ "pattern": "account.__STAGING_DOMAIN__", "custom_domain": true }],
+      "kv_namespaces": [
+        { "binding": "SEATS", "id": "__SEATS_KV_ID_STAGING__" }
+      ],
+      "r2_buckets": [
+        { "binding": "MODULES", "bucket_name": "whelk-enterprise-modules-staging" }
+      ],
+      "durable_objects": {
+        "bindings": [{ "name": "SEAT_COUNTER", "class_name": "SeatCounter" }]
+      },
+      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SeatCounter"] }],
+      "send_email": [{ "name": "EMAIL" }],
+      "vars": {
+        "POSTAL_ADDRESS": "1301 N Broadway STE 32033 Los Angeles, CA 90012"
+      },
+      "observability": { "enabled": false }
+    }
+  }
+
+  // Secrets, set with `wrangler secret put` and never in this file:
+  //   WHELK_ROOT_KEY         the Ed25519 signing key, a PKCS#8 PEM or a 32 byte
+  //                          seed in hex, that signs the one PASETO org license
+  //                          per subscription. The only thing that can mint one,
+  //                          and because the public half is compiled into every
+  //                          Whelk Server, a leak costs a server release and
+  //                          every org license already issued.
+  //   WHELK_ROOT_KID         an optional key id string stamped into the license,
+  //                          so a future root-key rotation is nameable. Defaults
+  //                          to "" when unset.
+  //   WHELK_SUBKEY_WRAP      a 32 byte hex secret that wraps the org sub-key
+  //                          private half at rest in KV (`sub_key_wrapped`). The
+  //                          account generates the org sub-key, seals its private
+  //                          half for the operator, and keeps a wrapped copy
+  //                          under this key.
+  //   (WHELK_LICENSE_KEY is retired. It signed the old per-seat ECDSA
+  //   `whelk-teams.1` tokens, which this worker no longer mints. The worker now
+  //   issues one PASETO org license and the operator's Whelk Server mints the
+  //   per-seat leases, so nothing here reads WHELK_LICENSE_KEY.)
+  //   (There is no delivery key. This list named a WHELK_DELIVERY_KEY while
+  //   the provider was undecided. Cloudflare authenticates the Worker, so the
+  //   `send_email` binding above is the whole credential and there is nothing
+  //   here to leak or rotate. What gates issuing is the binding and the
+  //   POSTAL_ADDRESS var, not a secret.)
+  //   STRIPE_WEBHOOK_SECRET  the endpoint's signing secret, which is what makes
+  //                          the public webhook route safe to expose.
+  //   STRIPE_SECRET_KEY      the Stripe secret API key. `POST /checkout` sends
+  //                          it to api.stripe.com to create each Checkout
+  //                          Session. Nothing else reads it.
+  //   STRIPE_PRICE_MONTH     the Stripe price id of the monthly Enterprise seat,
+  //                          $25 per seat per month, recurring.
+  //   STRIPE_PRICE_YEAR      the Stripe price id of the yearly Enterprise seat,
+  //                          $250 per seat per year, recurring.
+  //   (The two price ids are not credentials. They are secrets so that this
+  //   file names no price id and staging can point at Stripe test mode. The
+  //   checkout refuses with a page when the key or the price of the term is
+  //   unset. `LICENSES_FOR_SALE` in `src/lib.rs` is the one switch: while it is
+  //   false, the root page sells nothing, `/checkout` is not served and the
+  //   webhook issues nothing.)
+
+}

@@ -1,0 +1,35 @@
+{
+  "model": "builtin/example/Big-GGUF",
+  "base": "http://127.0.0.1:41235/v1",
+  "when": "2026-10-04T11:00:00.000Z",
+  "summary": [
+    {
+      "track": "chat",
+      "kind": "fact",
+      "items": 2,
+      "measured": 2,
+      "passed": 2,
+      "meanScore": 1,
+      "goodEnough": true
+    },
+    {
+      "track": "chat",
+      "kind": "advice",
+      "items": 2,
+      "measured": 2,
+      "passed": 1,
+      "meanScore": 0.8,
+      "goodEnough": false
+    },
+    {
+      "track": "coding",
+      "kind": "coding",
+      "items": 1,
+      "measured": 0,
+      "passed": 0,
+      "meanScore": 0,
+      "goodEnough": false
+    }
+  ],
+  "scores": []
+}

@@ -1,0 +1,27 @@
+[package]
+name = "xtask"
+edition = "2021"
+description = "The gates and generators that the lint lane and precheck run, in one binary."
+publish = false
+
+[workspace]
+
+[dependencies]
+base64 = "=0.22.1"
+ed25519-dalek = { version = "=2.2.0", default-features = false, features = ["std"] }
+fancy-regex = "=0.11.0"
+getrandom = "=0.3.4"
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "=0.10.9"
+toml = { version = "=1.1.4", features = ["preserve_order"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev]
+debug = false
+incremental = false
+
+[profile.dev.package."*"]
+opt-level = 3

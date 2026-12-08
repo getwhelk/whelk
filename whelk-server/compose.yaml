@@ -1,0 +1,57 @@
+
+# Two shapes. The default is the Tailscale sidecar: `docker compose up` starts
+# `hub` and `tailscale`, and the server is reachable only on your tailnet. The
+# other publishes port 41235 on the host for a network you already trust:
+#
+#   docker compose --profile published up hub-published
+#
+# Naming the service is what keeps the sidecar pair from starting too.
+#
+# The image tag is written at release time: the copy published beside a
+# release names that release, and this copy in the repository says `latest`
+# because it is what a clone runs. Pin the version on a machine you keep.
+services:
+  hub:
+    image: downloads.getwhelk.com/whelk-server:latest
+    restart: unless-stopped
+
+    volumes:
+      - whelk-state:/home/whelk/.whelk
+
+    env_file:
+      - ./whelk-config/server.env
+
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+
+  hub-published:
+    profiles: [published]
+    image: downloads.getwhelk.com/whelk-server:latest
+    restart: unless-stopped
+    volumes:
+      - whelk-state:/home/whelk/.whelk
+    env_file:
+      - ./whelk-config/server.env
+    ports:
+      - "41235:41235"
+
+  tailscale:
+    image: tailscale/tailscale:latest
+    hostname: whelk-server
+    restart: unless-stopped
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:?set TS_AUTHKEY, or switch to the published-port shape}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+volumes:
+  whelk-state:
+  tailscale-state:

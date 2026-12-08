@@ -1,0 +1,35 @@
+{
+  "name": "@getwhelk/core-node",
+  "version": "2026.11.2",
+  "description": "Whelk's core over its C ABI, for Node: the event fold, pairing codes, slash commands, replay and Whelk Server sessions.",
+  "type": "module",
+  "main": "whelk.js",
+  "types": "whelk.d.ts",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getwhelk/libwhelk.git"
+  },
+  "publishConfig": {
+    "registry": "https://downloads.getwhelk.com"
+  },
+  "files": [
+    "whelk.js",
+    "whelk.d.ts",
+    "partner.js",
+    "partner.d.ts",
+    "libwhelk.so",
+    "libwhelk.dylib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "koffi": "=3.1.4"
+  }
+}

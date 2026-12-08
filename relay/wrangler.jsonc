@@ -1,0 +1,75 @@
+{
+  // The wake relay. Deployed separately from the site Worker, because they are
+  // different trust surfaces: the site is public static assets, this one holds
+  // an APNs signing key.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whelk-wake-relay",
+  "main": "build/index.js",
+  "compatibility_date": "2026-01-01",
+  // The Worker is the Rust crate in this directory, built to wasm by
+  // workers-rs. `cargo install` is a no-op when that worker-build is already
+  // present, so `wrangler deploy` from this directory is the whole deploy.
+  "build": {
+    "command": "cargo install -q worker-build --version 0.8.7 --locked && worker-build --release --locked",
+    "watch_dir": "src"
+  },
+  // A custom domain rather than a zone route, unlike the site next door: the
+  // site's routes intercept hostnames whose DNS records already exist, and this
+  // subdomain is new, so the custom domain is what creates the record. It also
+  // keeps the relay off the workers.dev hostname, which is shared across every
+  // Worker on the account and is not a name to put in a shipped client.
+  "routes": [{ "pattern": "relay.getwhelk.com", "custom_domain": true }],
+  // No KV, no D1, no Durable Objects, no queues, and no observability logs. The
+  // relay's promise is that it holds nothing, and a binding that could hold
+  // something is the promise weakening by configuration rather than by code.
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    // The bundle to address. Not a secret; it is in every copy of the app.
+    "APNS_TOPIC": "app.whelk.Whelk",
+    // "sandbox" while testing against a development build, "production"
+    // otherwise. A token minted by a development build is rejected outright by
+    // the production host, which reads as a broken relay rather than as the
+    // wrong environment.
+    "APNS_ENVIRONMENT": "production"
+  },
+
+  // **Staging, behind Cloudflare Access on the staging domain.**
+  //
+  // **`APNS_ENVIRONMENT` is `production`, and the reason is worth reading before
+  // anybody changes it.** This block said `sandbox`, on the belief that a
+  // TestFlight build mints a sandbox token. It does not. The `aps-environment`
+  // entitlement is `production` for any build signed with a distribution
+  // profile, and TestFlight is one, so a staging relay set to `sandbox` cannot
+  // wake the audience Whelk ships to today.
+  //
+  // Only a development-signed build, Xcode straight to a device, mints a
+  // sandbox token. Set this to `sandbox` for that case and nothing else. A
+  // token minted for one host is rejected outright by the other, which reads as
+  // a broken relay rather than as the wrong environment.
+  //
+  // **Its secrets are its own**, and `RELAY_TOKEN` above all: that bearer is
+  // what a hub sends, so sharing one between environments would let a staging
+  // hub wake a real phone. `wrangler secret put --env staging` sets a separate
+  // value for each name below.
+  //
+  // The APNs key can be the same `.p8`. One key signs for both hosts, and the
+  // environment is chosen by which host the relay posts to, not by the key.
+  "env": {
+    "staging": {
+      "name": "whelk-wake-relay-staging",
+      "routes": [{ "pattern": "relay.__STAGING_DOMAIN__", "custom_domain": true }],
+      "observability": { "enabled": false },
+      "vars": {
+        "APNS_TOPIC": "app.whelk.Whelk",
+        "APNS_ENVIRONMENT": "production"
+      }
+    }
+  }
+  // Secrets, set with `wrangler secret put` and never committed:
+  //   RELAY_TOKEN      — the shared secret a hub sends as a bearer token
+  //   APNS_KEY_ID      — the .p8 key's id
+  //   APNS_TEAM_ID     — the Apple developer team id
+  //   APNS_PRIVATE_KEY — the .p8 contents, PEM, newlines and all
+}

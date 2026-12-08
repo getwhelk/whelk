@@ -1,0 +1,27 @@
+id: 0
+data: {"type":"message_start","message_id":"msg_1","role":"assistant","model":"qwen3-coder"}
+
+id: 1
+data: {"type":"message_delta","message_id":"msg_1","channel":"text","text":"On it — checking."}
+
+id: 2
+data: {"type":"tool_call_start","tool_call_id":"call_1","message_id":"msg_1","name":"bash"}
+
+id: 3
+data: {"type":"tool_call_update","tool_call_id":"call_1","arguments_fragment":"{\"command\":\"uname -a\"}"}
+
+id: 4
+data: {"type":"permission_request","request_id":"perm_1","tool_call_id":"call_1","title":"Allow bash?","kind":"bash","patterns":["uname -a"],"working_directory":"~/whelk","options":[{"id":"once","label":"Allow once","kind":"allow"},{"id":"always","label":"Always allow","kind":"allow_always"},{"id":"reject","label":"Don't allow","kind":"deny"}]}
+
+id: 5
+data: {"type":"tool_call_end","tool_call_id":"call_1","status":"completed","result":"Darwin whelk-server 25.5.0 arm64"}
+
+id: 6
+data: {"type":"message_delta","message_id":"msg_1","channel":"text","text":" You're on Darwin (arm64)."}
+
+id: 7
+data: {"type":"message_end","message_id":"msg_1","stop_reason":"natural","usage":{"prompt_tokens":40,"completion_tokens":12,"total_tokens":52}}
+
+id: 8
+data: {"type":"done"}
+

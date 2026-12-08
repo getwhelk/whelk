@@ -1,0 +1,16 @@
+{"case":"a fenced block is code","text":"Why does this crash?\n\n```swift\nlet x: Int? = nil\nprint(x!)\n```","task":"code","confidence":"high"}
+{"case":"a diff hunk is code","text":"review\n@@ -1,3 +1,4 @@\n-old\n+new","task":"code","confidence":"high"}
+{"case":"a git diff header is code","text":"what changed here\ndiff --git a/main.rs b/main.rs","task":"code","confidence":"high"}
+{"case":"a fence beats a research word","text":"research this bug\n\n```python\nassert 1 == 2\n```","task":"code","confidence":"high"}
+{"case":"two code words are code with high confidence","text":"Help me refactor this function and fix the stack trace","task":"code","confidence":"high"}
+{"case":"one code word is code with low confidence","text":"can you refactor my essay outline","task":"code","confidence":"low"}
+{"case":"a file name is a code signal","text":"what does main.py do","task":"code","confidence":"low"}
+{"case":"a request for sources is research","text":"What is the evidence for cold exposure? Cite sources.","task":"research","confidence":"high"}
+{"case":"an explicit research ask is research","text":"Research the history of whelks and cite your sources.","task":"research","confidence":"high"}
+{"case":"a link to summarize is research","text":"summarize https://example.com/article for me","task":"research","confidence":"high"}
+{"case":"a research word inside another word is not a signal","text":"I'm so excited about dinner!","task":"general","confidence":"high"}
+{"case":"a plural inside another word is not a signal","text":"tell me about human resources","task":"general","confidence":"high"}
+{"case":"a language name inside another word is not a signal","text":"I trust my digit sense","task":"general","confidence":"high"}
+{"case":"an everyday question is general","text":"What's a good weeknight dinner idea?","task":"general","confidence":"high"}
+{"case":"a short greeting is general with low confidence","text":"hi","task":"general","confidence":"low"}
+{"case":"an empty draft is general with low confidence","text":"   ","task":"general","confidence":"low"}

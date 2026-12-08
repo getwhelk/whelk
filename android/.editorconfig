@@ -1,0 +1,18 @@
+root = true
+
+[*.{kt,kts}]
+indent_size = 4
+insert_final_newline = true
+max_line_length = 120
+
+# @Composable functions are PascalCase by convention across the whole Compose
+# ecosystem, including Google's own code. ktlint's standard function-naming rule
+# predates that and flags every one of them, so it is off here rather than
+# suppressed at ~40 call sites. Non-composable functions still get camelCase by
+# review, the same way the Swift side relies on convention for view builders.
+ktlint_standard_function-naming = disabled
+
+# Trailing commas are what ktlintFormat produces and what Compose's argument
+# lists want; keeping them on makes diffs one line instead of two.
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true

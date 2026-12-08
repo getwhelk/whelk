@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "default": "leaves_workspace",
+  "rungs": {
+    "every_action": { "parks": ["every_call"] },
+    "writes": { "parks": ["side_effecting", "third_party"] },
+    "leaves_workspace": { "parks": ["third_party", "shell", "leaves_workspace"] },
+    "network_only": { "parks": ["third_party"] }
+  }
+}

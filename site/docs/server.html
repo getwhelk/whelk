@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI &amp; Agents. Run Whelk Server</title>
+<meta name="description" content="Run Whelk Server on a machine you own, so every device uses one address for models, agents and connectors.">
+<meta property="og:title" content="Whelk: Private AI &amp; Agents. Run Whelk Server">
+<meta property="og:description" content="Run Whelk Server on a machine you own, so every device uses one address for models, agents and connectors.">
+<meta property="og:url" content="https://getwhelk.com/docs/server">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/docs/server">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+
+  <main id="main">
+    <div class="docs-layout">
+      <nav class="docs-nav" aria-label="Documentation">
+        <details class="docs-fold">
+        <summary>All pages</summary>
+        <a class="docs-search" href="/docs/search">Search the documentation</a>
+        <p class="docs-group">Start</p>
+        <ol>
+          <li><a href="/docs">Overview</a></li>
+        </ol>
+        <p class="docs-group">Install and connect</p>
+        <ol>
+          <li><a href="/docs/install">Install the app</a></li>
+          <li><a href="/docs/connect">Connect a model server</a></li>
+        </ol>
+        <p class="docs-group">Use Whelk</p>
+        <ol>
+          <li><a href="/docs/use">Chat, Work and connectors</a></li>
+          <li><a href="/docs/network">Network and privacy</a></li>
+        </ol>
+        <p class="docs-group">Run Whelk Server</p>
+        <ol>
+          <li><a href="/docs/server" aria-current="page">Run Whelk Server</a></li>
+          <li><a href="/docs/enterprise">Install Enterprise</a></li>
+        </ol>
+        <p class="docs-group">Build on Whelk</p>
+        <ol>
+          <li><a href="/protocol">The protocol</a></li>
+        </ol>
+        <p class="docs-group">Help</p>
+        <ol>
+          <li><a href="/docs/troubleshoot">When something goes wrong</a></li>
+        </ol>
+        </details>
+      </nav>
+      <header class="docs-head">
+        <p class="plate-no">Documentation</p>
+        <h1>Run Whelk Server</h1>
+        <p class="lede">
+          Run Whelk Server on a machine you own, and point every device at
+          one address. Install it with <code>whelk server install</code>.
+          Whelk Server is in beta. You can use Whelk without it: a client can
+          connect straight to a model server.
+        </p>
+      </header>
+      <nav class="docs-toc" aria-label="On this page">
+        <details class="docs-fold">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#scaling">Scale up</a></li>
+          <li><a href="#quickstart">From a new machine to the first answer</a>
+            <ol>
+              <li><a href="#quickstart-mac-mini">Set up a Mac mini from the box</a></li>
+              <li><a href="#quickstart-mac">A Mac mini or a Mac Studio</a></li>
+              <li><a href="#quickstart-linux">A Linux box with a GPU</a></li>
+            </ol>
+          </li>
+          <li><a href="#server">Run Whelk Server</a>
+            <ol>
+              <li><a href="#installing-the-server">Install it</a></li>
+              <li><a href="#starting-it">Start it</a></li>
+              <li><a href="#one-address-for-everything">One address for everything</a></li>
+              <li><a href="#keeping-it-running">Keep it on after a reboot</a></li>
+              <li><a href="#what-the-sandbox-needs">What the sandbox needs from your kernel</a></li>
+              <li><a href="#running-it-in-docker">Run it in Docker</a></li>
+              <li><a href="#proxmox-and-hypervisors">Proxmox, and other hypervisors</a></li>
+              <li><a href="#running-it-on-a-nas">Run it on a NAS</a></li>
+              <li><a href="#adding-it-to-the-app">Add it to the app</a></li>
+              <li><a href="#configuration">Every setting</a></li>
+              <li><a href="#the-agent-stack">The agent stack, as files</a></li>
+              <li><a href="#turning-capabilities-on">Turn capabilities on</a></li>
+              <li><a href="#the-mcp-gateway-and-connectors">The MCP gateway, and connectors</a></li>
+              <li><a href="#being-told-when-an-agent-has-a-question">Know when an agent has a question</a></li>
+              <li><a href="#gotchas">Common errors</a></li>
+              <li><a href="#what-the-transcript-is-made-of">What the transcript is made of</a></li>
+              <li><a href="#how-a-permission-works">How a permission works</a></li>
+              <li><a href="#what-the-server-refuses-to-do">What the server refuses to do</a></li>
+              <li><a href="#loops-and-schedules">Loops, and a loop on a schedule</a></li>
+              <li><a href="#hardening-the-server-you-run">Harden the server you run</a></li>
+            </ol>
+          </li>
+        </ol>
+        </details>
+      </nav>
+      <article class="docs-body">
+
+    <section id="scaling">
+      <p class="plate-no">Scale</p>
+      <h2>Scale up</h2>
+      <p>
+        Run Whelk Server on hardware that you own. Put your devices on a private
+        network. Share a setup with a team. Harden the machine that runs these
+        items.
+      </p>
+    </section>
+
+    <section id="quickstart">
+      <p class="plate-no">Quickstart</p>
+      <h2>From a new machine to the first answer<span class="soon">in beta</span></h2>
+      <p>
+        Two guides follow, one for each class of machine. Each guide starts at
+        a new machine and ends with a paired phone that answers a chat and runs
+        an armed session. Each step gives the command first, then the result
+        that you must see. The commands use the real hosts, ports and paths.
+      </p>
+      <p>
+        Both guides use the <code>live</code> channel. If the live channel has
+        no release yet, set <code>CHANNEL</code> to <code>beta</code> or
+        <code>nightly</code> in the first step. The rest of each guide reads
+        the same variable.
+      </p>
+      <p>
+        To go straight to a running server, run one command. It gets the
+        <code>whelk</code> command, then runs <code>whelk server install</code>
+        with a certified model and the <code>~/Whelk</code> workspace.
+      </p>
+      <pre><code>curl -fsSL https://getwhelk.com/install.sh | sh</code></pre>
+      <p>
+        Set the channel with <code>WHELK_SERVER_CHANNEL</code>. Read the script
+        before you run it: <code>curl -fsSL https://getwhelk.com/install.sh</code>.
+        The guides below do each step by hand, and show the result that you must
+        see. Follow them to pair a phone, send the first chat, and run the first
+        armed session.
+      </p>
+
+      <h3 id="quickstart-mac-mini">Set up a Mac mini from the box</h3>
+      <p>
+        This guide makes a Mac mini a server that starts again after a reboot.
+        The Mac needs no display. A Mac Studio uses the same steps. Do this
+        guide first. Then do <a href="#quickstart-mac">A Mac mini or a Mac
+        Studio</a> to install the server and pair a phone.
+      </p>
+      <ol class="steps">
+        <li><span><strong>Finish the first boot.</strong> A new Mac stops at
+          Setup Assistant. Pick one path. Attach a display, a keyboard and a
+          mouse, and finish the setup. Or enroll the Mac through Apple Business
+          Manager, which finishes the setup with no display. Make one
+          administrator account for the server.</span></li>
+        <li><span><strong>Give the Mac a fixed address.</strong> Connect the Mac
+          to your network by Ethernet. Reserve its address in your router. The
+          phone and the other devices reach the server at this
+          address.</span></li>
+        <li><span><strong>Turn on Remote Login.</strong> You manage a headless
+          Mac over SSH. Open System Settings &gt; General &gt; Sharing. Turn on
+          Remote Login. Or run one command:
+          <pre><code>sudo systemsetup -setremotelogin on</code></pre>
+          Turn on Screen Sharing too, for the full screen of the Mac from
+          another computer.</span></li>
+        <li><span><strong>Keep the Mac awake, and start it after a power
+          loss.</strong> Open System Settings &gt; Energy. Turn off sleep. Turn
+          on <em>Start up automatically after a power failure</em>. Or run two
+          commands:
+          <pre><code>sudo pmset -a sleep 0 disksleep 0
+sudo pmset -a autorestart 1</code></pre>
+          The Mac then stays on. It also starts again after the power
+          returns.</span></li>
+        <li><span><strong>Set the operator account to log in
+          automatically.</strong> Whelk Server runs as a login agent. The agent
+          starts only after the account logs in. A headless Mac with no
+          automatic login waits at the login window after a reboot. The server
+          does not start. Open System Settings &gt; Users &amp; Groups. Set the
+          operator account to log in automatically.</span></li>
+        <li><span><strong>Decide FileVault before you turn on automatic
+          login.</strong> FileVault needs a password at startup to unlock the
+          disk. With FileVault on, a reboot waits for that password. The server
+          stays down until a person enters the password at the Mac. With
+          FileVault off, automatic login starts the server with no person at the
+          Mac. Pick the choice that fits the location of the Mac.</span></li>
+        <li><span><strong>Install the server and pair a phone.</strong> Do the
+          steps in <a href="#quickstart-mac">A Mac mini or a Mac Studio</a>. Use
+          the fixed address from step 2. The installer makes the login agent, so
+          the server starts at each login. See <a href="#keeping-it-running">Keep
+          it on after a reboot</a>.</span></li>
+        <li><span><strong>Start a separate model program at login too.</strong>
+          A separate program can serve your model, such as LM Studio. Whelk
+          Server does not start a program that it does not manage. Add that
+          program to Login Items. Set it to serve at your fixed address. Else the
+          model is not ready after a reboot, and a chat fails until you start the
+          program yourself.</span></li>
+        <li><span><strong>Prove that the server comes back.</strong> Restart the
+          Mac. Wait one minute. Do not log in at the Mac. From your phone, send
+          <em>Say hello in five words.</em> An answer proves that the whole path
+          starts on its own.</span></li>
+      </ol>
+      <p class="note">
+        If the server does not answer after a reboot, read
+        <a href="#gotchas">Common errors</a>. The first line of
+        <code>whelk server logs</code> says why a server does not start.
+      </p>
+
+      <h3 id="quickstart-mac">A Mac mini or a Mac Studio</h3>
+      <p>
+        You need a Mac with Apple silicon and 16 GB or more of unified memory.
+        Whelk Server reads the memory and selects a model for that tier. You
+        also need a phone that reaches the Mac, on the same network or on a
+        tailnet. Install <code>minisign</code> to check signatures:
+        <code>brew install minisign</code>.
+      </p>
+      <ol class="steps">
+        <li><span><strong>Get the <code>whelk</code> command, and check it.</strong>
+          It is the terminal client and the operator tool for the server.
+          <pre><code>CHANNEL=live
+base=https://downloads.getwhelk.com/tui/$CHANNEL
+VERSION=$(curl -fsS $base/latest.json | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' | head -1)
+for f in whelk-tui-macos-universal whelk-tui-macos-universal.sha256 whelk-tui-macos-universal.sha256.minisig; do
+  curl -fLO $base/$VERSION/$f
+done
+shasum -a 256 -c whelk-tui-macos-universal.sha256
+minisign -Vm whelk-tui-macos-universal.sha256 -P RWQof2d6E1vZlPwcvChl4E4FDMiPP8Y35oFnpKxk8r9wOrVUFwfYmi9k
+mkdir -p ~/.local/bin
+install -m 755 whelk-tui-macos-universal ~/.local/bin/whelk
+export PATH="$HOME/.local/bin:$PATH"
+whelk version</code></pre>
+          You must see <code>OK</code>, then
+          <code>Signature and comment signature verified</code>, then the
+          version.</span></li>
+        <li><span><strong>Find the address that your phone reaches.</strong>
+          Use the tailnet address if the Mac is on a tailnet. Else use the
+          address on your network.
+          <pre><code>tailscale ip -4            # on a tailnet, such as 100.64.0.2
+ipconfig getifaddr en0     # on your network, such as 192.168.1.20</code></pre>
+          Give the Mac a fixed address in your router, so the address does not
+          change.</span></li>
+        <li><span><strong>Install Whelk Server.</strong> Put your address in
+          place of <code>100.64.0.2</code>.
+          <pre><code>WHELK_SERVER_CHANNEL=$CHANNEL whelk server install --model certified \
+  --host 100.64.0.2 --workspace ~/Whelk</code></pre>
+          The command gets the server and the <code>llama-server</code> that it
+          carries to <code>~/.local/bin</code>. It checks the digest and the
+          signature of each file. It writes
+          <code>~/.config/whelk/hub.env</code> with a new token, and it starts
+          the login agent <code>com.whelk.hub</code>. The server listens on
+          port <code>41235</code>. The command ends with a pairing code and a
+          QR.</span></li>
+        <li><span><strong>Check the model.</strong> <code>certified</code>
+          selects the model that the coding eval certified for the memory of
+          this Mac (<a href="/docs/network#how-much-memory">How much memory</a>).
+          <pre><code>whelk server model
+whelk server status</code></pre>
+          <code>whelk server model</code> names the tier, the certified model, its
+          license and its eval run. It then shows the pull. The server checks
+          each file against the SHA-256 that Hugging Face lists, and it
+          refuses a file that does not agree. Run <code>whelk server status</code>
+          again until the model host is <code>ready</code>. The model size and
+          your link speed set the time.</span></li>
+        <li><span><strong>If the server selects no model, name one.</strong>
+          A tier that no eval measured has no certified model, and the status
+          says so. Name a GGUF model as <code>owner/name</code>, and the
+          <code>llama-server</code> that the server carries serves it on Metal.
+          The repo must hold one GGUF model. The server refuses a repo that
+          holds two or more, and it names the files.
+          <pre><code>whelk server install --model Qwen/Qwen3-1.7B-GGUF --host 100.64.0.2 --workspace ~/Whelk</code></pre>
+          If the model is an MLX model, the status says that
+          <code>mlx_lm.server</code> must serve it. Install it with
+          <code>uv tool install mlx-lm</code>, add
+          <code>WHELK_SERVER_ENGINE_MLX=$HOME/.local/bin/mlx_lm.server</code> to
+          <code>~/.config/whelk/hub.env</code>, and restart the server:
+          <pre><code>launchctl kickstart -k gui/$(id -u)/com.whelk.hub</code></pre></span></li>
+        <li><span><strong>Ask the model from the Mac.</strong> This proves the
+          server and the model before a phone is in the path.
+          <pre><code>set -a; . ~/.config/whelk/hub.env; set +a
+curl -s -H "Authorization: Bearer $WHELK_SERVER_TOKEN" http://100.64.0.2:41235/v1/models
+curl -s -H "Authorization: Bearer $WHELK_SERVER_TOKEN" -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"Say hello in five words."}]}' \
+  http://100.64.0.2:41235/v1/chat/completions</code></pre>
+          The model list shows <code>builtin/&lt;owner/name&gt;</code>. The
+          second command gives the answer as JSON.</span></li>
+        <li><span><strong>Pair the first phone.</strong> Show the pairing
+          code again at any time with <code>whelk server pair</code>. The code
+          holds the token of the server, so show it only to your own
+          devices. Then pair each client:
+          <ul>
+            <li>iPhone and iPad: get the app from the App Store. Scan the QR
+              with the Camera, or open <strong>Pair a Whelk Server</strong> in
+              the app and tap <strong>Scan QR code</strong>.</li>
+            <li>Android: get the app. Scan the QR with the camera, which opens
+              the <code>whelk://pair</code> link in the app. Or paste the link
+              on the pair screen.</li>
+            <li>Mac: get the app. Paste the <code>whelk://pair</code> link in
+              <strong>Pair a Whelk Server</strong>.</li>
+            <li>Linux: run the AppImage. Paste the link under Settings.</li>
+            <li>Terminal: <code>whelk pair accept 'whelk://pair?…'</code>.</li>
+          </ul>
+          The server row then shows on the device. The pairing code carries
+          the workspace, so no client asks for a path.</span></li>
+        <li><span><strong>Send the first chat.</strong> Start a new
+          conversation, select the model of the server, and send
+          <em>Say hello in five words.</em> The answer names the server that
+          answered. In the terminal, run <code>whelk</code> to open the
+          client.</span></li>
+        <li><span><strong>Run the first armed session.</strong> Arm the
+          conversation and select the server. In the terminal, open the palette
+          with <kbd>Ctrl-K</kbd> and choose <em>Add a workspace</em>. Send
+          <em>Create hello.txt that says hello, then
+          list the files.</em> A write in the workspace runs with no approval
+          card on the default rung. On the Mac, check the file:
+          <pre><code>cat ~/Whelk/hello.txt</code></pre></span></li>
+      </ol>
+
+      <h3 id="quickstart-linux">A Linux box with a GPU</h3>
+      <p>
+        You need Linux on x86_64 with glibc 2.34 or newer, a systemd user
+        session, and a 6.2 kernel or newer for the sandbox. The
+        <code>whelk</code> command has no aarch64 build. On aarch64, use the
+        steps in <a href="#installing-the-server">Install it</a>. The
+        <code>llama-server</code> that the server carries uses the GPU through
+        Vulkan. It has no CUDA. With no Vulkan, it runs the model on the CPU.
+      </p>
+      <ol class="steps">
+        <li><span><strong>Check the GPU.</strong> On an NVIDIA card, install
+          the NVIDIA driver first. Then install the Vulkan loader and the
+          check tool:
+          <pre><code>sudo apt install libvulkan1 vulkan-tools minisign
+nvidia-smi --query-gpu=name,memory.total --format=csv
+vulkaninfo --summary | grep -E 'deviceName|deviceType'</code></pre>
+          <code>vulkaninfo</code> must show your card as
+          <code>PHYSICAL_DEVICE_TYPE_DISCRETE_GPU</code>.
+          <code>certified</code> reads the GPU memory with
+          <code>nvidia-smi</code>. On a card from a different vendor, name a
+          model as <code>owner/name</code> in step 5.</span></li>
+        <li><span><strong>Get the <code>whelk</code> command, and check
+          it.</strong>
+          <pre><code>CHANNEL=live
+base=https://downloads.getwhelk.com/tui/$CHANNEL
+VERSION=$(curl -fsS $base/latest.json | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' | head -1)
+for f in whelk-tui-linux-x86_64 whelk-tui-linux-x86_64.sha256 whelk-tui-linux-x86_64.sha256.minisig; do
+  curl -fLO $base/$VERSION/$f
+done
+sha256sum -c whelk-tui-linux-x86_64.sha256
+minisign -Vm whelk-tui-linux-x86_64.sha256 -P RWQof2d6E1vZlPwcvChl4E4FDMiPP8Y35oFnpKxk8r9wOrVUFwfYmi9k
+install -D -m 755 whelk-tui-linux-x86_64 ~/.local/bin/whelk
+export PATH="$HOME/.local/bin:$PATH"
+whelk version</code></pre></span></li>
+        <li><span><strong>Find the address that your phone reaches.</strong>
+          <pre><code>tailscale ip -4            # on a tailnet
+ip -4 addr show scope global   # on your network</code></pre></span></li>
+        <li><span><strong>Install Whelk Server.</strong>
+          <pre><code>WHELK_SERVER_CHANNEL=$CHANNEL whelk server install --model certified \
+  --host 100.64.0.2 --workspace ~/Whelk</code></pre>
+          The command gets the server and its <code>llama-server</code> to
+          <code>~/.local/bin</code> and checks both. It writes
+          <code>~/.config/whelk/hub.env</code>, and it starts the systemd user
+          service <code>whelk-server</code>. It turns on
+          <code>loginctl enable-linger</code>, so the server runs after you log
+          out. It checks Landlock and seccomp, and it names each item that it
+          does not find. It ends with a pairing code and a QR.</span></li>
+        <li><span><strong>Check the model.</strong>
+          <pre><code>whelk server model
+whelk server status
+whelk server logs</code></pre>
+          A tier that no eval measured has no certified model, and the status
+          says so. Then name a GGUF model that fits the memory of the card. The
+          repo must hold one GGUF model:
+          <pre><code>whelk server install --model Qwen/Qwen3-1.7B-GGUF --host 100.64.0.2 --workspace ~/Whelk</code></pre>
+          Run <code>whelk server status</code> again until the model host is
+          <code>ready</code>. To restart the server after you edit
+          <code>hub.env</code>:
+          <pre><code>systemctl --user restart whelk-server</code></pre></span></li>
+        <li><span><strong>Ask the model from the box.</strong>
+          <pre><code>set -a; . ~/.config/whelk/hub.env; set +a
+curl -s -H "Authorization: Bearer $WHELK_SERVER_TOKEN" -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"Say hello in five words."}]}' \
+  http://100.64.0.2:41235/v1/chat/completions</code></pre></span></li>
+        <li><span><strong>Pair the first phone, then chat and arm.</strong>
+          Do steps 7, 8 and 9 of the <a href="#quickstart-mac">Mac guide</a>.
+          They are the same on every client. Check the file that the armed
+          session wrote:
+          <pre><code>cat ~/Whelk/hello.txt</code></pre></span></li>
+      </ol>
+      <p class="note">
+        If a step fails, <a href="#gotchas">Common errors</a> lists the
+        causes. The first line of <code>whelk server logs</code> also says why a
+        server does not start.
+      </p>
+    </section>
+
+    <section id="server">
+      <p class="plate-no">Whelk Server</p>
+      <h2>Run Whelk Server<span class="soon">in beta</span></h2>
+      <p>
+        Whelk Server runs on a machine that you own. It serves models and
+        drives agents. An armed conversation continues its work while the phone
+        is in your pocket, because the turn runs on your hardware. The server
+        can point at a model server that you run. It can also download a model
+        that you select, check its digest, and serve it. It carries
+        <code>llama-server</code> from llama.cpp, which serves a GGUF model on
+        the CPU, on Metal on Apple silicon, and on Vulkan on Linux. It has no
+        CUDA. An engine that you installed, such as
+        <code>mlx_lm.server</code> for an MLX model, wins when you set it.
+      </p>
+
+      <h3 id="installing-the-server">Install it</h3>
+      <p>
+        There are three signed builds. With a signed build, you compile nothing. Whelk Server is
+        open core under Apache-2.0, and the source is public, so you can also
+        build it yourself. A signed build is the usual path. Select the row for the machine where the server
+        will run. Usually, that machine has the models and stays on.
+      </p>
+      <p>
+        Each command uses <code>VERSION</code>. Set it to the version that
+        <code>https://downloads.getwhelk.com/server-linux/live/latest.json</code>
+        names. The Mac pointer is at the same path under
+        <code>server-macos</code>.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>A container, on an amd64 machine that runs one</dt>
+          <dd>The image is for amd64. The image is public, so it needs no
+          login. On an arm64 host, use the aarch64 Linux binary.
+          <pre><code>docker pull downloads.getwhelk.com/whelk-server:$VERSION</code></pre>
+          On a server that runs for a long time, pin the version. Do not use
+          <code>latest</code>, because a server runs commands on its machine.
+          <a href="#running-it-in-docker">Run it in Docker</a> has the
+          compose file and the two network shapes.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A Linux binary</dt>
+          <dd>
+          <pre><code>curl -fLO https://downloads.getwhelk.com/server-linux/live/$VERSION/whelk-server-linux-x86_64
+curl -fLO https://downloads.getwhelk.com/server-linux/live/$VERSION/whelk-llama-linux-x86_64.tar.gz
+chmod +x whelk-server-linux-x86_64
+tar -xzf whelk-llama-linux-x86_64.tar.gz</code></pre>
+          On arm64, use <code>whelk-server-linux-aarch64</code> and
+          <code>whelk-llama-linux-aarch64.tar.gz</code>. The archive holds the
+          <code>llama-server</code> that the server carries, in a
+          <code>whelk-llama</code> directory. Keep that directory next to the
+          binary. The systemd installer, its unit file and the configuration
+          template are next to it.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A Mac binary</dt>
+          <dd>Signed with a Developer ID and notarized. Thus, it opens, and you
+          do not remove a quarantine flag from a program that runs commands on
+          your machine. One file is for Intel and Apple silicon.
+          <pre><code>curl -fLO https://downloads.getwhelk.com/server-macos/live/$VERSION/whelk-server
+curl -fLO https://downloads.getwhelk.com/server-macos/live/$VERSION/whelk-llama-macos.tar.gz
+chmod +x whelk-server
+tar -xzf whelk-llama-macos.tar.gz</code></pre>
+          The archive holds the <code>llama-server</code> that the server
+          carries, signed and notarized with it. Keep the
+          <code>whelk-llama</code> directory next to the binary.
+          It is intentionally not stapled. A bare Mach-O has no location for a
+          notarization ticket. Thus, macOS asks Apple one time, at the first
+          run, and not again. The launch-agent installer and its plist are next
+          to it.</dd>
+        </div>
+      </dl>
+      <p>
+        <strong>Check what you downloaded before you run it.</strong> Each file
+        above has its SHA-256 next to it, as <code>&lt;file&gt;.sha256</code>,
+        and a signature over that digest. This is more important here than for
+        the app, because this program executes commands for you.
+      </p>
+      <pre><code>curl -fLO https://downloads.getwhelk.com/server-macos/live/$VERSION/whelk-server.sha256
+shasum -a 256 -c whelk-server.sha256</code></pre>
+      <p>
+        <a href="/docs/install#verifying">Check a download</a> also tells you how to check
+        the signature. A compromised host cannot make a false signature.
+      </p>
+
+      <h3 id="starting-it">Start it</h3>
+      <p>
+        Without a real token, the server does not start. The installer makes a
+        token, or you can make your own token. The server listens on <code>127.0.0.1:41235</code>. It does not use 1234, because a real
+        LM Studio can use that port. The two programs can run at the same
+        time.
+      </p>
+      <pre><code>WHELK_SERVER_TOKEN=$(openssl rand -hex 32) ./whelk-server</code></pre>
+      <p>Or, run it as a container. The container needs the published port and the same token:</p>
+      <pre><code>docker run -d --name whelk-server -p 41235:41235 \
+  -e WHELK_SERVER_TOKEN="$(openssl rand -hex 32)" \
+  downloads.getwhelk.com/whelk-server:$VERSION</code></pre>
+      <p>Make sure that it runs, and see its protocol:</p>
+      <pre><code>curl -H "Authorization: Bearer $WHELK_SERVER_TOKEN" http://127.0.0.1:41235/app</code></pre>
+      <p>
+        The answer gives the name of the server, its version, and the protocol
+        number. The app checks this number before it trusts other data. Each
+        route that gives data needs the token, and this route also needs it. A
+        request without the token gets 401. Thus, if a call gives an unexpected
+        result, check the header first. Some items answer before the bearer
+        check, and none of them gives data that the operator token protects.
+        The discovery document at <code>/.well-known/whelk</code> is on by
+        default and gives only the name and version. The opt-in
+        <code>/healthz</code> gives 200 and nothing more. The admin page itself
+        answers when <code>WHELK_ADMIN_ENABLED</code> is on, but the settings
+        behind it still need the token. Other routes check a credential of
+        their own. For <code>POST /seat/accept</code>, the one-time invite code
+        is the credential. The connector sign-in callbacks have their own
+        one-time ticket. <code>POST /partner/grant/renew</code>, the products
+        routes and the backups routes also check their own credentials. A
+        server with an Enterprise license has a second layer below
+        the token of the operator. A member has a seat lease, which the server
+        makes from an invite. The lease reaches sessions, connectors and
+        pairing, but not the routes of the operator. A session route with only
+        the token gets 403 until a seat identifies itself.
+      </p>
+      <p>
+        <strong>The server reads its environment and loads no file itself.</strong>
+        Keep the settings in a file, and export them when you read the file:
+      </p>
+      <pre><code>mkdir -p ~/.config/whelk
+cat &gt; ~/.config/whelk/server.env &lt;&lt;EOF
+WHELK_SERVER_TOKEN=$(openssl rand -hex 32)
+WHELK_SERVER_HOST=127.0.0.1
+EOF
+chmod 600 ~/.config/whelk/server.env
+set -a; . ~/.config/whelk/server.env; set +a
+./whelk-server</code></pre>
+      <p>
+        <a href="#configuration">Every setting</a> lists each useful variable.
+        The release ships <code>server.env.example</code> as a version with notes.
+        On a machine where the server runs all the time, the installers in <a href="#keeping-it-running">Keep it on after a reboot</a> write this file
+        with a new token for you.
+      </p>
+
+      <h3 id="one-address-for-everything">One address for everything</h3>
+      <p>
+        Whelk Server can answer your chat turns, and it can also drive your
+        agents. Connect it to the serving stacks that you run. Then the app
+        needs one address, not a list. Name the stacks in order, then give each
+        stack a URL:
+      </p>
+      <pre><code>WHELK_UPSTREAMS=lmstudio,workstation
+WHELK_UPSTREAM_LMSTUDIO_URL=http://127.0.0.1:1234/v1
+WHELK_UPSTREAM_WORKSTATION_URL=http://workstation:8000/v1</code></pre>
+      <p>
+        The server now gives all the models behind it at one endpoint, with
+        names such as <code>lmstudio/qwen3</code>. Thus, two machines can serve
+        a model with the same name, and neither model hides the other. Add the
+        server to the app as you add all other servers.
+      </p>
+      <p>
+        Put a key for a cloud provider here, not on your phone. The server keeps
+        the key and attaches it to each outgoing request. Your devices never
+        contain the key:
+      </p>
+      <pre><code>WHELK_UPSTREAM_ANTHROPIC_URL=https://api.anthropic.com/v1
+WHELK_UPSTREAM_ANTHROPIC_KEY=your-key
+WHELK_UPSTREAM_ANTHROPIC_EXPOSURE=cloud</code></pre>
+      <p>
+        The badge reads the <code>cloud</code> value. The model list shows this
+        value for each model. Each answer names the upstream that did the turn,
+        and tells if the turn left your network. Thus, a conversation with a
+        server gets the badge on the turn that reaches a provider, and not
+        before.
+      </p>
+      <p>
+        You can also name a task and let the server select the model. The
+        server tries the models in the given order. Thus, a machine in sleep
+        mode causes a short delay, not a lost answer:
+      </p>
+      <pre><code>WHELK_ROUTE_CODE=workstation/qwen3-coder,lmstudio/qwen3</code></pre>
+      <p>
+        This gives you a model with the name <code>whelk/code</code>. If you
+        change your hardware decision later, a conversation with this model
+        continues to work.
+      </p>
+
+      <h3 id="keeping-it-running">Keep it on after a reboot</h3>
+      <p>
+        An armed turn continues on the server after you close the app. It is
+        also available when you use a different device. Both are true only
+        while the server runs. If a server stops at reboot, these capabilities
+        stop without a warning.
+      </p>
+      <p>
+        Both installers ship next to the binary. Each installer accepts the
+        path to a server that you downloaded, or finds one on your
+        <code>PATH</code>. On a Mac, the installer makes a login agent:
+      </p>
+      <pre><code>./install-launchagent.sh ./whelk-server</code></pre>
+      <p>
+        It writes a configuration file at <code>~/.config/whelk/server.env</code>
+        with a new token. Only you can read this file. It starts the server at
+        each login. After you get a newer build, run it again, and it points to
+        the new binary. It never overwrites your configuration file.
+      </p>
+      <p>On Linux, the installer makes a systemd user service:</p>
+      <pre><code>./install-systemd.sh ./whelk-server-linux-x86_64</code></pre>
+      <p>
+        It is a user service, not a system service. The server runs an agent
+        that edits your files and keeps your tokens, so it runs as you. It
+        writes the same file and makes the same type of token. You can safely
+        run it again.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Keep it on after a logout, on Linux</dt>
+          <dd>When you log out, systemd stops your user services, and an armed
+          session stops with them. <code>loginctl enable-linger</code> keeps
+          them on. The installer turns it on and tells you when it does this. If
+          the account cannot enable it, the installer shows the
+          <code>sudo</code> line. <code>--uninstall</code> leaves it on, because
+          the account can need it for a different purpose.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>What the kernel has to have, on Linux</dt>
+          <dd>Landlock and seccomp, which confine each command that the agent
+          runs. Without them, chat still works, but an armed session runs no
+          commands. The sandbox refuses to execute a command that it cannot
+          confine. Thus, the model does not get <code>bash</code> and
+          <code>run_code</code>. The file tools still run, and their path jail
+          limits them, not the kernel. The installer checks, and tells you which
+          item is missing. The filesystem rules need a 6.2 kernel or
+          newer.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Where the token lives</dt>
+          <dd>In that configuration file, and in no other location. It is not
+          in the file of the login agent, because then each backup of your home
+          folder contains it. Protect it as you protect an SSH private key.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Reach it from your phone</dt>
+          <dd>It starts on loopback, and your phone cannot reach loopback. In the
+          configuration file, set <code>WHELK_SERVER_HOST</code> to the address
+          that your phone uses to reach the machine. Then restart the
+          server.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>After a configuration change</dt>
+          <dd><code>launchctl kickstart -k gui/$(id -u)/com.whelk.server</code></dd>
+        </div>
+        <div class="note-entry">
+          <dt>The log</dt>
+          <dd>On a Mac, <code>~/Library/Logs/Whelk/whelk-server.log</code>, one file
+          that the LaunchAgent never rotates. On Linux, the journal
+          (<code>journalctl --user -u whelk-server</code>). In a container, the log
+          of the container. If a server refuses to start, the first line tells
+          you why.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Stop it permanently</dt>
+          <dd><code>./install-launchagent.sh --uninstall</code>. Your
+          configuration file stays. To remove the token, delete the file
+          yourself.</dd>
+        </div>
+      </dl>
+      <p class="note">
+        It runs as you, not as root. The server runs the commands of an agent
+        and reads your keychain. Thus, it has exactly your authority and no
+        more.
+      </p>
+
+      <h3 id="what-the-sandbox-needs">What the sandbox needs from your kernel</h3>
+      <p>
+        Read this before you select a machine for the server. Landlock confines
+        each command that the agent runs (<code>bash</code>,
+        <code>run_code</code>). Whelk requires Landlock ABI 3, which came in
+        Linux 6.2 and can stop <code>truncate()</code>. This requirement is
+        strict. On an older kernel, Whelk refuses to run the command, and does
+        not run it with less confinement. Thus, a machine below 6.2 chats and
+        answers but runs no commands. The file tools (read, write, edit, list,
+        search) run in the server process on each kernel, and a path check
+        keeps them in the workspace, not Landlock.
+      </p>
+      <p>Check before you install:</p>
+      <pre><code>uname -r</code></pre>
+      <p>
+        Two usual homelab machines are below the limit: Ubuntu 22.04 LTS ships
+        5.15, and Debian 12 ships 6.1. Ubuntu 24.04, Debian 13 and Proxmox VE 8
+        are all above it. On Ubuntu 22.04, the hardware-enablement kernel moves
+        you above the limit without a new installation.
+      </p>
+      <p>
+        The kernel is always the kernel of the host, never of the container. A
+        Docker image on a 6.8 host uses that 6.8 kernel. Thus, the important
+        version is the version that <code>uname -r</code> shows on the machine
+        itself.
+      </p>
+
+      <h3 id="running-it-in-docker">Run it in Docker</h3>
+      <p>
+        Docker is the shortest path, but not the only path. The LaunchAgent and
+        systemd installers above have the same support. Each Whelk Server
+        release pushes an amd64 image to
+        <code>downloads.getwhelk.com/whelk-server</code>. The image has the tag of the
+        version and the tag <code>latest</code>. On an arm64 host, use the
+        aarch64 binary.
+      </p>
+      <pre><code>docker pull downloads.getwhelk.com/whelk-server:latest</code></pre>
+      <p>
+        The image is public and needs no login. On a server that runs for a
+        long time, pin the version. Do not use <code>latest</code>.
+      </p>
+      <p>
+        Save this compose file as <code>compose.yaml</code>. It has two
+        shapes. The default shape is the Tailscale sidecar, which needs an auth
+        key. The other shape publishes port 41235 on the host. To start it, run
+        <code>docker compose --profile published up hub-published</code>.
+      </p>
+      <pre><code>services:
+  hub:
+    image: downloads.getwhelk.com/whelk-server:${VERSION:?set VERSION to the release that you pin}
+    restart: unless-stopped
+    volumes:
+      - whelk-state:/home/whelk/.whelk
+    env_file:
+      - ./whelk-config/server.env
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+
+  hub-published:
+    profiles: [published]
+    image: downloads.getwhelk.com/whelk-server:${VERSION:?set VERSION to the release that you pin}
+    restart: unless-stopped
+    volumes:
+      - whelk-state:/home/whelk/.whelk
+    env_file:
+      - ./whelk-config/server.env
+    ports:
+      - "41235:41235"
+
+  tailscale:
+    image: tailscale/tailscale:latest
+    hostname: whelk-server
+    restart: unless-stopped
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:?set TS_AUTHKEY, or switch to the published-port shape}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+volumes:
+  whelk-state:
+  tailscale-state:</code></pre>
+      <p>
+        Then write a token, because the server does not start without one.
+        Next to it, write a Tailscale key, unless you use the published-port
+        shape:
+      </p>
+      <pre><code>mkdir -p ./whelk-config
+printf 'WHELK_SERVER_TOKEN=%s\n' "$(openssl rand -hex 32)" &gt; ./whelk-config/server.env
+chmod 600 ./whelk-config/server.env
+
+export VERSION=&lt;the release that you pin&gt;
+export TS_AUTHKEY=tskey-auth-...
+docker compose up -d</code></pre>
+      <p>
+        The default shape joins your tailnet, so it needs a key from
+        <code>https://login.tailscale.com/admin/settings/keys</code>.
+      </p>
+      <p>
+        Without <code>TS_AUTHKEY</code>, the default shape stops before it starts
+        a component. A published port has a different security posture from a
+        tailnet address, and you must select it intentionally. The default shape
+        puts a Tailscale sidecar next to the server and publishes no port. Thus,
+        it has a tailnet address and no address on your LAN. The other shape
+        publishes 41235 on the host. That shape is simpler, but it needs a
+        network that you trust.
+      </p>
+      <p>
+        You do not need added capabilities or a less strict seccomp. Landlock
+        and seccomp both work in a default container. This was checked on Docker
+        29 with a 7.0 kernel, where the sandbox shows ABI 8. An older Docker
+        ships a seccomp profile that blocks the Landlock syscalls. For that
+        problem, use a newer daemon, not a less strict profile.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>What the volume holds, and what it does not</dt>
+          <dd>The named volume keeps the device registrations for the wake path.
+          It also keeps the logs of the sessions that the server hosts itself. A
+          loop or a schedule keeps its event log in
+          <code>WHELK_SERVER_SESSIONS_DIR</code>, and returns with its history
+          after a restart. If you turned on sync, the volume also keeps the
+          encrypted copy of your conversations. The server cannot read that
+          copy, because the key stays on your devices. Without sync, the server
+          keeps no copy of a personal conversation. A backup of this volume
+          keeps the hosted sessions, and the encrypted sync copy if sync is
+          on.</dd>
+        </div>
+      </dl>
+
+      <h3 id="proxmox-and-hypervisors">Proxmox, and other hypervisors</h3>
+      <p>
+        In one sentence: use a virtual machine, not a container. A VM has its
+        own kernel. Thus, you select the version that the sandbox needs, and a
+        host upgrade cannot remove it.
+      </p>
+      <p>
+        An LXC container uses the kernel of the host. This is satisfactory when
+        the host is above 6.2. If tools stop after a host upgrade or a
+        migration, check the kernel first. Run <code>uname -r</code> inside the
+        container, and it shows the version of the host. Use an unprivileged
+        container. No part of this needs a privileged container.
+      </p>
+      <p>
+        A snapshot of a server that runs captures the machine during a turn.
+        When you restore it, you restore only the process, not the work of the
+        agent. The configuration file is the important item to keep.
+      </p>
+
+      <h3 id="running-it-on-a-nas">Run it on a NAS</h3>
+      <p>
+        A NAS is a machine that is always on, which is the correct shape. The
+        kernel is the question. The answer changes more than the vendor names
+        show.
+      </p>
+      <p>
+        TrueNAS SCALE and Unraid use recent kernels, and run the Docker image as
+        all Linux hosts do. A Synology-class box usually does not. Several
+        current models ship kernels that are years below 6.2. On those models,
+        the server runs and chats, but refuses each tool. Before you make a
+        plan, check <code>uname -r</code> over ssh.
+      </p>
+      <p>
+        If a NAS is the incorrect machine, use the pattern from the placement
+        section. A small box that is always on runs the server, and the NAS
+        stays as storage.
+      </p>
+
+      <h3 id="adding-it-to-the-app">Add it to the app</h3>
+      <ol class="steps">
+        <li><span>In Settings, add a server as you add a model server. Select
+            <strong>Whelk Server</strong> as the type.</span></li>
+        <li><span>Give it the address, and give the bearer token as the key.</span></li>
+        <li><span>Open a conversation, arm it, and select that server. The
+            workspace that you name is the directory where the agent works.</span></li>
+      </ol>
+      <p class="note">
+        Whelk Server answers chat, and it also drives agents. Its models show in
+        the model picker under the name of the server. A plain conversation goes
+        to it as to all other servers. For an armed session, it drives the model
+        that you select.
+      </p>
+
+      <h3 id="configuration">Every setting</h3>
+      <p>
+        The server reads all settings one time, at startup: the agent stack
+        from its stack files, and every other setting from the environment.
+        The release ships a template with notes,
+        <code>server.env.example</code>. In it, the token is empty and each
+        capability is a comment, because an installer must never write a
+        working secret for you.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt><code>WHELK_SERVER_TOKEN</code></dt>
+          <dd>The bearer token that each request must give. On each address,
+          the server refuses to start if the token is not set or is the literal
+          <code>dev-token</code>. Thus, there is no unauthenticated mode that you
+          can forget to turn off. The installer makes a token, and
+          <code>openssl rand -hex 32</code> makes a different one.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>License pull token</dt>
+          <dd>The only Whelk service that a server contacts, and only when you
+          tell it to. <code>whelk server</code> keeps the pull token that came with
+          its license. While it has a pull token, the server gets a renewed
+          license from <code>account.getwhelk.com</code> every six hours
+          (<code>WHELK_ACCOUNT_URL</code> sets a different location). With no
+          pull token, it contacts no Whelk service.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_SERVER_HOST</code></dt>
+          <dd>The bind address. If you do not set it, the server uses loopback.
+          Only an IPv4 literal is accepted (a tailnet or LAN address, or
+          <code>0.0.0.0</code>). If you give a hostname or an IPv6 address, the
+          server writes a warning and binds to loopback
+          (<code>127.0.0.1</code>).</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_SERVER_PORT</code></dt>
+          <dd>The default is <code>41235</code>.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_SERVER_MAX_TURNS</code></dt>
+          <dd>The number of sessions that can run a turn at the same time. The
+          default is 4. Above the limit, a turn waits for a free slot. The
+          server does not refuse it.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_SERVER_LOG</code></dt>
+          <dd><code>error</code>, <code>warn</code>, <code>info</code> or
+          <code>debug</code>. The default is <code>info</code>: one timed line
+          for each request, with the caller, the route, the status and the
+          duration, and for inference the model, the tokens and the time to the
+          first byte. <code>debug</code> adds a line for each turn and model
+          call. <code>WHELK_SERVER_LOG_FORMAT=json</code> writes one JSON object
+          for each line. <code>whelk server logs</code> reads the log, with
+          <code>--follow</code>, <code>--level</code>, <code>--since</code>,
+          <code>--grep</code> and <code>--json</code>. An unknown level gives a warning and runs at
+          <code>info</code>. The log goes to stderr: the file of the
+          LaunchAgent, the journal, or the log of the container. A log line
+          contains shapes, never content: a session, a model, a host, a request
+          size, a status. The server writes no prompt, reply or token, and a
+          test fails the build on a line that breaks that rule.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Vitals and the digest</dt>
+          <dd><code>GET /vitals</code> and <code>GET /digest</code> answer only
+          the token of the operator. They give load, memory and uptime, and what
+          each session did while you were away. <code>whelk server vitals</code>
+          and <code>whelk server digest</code> read them. The Metrics screen of the
+          app shows the first.</dd>
+        </div>
+      </dl>
+
+      <h3 id="the-agent-stack">The agent stack, as files</h3>
+      <p>
+        The models and upstreams, the harnesses, the skills, the connectors,
+        the rules and the rung table can live as versioned JSON files in one
+        directory: <code>WHELK_SERVER_STACK_DIR</code>, by default
+        <code>~/.config/whelk/stack</code>. Put the directory in git. Then a
+        change to your agent is a diff that you can review, test and roll back.
+      </p>
+      <p>
+        A stack file wins over <code>server.env</code>, and
+        <code>server.env</code> wins over the default. Your existing
+        <code>server.env</code> keeps working, and the server tells you when a
+        file overrides a line in it. Secrets, ports and paths stay in
+        <code>server.env</code>. A stack file never holds a token: it names the
+        variable that holds one. The server refuses to start on a file that it
+        cannot read whole, and it names the file, the key and the fix.
+      </p>
+      <pre><code>whelk server stack export   # write the stack items in server.env as files
+whelk server stack check    # check the files before a restart
+whelk server stack          # the stack that the running server uses, and where each value came from</code></pre>
+
+      <h3 id="turning-capabilities-on">Turn capabilities on</h3>
+      <p>
+        Each item below is off, or inactive, until you configure it. A
+        capability that needs an address that you select has no default
+        address. The server has a small number of fixed hosts. These are the
+        hosts that some connectors and their sign-in providers declare, the
+        Cloudflare API when you set <code>WHELK_SERVER_CLOUDFLARE_TOKEN</code>,
+        and the license service at <code>account.getwhelk.com</code>.
+        <code>WHELK_ACCOUNT_URL</code> changes the license service. An
+        unconfigured tool returns an error that tells you what to set. It does
+        not connect to a location that you did not select.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt><code>WHELK_SEARXNG_URL</code></dt>
+          <dd>Your own SearXNG instance. Web search runs on it. If it is not
+          set, the search tool returns an actionable error. The server reads it
+          again on each call. It has a badge, because it leaves your
+          network.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_EMBED_URL</code>, <code>WHELK_EMBED_MODEL</code></dt>
+          <dd>An OpenAI-compatible embeddings endpoint. It changes memory from
+          keyword search into semantic recall. The default model is
+          <code>nomic-embed-text</code>. If it is not set, memory still works
+          and searches by keyword.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_MEMORY_PATH</code></dt>
+          <dd>The location of remembered facts. The default is
+          <code>$HOME/.whelk/memory.jsonl</code>. Each line is one JSON object.
+          Thus, you can read, edit, and delete from it with a text editor.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_NOTEBOOKS_PATH</code></dt>
+          <dd>The location of notebooks. The default is
+          <code>$HOME/.whelk/notebooks/</code>.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_FEEDS</code></dt>
+          <dd>The feeds that the news connector reads, separated by commas. It
+          reaches only those feeds. There is no default and no news service
+          behind it.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_BROWSER_BIN</code></dt>
+          <dd>The browser that the headless browser tool drives. If it is not
+          set, the server looks for some well-known names. If it finds none, it
+          tells you. The server never downloads a browser. You supply the
+          binary, or the tool is not available.</dd>
+        </div>
+      </dl>
+
+      <h3 id="the-mcp-gateway-and-connectors">The MCP gateway, and connectors</h3>
+      <p>
+        The server can expose its connectors to each agent that has the bearer
+        token. Thus, the gateway is off by default, and the route answers 404
+        until you turn it on. To enable it is the same type of decision as to
+        bind to an address that is not loopback.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt><code>WHELK_GATEWAY_ENABLED</code></dt>
+          <dd><code>1</code>, <code>true</code> or <code>yes</code> turns on the
+          gateway. All other values, and no value, leave it off.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_GATEWAY_CONNECTORS</code></dt>
+          <dd>The connectors to expose, separated by commas. The catalog is
+          <code>web_search</code>, <code>web_fetch</code>,
+          <code>deep_research</code>, <code>browser</code>,
+          <code>local_files</code>, <code>doc_qa</code>,
+          <code>notebooks</code>, <code>memory</code>, <code>forge</code>,
+          <code>github</code>, <code>google_drive</code>,
+          <code>google_workspace</code>, <code>notion</code>,
+          <code>slack</code>, <code>teams</code>, <code>outlook</code>,
+          <code>sharepoint</code>, <code>weather</code>, <code>places</code>,
+          <code>news</code> and
+          <code>markets</code>.
+          The gateway refuses <code>chrome_devtools</code>,
+          <code>safari</code> and <code>apis</code>, because no person is there
+          to answer a permission card. Enable them in a session.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_GATEWAY_TOOLS</code></dt>
+          <dd>A smaller allowlist of individual tools, for example
+          <code>local_files.read_file</code>. If you do not set it, the gateway
+          exposes all tools of all configured connectors. If you set it, also to
+          an empty value, the gateway exposes only the tools that it names. This
+          difference is intentional. If an operator makes an error in the
+          allowlist, the gateway exposes too little, never too much.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_GATEWAY_WORKSPACE</code></dt>
+          <dd>The directory where the filesystem-rooted connectors work. The
+          default is the directory where the server started. If you run the
+          server as a service, set this value explicitly.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_SERVER_DECISION_AUDIT_LOG</code></dt>
+          <dd>The location where the server records each tool call that the
+          gateway or a model turn makes. Use it to read what an outside agent
+          asked your server to do.</dd>
+        </div>
+      </dl>
+      <p class="note">
+        A connector that reaches an external service needs its own credentials.
+        Keep them with the connector that they authorize. Refer to
+        <a href="/docs/use#connecting-an-account">connecting an account</a>.
+      </p>
+
+      <h3 id="being-told-when-an-agent-has-a-question">Know when an agent has a question</h3>
+      <p>
+        When a turn stops for a permission and no client listens, the server
+        can wake your phone. The server must know where to send the wake.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt><code>WHELK_PUSH_RELAY_URL</code>, <code>WHELK_PUSH_RELAY_TOKEN</code></dt>
+          <dd>The relay that sends a content-free wake to Apple devices. If it
+          is not set, the server wakes no Apple device. The server still posts
+          directly to a UnifiedPush endpoint (Android, Linux), because that
+          needs no relay. The push contains no data. The app wakes and reads the
+          request from your server, over your own network. <code>GET /config</code>
+          shows the two channels separately, as
+          <code>push.apns</code> and <code>push.unified_push</code>.</dd>
+        </div>
+        <div class="note-entry">
+          <dt><code>WHELK_PUSH_DEVICES_PATH</code></dt>
+          <dd>The list of devices that asked for a wake. The default is
+          <code>$HOME/.whelk/push-devices.json</code>.</dd>
+        </div>
+      </dl>
+      <p>Thus, a server that you reach over your tailnet has this configuration:</p>
+      <pre><code>WHELK_SERVER_TOKEN=$(openssl rand -hex 32) \
+WHELK_SERVER_HOST=100.x.y.z \
+./whelk-server</code></pre>
+
+      <h3 id="gotchas">Common errors</h3>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>It refuses, not warns</dt>
+          <dd>If you bind to an address that is not loopback with an empty token,
+          or with the built-in <code>dev-token</code>, the server stops with an
+          error. An exposed server without a real token lets each person on the
+          network drive code execution.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Loopback excludes the phone</dt>
+          <dd>The default bind is intentional. If the app says that it cannot
+          reach your server, check the bind first. Set
+          <code>WHELK_SERVER_HOST</code> to an address that the phone can route
+          to.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The server resolves the model</dt>
+          <dd>A session names an OpenAI-compatible endpoint, and the server
+          connects to it. There, <code>127.0.0.1</code> is the loopback of the
+          server, never of the phone. When both programs run on the same
+          machine, this is usually correct.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>No address, no guess</dt>
+          <dd>Web search with no <code>WHELK_SEARXNG_URL</code> returns an error
+          that names the setting. This is also true for embeddings and the
+          browser. Usually, a tool that looks broken has no address yet.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>It survives the app</dt>
+          <dd>When you close the app, the turn continues. When you come back,
+          the transcript gets the missing events. When you stop the server, the
+          turn stops.</dd>
+        </div>
+      </dl>
+
+      <h3 id="what-the-transcript-is-made-of">What the transcript is made of</h3>
+      <p>
+        The server sends events, not a screen. Each Work backend makes the same
+        types of event, so an OpenCode session and a Whelk Server session look
+        the same. The types are a reply (text and reasoning in parts, which ends
+        with token counts and the stop reason), and a tool call (arguments as a
+        stream, which ends with a result or a cancellation). Other types are a
+        permission request and its answer, an error, and a verdict that a person
+        gave on an answer. A done event always completes the turn, also after an
+        abort. Some other events mark the transitions: the server accepts the
+        turn, a mention adds a snapshot, and the app writes a boundary when a
+        conversation arms.
+      </p>
+      <p>
+        The server keeps its own append-only log. The app asks for the log from
+        a position, not from the start. Thus, while the server runs, you do not
+        lose a transcript when the app stops, the network stops, or the VPN
+        moves. The next connection continues at your last event. When the
+        server restarts, it keeps the sessions that it hosts itself, a loop or a
+        schedule, with their history. By default, it writes nothing of a
+        personal session to disk, because the record of that session is on
+        your device. Set <code>WHELK_SERVER_PERSIST_PERSONAL_SESSIONS=true</code>
+        to keep the transcript of a personal session on the server's own disk
+        until the session ends, so a restart does not lose its context.
+      </p>
+
+      <h3 id="how-a-permission-works">How a permission works</h3>
+      <p>
+        Before a tool with a side effect runs, the turn stops and the server
+        asks. The question has a structure: the command, its directory, and the
+        paths that it can change. You can answer one time, or always for this
+        session, or refuse.
+      </p>
+      <p>
+        "Always" makes the allowlist larger for the rest of that session, and
+        no longer. A scheduled run starts with no such answer. A refusal is not an error. The server marks the tool as not
+        run, and tells the model that you refused it. The turn continues,
+        because the agent can then try a different method.
+      </p>
+
+      <h3 id="what-the-server-refuses-to-do">What the server refuses to do</h3>
+      <p>
+        Whelk Server runs commands on your machine. Thus, its defaults are the
+        important part.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Kernel sandbox, not a word list</dt>
+          <dd>A filter that reads the text of commands does not work. A pipe, an
+          environment variable or an encoded string gets through it. Tools run
+          inside a sandbox that the kernel enforces: Seatbelt on macOS, Landlock
+          and seccomp on Linux, with an allowlist of executables.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Loopback and your VPN only</dt>
+          <dd>To bind to all interfaces, you must make an intentional choice
+          that is clearly marked. It is never the default.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A token from first run</dt>
+          <dd>There is no unauthenticated mode that you can forget to turn off.
+          Pairing sends the token to the phone by QR code, so you never type it.
+          A device that already has the token makes the code, with
+          <code>whelk pair</code> in the terminal or Share in the Settings of
+          the app. The server itself shows no pairing QR.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Not a browser API</dt>
+          <dd>No permissive cross-origin headers. The interface is for the Whelk
+          app across your own network.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Its workspace, and no network</dt>
+          <dd>A command can write only in the workspace. It can read more: on a
+          Mac, all locations except your home directory; on Linux, the system
+          paths that a program needs. A tool gets no outbound network access
+          unless a setting gives it.</dd>
+        </div>
+      </dl>
+
+      <h3 id="loops-and-schedules">Loops, and a loop on a schedule</h3>
+      <p>
+        A loop is one instruction that the server runs again and again by
+        itself. It stops when the work is complete or the budget is empty. It
+        is the main reason to run a server: you close the app, and the turn
+        continues.
+      </p>
+      <p>
+        A loop always has a budget: the instruction, a maximum number of
+        attempts, and, if you want one, a phrase that means "finished". It
+        stops at the first of these limits. Thus, you cannot start a loop with
+        no limit by accident.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>It says why it stopped</dt>
+          <dd>Complete, budget empty, money empty, stopped by you, repeated
+          failures, no progress, a wait for an item that it cannot get, or no
+          time remaining. This tells you if a loop finished its work or
+          stopped before the end.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A loop with no progress stops</dt>
+          <dd>The server compares each iteration with the iteration before it.
+          After three iterations in sequence with no change, the loop gets one
+          chance to change its method. If the next iteration also changes
+          nothing, the loop stops, and keeps the remaining budget. This check
+          finds a loop that repeats one state. It does not find a loop that
+          alternates between two states.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>One broken tool does not spend the run</dt>
+          <dd>If a tool fails the same way several times, the server removes it
+          for the rest of the run. The loop continues with the tools that
+          work.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Tools and connectors can be allowed in advance</dt>
+          <dd>A loop can name its allowed tools and connectors. Thus, a long run
+          continues and does not ask about each one. The list fails closed. An
+          empty list allows nothing. No list allows what the conversation
+          already had. A loop still stops on a permission that it did not
+          get.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A loop owns the conversation while it runs</dt>
+          <dd>The server keeps your messages in a queue until the loop ends. To
+          send a message before that, stop the loop.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A stop is immediate</dt>
+          <dd>A stop clears the policy and abandons the current turn. Each
+          conversation runs one loop. A loop runs a maximum of one thousand
+          iterations. The server runs a maximum of sixty-four loops and
+          schedules at the same time.</dd>
+        </div>
+      </dl>
+      <p>
+        A schedule is a loop on an interval. At each interval, the server
+        starts the loop again with the same policy. If the previous run
+        continues, the server skips the new run. Thus, slow runs never
+        accumulate.
+      </p>
+      <p class="note">
+        A schedule runs while the server runs. After a restart, the server
+        starts each schedule again. A loop that was in the middle of a run does
+        not continue that run. <a href="#keeping-it-running">launchd and systemd</a>
+        start the server again after a reboot.
+      </p>
+
+      <h3 id="hardening-the-server-you-run">Harden the server you run</h3>
+      <p>
+        The defaults above are the defaults of the server. These steps are
+        yours. Whelk Server runs commands on your machine, and keeps the
+        credentials that your connectors use to log in. Thus, when it works, do
+        one careful review of it.
+      </p>
+      <ol class="steps">
+        <li><span><strong>Give it a real token.</strong> If no token is set, or
+            the token is the placeholder that each person with the build knows,
+            the server does not start on any address. Make a token and put it in
+            <code>~/.config/whelk/server.env</code>. Pair the phone by QR, so that
+            you never type the token.</span></li>
+        <li><span><strong>Keep the configuration file to yourself.</strong> The
+            installer writes <code>~/.config/whelk/server.env</code> so that only
+            you can read it. If you wrote it manually, use <code>chmod 600</code>.</span></li>
+        <li><span><strong>Bind to loopback and your private network only.</strong>
+            Loopback is the default, and your phone cannot reach it. Thus, add
+            the VPN address. A bind to all interfaces is an intentional, marked
+            choice.</span></li>
+        <li><span><strong>Turn on only the capabilities you use.</strong> In the
+            template, each capability is a comment. A capability that no person
+            uses is an exposed surface that no person monitors.</span></li>
+        <li><span><strong>Leave the gateway off unless you want it.</strong> If you
+            turn it on, also set <code>WHELK_SERVER_DECISION_AUDIT_LOG</code>. Without
+            it, the server keeps no record of the requests from an outside
+            agent.</span></li>
+        <li><span><strong>Keep it current.</strong> When the app and server
+            connect, they agree on a wire version. If a server is too old for
+            this app, the app refuses it with a sentence that names the old
+            side. This check makes no outbound call, so the server does not poll
+            for updates. When you update the app, look for a new server.
+            <code>whelk server update</code> gets it from
+            <code>downloads.getwhelk.com</code> when you ask. You can ask
+            manually or with the opt-in timer of the Linux installer.</span></li>
+        <li><span><strong>Move an install from its old name.</strong> A server
+            installed before the rename keeps its settings in
+            <code>hub.env</code>. The new server refuses to start until each
+            setting has its <code>WHELK_SERVER_</code> name, and the refusal
+            names each one. Install the current <code>whelk</code> command, then
+            run <code>whelk server update</code>. It renames the settings into
+            <code>server.env</code>, replaces the service and the binary, and
+            starts the old service again if the new one does not answer.</span></li>
+      </ol>
+      <p class="note">
+        Without sync, the server keeps no copy of your conversation. With sync,
+        it keeps an encrypted copy that it cannot read. The key stays on your
+        devices. The log of the server intentionally does not contain
+        conversation content.
+      </p>
+    </section>
+
+        <nav class="docs-pager" aria-label="Previous and next">
+        <a class="docs-prev" href="/docs/network" rel="prev"><span class="docs-step">Previous</span>Network and privacy</a>
+        <a class="docs-next" href="/docs/enterprise" rel="next"><span class="docs-step">Next</span>Install Enterprise</a>
+      </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

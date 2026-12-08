@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AppStream metadata for the Linux client (RD-131).
+
+  The AppImage is the one Linux channel shipped today (the release-linux job
+  in .github/workflows/release.yml builds one x86_64 image); there is no Flatpak manifest and
+  no AUR package in this repository. This file rides inside the AppImage, where an integrator such as
+  appimaged or AppImageLauncher reads it, and it is written the way Flathub and
+  the AUR would want it, so that publishing there later is one manifest away
+  rather than a second description drifting apart (RD-1047).
+
+  The copy here is the brand voice, the same as the site and the app, because
+  it is copy a person reads. `xtask lint-copy` does not read this file
+  today, which is worth knowing rather than working around: what holds it is
+  review and the fact that it says the same things the site does.
+
+  `project_license` is the Business Source License 1.1 with Whelk's Parameters,
+  as LICENSING.md maps `linux/`. It is not on the SPDX list, so it is a
+  LicenseRef, which AppStream accepts.
+-->
+<component type="desktop-application">
+  <id>app.whelk.Whelk</id>
+  <name>Whelk</name>
+  <summary>Your private AI</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-Whelk-BSL-1.1</project_license>
+
+  <developer id="com.getwhelk">
+    <name>Grazier Ventures LLC</name>
+  </developer>
+
+  <!--
+    **This describes the client that exists, and nothing above it.**
+
+    A store listing is read before install, on the surface where an overclaim
+    costs the most, so it says what the code does today: chat against your own
+    servers, and Work on a Whelk Server, with every tool call the agent makes
+    parked for an answer before it runs.
+  -->
+  <description>
+    <p>
+      Whelk is a client for the models you run. It talks only to endpoints you
+      configure: a Whelk Server you run, or a model server on this machine or
+      your network. There is no account to run it and no telemetry
+      in it.
+    </p>
+    <p>
+      Conversations are an append-only event log, encrypted at rest with
+      SQLCipher and keyed from the login keyring. The record is portable: the
+      same log opens on the Apple and Android clients, because all three read
+      one format.
+    </p>
+    <p>
+      It keeps a roster of the servers you have configured, streams a chat turn
+      against any of them, and holds the whole conversation on this machine.
+    </p>
+    <p>
+      Arm a conversation against a Whelk Server and it becomes an agent session
+      in a workspace you name: the agent's commands run on the server, and each
+      one that would change something is parked here until you answer.
+    </p>
+    <p>
+      Cloud providers are an opt-in escape hatch, badged whenever the app
+      reaches one itself. Nothing in the local-first path assumes they exist.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">app.whelk.Whelk.desktop</launchable>
+
+  <url type="homepage">https://getwhelk.com</url>
+  <url type="help">https://getwhelk.com/docs</url>
+  <url type="bugtracker">https://getwhelk.com/support</url>
+
+  <!--
+    **No network permission is listed as a control here, deliberately.** A
+    sandboxed application that could not open a socket could not reach the
+    server the person configured, so a Flatpak manifest, when there is one,
+    grants network access, and the honest statement about where data goes is
+    tenet 3's: the client holds no host of its own, and every address is one
+    somebody typed.
+  -->
+  <content_rating type="oars-1.1"/>
+
+  <categories>
+    <category>Utility</category>
+    <category>Network</category>
+  </categories>
+
+  <keywords>
+    <keyword>AI</keyword>
+    <keyword>chat</keyword>
+    <keyword>agent</keyword>
+    <keyword>local</keyword>
+    <keyword>private</keyword>
+  </keywords>
+
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <!--
+    Do not type a version or a date here by hand. scripts/train.py writes the
+    release entry from the train version when it bumps linux/Cargo.toml.
+
+    Do not write two hyphens together in an XML comment. The parser refuses it.
+  -->
+  <releases>
+    <release version="2026.11.2" type="development" date="2026-10-12"/>
+    <release version="2026.10.0" type="development" date="2026-09-01"/>
+    <release version="2026.9.0" type="development" date="2026-08-18"/>
+    <release version="2026.8.1" date="2026-09-01"/>
+    <release version="1.0.0" date="2026-08-13">
+      <description>
+        <p>The first Linux release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

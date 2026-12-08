@@ -1,0 +1,59 @@
+{
+  "qwen3.8-two-reads.sse": {
+    "text": "\n\nHere are the first 20 lines of both files.\n\n\n",
+    "tool_calls": [
+      {
+        "name": "read_file",
+        "arguments": {
+          "path": "README.md",
+          "limit": 20
+        }
+      },
+      {
+        "name": "read_file",
+        "arguments": {
+          "path": "CONTRIBUTING.md",
+          "limit": 20
+        }
+      }
+    ],
+    "stop_reason": "tool_use"
+  },
+  "qwen-xml-write.sse": {
+    "text": "Writing it.\n\n\nWrote it.",
+    "tool_calls": [
+      {
+        "name": "write_file",
+        "arguments": {
+          "path": "src/main.rs",
+          "content": "fn main() {\n    println!(\"<hi>\");\n}\n",
+          "mode": 420
+        }
+      }
+    ],
+    "stop_reason": "tool_use"
+  },
+  "hermes-json.sse": {
+    "text": "Checking both.\n\n\nDone.",
+    "tool_calls": [
+      {
+        "name": "read_file",
+        "arguments": {
+          "path": "a.txt"
+        }
+      },
+      {
+        "name": "grep",
+        "arguments": {
+          "pattern": "TODO"
+        }
+      }
+    ],
+    "stop_reason": "tool_use"
+  },
+  "malformed.sse": {
+    "text": "Wrap a call in <tool_call> tags.\n<tool_call>\n<function=read_file>\n<parameter=path>\na.txt\n</function>\n</tool_call>\n<tool_call>{\"name\": 5}</tool_call>\n<tool_call>\n<function=bash>\n<parameter=command>\nls",
+    "tool_calls": [],
+    "stop_reason": "natural"
+  }
+}

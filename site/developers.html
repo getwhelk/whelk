@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI Platform. Developers</title>
+<meta name="description" content="Whelk Server is the harness for the models you run: every call recorded on your hardware, any session replayed against another model, tools shipped as files, and libwhelk to embed it. For developers.">
+<meta property="og:title" content="Whelk: Private AI Platform. Developers">
+<meta property="og:description" content="Whelk Server is the harness for the models you run: every call recorded on your hardware, any session replayed against another model, tools shipped as files, and libwhelk to embed it. For developers.">
+<meta property="og:url" content="https://getwhelk.com/developers">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/developers">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div>
+        <p class="plate-no">Developers</p>
+        <h1>AI infrastructure <em>you</em> run.</h1>
+        <p class="lede">
+          Whelk Server sits between your models and the world, on hardware you
+          own. It records every call, runs the tools a model asks for, and
+          replays any recorded session against another model so you can read
+          what changed. Ship a tool as a file. Embed the record and the score
+          with libwhelk. Both are part of Whelk's open core, and the source is public on <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>. Or point one command straight at a
+          model and run no server at all. No account, no telemetry, and nothing of yours
+          reaches Whelk.
+        </p>
+        <div class="actions">
+          <a class="action" href="/protocol#harness">Read the harness guide</a>
+          <span class="quiet"><a href="/docs">Read the docs</a></span>
+        </div>
+        <p class="trust">Nothing is routed through Whelk. Your request reaches the endpoint you chose, and stops.</p>
+      </div>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">Infra: the server</p>
+      <h2>One address you run.</h2>
+      <p>
+        Whelk Server is a machine you own that answers for every model, agent
+        and connector behind one address. It installs from a signed binary or a
+        container image, and the same command that opens the client operates the
+        server: read its logs, arm a loop, set a schedule, list the sessions it
+        holds. A loop or a schedule keeps running after you close the terminal,
+        because the work lives on the server, not the connection.
+      </p>
+      <ul class="points">
+        <li><strong>The operator surface.</strong> <code>whelk server status</code>, <code>whelk sessions ls</code>, <code>whelk loop start</code>, <code>whelk schedule set</code>. The same binary that is the client.</li>
+        <li><strong>Work that outlives the terminal.</strong> A loop runs a prompt to a marker; a schedule runs one on an interval. You disconnect, and it carries on.</li>
+        <li><strong>What it does today.</strong> It is in beta, and it serves people now. Its Enterprise module is sold by the seat and loads into it.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">Infra: the harness</p>
+      <h2>Record, replay, score.</h2>
+      <p>
+        A session Whelk Server hosts is an append-only log on the server's own
+        disk, one event per line, kept until the client that owns it says it
+        holds every position. Export it and you have a versioned archive with
+        the prompts, every event and its moment, and every credential shape
+        scrubbed. Replay that archive against a second model and each tool
+        call is answered from the record, so nothing runs but the model, and
+        the report reads exact match, a judge model's pass rate, the verdicts
+        people gave, tokens, latency and cost per task.
+      </p>
+      <ol class="chain" aria-label="Your app, Whelk Server, the record, and your models">
+        <li class="chain-cell">
+          <p class="label">Step 01</p>
+          <h3>Your app</h3>
+          <p class="chain-role">Mac, iPhone, Android, Linux, the terminal, or your own app. It asks, and it judges the answer.</p>
+          <p class="chain-tag">Yours</p>
+        </li>
+        <li class="chain-link" aria-hidden="true"><span>&middot;</span></li>
+        <li class="chain-cell">
+          <p class="label">Step 02</p>
+          <h3><a href="/docs/server#server">Whelk Server</a></h3>
+          <p class="chain-role">One address on a machine you own. It routes the call, runs the tools, and writes every event as it happens.</p>
+          <p class="chain-tag">You run it</p>
+        </li>
+        <li class="chain-link" aria-hidden="true"><span>&middot;</span></li>
+        <li class="chain-cell">
+          <p class="label">Step 03</p>
+          <h3><a href="/protocol#harness">The record</a></h3>
+          <p class="chain-role">Exported as an archive, replayed against another model, scored per task. It never leaves your network unless you carry it.</p>
+          <p class="chain-tag">On your disk</p>
+        </li>
+        <li class="chain-link" aria-hidden="true"><span>&middot;</span></li>
+        <li class="chain-cell">
+          <p class="label">Step 04</p>
+          <h3>Your models</h3>
+          <p class="chain-role">LM Studio, Ollama, MLX, vLLM, llama.cpp, or a cloud key you chose to add. The candidate in a replay is any of them.</p>
+          <p class="chain-tag">You run these</p>
+        </li>
+      </ol>
+      <p class="chain-caption">
+        The record is the product. Everything else on this page is a way to
+        write it, read it, or run it again.
+      </p>
+      <ul class="points">
+        <li><strong>Record.</strong> <code>whelk sessions export</code> takes a copy of any session the server holds. A personal session is recorded on the device instead. By default, the server writes no log of it. An operator can set <code>WHELK_SERVER_PERSIST_PERSONAL_SESSIONS=true</code> to keep its transcript on the server's own disk until the session ends, so a restart does not lose its context. If you turn on sync, the server keeps only a sealed copy it cannot read.</li>
+        <li><strong>Replay.</strong> <code>whelk sessions replay</code> asks the recorded prompts of a second model, answers its tool calls from the record, and prints one table per task.</li>
+        <li><strong>Judge.</strong> Mark an answer good, bad or corrected from the terminal client, and the verdict is an event in the log. <code>whelk sessions dataset</code> reads the judged answers back out as JSON Lines, with a preference pair wherever a correction exists.</li>
+        <li><strong>The honest limit.</strong> The harness drives Whelk's own agent. A second harness is driven over ACP, and the limit there is stated below.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">Infra: agents over ACP</p>
+      <h2>Drive a coding agent on your own hardware.</h2>
+      <p>
+        Whelk Server speaks the Agent Client Protocol, so a coding agent runs
+        as a <span class="work">Work session</span> on a machine you own and
+        streams into the same thread you chat in. Today the server drives
+        DeepSeek Harness this way, with the harness's network closed until you
+        open it.
+      </p>
+      <ul class="points">
+        <li><strong>One record.</strong> Every tool call the agent makes arrives as an event in the session's log, and every change it proposes asks before it lands.</li>
+        <li><strong>The honest limit.</strong> One harness is driven over ACP today. Driving any other agent that speaks the protocol is planned and not built.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">Infra: tools over MCP</p>
+      <h2>Bring your own tools.</h2>
+      <p>
+        Whelk Server speaks MCP, so a tool server you already run becomes tools
+        an agent can call through the server's gateway, on a machine you own.
+        The boundary is yours to set: nothing runs until you turn the gateway
+        on, you choose which connectors it exposes, and an allowlist narrows the
+        tools further. Each call is recorded to a file when you enable the audit
+        log. Point it at a remote endpoint, or run a local one as a program.
+      </p>
+      <ul class="points">
+        <li><strong>A remote server.</strong> Set <code>WHELK_MCP_SERVERS</code> to an endpoint you run. Whelk holds it to that one host and refuses any redirect.</li>
+        <li><strong>A local program.</strong> Set <code>WHELK_MCP_STDIO_SERVERS</code> to a command. It runs sandboxed, and its network stays closed unless you open it by name.</li>
+        <li><strong>A file a team hands around.</strong> A plugin manifest declares a tool server, its tools and what it needs. Name the file in <code>WHELK_MCP_MANIFESTS</code> and it installs into every session, badged with its signing tier.</li>
+        <li><strong>Reviewed before use.</strong> A new tool from a server you bring starts off. You turn it on, edit what the model reads, and roll back an edit, on the admin page or in any Whelk app.</li>
+        <li><strong>An API you already run.</strong> Name an OpenAPI document on the admin page, and each operation becomes a tool that starts off. Your own model drafts each description, and the credential stays on your server.</li>
+        <li><strong>The honest limit.</strong> A brought tool reaches an agent on the gateway, and a gateway call that carries a URL is refused today. Choosing a tool per conversation is not built yet.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">Infra: models over one API</p>
+      <h2>Every model you run, at one address.</h2>
+      <p>
+        Name the serving stacks you run, and Whelk Server offers every model
+        behind them at one OpenAI-compatible endpoint, named by stack, such as
+        <code>lmstudio/qwen3</code>. Name a task and the server picks the model
+        in the order you gave, so <code>whelk/code</code> survives a change of
+        hardware. A provider key is held on the server and never on a phone,
+        and an answer that reaches a provider is badged the turn it does.
+      </p>
+      <ul class="points">
+        <li><strong>One address.</strong> <code>WHELK_UPSTREAMS</code> names the stacks, and each gets a URL. A client adds the server the way it adds any server.</li>
+        <li><strong>A model it serves itself.</strong> The server can also download a model, check its SHA-256, and serve it with the <code>llama-server</code> from llama.cpp that it carries. An engine you install, such as <code>mlx_lm.server</code>, takes over when you name it.</li>
+        <li><strong>The honest limit.</strong> The carried engine reads GGUF and runs on the CPU, Metal on Apple silicon, and Vulkan on Linux. It has no CUDA or ROCm, and an MLX model needs <code>mlx_lm.server</code>.</li>
+      </ul>
+      <div class="actions">
+        <span class="quiet"><a href="/docs/server#one-address-for-everything">Set it up</a></span>
+      </div>
+    </section>
+
+    <section class="plate-section" id="library">
+      <p class="plate-no">Clients: the library</p>
+      <h2>Read the record from your own language.</h2>
+      <p>
+        libwhelk is the stable C ABI over Whelk's core, published as a
+        per-platform library, the macOS build signed and notarized. The
+        library, its bindings and the core they call are Apache-2.0, part of
+        Whelk's open core, and the source is public. The library runs no
+        model. The released ABI is eight pure functions: fold
+        an event log into a transcript, decode a pairing code, parse a slash
+        command, read the version, turn an exported session into a replay
+        script, and score one session's answers against another's. The package
+        is the open binding over them. It never opens your record; you hand it
+        events you already read.
+      </p>
+      <ul class="points">
+        <li><strong>Python.</strong> <code>pip install libwhelk</code>, then <code>import whelk</code>. No dependency: it is ctypes over the C ABI, and the platform library ships in the wheel.</li>
+        <li><strong>Rust.</strong> Pin the <code>libwhelk</code> crate and call it with cargo. No FFI and no shared library: a Rust product links the native crate and drives a remote coding run and model discovery through <code>whelk::server</code>.</li>
+        <li><strong>Apps on libwhelk.</strong><span class="soon">not published</span> A client for the Whelk Server you run, so an app can list its models, stream a chat and hold a Work session through the library. It is built, and it is not in a published package yet.</li>
+        <li><strong>The honest limit.</strong> It reads Whelk's record format, pairing codes, slash commands and exported sessions, and it scores two records against each other. It runs no model, and it holds no session of its own: the Server client reaches the sessions your Whelk Server holds. A replay that runs a model is your Whelk Server's to do, from <code>whelk sessions replay</code>; the package scores the two records it leaves behind.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">Clients: the terminal</p>
+      <h2>A client, and a command.</h2>
+      <p>
+        The Mac app you download directly and the Linux AppImage carry the
+        <code>whelk</code> binary, and Settings hands you the one command that
+        puts it on your path. Run it with no arguments for a full terminal
+        client, with its own encrypted record in the format every Whelk client
+        reads. Run <code>whelk ask</code> for a one-shot against the model you
+        run, and pipe a file into it the way you would any other command.
+      </p>
+      <ul class="points">
+        <li><strong><code>whelk ask</code>.</strong> A one-shot prompt. It reads stdin, so it composes with the rest of your command line.</li>
+        <li><strong><code>whelk</code>.</strong> The terminal client, with its own encrypted log, keyed from your system keychain.</li>
+        <li><strong>One binary.</strong> The client, the one-shot and the server operator surface are the same command.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">Inference: the short path</p>
+      <h2>Or straight to your models.</h2>
+      <p>
+        A client talks directly to LM Studio, Ollama, mlx-lm, vLLM, llama.cpp,
+        or anything OpenAI-compatible on your network. That is the short path,
+        and it needs no server. Whelk streams the answer as it arrives, shows
+        reasoning where a model sends it, and keeps your keys in the system
+        keychain. Cloud APIs are an opt-in, badged escape hatch, never assumed.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <p class="plate-no">The source</p>
+      <h2>Open where it counts.</h2>
+      <p>
+        The platform is open core under Apache-2.0: Whelk Server, the core
+        every client runs on, and libwhelk. The source is public. Build the
+        server from source, run it for your company, and ship a product on the
+        library, with no use restriction. The apps are source-available under the Business Source
+        License 1.1, and each release becomes Apache-2.0 four years after it
+        ships.
+      </p>
+      <ul class="points">
+        <li><strong>On GitHub.</strong> The source is at <a href="https://github.com/getwhelk/whelk" rel="noreferrer">github.com/getwhelk/whelk</a>, with <code>LICENSING.md</code>, which maps every path to its license.</li>
+        <li><strong>Open to contributions.</strong> Issues and pull requests are open. <a href="https://github.com/getwhelk/whelk/blob/main/CONTRIBUTING.md" rel="noreferrer">CONTRIBUTING.md</a> says how to build, test and send a change.</li>
+        <li><strong>The honest limit.</strong> Enterprise is a separate commercial module, sold by the seat, and its source stays closed.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section raised">
+      <p class="plate-no">Start here</p>
+      <h2>Read the protocol, or run the server.</h2>
+      <p>
+        The record format, the streaming, the harness guide and the server
+        routes are documented in the open. Read them, point a client at your
+        inference, and script from there.
+      </p>
+      <div class="actions">
+        <a class="action outline" href="/docs">Read the docs</a>
+        <span class="quiet"><a href="/protocol">See the protocol</a></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

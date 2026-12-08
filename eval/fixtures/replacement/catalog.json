@@ -1,0 +1,33 @@
+{
+  "certified": {
+    "hardware": { "memory": "unified", "gb": 128 },
+    "tier": { "memory": "unified", "gb": 128 },
+    "certified": null,
+    "reason": null,
+    "catalog": [
+      {
+        "tier": { "memory": "unified", "gb": 128 },
+        "repo": "example/Big-GGUF",
+        "revision": "0123456789abcdef0123456789abcdef01234567",
+        "license": "apache-2.0",
+        "engine": "llama",
+        "eval": { "served_as": "builtin/example/Big-GGUF" },
+        "meets": ["coding"]
+      },
+      {
+        "tier": { "memory": "vram", "gb": 24 },
+        "repo": "example/Small-GGUF",
+        "revision": "89abcdef0123456789abcdef0123456789abcdef",
+        "license": "apache-2.0",
+        "engine": "llama",
+        "eval": { "served_as": "lab/small" },
+        "meets": []
+      }
+    ],
+    "tiers": [
+      { "memory": "unified", "gb": 64 },
+      { "memory": "unified", "gb": 128 },
+      { "memory": "vram", "gb": 24 }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+name: Promote
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"
+    - cron: "0 17 * * 2"
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: beta tags the newest green nightly. rc and live tag the commit of a beta. review sends a beta to store review.
+        type: choice
+        options: [beta, rc, live, review]
+      build:
+        description: The build to promote. Empty takes the newest beta.
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Promote a build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      STAGE: ${{ inputs.stage || (github.event.schedule == '0 17 * * 2' && 'review' || 'beta') }}
+      BUILD: ${{ inputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag the build and start its release run
+        shell: bash
+        run: |
+          set -euo pipefail
+          newest_beta() {
+            git tag -l 'beta-*' | sed 's/^beta-//' | grep -E '^[0-9]+$' | sort -n | tail -1
+          }
+          tag_exists() {
+            git rev-parse -q --verify "refs/tags/$1" >/dev/null
+          }
+          create_tag() {
+            if tag_exists "$1"; then
+              echo "promote: $1 already exists, so no tag is made."
+              return 0
+            fi
+            gh api "repos/$REPO/git/refs" -f "ref=refs/tags/$1" -f "sha=$2" >/dev/null
+            echo "promote: tagged $2 as $1."
+          }
+          release() {
+            gh workflow run release.yml -R "$REPO" --ref "$1" "${@:2}"
+            echo "promote: started release.yml at $1 $*."
+          }
+          case "$STAGE" in
+            beta)
+              sha="$(gh api "repos/$REPO/actions/workflows/release.yml/runs?branch=main&status=success&per_page=50" \
+                --jq '[.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].head_sha // ""')"
+              [ -n "$sha" ] || { echo "::error::promote: no green nightly on main. Run the nightly first: gh workflow run release.yml --ref main"; exit 1; }
+              git -c advice.detachedHead=false checkout -q "$sha"
+              build="$(python3 scripts/train.py build-number)"
+              create_tag "beta-$build" "$sha"
+              release "beta-$build"
+              ;;
+            rc | live)
+              build="${BUILD:-$(newest_beta)}"
+              [ -n "$build" ] || { echo "::error::promote: no beta tag exists. Promote a beta first."; exit 1; }
+              tag_exists "beta-$build" || { echo "::error::promote: beta-$build does not exist. Promote that build to beta first."; exit 1; }
+              sha="$(git rev-parse "beta-$build^{commit}")"
+              prefix="rc-"
+              [ "$STAGE" = rc ] || prefix="v"
+              create_tag "$prefix$build" "$sha"
+              release "$prefix$build"
+              ;;
+            review)
+              build="${BUILD:-$(newest_beta)}"
+              [ -n "$build" ] || { echo "::error::promote: no beta tag exists, so nothing goes to review."; exit 1; }
+              tag_exists "beta-$build" || { echo "::error::promote: beta-$build does not exist."; exit 1; }
+              release "beta-$build" -f stage=review
+              ;;
+            *)
+              echo "::error::promote: the stage is '$STAGE'. Choose beta, rc, live or review."
+              exit 1
+              ;;
+          esac

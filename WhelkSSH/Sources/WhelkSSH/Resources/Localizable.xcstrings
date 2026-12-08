@@ -1,0 +1,246 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Couldn't read this SSH private key: %@.": {
+      "comment": "Shown when an SSH private key file can't be parsed. The placeholder is the parse detail.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser private SSH-Schlüssel konnte nicht gelesen werden: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo leer esta clave privada SSH: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible de lire cette clé privée SSH : %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この SSH 秘密鍵を読み取れませんでした: %@。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 SSH 개인 키를 읽을 수 없습니다: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível ler esta chave privada SSH: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法读取该 SSH 私钥：%@。"
+          }
+        }
+      }
+    },
+    "That passphrase didn't unlock this SSH key. Check it and try again.": {
+      "comment": "Shown when the supplied passphrase fails to decrypt the key.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Passphrase hat den SSH-Schlüssel nicht entsperrt. Prüfe sie und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esa frase de contraseña no desbloqueó esta clave SSH. Compruébala e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette phrase secrète n'a pas déverrouillé cette clé SSH. Vérifie-la et réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのパスフレーズではこの SSH 鍵を解除できませんでした。確認してもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "해당 암호로 이 SSH 키를 열지 못했습니다. 확인 후 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Essa frase-senha não desbloqueou esta chave SSH. Verifique e tente novamente."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该口令未能解锁此 SSH 密钥。请检查后重试。"
+          }
+        }
+      }
+    },
+    "This SSH key is passphrase-protected. Enter its passphrase to use it.": {
+      "comment": "Shown to prompt for the passphrase of an encrypted SSH key.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser SSH-Schlüssel ist mit einer Passphrase geschützt. Gib sie ein, um ihn zu verwenden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta clave SSH está protegida con una frase de contraseña. Introdúcela para usarla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette clé SSH est protégée par une phrase secrète. Saisis-la pour l'utiliser."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この SSH 鍵はパスフレーズで保護されています。使用するにはパスフレーズを入力してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 SSH 키는 암호로 보호되어 있습니다. 사용하려면 암호를 입력하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta chave SSH é protegida por frase-senha. Digite-a para usá-la."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该 SSH 密钥受口令保护。请输入口令以使用它。"
+          }
+        }
+      }
+    },
+    "This SSH key is passphrase-protected. Load it where Whelk asks for its passphrase.": {
+      "comment": "Shown when an encrypted key is supplied on a path that can't take one.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser SSH-Schlüssel ist durch eine Passphrase geschützt. Lade ihn dort, wo Whelk nach seiner Passphrase fragt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta clave SSH está protegida con frase de contraseña. Cárgala donde Whelk pide su frase de contraseña."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette clé SSH est protégée par une phrase secrète. Charge-la là où Whelk demande sa phrase secrète."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この SSH 鍵はパスフレーズで保護されています。Whelk がパスフレーズを尋ねる場所で読み込んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 SSH 키는 암호로 보호되어 있습니다. Whelk가 암호를 묻는 곳에서 불러오세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta chave SSH é protegida por frase-senha. Carregue-a onde o Whelk pede a frase-senha."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此 SSH 密钥受口令保护。请在 Whelk 询问口令的地方载入它。"
+          }
+        }
+      }
+    },
+    "Whelk supports ed25519 and ECDSA (P256/P384/P521) SSH keys only (found %@).": {
+      "comment": "Shown for an SSH key whose type Whelk can't use. The placeholder is the key type found.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk unterstützt nur ed25519- und ECDSA-SSH-Schlüssel (P256/P384/P521) (gefunden: %@)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk solo admite claves SSH ed25519 y ECDSA (P256/P384/P521) (se encontró %@)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk ne prend en charge que les clés SSH ed25519 et ECDSA (P256/P384/P521) (trouvé : %@)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk は ed25519 と ECDSA (P256/P384/P521) の SSH 鍵のみに対応しています (検出: %@)。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk는 ed25519 및 ECDSA (P256/P384/P521) SSH 키만 지원합니다 (발견: %@)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Whelk aceita apenas chaves SSH ed25519 e ECDSA (P256/P384/P521) (encontrado: %@)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk 仅支持 ed25519 和 ECDSA (P256/P384/P521) SSH 密钥 (发现 %@)。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

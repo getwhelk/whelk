@@ -1,0 +1,5 @@
+{"type":"message_start","message_id":"m1","role":"moderator","model":"qwen3"}
+{"type":"message_delta","message_id":"m1","channel":"audio","text":"unheard"}
+{"type":"message_end","message_id":"m1","stop_reason":"a_reason_from_next_year"}
+{"type":"tool_call_end","tool_call_id":"t1","status":"paused","result":"later"}
+{"type":"error","message":"No server is configured yet. Add one in Settings, then send this again.","underlying":"router: no_server"}

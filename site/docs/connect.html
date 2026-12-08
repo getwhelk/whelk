@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI &amp; Agents. Connect a model server</title>
+<meta name="description" content="Start a model server, find its address, and add it to Whelk on iPhone, iPad, Mac, Android, Linux or the terminal.">
+<meta property="og:title" content="Whelk: Private AI &amp; Agents. Connect a model server">
+<meta property="og:description" content="Start a model server, find its address, and add it to Whelk on iPhone, iPad, Mac, Android, Linux or the terminal.">
+<meta property="og:url" content="https://getwhelk.com/docs/connect">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/docs/connect">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+
+  <main id="main">
+    <div class="docs-layout">
+      <nav class="docs-nav" aria-label="Documentation">
+        <details class="docs-fold">
+        <summary>All pages</summary>
+        <a class="docs-search" href="/docs/search">Search the documentation</a>
+        <p class="docs-group">Start</p>
+        <ol>
+          <li><a href="/docs">Overview</a></li>
+        </ol>
+        <p class="docs-group">Install and connect</p>
+        <ol>
+          <li><a href="/docs/install">Install the app</a></li>
+          <li><a href="/docs/connect" aria-current="page">Connect a model server</a></li>
+        </ol>
+        <p class="docs-group">Use Whelk</p>
+        <ol>
+          <li><a href="/docs/use">Chat, Work and connectors</a></li>
+          <li><a href="/docs/network">Network and privacy</a></li>
+        </ol>
+        <p class="docs-group">Run Whelk Server</p>
+        <ol>
+          <li><a href="/docs/server">Run Whelk Server</a></li>
+          <li><a href="/docs/enterprise">Install Enterprise</a></li>
+        </ol>
+        <p class="docs-group">Build on Whelk</p>
+        <ol>
+          <li><a href="/protocol">The protocol</a></li>
+        </ol>
+        <p class="docs-group">Help</p>
+        <ol>
+          <li><a href="/docs/troubleshoot">When something goes wrong</a></li>
+        </ol>
+        </details>
+      </nav>
+      <header class="docs-head">
+        <p class="plate-no">Documentation</p>
+        <h1>Connect a model server</h1>
+        <p class="lede">
+          Start the model server you run, find its address, and add that
+          address in Whelk. LM Studio listens on port <code>1234</code> and
+          Ollama on port <code>11434</code>. Whelk talks only to the addresses
+          that you add.
+        </p>
+      </header>
+      <nav class="docs-toc" aria-label="On this page">
+        <details class="docs-fold">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#prerequisites">What you need</a></li>
+          <li><a href="#servers">Start your model server</a>
+            <ol>
+              <li><a href="#lm-studio-1234">LM Studio :1234</a></li>
+              <li><a href="#ollama-11434">Ollama :11434</a></li>
+              <li><a href="#mlx-lm-8081">mlx-lm :8081</a></li>
+              <li><a href="#vllm-8000">vLLM :8000</a></li>
+              <li><a href="#unsloth-desktop">Unsloth Desktop</a></li>
+              <li><a href="#llamacpp-8080">llama.cpp :8080</a></li>
+              <li><a href="#anything-else-any">Anything else :any</a></li>
+            </ol>
+          </li>
+          <li><a href="#addressing">Find your server's address</a></li>
+          <li><a href="#adding">Add the server</a></li>
+          <li><a href="#configure">Configuration</a></li>
+        </ol>
+        </details>
+      </nav>
+      <article class="docs-body">
+
+    <section id="prerequisites">
+      <p class="plate-no">Prerequisites</p>
+      <h2>What you need</h2>
+      <ol class="steps">
+        <li><span>An OpenAI-compatible model server on a machine that you own.
+            Each server below is applicable.</span></li>
+        <li><span>Your phone or tablet on the <strong>same network</strong> as
+            that machine: the same Wi-Fi, or the same VPN. Overlay networks
+            similar to Tailscale work well.</span></li>
+        <li><span>The <strong>address</strong> of the machine and the
+            <strong>port</strong> of the server. Whelk asks for only these two
+            items.</span></li>
+      </ol>
+      <p class="note">
+        Whelk talks only to the items that you added. If the app can reach
+        your server, the setup is complete.
+      </p>
+    </section>
+
+    <section id="servers">
+      <p class="plate-no">Servers</p>
+      <h2>Start your model server</h2>
+      <p>
+        Each server must listen on the network, not only on
+        <code>localhost</code>. Your phone is a different device.
+      </p>
+
+      <h3 id="lm-studio-1234">LM Studio <code>:1234</code></h3>
+      <p>
+        Open the <strong>Developer</strong> tab and start the server. Enable
+        <strong>"Serve on Local Network"</strong> so that other devices can
+        reach it. Load a model. In Whelk, select the LM Studio preset.
+      </p>
+
+      <h3 id="ollama-11434">Ollama <code>:11434</code></h3>
+      <p>By default, Ollama listens only on <code>localhost</code>. Before you
+      start it, expose it on the network:</p>
+      <pre>OLLAMA_HOST=0.0.0.0 ollama serve</pre>
+      <p class="note">
+        Whelk talks to the OpenAI-compatible <code>/v1</code> endpoint of
+        Ollama. The app adds the path for you.
+      </p>
+
+      <h3 id="mlx-lm-8081">mlx-lm <code>:8081</code></h3>
+      <pre>mlx_lm.server --host 0.0.0.0 --port 8081</pre>
+      <p class="note">
+        This server is native to Apple silicon. Its default port is 8080, which
+        is also the default port of llama.cpp. Thus, Whelk asks for 8081, so
+        that both servers can run at the same time.
+      </p>
+
+      <h3 id="vllm-8000">vLLM <code>:8000</code></h3>
+      <pre>vllm serve &lt;model&gt; --host 0.0.0.0</pre>
+      <p class="note">
+        If you started vLLM with <code>--api-key</code>, paste the same key into
+        the server settings in Whelk. Whelk keeps the key in the credential
+        store of the device, never in the database.
+      </p>
+
+      <h3 id="unsloth-desktop">Unsloth Desktop</h3>
+      <p class="note">
+        Unsloth fine-tunes a model on your own machine. Then it serves the model
+        over the same OpenAI-compatible API. Train the model in Unsloth, and use
+        it in all of Whelk. Chat, Work, presets and Projects read it as they
+        read all other models.
+      </p>
+      <p class="note">
+        Go to <em>Add Server</em> and select <em>"Unsloth"</em>. Enter the
+        address and port that Unsloth showed when it started. Whelk does not
+        fill in the port, because Unsloth has no fixed port. Usually, the port
+        is 8000 or 8888.
+      </p>
+      <p class="note">
+        Unsloth requires a key on each request. Paste the
+        <code>sk-unsloth-…</code> value into the API key field. Whelk keeps the
+        key in the credential store of the device, never in the database. That
+        store is the Keychain, the Android keystore or the Secret Service.
+      </p>
+      <p class="note">
+        Unsloth can publish the server through a Cloudflare tunnel, so that a
+        phone off the network can reach it. That tunnel removes the encryption
+        at Cloudflare. Cloudflare then makes a second connection to your
+        machine. Under the address field, Whelk shows a badge that says a third
+        party is in the path of that server. The badge does not block the
+        connection. To get the same access with no third party, put both
+        devices on a Tailscale tailnet. Then use the tailnet address of the
+        machine.
+      </p>
+
+      <h3 id="llamacpp-8080">llama.cpp <code>:8080</code></h3>
+      <pre>llama-server -m model.gguf --host 0.0.0.0 --port 8080</pre>
+      <p class="note">
+        Whelk knows this server by name. Select <em>llama.cpp</em> and Whelk
+        fills in 8080. Or, let Whelk find a server that runs on this machine.
+      </p>
+
+      <h3 id="anything-else-any">Anything else <code>:any</code></h3>
+      <p class="note">
+        Whelk works with each server that gives OpenAI-compatible chat
+        completions with SSE streaming. Select <em>"Another OpenAI-compatible
+        server"</em> and enter its address and port.
+      </p>
+    </section>
+
+    <section id="addressing">
+      <p class="plate-no">Addressing</p>
+      <h2>Find your server's address</h2>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>On your Wi-Fi</dt>
+          <dd>A Mac answers to its Bonjour name, for example
+          <code>http://mac-studio.local:1234</code>. If not, use the LAN IP of
+          the machine. Get it from your router or from the network settings of
+          the machine.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Over your VPN</dt>
+          <dd>Use the VPN address or the hostname of the machine. With
+          Tailscale, use the <code>100.x.y.z</code> address or its MagicDNS
+          name. This lets Whelk work away from home: the same address on each
+          network.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Paths</dt>
+          <dd>Whelk accepts <code>http://host:port</code> and
+          <code>http://host:port/v1</code>. Whelk changes both to a
+          single <code>/v1</code>.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="adding">
+      <p class="plate-no">In the app</p>
+      <h2>Add the server</h2>
+      <ol class="steps">
+        <li><span>At first launch, or later from Settings, select your server
+            type, or "Another OpenAI-compatible server".</span></li>
+        <li><span>Enter the address. <strong>Test Connection</strong> makes
+            sure that the app can reach the server, and finds the models on the
+            server.</span></li>
+        <li><span>Select a default model, save, and chat. In its own settings
+            sheet, each conversation can replace the server, the model, and the
+            system prompt.</span></li>
+      </ol>
+    </section>
+
+    <section id="configure">
+      <p class="plate-no">Configure</p>
+      <h2>Configuration</h2>
+      <p>
+        When a model answers, you can do these tasks with it: chat, drive a
+        coding agent, reach the services that you use, send turns to the
+        correct model, and change each setting.
+      </p>
+    </section>
+
+        <nav class="docs-pager" aria-label="Previous and next">
+        <a class="docs-prev" href="/docs/install" rel="prev"><span class="docs-step">Previous</span>Install the app</a>
+        <a class="docs-next" href="/docs/use" rel="next"><span class="docs-step">Next</span>Chat, Work and connectors</a>
+      </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

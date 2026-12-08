@@ -1,0 +1,47 @@
+# What never belongs in a build context.
+#
+# Docker does not read .gitignore, so without this file every `docker build`
+# from the repository root walks the Rust target directories, which are tens of
+# gigabytes on a machine that has built anything. The build still worked, which
+# is what makes this worth writing down rather than discovering later.
+#
+# The second reason matters more than the speed. `COPY whelk-server ./whelk-server`
+# would carry a local `target/` into the builder, where a stale artifact from
+# the host's own architecture can sit in the path the cross-compile writes to.
+# The image would then be built from something nobody chose.
+
+# Build output: the workspace's target/, and any a crate built on its own.
+**/target/
+
+# The rest of the repository's build systems. None of them is Rust, and none of
+# them is copied by whelk-server/Dockerfile.
+#
+# Some of these do not exist in a fresh checkout: `.build`, `DerivedData` and
+# `node_modules` appear the first time somebody runs the tool that makes them,
+# which is exactly when they need to be excluded. A name that never matches
+# anything is a different thing and is a mistake, which is how `mock-daemon`
+# was found here: the directory is `mock-server-api`, and the line covered nothing.
+.build/
+.spm-packages/
+*.xcodeproj/
+DerivedData/
+android/.gradle/
+android/build/
+android/*/build/
+node_modules/
+site/
+eval/
+mock-server-api/
+
+# History and tooling.
+.git/
+.github/
+.githooks/
+.claude/
+design_handoff_ledger_identity/
+
+# The image files themselves, so editing a comment here does not invalidate the
+# context.
+**/Dockerfile
+**/compose.yaml
+.dockerignore

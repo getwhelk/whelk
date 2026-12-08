@@ -1,0 +1,7 @@
+01-arm: An agent that answers to you.
+02-approval: It asks before it acts.
+03-command-output: Watch each command as it runs.
+04-child-sessions: Split the work. Read every step.
+05-chat: Chat with the model you run.
+06-list: Every conversation, on your hardware.
+07-sync: The record stays on your devices.

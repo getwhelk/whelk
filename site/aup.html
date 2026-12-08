@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI Platform. Acceptable use policy</title>
+<meta name="description" content="The rules for the five services Whelk operates: the license service, the push relay, the demo endpoint, the downloads host and this site. They stop where your own model traffic begins.">
+<meta property="og:title" content="Whelk: Private AI Platform. Acceptable use policy">
+<meta property="og:description" content="The rules for the five services Whelk operates: the license service, the push relay, the demo endpoint, the downloads host and this site. They stop where your own model traffic begins.">
+<meta property="og:url" content="https://getwhelk.com/aup">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/aup">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div>
+        <p class="plate-no">Acceptable use policy</p>
+        <h1>These rules cover what Whelk runs. Your models are not part of it.</h1>
+        <p class="lede">
+          Whelk operates five services: a license service, a push relay, a demo
+          endpoint, the downloads host and this site. None of them runs a model
+          for you, and only the demo endpoint ever sees what a person types. This
+          policy governs those services and the applications, and it stops where
+          your own traffic begins.
+        </p>
+        <p>Last updated: 13 November 2026.</p>
+      </div>
+    </section>
+
+    <section class="plate-section">
+      <h2>1. What this policy covers</h2>
+      <p>
+        Whelk operates five services: the license service at
+        account.getwhelk.com, the push relay that wakes an Apple device, the
+        demo endpoint at demo.getwhelk.com and demo-hub.getwhelk.com, the
+        downloads host at downloads.getwhelk.com, and this site. The demo
+        endpoint runs no model. It answers with fixed text, so the app can be
+        tried, by a store reviewer for one, without a model server. It keeps no
+        lasting record of what is typed into it. Together with the Whelk
+        applications, these services are what this policy governs. On Android a
+        wake goes from your own server to the push distributor you chose, and no
+        Whelk service is in that path.
+      </p>
+      <p>
+        The apps do not check for updates. The App Store, Google Play and the
+        Homebrew cask deliver them under their own terms, and the Mac disk image
+        and the direct Android download are files you fetch and install
+        yourself. Whelk Server is the one exception: <code>whelk server update</code>,
+        run by hand or on the timer the Linux installer offers and you accept,
+        reads a channel pointer on <code>downloads.getwhelk.com</code> and fetches
+        a signed binary from the same host. That request carries no identifier
+        and nothing about your server, and the host keeps standard edge logs.
+        Nothing else here is an update path.
+      </p>
+      <p>
+        <strong>There is no account to sign in to</strong>, in the app or on this
+        site, and no password or sign-in credential of any kind. The license
+        service sells Enterprise seats, and it has no login and no user record.
+        So the rules below are about a license, where one exists, and never about
+        an identity, which does not.
+      </p>
+      <p>
+        It does not govern what you exchange with the model endpoints you
+        configure. It cannot. That traffic goes from your device to your
+        endpoint, and Whelk is not in the path, so there is nothing to police
+        and no record of it to consult. Where a rule below would need Whelk to
+        see that traffic, the rule is not there.
+      </p>
+      <p>
+        <strong>What force this page has.</strong> Three different things back
+        the rules below, and it is worth being exact about which.
+      </p>
+      <ul class="surfaces">
+        <li>The rules about the <strong>services</strong> are enforced by refusing service. Whelk decides who it serves, and that rests on nothing you signed.</li>
+        <li>The rules about a <strong>license</strong> are that license's own terms, the <a href="/enterprise-terms">Enterprise terms</a>. Only those terms decide when a license can be suspended or ended. This page adds nothing to them, and where the two differ the license terms win.</li>
+        <li>The rules about the <strong>applications and the marks</strong> are copyright and trademark law. They need no service to enforce and no agreement to grant, which is why they still apply to somebody who has never bought anything.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <h2>2. Licenses</h2>
+      <p>A license covers a number of seats. The following are not permitted:</p>
+      <ul class="surfaces">
+        <li>Sharing, publishing, selling or transferring a license key.</li>
+        <li>Using more seats than the license covers.</li>
+        <li>Working around, disabling or tampering with license verification. Nothing here is a usage meter: no plan caps messages, tokens, models or speed.</li>
+        <li>Using the free tier for commercial work. Whelk is free for individuals, in full, and commercial use is what a license buys. This one rests on copyright rather than on an agreement, because a free user has signed nothing: the applications are under the Business Source License 1.1, which allows personal use and internal use that is not commercial use, and the permission to use them commercially is the thing a commercial license grants.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <h2>3. The services</h2>
+      <p>The following are not permitted against the services named in section 1:</p>
+      <ul class="surfaces">
+        <li>Probing, scanning or testing them for vulnerabilities without permission. Section 9 says how to ask, and how to report what you find.</li>
+        <li>Interfering with their integrity or availability, including denial of service and deliberate resource exhaustion.</li>
+        <li>Reaching, or trying to reach, a license or a subscription record that is not yours.</li>
+        <li>Scraping or harvesting from them.</li>
+      </ul>
+    </section>
+
+    <section class="plate-section">
+      <h2>4. The applications</h2>
+      <p>
+        This section is about the Whelk applications. They are licensed under
+        the Business Source License 1.1, and the source is public. The
+        following are not permitted:
+      </p>
+      <ul class="surfaces">
+        <li>Distributing a build under the Whelk name, mark or logo without permission. <a href="/docs#community-and-enterprise">The docs</a> say what is allowed.</li>
+        <li>Presenting modified software as an official Whelk build.</li>
+      </ul>
+      <p>
+        Reverse engineering is permitted where the law allows it, or where an
+        open-source component's own license allows it. The rule is written here
+        because no other agreement reaches most readers of this page.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>5. Names and marks</h2>
+      <p>
+        Do not impersonate Whelk. Do not use the Whelk or Grazier Ventures names or marks in
+        a way that suggests a product, a build or a service is official,
+        endorsed or affiliated when it is not.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>6. The law</h2>
+      <p>
+        Do not use the services to break the law, including export control and
+        sanctions law, and do not use them to store or send malware.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>7. Your models are your responsibility</h2>
+      <p>
+        You choose the models and the tools you connect. Complying with their
+        licenses, with a provider's own rules, and with anything your industry
+        requires of you is yours to do.
+      </p>
+      <p>
+        Whelk has no visibility into that traffic and takes on no obligation to
+        monitor it. That is a property of the architecture rather than a
+        position: nothing is sent to a Whelk service to be answered, so there is
+        nothing for Whelk to inspect. The
+        <a href="/privacy">privacy policy</a> describes the little that the
+        license service does process.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>8. What happens when a rule is broken</h2>
+      <p>
+        Whelk may refuse or end access to the services, and remove content from a
+        surface it operates. That is the operator's own act and rests on nothing
+        you signed.
+      </p>
+      <p>
+        <strong>A license is not ended here.</strong> When a license can be
+        suspended or ended is set by that license's own terms. This page states
+        rules and does not grant a remedy those terms withhold.
+      </p>
+      <p>
+        Where it is practical, notice comes first and there is a chance to put
+        the matter right. For an attack on the services, action may be immediate.
+      </p>
+      <p>
+        Enforcement reaches the services. It does not reach your record, your
+        models or your hardware, and it cannot, because none of them is held by
+        Whelk.
+      </p>
+    </section>
+
+    <section class="plate-section">
+      <h2>9. Changes, and reporting a problem</h2>
+      <p>
+        Changes are posted here with a revised date. A material change is posted
+        before it takes effect.
+      </p>
+      <p>
+        Report abuse, ask permission to test, or report a vulnerability at
+        <a href="mailto:security@getwhelk.com">security@getwhelk.com</a>.
+        Reports are read, and a reply is sent.
+      </p>
+      <p>
+        Grazier Ventures LLC, doing business as Whelk, a Wyoming limited liability
+        company.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

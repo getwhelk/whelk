@@ -1,0 +1,27 @@
+# Whelk Server unattended update, as a systemd **user** oneshot.
+#
+# The timer beside this file starts it. It runs `whelk server update`, which reads
+# the channel pointer, compares it to the running server, and only replaces the
+# binary and restarts the unit when there is a newer one and no loop is running.
+# It is a user service for the same reason whelk-server.service is: it acts as you,
+# on your files and your server, never as root.
+#
+# The environment file is the server's own. `whelk server update` reads the
+# server's WHELK_SERVER_HOST, WHELK_SERVER_PORT and WHELK_SERVER_TOKEN from it — the
+# names this file carries — to check for a running loop before it restarts,
+# and to prove the restarted server answers before it lets the old binary go.
+# install-systemd.sh fills __WHELK_BINARY__ with the whelk CLI it found and
+# __ENV_FILE__ with the same env file whelk-server.service reads.
+
+[Unit]
+Description=Whelk Server unattended update
+Documentation=https://getwhelk.com/docs
+# No After=network-online.target, deliberately, the same as whelk-server.service:
+# in a user manager that target is generally never reached, so waiting on it
+# would keep the oneshot from ever running.
+
+[Service]
+Type=oneshot
+EnvironmentFile=__ENV_FILE__
+ExecStart=__WHELK_BINARY__ server update
+NoNewPrivileges=yes

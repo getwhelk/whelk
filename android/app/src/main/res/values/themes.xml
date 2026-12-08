@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The platform theme exists only to hand off to Compose without a flash of the
+  wrong color. Every real token lives in Ledger.kt; nothing here should grow.
+-->
+<resources>
+    <style name="Theme.Whelk" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/whelk_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

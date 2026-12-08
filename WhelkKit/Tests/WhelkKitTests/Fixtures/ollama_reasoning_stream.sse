@@ -1,0 +1,10 @@
+data: {"id":"chatcmpl-203","object":"chat.completion.chunk","created":1784608666,"model":"qwen3.5:4b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"Thinking"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-203","object":"chat.completion.chunk","created":1784608666,"model":"qwen3.5:4b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":" about tides."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-203","object":"chat.completion.chunk","created":1784608666,"model":"qwen3.5:4b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"The sea is vast."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-203","object":"chat.completion.chunk","created":1784608667,"model":"qwen3.5:4b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

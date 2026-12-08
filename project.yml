@@ -1,0 +1,394 @@
+name: Whelk
+options:
+  bundleIdPrefix: app.whelk
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  defaultConfig: Release
+
+packages:
+  WhelkKit:
+    path: WhelkKit
+  WhelkSSH:
+    path: WhelkSSH
+  swift-markdown:
+    url: https://github.com/swiftlang/swift-markdown.git
+    exactVersion: 0.8.0
+  wireguard-apple:
+    url: https://github.com/getwhelk/wireguard-apple.git
+    revision: 062597a031de6c6f2c52973c63a5c28360096fd7
+
+configs:
+  Debug: debug
+  Release: release
+  Direct: release
+
+settings:
+  base:
+    SWIFT_EMIT_LOC_STRINGS: YES
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: "2026.11.2"
+
+targets:
+  Whelk:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: Whelk
+        excludes:
+          - "Resources/Fonts/*.md"
+      - path: WhelkShareExtension/SharedInbox.swift
+      - path: WhelkWidgets/ArmedSessionAttributes.swift
+      - path: WhelkTunnel/OverlayTunnelKey.swift
+    dependencies:
+      - package: WhelkKit
+      - package: WhelkSSH
+      - package: swift-markdown
+        product: Markdown
+      - target: WhelkShareExtension
+        embed: true
+        platformFilter: iOS
+      - target: WhelkWidgets
+        embed: true
+        platformFilter: iOS
+      - target: WhelkTunnel
+        embed: true
+        destinationFilters: [iOS]
+      - target: WhelkTunnel
+        embed: false
+        link: false
+        destinationFilters: [macOS]
+      - target: WhelkTunnelSystemExtension
+        embed: false
+        link: false
+        destinationFilters: [macOS]
+    postBuildScripts:
+      - script: '"$SRCROOT/scripts/build-whelk-tui.sh"'
+        name: Bundle the terminal client (macOS, Developer ID)
+        basedOnDependencyAnalysis: true
+        inputFileLists:
+          - $(SRCROOT)/scripts/xcfilelists/whelk-terminal-client.xcfilelist
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/whelk
+      - script: '"$SRCROOT/scripts/select-macos-tunnel.sh"'
+        name: Keep one macOS tunnel flavor per config
+        basedOnDependencyAnalysis: false
+    info:
+      path: Whelk/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Whelk
+        LSApplicationCategoryType: public.app-category.developer-tools
+        UILaunchScreen: {}
+        UIAppFonts:
+          - Fraunces72pt-Light.ttf
+          - Fraunces72pt-Regular.ttf
+          - Inter-Regular.ttf
+          - Inter-Medium.ttf
+          - Inter-SemiBold.ttf
+          - Inter-Bold.ttf
+        ATSApplicationFontsPath: "."
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: >-
+          Whelk connects to the servers you add on your local network or VPN.
+          Your prompts go only to the servers you add.
+        NSCameraUsageDescription: >-
+          Whelk scans the pairing QR your server shows. The camera is used only
+          for that.
+        NSBonjourServices:
+          - _http._tcp
+        NSMicrophoneUsageDescription: >-
+          Whelk uses the microphone for voice mode and for recording a meeting.
+          The audio is transcribed on this device and never leaves it. Only the
+          words go to the model you chose.
+        NSSpeechRecognitionUsageDescription: >-
+          Whelk transcribes speech on this device. Recognition is on-device only;
+          if a language has no on-device model, voice mode and meeting recording
+          are unavailable rather than sending audio away.
+        ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        UIBackgroundModes:
+          - remote-notification
+        CFBundleURLTypes:
+          - CFBundleURLName: app.whelk.Whelk.share
+            CFBundleURLSchemes:
+              - whelk
+        NSServices:
+          - NSMenuItem:
+              default: New Whelk Chat
+            NSMessage: newChatFromServices
+            NSPortName: Whelk
+            NSSendTypes:
+              - public.utf8-plain-text
+              - public.file-url
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        TARGETED_DEVICE_FAMILY: "1,2"
+        DEVELOPMENT_TEAM: USDFZ2X72H
+        ASSETCATALOG_COMPILER_APPICON_NAME: Whelk
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphoneos*]": Tuck
+        "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphonesimulator*]": Tuck
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/Frameworks"
+          - "@executable_path/../Frameworks"
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Whelk/Whelk-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Whelk/Whelk-iOS.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          "PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]": "Whelk App Store"
+          "PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]": "Whelk Mac App Store"
+          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Whelk/Whelk-macOS.entitlements
+          "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": "YES"
+        Direct:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Developer ID Application"
+          "PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]": "Whelk Developer ID"
+          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Whelk/Whelk-macOS-direct.entitlements
+          "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": "YES"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DIRECT_BUILD"
+
+  WhelkWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - WhelkWidgets
+      - path: Whelk/Support/WhelkTheme.swift
+      - path: Whelk/Support/AppIconPreference.swift
+      - path: Whelk/Assets.xcassets
+    info:
+      path: WhelkWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Whelk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        PRODUCT_BUNDLE_IDENTIFIER: app.whelk.Whelk.Widgets
+        DEVELOPMENT_TEAM: USDFZ2X72H
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_CFBundleDisplayName: Whelk
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": WhelkWidgets/WhelkWidgets.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": WhelkWidgets/WhelkWidgets.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          PROVISIONING_PROFILE_SPECIFIER: "Whelk Widgets App Store"
+
+  WhelkTunnel:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - WhelkTunnel
+    dependencies:
+      - package: wireguard-apple
+        product: WireGuardKit
+    info:
+      path: WhelkTunnel/Info.plist
+      properties:
+        CFBundleDisplayName: Whelk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        PRODUCT_BUNDLE_IDENTIFIER: app.whelk.Whelk.Tunnel
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": WhelkTunnel/WhelkTunnel.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": WhelkTunnel/WhelkTunnel.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": WhelkTunnel/WhelkTunnel-macOS.entitlements
+        DEVELOPMENT_TEAM: USDFZ2X72H
+        LIBRARY_SEARCH_PATHS: $(inherited) $(CONFIGURATION_BUILD_DIR)
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          "PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]": "Whelk Tunnel"
+          "PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]": "Whelk Tunnel Mac"
+        Direct:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGNING_ALLOWED: "NO"
+    preBuildScripts:
+      - script: '"$SRCROOT/scripts/build-wireguard-go.sh"'
+        name: Build wireguard-go
+        basedOnDependencyAnalysis: true
+        inputFileLists:
+          - $(SRCROOT)/scripts/xcfilelists/wireguard-go.xcfilelist
+        outputFiles:
+          - $(CONFIGURATION_BUILD_DIR)/libwg-go.a
+
+  WhelkTunnelSystemExtension:
+    type: system-extension
+    platform: macOS
+    sources:
+      - path: WhelkTunnelSystemExtension/main.swift
+      - path: WhelkTunnel/PacketTunnelProvider.swift
+      - path: WhelkTunnel/OverlayTunnelKey.swift
+      - path: WhelkTunnel/OverlayKeyReference.swift
+    dependencies:
+      - package: wireguard-apple
+        product: WireGuardKit
+      - target: WhelkTunnel
+        embed: false
+        link: false
+    info:
+      path: WhelkTunnel/WhelkTunnelSystemExtension-Info.plist
+      properties:
+        CFBundleDisplayName: Whelk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
+        NetworkExtension:
+          NEMachServiceName: $(TeamIdentifierPrefix)app.whelk.Whelk.Tunnel
+          NEProviderClasses:
+            com.apple.networkextension.packet-tunnel: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        PRODUCT_BUNDLE_IDENTIFIER: app.whelk.Whelk.Tunnel
+        PRODUCT_NAME: app.whelk.Whelk.Tunnel
+        DEVELOPMENT_TEAM: USDFZ2X72H
+        LIBRARY_SEARCH_PATHS: $(inherited) $(CONFIGURATION_BUILD_DIR)
+        ENABLE_HARDENED_RUNTIME: "YES"
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGNING_ALLOWED: "NO"
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGNING_ALLOWED: "NO"
+        Direct:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Developer ID Application"
+          PROVISIONING_PROFILE_SPECIFIER: "Whelk Tunnel Developer ID"
+          CODE_SIGN_ENTITLEMENTS: WhelkTunnel/WhelkTunnelSystemExtension.entitlements
+
+  WhelkShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - WhelkShareExtension
+    info:
+      path: WhelkShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Whelk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule: >-
+              SUBQUERY (
+                  extensionItems, $extensionItem,
+                  SUBQUERY (
+                      $extensionItem.attachments, $attachment,
+                      ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.image"
+                      || ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "com.adobe.pdf"
+                      || ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.plain-text"
+                      || ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.url"
+                  ).@count >= 1
+              ).@count == 1
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        PRODUCT_BUNDLE_IDENTIFIER: app.whelk.Whelk.ShareExtension
+        CODE_SIGN_ENTITLEMENTS: WhelkShareExtension/WhelkShareExtension.entitlements
+        DEVELOPMENT_TEAM: USDFZ2X72H
+        TARGETED_DEVICE_FAMILY: "1,2"
+      configs:
+        Debug:
+          CODE_SIGN_STYLE: Automatic
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Apple Distribution"
+          PROVISIONING_PROFILE_SPECIFIER: "Whelk Share Extension App Store"
+
+  WhelkUITests:
+    type: bundle.ui-testing
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - WhelkUITests
+    dependencies:
+      - target: Whelk
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+
+  WhelkTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - WhelkTests
+    dependencies:
+      - target: Whelk
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Whelk.app/Contents/MacOS/Whelk"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  Whelk:
+    build:
+      targets:
+        Whelk: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+    test:
+      config: Debug
+      targets:
+        - package: WhelkKit/WhelkKitTests
+        - WhelkUITests
+  WhelkTests:
+    build:
+      targets:
+        Whelk: all
+        WhelkTests: [test]
+    test:
+      config: Debug
+      commandLineArguments:
+        "-whelk-reset": true
+      targets:
+        - WhelkTests

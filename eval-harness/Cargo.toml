@@ -1,0 +1,75 @@
+[package]
+name = "eval-harness"
+version = "1.0.0"
+edition = "2021"
+description = "The per-capability local-model eval harness: the coding run, the replay grader, the tracker, the real-work corpus and the replacement table."
+publish = false
+
+[lib]
+name = "eval_harness"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eval-tracker"
+path = "src/bin/tracker.rs"
+
+[[bin]]
+name = "eval-replay"
+path = "src/bin/replay.rs"
+
+[[bin]]
+name = "eval-coding-run"
+path = "src/bin/coding_run.rs"
+
+[[bin]]
+name = "eval-replacement"
+path = "src/bin/replacement.rs"
+
+[[bin]]
+name = "eval-corpus-extract"
+path = "src/bin/corpus_extract.rs"
+
+[[bin]]
+name = "eval-corpus-review"
+path = "src/bin/corpus_review.rs"
+
+[[bin]]
+name = "eval-corpus-run"
+path = "src/bin/corpus_run.rs"
+
+[[bin]]
+name = "eval-corpus-judge-check"
+path = "src/bin/corpus_judge_check.rs"
+
+[[bin]]
+name = "eval-corpus-compare"
+path = "src/bin/corpus_compare.rs"
+
+[[bin]]
+name = "eval-corpus-trend"
+path = "src/bin/corpus_trend.rs"
+
+[[bin]]
+name = "eval-errand-run"
+path = "src/bin/errand_run.rs"
+
+[[bin]]
+name = "eval-corpus-gold-check"
+path = "src/bin/corpus_gold_check.rs"
+
+[[bin]]
+name = "eval-schema-accuracy"
+path = "src/bin/schema_accuracy.rs"
+
+[dependencies]
+whelk-core = { path = "../whelk-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "=3.4.0", features = ["rustls", "json"] }
+regex = "1"
+sha2 = "=0.10.9"
+tempfile = "3"
+url = "2"
+
+[dev-dependencies]
+whelk-core = { path = "../whelk-core" }

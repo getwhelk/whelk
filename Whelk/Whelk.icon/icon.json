@@ -1,0 +1,40 @@
+{
+  "fill": {
+    "solid": "extended-srgb:0.98431,0.96863,0.94118,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "4-frame.svg",
+          "name": "4-frame"
+        },
+        {
+          "image-name": "3-spiral-hairline.svg",
+          "name": "3-spiral-hairline"
+        },
+        {
+          "hidden": false,
+          "image-name": "2-inner-whorls.svg",
+          "name": "2-inner-whorls"
+        },
+        {
+          "blend-mode": "normal",
+          "image-name": "1-plate.svg",
+          "name": "1-plate"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

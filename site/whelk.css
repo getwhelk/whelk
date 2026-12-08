@@ -1,0 +1,1955 @@
+/* Whelk "Ledger" — the site's only stylesheet.
+   ------------------------------------------------------------------
+   Both pages link this file. They used to carry their own <style> block
+   each, which meant every shared element (masthead, sheet width, footer,
+   inline code) was defined twice and drifted apart silently. One file is
+   the fix: a divergence is now impossible rather than merely unlikely.
+
+   This is still a static site with no build step, no framework and no
+   JavaScript. The stylesheet is one more same-origin asset, so the
+   colophon's promise and tenet 1 both hold.
+
+   Color comes from design/tokens.json through xtask build-tokens. */
+
+/* ---- tokens ---- */
+
+:root {
+  color-scheme: light;
+
+  --bg: #fbf7f0;
+  --surface: #f1efea;
+  --fg: #1a1b1e;
+  --fg-2: #5f5d59;
+  --accent: #17726b;
+  --seal: #1a1b1e;
+  --seal-text: #fbf7f0;
+  --hairline: #e0ddd6;
+  --hairline-emphasis: #8a8782;
+
+  --accent-text: #fbf7f0;
+  --work: #a94f28;
+
+  /* Status is brand, never the platform's own green and red. */
+  --status-ok: #17726b;
+  --status-fail: #b3261e;
+
+  /* Collateral voice only: the wordmark and display headlines. It must not
+     reach buttons, nav links or labels, which are --ui and --mono. The app
+     is stricter still and confines the serif to the wordmark alone. */
+  --display: "Fraunces", ui-serif, Georgia, serif;
+  --ui: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #1a1b1e;
+    --surface: #232428;
+    --fg: #fbf7f0;
+    --fg-2: #a5a39e;
+    --accent: #4fb3a8;
+    --seal: #fbf7f0;
+    --seal-text: #1a1b1e;
+    --hairline: #303136;
+    --hairline-emphasis: #76746f;
+    --accent-text: #1a1b1e;
+    --work: #de7a47;
+    --status-ok: #4fb3a8;
+    --status-fail: #f08a7e;
+  }
+}
+
+/* Self-hosted, always. A Google Fonts link would break the colophon's
+   promise and the app's first tenet. The italics are bundled because display
+   headlines set a word in `<em>`, and a browser that slants the roman draws a
+   mistake rather than an emphasis. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces72pt-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces72pt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces72pt-LightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces72pt-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* ---- base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--ui);
+  color: var(--fg);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--fg);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The skip link. First tabbable thing on every page: sixteen masthead links
+   sit before <main>, and a keyboard or reader user should not walk them all on
+   every page. Hidden until focused, then a mono label plate, like everything
+   transient here: square, surface, emphasis hairline. */
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  background: var(--surface);
+  border: 1px solid var(--hairline-emphasis);
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+/* A SHA-256 is 64 characters with no break opportunity, and the identity puts
+   one in inline mono on purpose. Without this it pushes the page sideways
+   rather than wrapping. `pre` is excluded: it scrolls its own box already, and
+   wrapping a command would change what the reader copies. */
+p code,
+li code,
+dd code,
+span code {
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 1px 5px;
+  overflow-wrap: anywhere;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 12px 0 16px;
+}
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Every page opens with the same three things: a mono plate label, the
+   display headline, then the lede. The pages with a hero vary in layout only,
+   because the home page's carries the mark and the clause list beside it. */
+/* A paragraph directly under `main` is page-head prose, and it needs the same
+   measure a paragraph inside a section already gets. Without this it ran the
+   full width of the page while the lede above it did not. */
+main > p {
+  max-width: 62ch;
+  margin-bottom: 12px;
+}
+
+/* The four surfaces, and where each one is. A row rather than prose, because
+   a person scanning the hero is asking one question and this answers it. */
+.surfaces {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--ui);
+  font-size: 0.95rem;
+}
+.surfaces li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+/* ---- the page head ----
+   Label, headline, lede. Every page opens with it, the home page included:
+   the hero differs in layout because it carries the mark beside it, and had no
+   business differing in type or rhythm as well. */
+/* The `main > …` half is for a page head written straight into `main` rather
+   than inside a hero. `/aup` was one and is not any more, and
+   `release-notes/changelog.html` still is: it links this stylesheet and puts
+   the label, headline and lede directly in `main`. That page is off the site
+   until after 1.0 (`site/_redirects` sends `/changelog` to `/`), and restoring
+   it is a move of three files, so these selectors stay for it rather than
+   being removed as dead and re-derived by whoever moves it back. */
+main > .plate-no,
+.hero .plate-no {
+  margin-top: 0;
+  margin-bottom: 2px;
+}
+main > h1,
+.hero h1 {
+  margin: 0;
+}
+/* The two pages that open inside a section rather than a hero. Their headline
+   was an `h2` until it became the `h1` every other page already had, so it
+   keeps the `h2` rhythm: the hero's `margin: 0` is for a headline that sits in
+   a grid beside the mark, and taking it here closed the gap under the
+   headline to nothing. */
+.plate-section > h1 {
+  margin: 8px 0 18px;
+}
+main > .plate-no {
+  padding-top: 40px;
+}
+
+/* ---- page frame ----
+   Full width: the frame spans the viewport rather than sitting in a 1020px
+   column with the screen empty either side.
+
+   Only the frame. Every block that holds prose keeps its own measure
+   (`section p` at 62ch, the lede at 34em, a ledger entry at 46em), so text
+   does not stretch into lines nobody can track back from. What gains the
+   width is the structure: the hero, the ledgers, the compatibility list and
+   the comparison table, which are the parts that were cramped.
+
+   The gutter grows with the viewport instead of staying at 24px, because a
+   full-width page with a thin gutter reads as an accident rather than a
+   decision. */
+.sheet {
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 96px);
+}
+
+/* Sticky above 720px, so the nav is reachable from the bottom of a 2,400-line
+   docs page without scrolling back up. Below it the bar is static, because the
+   panel goes in the flow there and a pinned bar holding an open accordion
+   covers most of a phone.
+
+   It needs its own background: a transparent sticky bar lets the content run
+   underneath it, which reads as a rendering fault rather than as chrome. The
+   z-index is the smallest that clears the page's own stacking, and the
+   hairline underneath is what the bar is separated by, since the identity has
+   no shadows to fall back on. */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0 14px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+/* The whole brand is the home link, mark included. It opts out of the global
+   anchor styling so the masthead keeps its label treatment rather than turning
+   accent and underlined. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  text-decoration: none;
+}
+/* The mark is decorative and the anchor around it is the target. Without
+   pointer-events:none a mousedown on it starts an image drag instead of
+   following the link, so the logo half of the home link silently does nothing. */
+.brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.brand:hover span {
+  text-decoration: underline;
+}
+
+footer.colophon {
+  border-top: 1px solid var(--hairline);
+  padding: 22px 0 48px;
+  font-family: var(--ui);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--fg-2);
+}
+
+/* The main navigation.
+
+   The header used to be the brand and one word naming the page, so the only
+   way to reach anything was the footer, and the industry pages sat three
+   clicks down behind the enterprise story. It wraps rather than scrolls on a
+   narrow screen (`flex-wrap` is on `.masthead` itself, above): six short words
+   fit two lines, and a horizontally scrolling nav hides items behind a gesture
+   nobody is told about. */
+.masthead .nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.masthead .nav a {
+  color: var(--fg-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.masthead .nav a:hover {
+  color: var(--fg);
+}
+/* The page you are on. Structural, never a fill: a 1px accent rule under the
+   word, which is the whole of the accent budget this header spends. */
+.masthead .nav a[aria-current="page"] {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .masthead {
+    position: static;
+  }
+}
+
+/* The colophon's links, in named runs rather than one flat line of eight.
+   The set grew when the enterprise, hardware and support pages arrived, and a
+   single run of eight reads as a list of links instead of a place to look
+   something up. Each run stays inline and wraps on its own. */
+/* `inline-block`, not `inline`. A span is inline already, so that rule changed
+   nothing, and inline content breaks at any space: the run still split across a
+   line exactly as the flat list of eight did. `inline-block` is what makes a run
+   atomic, and the wrap then happens between runs. */
+footer.colophon .links {
+  display: inline-block;
+}
+footer.colophon .links + .links::before {
+  content: "\00a0\00a0\00b7\00a0\00a0";
+}
+
+/* ---- a screenshot or a recording, and the space one takes ----
+
+   Deliberately not an <img> with no file behind it. A missing image renders as
+   a broken icon and its alt text, which reads as a fault rather than as a
+   space nobody has filled yet. This is a frame that looks intentional while it
+   is empty, and the caption says what belongs in it.
+
+   The frame keeps a 16:10 box so dropping a real file in does not move
+   everything below it, which is the usual way a placeholder costs more than it
+   saved. Replace the div with an <img> and the caption stays.
+
+   **Nothing in site/ uses any of this today.** The four real captures were
+   pulled on 2026-08-11 because they were not good enough to ship, and the
+   figures came out with them rather than being left as empty frames. These
+   rules stay because the pictures come back: rebuilding the frame, the
+   portrait case and the caption from scratch is the expensive half, and the
+   markup that uses them is two lines. Putting a frame back instead of
+   nothing is a `.shot-frame` div and a caption, exactly as the paragraph
+   above describes. */
+.shot {
+  margin: 28px 0;
+}
+.shot-frame {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* **A drawing, not an empty box.** These frames deploy to getwhelk.com the
+   moment this merges, so the comparison that matters is against nothing at all
+   rather than against a broken image, and an empty box loses that one.
+
+   So the frame holds a wireframe of the surface it describes: inline SVG, no
+   request, no file to go missing, and unmistakably a diagram rather than a
+   screenshot pretending to be one. It is replaced by dropping an <img> in, and
+   the caption stays where it is. */
+.wire {
+  width: 86%;
+  height: auto;
+}
+.wire .w-1 {
+  fill: var(--fg-2);
+  opacity: 0.5;
+}
+.wire .w-2 {
+  fill: var(--fg-2);
+  opacity: 0.28;
+}
+.wire .w-box {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+.wire .w-dot {
+  fill: var(--accent);
+  opacity: 0.7;
+}
+.wire .w-rule {
+  fill: var(--hairline);
+}
+.wire .w-send {
+  fill: var(--accent);
+  opacity: 0.85;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+}
+.shot figcaption {
+  margin-top: 10px;
+  font-family: var(--ui);
+  font-size: 0.8rem;
+  color: var(--fg-2);
+}
+
+.work {
+  border-left: 2px solid var(--work);
+  margin-left: -10px;
+  padding-left: 8px;
+}
+
+/* Two frames side by side where a page shows one thing on two surfaces. */
+.shots {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  margin: 28px 0;
+}
+.shots .shot {
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- typography ---- */
+h1 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  margin: 48px 0 12px;
+}
+h1 em {
+  font-style: italic;
+}
+h2 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  line-height: 1.2;
+  margin: 8px 0 18px;
+}
+h3 {
+  font-size: 1.0625rem;
+  margin: 26px 0 6px;
+}
+.lede {
+  max-width: 56ch;
+  margin-top: 18px;
+  font-size: 1.125rem;
+}
+
+/* A clause ref, not a heading: mono, uppercase, in the margin. */
+.plate-no {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--fg-2);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 6px;
+}
+
+/* Not in the shipping build. The site's argument is trust, so "coming" must
+   never read as "here". */
+.soon {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  border: 1px solid var(--hairline);
+  /* Radius budget 0 to 4px. Pills read as somebody else's product. */
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-left: 8px;
+  white-space: nowrap;
+  vertical-align: 0.15em;
+}
+h2 .soon {
+  vertical-align: 0.35em;
+}
+/* The badge against a display headline. The base rule's 0.15em is right at
+   body scale and leaves the badge hugging the baseline at h1 scale, where the
+   cap height is three times taller. Mid-cap, like the h2 rule above. */
+h1 .soon {
+  vertical-align: 0.55em;
+}
+
+/* ---- sections ---- */
+section {
+  padding: 40px 0 44px;
+  border-top: 1px solid var(--hairline);
+}
+section:first-of-type {
+  border-top: 0;
+}
+section p {
+  max-width: 62ch;
+  margin-bottom: 12px;
+}
+section p.note {
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+/* ---- the two paths: where a turn goes, and what that costs ----
+
+   Two flows in the same grammar as the hero chain, stacked so the eye
+   compares them row against row. The cloud path carries a note per hop saying
+   what that hop costs; the private path has fewer hops and no notes, which is
+   the argument made structurally rather than in a sentence.
+
+   **Rendered, not an image.** Same reasoning as the session card: it works in
+   both appearances, stays sharp at any density, costs no asset, and cannot go
+   stale against the tokens. */
+.paths {
+  display: grid;
+  gap: 0;
+  margin: 28px 0 0;
+  border: 1px solid var(--hairline-emphasis);
+}
+.path {
+  padding: 20px;
+  border-top: 1px solid var(--hairline);
+}
+.path:first-child {
+  border-top: 0;
+}
+.path > .label {
+  margin: 0 0 4px;
+}
+.path-title {
+  margin: 0 0 16px;
+  font-family: var(--ui);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+/* The hops. `auto-fit` rather than a fixed count, so the two paths can have a
+   different number of them without a second rule. */
+.hops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hop {
+  position: relative;
+  padding: 14px 16px 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+/* The connector: a rule between hops, and the chevron chip the chain uses. */
+.hop + .hop {
+  padding-left: 22px;
+}
+.hop + .hop::before {
+  content: "\203A";
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  font-family: var(--mono);
+  color: var(--fg-2);
+}
+.hop-name {
+  margin: 0 0 4px;
+  font-family: var(--ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+.hop-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+/* What that hop costs. Failure-colored, because it is a cost rather than a
+   fact, and mono because it is a short label rather than prose. */
+.hop-cost {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--status-fail);
+}
+.hop-kept {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--status-ok);
+}
+/* The boundary that matters: on the private path, everything is inside it. */
+.path-perimeter {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--hairline-emphasis);
+  font-family: var(--ui);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+@media (max-width: 760px) {
+  .hops {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hop + .hop {
+    padding-left: 22px;
+  }
+}
+
+/* ---- the definition list on "For firms" ----
+   A mono term rail against a prose definition, hairline-ruled per row, which
+   is the same shape the docs pages already use for a spec table. */
+.terms {
+  display: grid;
+  grid-template-columns: clamp(120px, 16vw, 180px) minmax(0, 1fr);
+  gap: 0;
+  margin: 28px 0 0;
+}
+.terms dt {
+  /* The badge goes under the term rather than beside it. A `.soon` marker on
+     a term is wider than the rail, and inline it ran up against the
+     definition column: OVERSIGHT and DEPLOYMENT sat a few pixels off the
+     other two, which reads as a misalignment rather than a badge. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px 14px 0;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.terms dd {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--fg);
+}
+@media (max-width: 700px) {
+  .terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .terms dd {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* ---- pricing: three columns in one bordered box ----
+   Divided by hairlines rather than gaps, so it reads as one object split
+   three ways rather than three cards. Square, like every other content block. */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0 0;
+  border: 1px solid var(--hairline-emphasis);
+}
+.tier {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-left: 1px solid var(--hairline);
+}
+.tier:first-child {
+  border-left: 0;
+}
+/* The price is UI, never mono: mono is capped at 12px and a price is not
+   machine truth, it is the thing the eye lands on. */
+.tier-price {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--fg);
+}
+.tier-unit {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-2);
+}
+.tier-note {
+  margin: 0;
+  color: var(--fg-2);
+}
+/* The tier's own list is tighter than a page-level one, and its actions sit
+   at the foot so the three buttons line up whatever the copy above wraps to. */
+.tier .points {
+  margin: 4px 0 0;
+}
+.tier .actions {
+  margin: auto 0 0;
+  padding-top: 8px;
+}
+@media (max-width: 860px) {
+  .tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tier {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .tier:first-child {
+    border-top: 0;
+  }
+}
+
+/* ---- the chain: Apps, hub, Server, providers ----
+
+   Four cells and three connectors on one row, so the reading order and the
+   visual order are the same thing. A `<ol>`, because the layers are ordered
+   and a screen reader should hear them that way; the connectors are
+   `aria-hidden` since a chevron is not a step.
+
+   **The optional layer is drawn, not only labeled.** Whelk Server does not
+   ship yet, and its cell and both connectors around it are dashed so a reader
+   sees which part of the chain is not there before reading a word of it. The
+   solid Apps-to-hub link is the path that exists today.
+
+   Below 900px the row becomes a column and the connectors turn a quarter, so
+   the chain still reads as a chain on a phone rather than four unrelated
+   cards. */
+.chain {
+  display: grid;
+  grid-template-columns: 1fr 46px 1fr 46px 1fr 46px 1fr;
+  align-items: stretch;
+  gap: 0;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chain-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 176px;
+  padding: 18px 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-emphasis);
+}
+.chain-cell h3 {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.chain-role {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+/* Pushed to the foot of the cell so the four tags line up whatever the role
+   line wraps to. */
+.chain-tag {
+  margin: auto 0 0;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.chain-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* The line itself, drawn behind the chevron chip. */
+.chain-link::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  border-top: 1px solid var(--hairline-emphasis);
+}
+.chain-link span {
+  position: relative;
+  padding: 0 6px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--fg-2);
+}
+.chain-caption {
+  margin: 14px 0 0;
+  font-family: var(--ui);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--fg-2);
+}
+@media (max-width: 900px) {
+  .chain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chain-cell {
+    min-height: 0;
+  }
+  .chain-link {
+    height: 34px;
+  }
+  /* A vertical rule, so the chain still reads as one path stacked. */
+  .chain-link::before {
+    inset-inline: auto;
+    inset-block: 0;
+    top: auto;
+    left: 50%;
+    border-top: 0;
+    border-left: 1px solid var(--hairline-emphasis);
+  }
+  .chain-link span {
+    padding: 6px 0;
+  }
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: 104px 54px minmax(0, 1fr);
+  gap: 22px 16px;
+  margin: 30px 0 0;
+  padding: 22px 20px;
+  border: 1px solid var(--hairline-emphasis);
+}
+.stack-layer {
+  display: contents;
+}
+.stack-layer > .label {
+  grid-column: 1;
+  align-self: center;
+  margin: 0;
+  color: var(--fg);
+}
+.stack-body {
+  grid-column: 3;
+  display: grid;
+  gap: 8px;
+}
+.stack-net {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline-emphasis);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.stack-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stack-cell {
+  flex: 1 1 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 84px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--hairline-emphasis);
+}
+.stack-cell.core {
+  flex: 2 1 184px;
+}
+.stack-cell.wide {
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  min-height: 0;
+}
+.stack-cell.planned {
+  background: transparent;
+  border-style: dashed;
+}
+.stack-name {
+  font-family: var(--ui);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.stack-role {
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+.state {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fg-2);
+}
+.state.live {
+  color: var(--status-ok);
+}
+.stack-cell.wide .state {
+  margin-top: 0;
+  margin-left: auto;
+  padding-top: 0;
+}
+.stack-net .state {
+  margin-top: 0;
+  padding-top: 0;
+}
+.stack-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ui);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--fg-2);
+}
+.stack-key .state {
+  margin-right: 8px;
+}
+@media (max-width: 900px) {
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 14px;
+  }
+  .stack-layer > .label,
+  .stack-body,
+  .stack-net {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .stack-layer > .label {
+    margin-top: 10px;
+  }
+  .stack-net {
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 12px;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .stack-cell {
+    flex-basis: 132px;
+    min-height: 0;
+  }
+}
+
+/* ---- hero: every page that opens with one. Not docs, features, pricing,
+   privacy, protocol, terms or the changelog ---- */
+/* The same grid every other section uses: a label rail, then the content.
+   Before RD-602 a hero was one column with its label above the headline, and
+   every section below it put the label in the rail, so a page changed shape
+   between its first screen and its second. Nine pages opened one way and
+   four the other.
+
+   The home hero carried a second track for the seal mark until the same
+   change; its hero is the chain now, and the mark is the masthead tile. */
+.hero {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  column-gap: 40px;
+}
+/* Every hero wraps its content in a plain `div`, so the label is a grandchild
+   and would land in the content column while every section below put its own
+   label in the rail. `display: contents` lifts the wrapper's children into
+   this grid, which is what makes one shape hold across all thirteen pages
+   without editing each one. */
+.hero > div {
+  display: contents;
+}
+.hero > *,
+.hero > div > * {
+  grid-column: 2;
+}
+.hero > .plate-no,
+.hero > div > .plate-no {
+  grid-column: 1;
+}
+.hero {
+  /* Column gap only. `display: contents` on the wrapper makes every child its
+     own grid row, so a 40px `gap` became 40px between the headline, the lede,
+     the actions and the note rather than between the two columns. The
+     elements carry their own margins, which is the rhythm every section below
+     already uses. */
+  column-gap: 40px;
+  row-gap: 0;
+  align-items: start;
+  padding: 40px 0 48px;
+  border-top: 0;
+}
+.hero h1 {
+  line-height: 1.02;
+  margin: 0;
+}
+.hero > div > .tuck {
+  grid-column: 1;
+  grid-row: 2 / span 4;
+  width: 100%;
+  height: auto;
+}
+.tuck .outline { fill: var(--fg); }
+.tuck .crab { fill: var(--work); }
+.tuck .body { fill: var(--surface); }
+.tuck .shade { fill: var(--hairline); }
+.tuck .paper { fill: var(--bg); }
+
+/* ---- capability ledger: /features ---- */
+.ledger {
+  margin-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+.ledger .entry {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+}
+.ledger .entry h3,
+.ledger .entry dt {
+  font-family: var(--ui);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+.ledger .entry p,
+.ledger .entry dd {
+  max-width: 46em;
+  margin: 0;
+}
+
+/* The tagline, which is the lockup line rather than a heading. Display serif
+   so it reads as part of the mark, small enough that the headline under it is
+   still the largest thing on the page. Brand & Naming assigns it to the site
+   hero; the masthead carries the descriptor form, which is a different line
+   doing a different job. */
+/* Where a capability runs. Mono, because it is a fact about the machine
+   rather than prose, and quiet, because it sits beside the name rather than
+   competing with it. It is what makes "on your device or your hub" checkable
+   line by line instead of a sentence at the top. */
+.runs {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+/* A list of points, which is prose.
+
+   These used `.runs`, and that is the capability badge that sits beside a
+   feature name: mono, 0.66rem, uppercase, `white-space: nowrap`. Nothing
+   targets `.runs li`, so every declaration inherited and four sentences
+   rendered as unwrappable small caps. The badge is a span next to a name and
+   this is a list of statements, so they are different things with different
+   rules. */
+.points {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+}
+.points li {
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.points li:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.points strong {
+  font-weight: 600;
+}
+
+.prompts {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.prompts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+.prompts li:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+.prompts p {
+  margin: 0;
+}
+.prompts .use {
+  flex: none;
+  font-family: var(--ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 10px 16px;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1px solid var(--hairline-emphasis);
+}
+.prompts .use:hover {
+  border-color: var(--fg);
+}
+
+/* ---- the section grid ----
+   One rail for the whole site. The mono plate label sits in the left column
+   and everything else starts at the same left edge, on every section of every
+   page.
+
+   This is what full width needed. With the label stacked above the heading,
+   the hairlines spanned the viewport while the prose stopped at its measure,
+   so each section read as a wide rule with a narrow paragraph under it. Now
+   the rule, the label and the text line up on two edges, and the width goes to
+   the thing that can use it. */
+/* The label above a list of surfaces. Removed with the old hero and restored
+   when "Get started" gained a second list: apps go on a device you carry, the
+   hub and the Server go on hardware you run, and one undifferentiated row of
+   eight said they were the same kind of thing. */
+.surfaces-label {
+  margin: 22px 0 8px;
+}
+.surfaces-label + .surfaces {
+  margin-top: 0;
+}
+
+/* ---- a section that puts something beside its prose ----
+
+   The label rail plus one content column left the right third of the page
+   empty on the sections whose prose keeps a 62ch measure. The design puts a
+   demonstration there: §02 shows a session rather than describing one.
+
+   **Rendered, not a screenshot.** A card built from the same tokens works in
+   both appearances, stays sharp at any pixel density, costs no asset and
+   needs no build step, none of which a PNG of the app manages. It is also the
+   only version that cannot go stale against the identity.
+
+   Below 1100px the aside drops under the prose rather than squeezing both. */
+.plate-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  column-gap: 40px;
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .plate-split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+}
+
+.plate-section {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  column-gap: 40px;
+}
+.plate-section > * {
+  grid-column: 2;
+}
+.plate-section > .plate-no {
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 6px;
+}
+/* The heading takes the first row of the content column, beside the label. */
+.plate-section > h2 {
+  grid-row: 1;
+}
+
+@media (max-width: 900px) {
+  /* The hero collapses with the sections it now matches, or a phone would
+     keep a 190px rail it has no room for. */
+  .plate-section,
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plate-section > *,
+  .plate-section > .plate-no,
+  .hero > *,
+  .hero > div > *,
+  .hero > .plate-no,
+  .hero > div > .plate-no {
+    grid-column: 1;
+  }
+  .hero > div > .tuck {
+    grid-row: auto;
+    order: 1;
+    max-width: 220px;
+    margin-top: 28px;
+  }
+  .plate-section > .plate-no,
+  .plate-section > h2 {
+    grid-row: auto;
+  }
+}
+
+/* ---- the one filled control ----
+   The identity allows the accent to fill exactly one control per screen. On
+   the site that is the primary action in the hero, and nothing else on the
+   page may take this treatment. Everything else clickable is a text link,
+   which is the accent's other permitted use.
+
+   Square, like every surface that holds the record. Only bubbles and pills are
+   rounded, and this is neither. */
+.action {
+  display: inline-block;
+  font-family: var(--ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 14px 22px;
+  background: var(--accent);
+  /* Named for the job rather than borrowed from the page. The value equals
+     --bg in both appearances today, and the contract is what stays true if
+     the accent ever moves: this is the glyph color on the accent fill. */
+  color: var(--accent-text);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+}
+.action:hover {
+  background: transparent;
+  color: var(--accent);
+}
+/* The reprise at the foot of the page. The identity gives the accent a budget
+   of one filled control, and the hero has it; this is the border-and-text use,
+   which is the accent's other permitted form. */
+.action.outline {
+  background: transparent;
+  color: var(--accent);
+}
+.action.outline:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+/* The secondary action is a text link at the same optical weight, so the pair
+   reads as one primary and one secondary rather than as two buttons. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-top: 30px;
+}
+/* A quiet note beside an action. There is no base `.quiet` rule, deliberately:
+   the class is a hook rather than a style, so a note that is not beside a
+   button gets nothing and has to say what it wants.
+
+   Size only, and no tint. `secondary` is metadata and never a full sentence of
+   content, which this is, so making it quieter is the job of the size and of
+   what surrounds it. */
+.actions .quiet {
+  font-size: 0.95rem;
+}
+/* The reprise sits under centered text, so it centers with it. Left-aligned
+   under a centered sentence reads as a mistake rather than as emphasis. */
+.close-note .actions {
+  justify-content: center;
+  margin-top: 26px;
+}
+
+/* ---- a raised plate ----
+   Hierarchy without inventing a third fill. Every section is `background`; a
+   section carrying the argument the product rests on takes `surface` and a
+   hairline, which is the one step the identity allows. At most once per page,
+   deliberately: more than that and the step stops meaning anything. The home
+   page used it twice when it carried every section; today it uses it none, and
+   the eight pages the sections moved to take one each. */
+.plate-section.raised {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 38px 34px 34px;
+  margin: 44px 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--hairline);
+  padding: 4px 10px;
+  font-family: var(--ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--fg);
+}
+
+.trust {
+  font-family: var(--ui);
+  font-size: 0.95rem;
+  color: var(--fg);
+  margin-top: 22px;
+}
+
+/* The three comparison patterns are real tables now, with the grid styling
+   kept. Overriding a table's display strips its implicit semantics, which is
+   why every table, row and cell here carries an explicit ARIA role in the
+   markup: the browser reads the roles, the stylesheet keeps the rows. */
+.prices table,
+.compare table,
+.servers table,
+.prices tbody,
+.compare tbody,
+.servers tbody {
+  display: block;
+  width: 100%;
+}
+.prices th,
+.prices td,
+.compare th,
+.compare td,
+.servers th,
+.servers td {
+  font-weight: inherit;
+  text-align: inherit;
+  padding: 0;
+}
+
+/* ---- the price table ----
+   Four columns: the row's question, then one answer per tier. Same hairline
+   grid as every other table here, because a pricing page that invents its own
+   furniture is a pricing page trying to distract you. */
+.prices {
+  margin-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+.prices .row {
+  display: grid;
+  grid-template-columns: 210px repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+}
+.prices .row.head {
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.prices .axis {
+  color: var(--fg-2);
+}
+.prices .row th,
+.prices .row td {
+  font-size: 0.94rem;
+}
+
+/* ---- comparison table: /pricing ----
+   Three columns: the axis, then each side. Square, hairline-separated and
+   flat, like every other block that holds the record. */
+.compare {
+  margin-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+.compare .row {
+  display: grid;
+  grid-template-columns: 190px 1fr 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: baseline;
+}
+.compare .row.head {
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.compare .axis {
+  font-weight: 600;
+}
+.servers .name,
+.compare .axis,
+.prices .axis {
+  font-weight: inherit;
+}
+.compare .axis,
+.servers .name {
+  font-weight: 600;
+}
+
+/* Four columns, for the comparison on /pricing. Narrower axis column, because
+   three answers need the room more than the question does. */
+.compare.four .row {
+  grid-template-columns: 150px repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.compare.four .row th,
+.compare.four .row td {
+  font-size: 0.92rem;
+}
+
+/* ---- compatibility table: /docs and /features ---- */
+.servers {
+  margin-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+.servers .row {
+  display: grid;
+  grid-template-columns: 200px 110px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.servers .name {
+  font-weight: 600;
+}
+.servers .port {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--fg-2);
+}
+.servers .fit {
+  font-size: 0.85rem;
+  color: var(--fg-2);
+}
+.servers .note {
+  color: var(--fg-2);
+  font-size: 0.95rem;
+}
+
+/* ---- closing note: every page that ends with one ---- */
+.close-note {
+  border-top: 1px solid var(--hairline);
+  padding: 56px 0 64px;
+  text-align: center;
+}
+.close-note p {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.3;
+  max-width: 24em;
+  margin: 0 auto;
+}
+.close-note p em {
+  font-style: italic;
+}
+/* The one place a visitor is invited to act, so it sits below the closing line
+   rather than only in the colophon. */
+.close-note .close-contact {
+  font-family: var(--ui);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  margin: 22px auto 0;
+  max-width: 40em;
+  color: var(--fg-2);
+}
+
+/* ---- numbered clauses (docs) ---- */
+ol.steps {
+  list-style: none;
+  margin: 12px 0 16px;
+  counter-reset: step;
+  border-top: 1px solid var(--hairline);
+}
+/* The clause ref is positioned, NOT a grid cell: an <li> here contains inline
+   <strong> and <code>, and every child of a grid container becomes its own
+   grid item, which tears the sentences apart. */
+ol.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+/* The <li> spans the sheet so its border is a full-width hairline like every
+   other rule; the span inside holds the reading measure. */
+ol.steps li > span {
+  display: block;
+  max-width: 62ch;
+  padding-left: 44px;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 11px;
+  line-height: 1.65;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--fg-2);
+}
+
+/* ---- definition rows (both pages) ---- */
+dl.notes {
+  border-top: 1px solid var(--hairline);
+  margin-top: 8px;
+}
+.note-entry {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+/* Terms are labels, not links: full-contrast ink, not accent. The accent has a
+   budget and a page with thirty terms would blow it. */
+.note-entry dt {
+  font-family: var(--ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.note-entry dd {
+  max-width: 58ch;
+}
+
+/* ---- narrow ---- */
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 44px;
+  }
+  .servers .row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .servers .row .note {
+    padding-bottom: 4px;
+  }
+  .ledger .entry {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .compare .row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .compare .row.head,
+  .prices .row.head {
+    display: none;
+  }
+  .prices .row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .prices .row td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--fg-2);
+  }
+  .plate-section.raised {
+    padding: 26px 20px 22px;
+    /* Full-bleed to the sheet's gutter, so a narrow screen does not lose two
+       more gutters of measure to a border. */
+    margin-left: calc(-1 * clamp(24px, 5vw, 96px));
+    margin-right: calc(-1 * clamp(24px, 5vw, 96px));
+    border-left: 0;
+    border-right: 0;
+  }
+  .action {
+    display: block;
+    text-align: center;
+  }
+}
+@media (max-width: 620px) {
+  .note-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+/* A table inside a generated reference page.
+
+   Wrapped rather than styled directly, because a protocol document has wide
+   tables and the page must never scroll sideways: the wrapper scrolls, the
+   body does not. Same rule the rest of the site follows for anything that
+   cannot be made narrow.
+
+   Hairlines and two surfaces, like every other boundary here. No zebra
+   striping, which would be a third fill. */
+.doc-table {
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid var(--hairline);
+}
+.doc-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--ui);
+  font-size: 0.92rem;
+}
+.doc-table th,
+.doc-table td {
+  text-align: left;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+.doc-table thead th {
+  /* The header is the one row that is not the record, so it takes the
+     surface and the heavier rule beneath it. */
+  background: var(--surface);
+  border-bottom-color: var(--hairline-emphasis);
+  font-weight: 600;
+}
+.doc-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "nav" "head" "toc" "body";
+  padding-top: 16px;
+}
+.docs-nav {
+  grid-area: nav;
+}
+.docs-head {
+  grid-area: head;
+  padding: 24px 0 8px;
+}
+.docs-head h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin: 0;
+}
+.docs-toc {
+  grid-area: toc;
+}
+.docs-body {
+  grid-area: body;
+  min-width: 0;
+}
+.docs-body > section:first-of-type {
+  border-top: 1px solid var(--hairline);
+}
+.docs-fold {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  margin: 8px 0;
+}
+.docs-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.docs-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.docs-fold > summary::after {
+  content: "+";
+}
+.docs-fold[open] > summary::after {
+  content: "\2212";
+}
+.docs-fold ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+}
+.docs-fold ol ol {
+  padding: 0;
+}
+.docs-fold a {
+  display: block;
+  padding: 6px 16px;
+  border-left: 2px solid transparent;
+  font-family: var(--ui);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--fg);
+  text-decoration: none;
+}
+.docs-fold ol ol a {
+  padding: 3px 16px 3px 30px;
+  font-size: 0.82rem;
+  color: var(--fg-2);
+}
+.docs-fold a:hover {
+  color: var(--fg);
+  border-left-color: var(--hairline-emphasis);
+}
+.docs-fold a:focus-visible,
+.docs-fold a[aria-current="page"] {
+  outline: none;
+  color: var(--fg);
+  background: var(--bg);
+  border-left-color: var(--accent);
+}
+.docs-group {
+  margin: 10px 0 2px;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.docs-fold a.docs-search {
+  margin: 0 16px 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--hairline-emphasis);
+  background: var(--bg);
+  color: var(--fg-2);
+}
+.docs-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 32px 0 8px;
+  border-top: 1px solid var(--hairline);
+}
+.docs-pager a {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid var(--hairline);
+  color: var(--fg);
+  text-decoration: none;
+}
+.docs-pager .docs-next {
+  grid-column: 2;
+  text-align: right;
+}
+.docs-step {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.docs-entry {
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.docs-entry dd {
+  margin: 2px 0 0;
+  max-width: 62ch;
+}
+.docs-sub {
+  padding-left: 20px;
+}
+.docs-where {
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+:target {
+  scroll-margin-top: 76px;
+}
+:target > h2,
+:target > h3,
+h3:target {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  margin-left: -14px;
+}
+@media (max-width: 720px) {
+  :target {
+    scroll-margin-top: 16px;
+  }
+}
+@media (min-width: 900px) {
+  .docs-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-areas: "nav head" "nav toc" "nav body";
+    column-gap: 40px;
+  }
+  .docs-nav {
+    position: sticky;
+    top: 76px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+  .docs-nav .docs-fold::details-content {
+    content-visibility: visible;
+  }
+  .docs-nav .docs-fold > summary::after {
+    content: none;
+  }
+}
+@media (min-width: 1240px) {
+  .docs-layout {
+    grid-template-columns: 15rem minmax(0, 1fr) 14rem;
+    grid-template-areas: "nav head toc" "nav body toc";
+  }
+  .docs-toc {
+    position: sticky;
+    top: 76px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+  .docs-toc .docs-fold {
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--hairline);
+  }
+  .docs-toc .docs-fold::details-content {
+    content-visibility: visible;
+  }
+  .docs-toc .docs-fold > summary::after {
+    content: none;
+  }
+}
+/* The portrait shots. Held to a readable width rather than stretched to the
+ * column, because a phone screenshot at full column width is a phone nobody
+ * owns. 340 against a 680 source is exactly 2x. Everything else they need is
+ * already on `.shot img` above.
+ */
+.shot-portrait {
+  max-width: 340px;
+}
+
+/* Never upscale a screenshot.
+ *
+ * `.shot img` is `width: 100%`, and `.sheet` carries no `max-width` at any
+ * viewport, so a landscape shot stretches to the whole content column: about
+ * 1131px at a 1512px window and about 2138px at 2560px. Past its own width the
+ * browser is inventing pixels, which on a shot whose job is to let you read a
+ * port number is the one thing it must not do.
+ *
+ * This caps at the source width. It does **not** buy a 2x display: at a 1131px
+ * column a 1472px source is 1.3x. Reaching 2x everywhere needs a wider capture,
+ * which is what RD-582 records.
+ */
+.shot img {
+  max-width: 1472px;
+}

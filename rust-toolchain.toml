@@ -1,0 +1,31 @@
+# One Rust toolchain, for this machine and for the runner.
+#
+# Without this, `scripts/precheck.sh` and CI run the *same command* against a
+# *different compiler*: the local machine has whatever rustup last installed,
+# and the runner resolves whatever `ubuntu-latest` ships that week. PR #291 was
+# green locally on `cargo clippy --all-targets -- -D warnings` and red in CI on
+# `clippy::unnecessary_sort_by`, with identical code. A lint that is new in a
+# newer clippy is invisible until it costs a push and a full CI round, which is
+# the round trip precheck exists to remove.
+#
+# Every other lane shares its CI form: `precheck.sh --lanes` and the ci.yml
+# changes job select jobs from the one ci/paths.toml. The Rust lanes were the
+# hole, because the selection matches and the outcome still differs.
+#
+# rustup reads this file automatically, so `cargo` in any crate here resolves
+# this toolchain on both sides. It installs it on first use, including on the
+# runner, so no workflow step has to name a version.
+#
+# **A bump is a deliberate, reviewable edit.** That is the point of it, not a
+# cost of it: the release lanes compile whelk-core into a shipped artifact, and
+# "which compiler built the binary" must not be "whichever the runner had that
+# day". Bump by editing `channel` and running `scripts/precheck.sh`, which runs
+# clippy for every crate that the diff touches.
+#
+# Targets are deliberately absent. `targets` here would make every Linux crate
+# lane download the Apple and Android ones it never builds. The build scripts
+# add what they need for this toolchain themselves
+# (`scripts/build-whelk-core-xcframework.sh`, `scripts/build-whelk-core-android.sh`).
+[toolchain]
+channel = "1.97.1"
+components = ["clippy", "rustfmt"]

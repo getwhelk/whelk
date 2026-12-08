@@ -1,0 +1,12 @@
+{"scope":"setting","id":"appearance","field":"value","value":"dark","t":1759500000000}
+{"scope":"setting","id":"defaultSystemPrompt","field":"value","value":"Answer in short clauses.\nCite the record.","t":1759500000001}
+{"scope":"setting","id":"diffPalette","field":"value","value":"colorblind","t":1759500000006}
+{"scope":"setting","id":"unit_system","field":"value","value":"imperial","t":1759500000007}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"name","value":"Reviewer","t":0}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"system_prompt","value":"Read the diff whole. Say what \"done\" means.","t":0}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"model_id","value":"\"qwen3.8-27b-mlx\"","t":1759500000002}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"connector_ids","value":"[\"github\",\"fetch\"]","t":1759500000003}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"author","value":"null","t":0}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"created_at","value":"1759400000000","t":0}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"provenance","value":"{\"origin\":\"hand_made\",\"fingerprint\":\"ab12\",\"signed_by\":null,\"signature\":null,\"exported_at\":1759400000}","t":1759500000005}
+{"scope":"preset","id":"5f0c2a8e-1b7d-4c3e-9a61-2d8e4f7b9c10","field":"removed","value":"1","t":1759500000004}

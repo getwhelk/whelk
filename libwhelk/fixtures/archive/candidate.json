@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "exported_at_ms": 0,
+  "session": {
+    "id": "ses_1",
+    "workspace": "/w",
+    "model": "box/other",
+    "policy": "writes",
+    "created_at_ms": 0
+  },
+  "prompts": [
+    "list",
+    "thanks"
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "at": 10,
+      "event": {
+        "type": "message_start",
+        "message_id": "b1",
+        "role": "assistant",
+        "model": "other"
+      }
+    },
+    {
+      "seq": 1,
+      "at": 11,
+      "event": {
+        "type": "message_delta",
+        "message_id": "b1",
+        "channel": "text",
+        "text": "Three files, two empty"
+      }
+    },
+    {
+      "seq": 2,
+      "at": 12,
+      "event": {
+        "type": "message_end",
+        "message_id": "b1",
+        "stop_reason": "natural",
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 4
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "at": 13,
+      "event": {
+        "type": "message_start",
+        "message_id": "b2",
+        "role": "assistant",
+        "model": "other"
+      }
+    },
+    {
+      "seq": 4,
+      "at": 14,
+      "event": {
+        "type": "message_delta",
+        "message_id": "b2",
+        "channel": "text",
+        "text": "ok"
+      }
+    },
+    {
+      "seq": 5,
+      "at": 15,
+      "event": {
+        "type": "message_end",
+        "message_id": "b2",
+        "stop_reason": "natural"
+      }
+    }
+  ]
+}

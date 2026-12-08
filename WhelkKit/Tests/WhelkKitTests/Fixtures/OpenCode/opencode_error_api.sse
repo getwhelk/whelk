@@ -1,0 +1,38 @@
+data: {"type":"server.connected","properties":{}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","info":{"id":"msg_f82fcf77f0015cZT41w4HZiXZW","role":"user","sessionID":"ses_07d041311ffe6mcwlozTKYF13u","time":{"created":1784609044351},"agent":"build","model":{"providerID":"lm-studio","modelID":"qwen/qwen3-coder-next"}}}}
+
+data: {"type":"message.part.updated","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","part":{"type":"text","text":"List the files in this directory, then tell me how many there are.","messageID":"msg_f82fcf77f0015cZT41w4HZiXZW","sessionID":"ses_07d041311ffe6mcwlozTKYF13u","id":"prt_f82fcf780001ZRuGvg9P1FPoyo"},"time":1784609044353}}
+
+data: {"type":"session.updated","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","info":{"id":"ses_07d041311ffe6mcwlozTKYF13u","slug":"calm-wizard","projectID":"global","directory":"/tmp/opencode-capture/project","path":"tmp/opencode-capture/project","title":"New session - 2026-07-21T04:42:56.110Z","version":"1.14.29","time":{"created":1784608976110,"updated":1784609044353}}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","status":{"type":"busy"}}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","info":{"id":"msg_f82fcf784001wXqGl6B2SpYgyW","parentID":"msg_f82fcf77f0015cZT41w4HZiXZW","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/"},"cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"modelID":"qwen/qwen3-coder-next","providerID":"lm-studio","time":{"created":1784609044356},"sessionID":"ses_07d041311ffe6mcwlozTKYF13u"}}}
+
+data: {"type":"session.updated","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","info":{"id":"ses_07d041311ffe6mcwlozTKYF13u","slug":"calm-wizard","projectID":"global","directory":"/tmp/opencode-capture/project","path":"tmp/opencode-capture/project","title":"New session - 2026-07-21T04:42:56.110Z","version":"1.14.29","summary":{"additions":0,"deletions":0,"files":0},"time":{"created":1784608976110,"updated":1784609044373}}}}
+
+data: {"type":"session.diff","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","diff":[]}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","info":{"role":"user","time":{"created":1784609044351},"agent":"build","model":{"providerID":"lm-studio","modelID":"qwen/qwen3-coder-next"},"id":"msg_f82fcf77f0015cZT41w4HZiXZW","sessionID":"ses_07d041311ffe6mcwlozTKYF13u","summary":{"diffs":[]}}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","status":{"type":"busy"}}}
+
+data: {"type":"session.error","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","error":{"name":"APIError","data":{"message":"Invalid model identifier \"qwen/qwen3-coder-next\". Please specify a valid downloaded model (e.g., google/gemma-4-e4b@4bit, google/gemma-4-e4b, gemma-4-e4b-it-mlx).","statusCode":400,"isRetryable":false,"responseHeaders":{"connection":"keep-alive","content-length":"312","content-type":"application/json; charset=utf-8","date":"Tue, 21 Jul 2026 04:44:04 GMT","etag":"W/\"138-hKRejPHFBhokryQp/oOGJex2X3Q\"","keep-alive":"timeout=5","x-powered-by":"Express"},"responseBody":"{\n    \"error\": {\n        \"message\": \"Invalid model identifier \\\"qwen/qwen3-coder-next\\\". Please specify a valid downloaded model (e.g., google/gemma-4-e4b@4bit, google/gemma-4-e4b, gemma-4-e4b-it-mlx).\",\n        \"type\": \"invalid_request_error\",\n        \"param\": \"model\",\n        \"code\": \"model_not_found\"\n    }\n}","metadata":{"url":"http://localhost:1234/v1/chat/completions"}}}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","status":{"type":"idle"}}}
+
+data: {"type":"session.idle","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u"}}
+
+data: {"type":"message.updated","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","info":{"id":"msg_f82fcf784001wXqGl6B2SpYgyW","parentID":"msg_f82fcf77f0015cZT41w4HZiXZW","role":"assistant","mode":"build","agent":"build","path":{"cwd":"/tmp/opencode-capture/project","root":"/"},"cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"modelID":"qwen/qwen3-coder-next","providerID":"lm-studio","time":{"created":1784609044356,"completed":1784609044389},"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","error":{"name":"APIError","data":{"message":"Invalid model identifier \"qwen/qwen3-coder-next\". Please specify a valid downloaded model (e.g., google/gemma-4-e4b@4bit, google/gemma-4-e4b, gemma-4-e4b-it-mlx).","statusCode":400,"isRetryable":false,"responseHeaders":{"connection":"keep-alive","content-length":"312","content-type":"application/json; charset=utf-8","date":"Tue, 21 Jul 2026 04:44:04 GMT","etag":"W/\"138-hKRejPHFBhokryQp/oOGJex2X3Q\"","keep-alive":"timeout=5","x-powered-by":"Express"},"responseBody":"{\n    \"error\": {\n        \"message\": \"Invalid model identifier \\\"qwen/qwen3-coder-next\\\". Please specify a valid downloaded model (e.g., google/gemma-4-e4b@4bit, google/gemma-4-e4b, gemma-4-e4b-it-mlx).\",\n        \"type\": \"invalid_request_error\",\n        \"param\": \"model\",\n        \"code\": \"model_not_found\"\n    }\n}","metadata":{"url":"http://localhost:1234/v1/chat/completions"}}}}}}
+
+data: {"type":"session.status","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u","status":{"type":"idle"}}}
+
+data: {"type":"session.idle","properties":{"sessionID":"ses_07d041311ffe6mcwlozTKYF13u"}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"server.heartbeat","properties":{}}
+
+data: {"type":"server.heartbeat","properties":{}}
+

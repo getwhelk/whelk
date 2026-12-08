@@ -1,0 +1,61 @@
+{
+  // The demo endpoint. Deployed apart from the site Worker next door, because
+  // the site is static assets and this one answers an API the app talks to.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whelk-demo",
+  "main": "chat/build/index.js",
+  "compatibility_date": "2026-01-01",
+  // The Worker is the Rust crate in `chat/`, built to wasm by workers-rs.
+  // `cargo install` is a no-op when that worker-build is already present, so
+  // `wrangler deploy` from this directory is the whole deploy.
+  "build": {
+    "command": "cargo install -q worker-build --version 0.8.7 --locked && worker-build --release chat --locked",
+    "watch_dir": ["chat/src", "completions/src"]
+  },
+  // A custom domain rather than a zone route, for the same reason the relay
+  // uses one: the site's routes intercept hostnames whose DNS records already
+  // exist, and this subdomain is new, so the custom domain is what creates the
+  // record. It also keeps the endpoint off the workers.dev hostname, which is
+  // shared across every Worker on the account.
+  "routes": [{ "pattern": "demo.getwhelk.com", "custom_domain": true }],
+  // One rate-limit binding, and nothing else: no KV, no D1, no Durable Objects,
+  // no queues, and no observability logs. The rate limiter holds a per-IP
+  // request count in a ten-second window (RD-761), never a prompt or any
+  // content, so this endpoint's promise still holds: it keeps no record of what
+  // people typed. A binding that could hold content would weaken that by
+  // configuration; a request counter cannot.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 60, "period": 10 }
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+
+  // **Staging, behind Cloudflare Access on the staging domain.**
+  //
+  // This one is the simplest of the four, because it holds nothing and has
+  // nothing to configure: the same worker on a different hostname.
+  //
+  // **It needs an Access bypass, and that is not a weakening.** This is an
+  // OpenAI-compatible API the app connects to, not a page a person opens, so a
+  // gate that authenticates a browser session answers the app with a redirect
+  // to the identity provider and the connection fails at the model list. The
+  // App Store review path is the one path here that cannot survive the gate.
+  //
+  // What protects it is what protects production: it holds nothing, reads
+  // nothing, and answers a constant. `docs/staging.md` lists it beside the
+  // Stripe webhook as a bypass and says the same.
+  "env": {
+    "staging": {
+      "name": "whelk-demo-staging",
+      "routes": [{ "pattern": "demo.__STAGING_DOMAIN__", "custom_domain": true }],
+      "observability": { "enabled": false }
+    }
+  }
+  // No secrets and no vars. There is nothing to authenticate against and
+  // nothing to configure.
+}

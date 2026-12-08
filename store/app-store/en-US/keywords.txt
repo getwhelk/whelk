@@ -1,0 +1,1 @@
+local,self-hosted,offline,on-device,LLM,assistant,chat,server,homelab,coding,encrypted,voice,secure

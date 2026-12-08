@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI &amp; Agents. What a Work agent can touch</title>
+<meta name="description" content="Exactly what a Whelk Work agent can and cannot reach in each mode: the files, the commands, the network, the credentials and the devices, and what the sandbox blocks. The one place that is not a sandbox, named plainly.">
+<meta property="og:title" content="Whelk: Private AI &amp; Agents. What a Work agent can touch">
+<meta property="og:description" content="Exactly what a Whelk Work agent can and cannot reach in each mode, checked against the sandbox and the permission gate. The one place that is not a sandbox, named plainly.">
+<meta property="og:url" content="https://getwhelk.com/sandbox">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/sandbox">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="plate-section" id="top">
+      <p class="plate-no">What it can touch</p>
+      <h1>What a Work agent can and cannot touch</h1>
+      <p class="lede">
+        A Work session runs an agent on a Whelk Server you run. This page says,
+        for each mode, the files, the commands, the network, the credentials and
+        the devices the agent can reach, and what the sandbox blocks. Every claim
+        here matches the built behavior, in whelk-sandbox and the server
+        permission gate. One mode is not a sandbox. This page names it.
+      </p>
+    </section>
+
+    <section class="plate-section" id="commands">
+      <p class="plate-no">Commands</p>
+      <h2>The agent's commands run in a jail</h2>
+      <p>
+        The tools that run code, <code>bash</code>, <code>run_tests</code>,
+        <code>run_build</code> and <code>run_code</code>, run inside
+        whelk-sandbox. The jail has three
+        controls, and they are the same on each platform.
+      </p>
+      <dl class="ledger">
+        <div class="entry">
+          <dt>Files</dt>
+          <dd>The agent writes only inside the session workspace and a scratch
+          directory outside your tree. It reads the workspace and system files
+          such as <code>/etc</code>. It cannot read the server user's home
+          directory. One workspace cannot leave a file a different workspace then
+          reads.</dd>
+        </div>
+        <div class="entry">
+          <dt>Commands</dt>
+          <dd>An allowlist names the programs that can run. A program outside the
+          list does not start.</dd>
+        </div>
+        <div class="entry">
+          <dt>Network</dt>
+          <dd>Denied by default. A command the agent runs reaches no host. A
+          turn that needs the network uses a connector, which is a separate
+          mode below.</dd>
+        </div>
+        <div class="entry">
+          <dt>Credentials</dt>
+          <dd>The jail holds no keys. The server removes its secrets from its own
+          environment before it serves, so a command cannot read the bearer
+          tokens, the cloud keys or the connector credentials.</dd>
+        </div>
+        <div class="entry">
+          <dt>Devices</dt>
+          <dd>None. The commands reach the files and the processes of the jail,
+          and nothing of the hardware.</dd>
+        </div>
+      </dl>
+      <p>
+        The backend is the operating system's own boundary: Seatbelt on macOS,
+        Landlock and seccomp on Linux. On macOS the commands run as a separate
+        hidden user, <code>_whelkwork</code>, with its own home and no
+        administrator rights, so a command cannot touch the files of your login.
+        A macOS build runs in a virtual machine from the pool, a stronger
+        boundary than the profile, and the agent loop stays on the host.
+      </p>
+    </section>
+
+    <section class="plate-section" id="browser">
+      <p class="plate-no">The browser</p>
+      <h2>The browser is the one mode that is not a sandbox</h2>
+      <p class="lede">
+        Chrome and Safari must start and drive a real browser, and the sandbox
+        denies that. So the browser drivers run outside whelk-sandbox. They can
+        reach a browser that holds your logins.
+      </p>
+      <p>
+        The bound here is the arming ladder, not the operating system. A read of
+        a page is a free card. A navigation, a click and every other browser
+        tool asks you each time, and no answer lasts past that call. A tool whose
+        argument names a file path asks the same way. You approve each step the
+        agent takes in the browser.
+      </p>
+    </section>
+
+    <section class="plate-section" id="connectors">
+      <p class="plate-no">Connectors</p>
+      <h2>A connector reaches one declared host, with your approval</h2>
+      <p>
+        A connector runs on your server, not in the jail, because it must reach a
+        service. Each connector declares the host it talks to, and the
+        transcript shows a badge for it. Each call asks you.
+      </p>
+      <p>
+        When a call names a host the model chose, the server checks it first: a
+        host that resolves to loopback, a private range or the cloud metadata
+        address is refused. A connector reaches a public service you allow, and
+        not the inside of your network.
+      </p>
+    </section>
+
+    <section class="plate-section" id="mcp">
+      <p class="plate-no">Brought tools</p>
+      <h2>A tool server you bring runs in the jail too</h2>
+      <p>
+        A stdio MCP server that the operator brings runs inside whelk-sandbox.
+        Its network is denied unless the operator names it in one setting. The
+        setting is on or off for the server, never a host list, because the
+        filter cannot read the address of a connection.
+      </p>
+    </section>
+
+    <section class="plate-section" id="change">
+      <p class="plate-no">Kept current</p>
+      <h2>This page changes when the sandbox changes</h2>
+      <p>
+        The sandbox is code, and this page is a fact sheet for it. The release
+        process updates this page when whelk-sandbox changes, so a mode here
+        matches the build you run. Open core is the proof: the sandbox is in the
+        <a href="https://github.com/getwhelk/whelk/tree/main/whelk-sandbox" rel="noreferrer">public source</a>,
+        and you can read it.
+      </p>
+      <p>
+        <span class="quiet"><a href="/docs/server#server">How the server works</a></span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

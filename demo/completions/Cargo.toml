@@ -1,0 +1,9 @@
+[package]
+name = "whelk-demo-completions"
+description = "The fixed reply that the two demo Workers send, and the frames that carry it."
+version = "1.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true

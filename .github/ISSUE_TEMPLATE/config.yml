@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/getwhelk/whelk/discussions
+    about: Ask how to use Whelk or Whelk Server, or share an idea before you file it.
+  - name: Report a security problem
+    url: https://github.com/getwhelk/whelk/security/advisories/new
+    about: Report a vulnerability in private. Never use a public issue.
+  - name: Read the docs
+    url: https://getwhelk.com/docs
+    about: Install, connect and use Whelk.
+  - name: Get Enterprise support
+    url: mailto:support@getwhelk.com
+    about: Help for an Enterprise license holder.

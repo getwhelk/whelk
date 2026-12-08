@@ -1,0 +1,171 @@
+[package]
+name = "whelk-linux"
+version = "2026.11.2"
+edition = "2021"
+description = "The Whelk client for Linux (RD-169): a native GTK4 and libadwaita application on the shared whelk-core. The same event model and the same record as the Apple and Android clients."
+publish = false
+
+[lib]
+# A library beside the binary, so an integration test can import this client's
+# own encoder. Review found that the first version's hand-written events were
+# refused by the core's fold and that nothing in the crate could have failed on
+# it, which is the gap this target closes.
+name = "whelk_linux"
+path = "src/lib.rs"
+
+[[bin]]
+name = "whelk-linux"
+path = "src/main.rs"
+
+# **`webkit` is on by default, and every shipped build takes the default.**
+#
+# The feature exists for one machine rather than for one product: WebKitGTK has
+# no macOS build, and skipping the module took the whole crate with it, so a Mac
+# lost `cargo test`, `cargo fmt` and `cargo clippy` for twenty-three modules
+# that have nothing to do with artifacts. `precheck.sh` drops the default when
+# `webkitgtk-6.0` is absent and builds everything else.
+#
+# **The off configuration is a developer build and never a shipped one.** CI,
+# the AppImage and the packaging all take the default, so the configuration that
+# reaches a person is the only one that has ever shipped and the only one the
+# release lane compiles.
+[features]
+default = ["webkit"]
+webkit = ["dep:webkit6"]
+
+[dependencies]
+# **The core is a plain Rust dependency here, and that is the whole reason this
+# client is written in Rust.** The Apple and Android clients reach `whelk-core`
+# across a UniFFI boundary because Swift and Kotlin cannot link a Rust crate.
+# This one links it directly: the event model, the projection fold, the SSE
+# framing and the stream mappers are the same code, with no bindings to
+# regenerate and no second representation of a wire type to keep in step. Tenet
+# 5 asks for one implementation of shared behavior, and this is the cheapest
+# form of it that has ever been available to a Whelk client.
+whelk-core = { path = "../whelk-core" }
+whelk-record = { path = "../whelk-record" }
+whelk-speech = { path = "../whelk-speech" }
+
+# The cross-device sync fold (WHK-123): the one crate that links the record and
+# the server-client sync transport, so this client and the terminal client fold the
+# same way. It carries `link` for the device handshake as well.
+whelk-sync-fold = { path = "../whelk-sync-fold" }
+
+# The hub's streaming client, extracted so this client, the terminal client and
+# the CLI talk to a hub through one implementation rather than three.
+whelk-server-client = { path = "../whelk-server-client" }
+
+# GTK4 and libadwaita: the platform's own toolkit, which is what native means on
+# this desktop. libadwaita is GNOME's own widget layer over GTK4 and carries the
+# adaptive layout and the light/dark handling the Ledger tokens need.
+#
+# A cross-platform toolkit shared with the Windows client was the alternative
+# and was refused: a client that looks like neither desktop is not a native
+# client, and tenet 5's parity is about the record and the identity rather than
+# about one widget tree.
+#
+# **`v4_10` is on for `FileDialog`** (RD-643), which is what a file chooser is on
+# this toolkit now: `FileChooserNative` is deprecated as of the same release, and
+# taking a deprecated API for a surface being written today is the stopgap
+# "Decide for the long term" refuses.
+#
+# It raises the floor to GTK 4.10. Ubuntu 24.04 ships 4.14, which is the
+# distribution the CSS rules are already written against, so the floor is below
+# what the oldest target has. The stylesheet still avoids 4.16 features for that
+# same reason, and this does not change that.
+gtk4 = { version = "0.11", features = ["v4_10"] }
+# `v1_2` for `MessageDialog` and `ResponseAppearance`, which is what asks a
+# person before a destructive act (RD-652). libadwaita 1.2 is from 2022 and is
+# older than any GTK4 desktop this client targets, so the floor it sets costs
+# nothing.
+#
+# **Deliberately not `v1_5`**, which is what `AlertDialog` needs. That is the
+# newer API for the same dialog and it would put the floor at a version Ubuntu
+# 24.04 meets exactly, with no margin, for no difference a person sees.
+# `MessageDialog` is deprecated from 1.6 and not removed; the trigger for moving
+# is a build that fails, not the deprecation.
+libadwaita = { version = "0.9", features = ["v1_2"] }
+
+# **The webview that renders an artifact, and nothing else** (RD-169). Duncan's
+# answer, in session: `webkit6`, sandboxed, with no network. An artifact is HTML
+# a model wrote and there is no other way to render HTML in a GTK application:
+# GTK has no HTML renderer, which is the same reason the Apple client keeps a
+# `WKWebView` behind a representable.
+#
+# **This is the one dependency here that is a security surface rather than a
+# capability**, so the sandboxing is the condition of taking it and not a
+# detail: every load is blocked at the content-filter layer, with the rule the
+# Apple client compiles, shared from `whelk_core::artifact`.
+#
+# It is also why this crate cannot be built on macOS. WebKitGTK has no Homebrew
+# bottle and its formula depends on `systemd`, `mesa`, `libdrm` and `wayland`,
+# so CI's Ubuntu lane compiles it and `precheck.sh` says so where it skips.
+#
+# Exact-pinned, unlike `gtk4` and `libadwaita` beside it, because those are
+# toolkit capabilities and this is the boundary. The dependency policy asks for
+# it in as many words: a security-sensitive dependency is pinned so that taking
+# a newer one is a visible manifest edit rather than an ambient move. A `0.6.x`
+# that changed content-filter behavior is exactly that move.
+webkit6 = { version = "=0.6.1", optional = true }
+
+
+# The archive seal moved to `whelk-record` (RD-746), so the terminal client and
+# this one share one implementation of it. That crate now declares `openssl` and
+# `icu_normalizer`; this client reaches the seal through `whelk_record::seal` and
+# no longer names either crate itself.
+# The tray, over D-Bus, because GTK4 removed `GtkStatusIcon` and a status icon
+# is now an object a process exports on the session bus.
+#
+# **Already in the lock, through `secret-service`.** Declaring it links a crate
+# this binary already builds and already trusts with the keyring. `ksni` wraps
+# this same crate and was refused: it would add a layer for convenience rather
+# than capability. Duncan's answer, in session, of two options put to him.
+#
+# `tokio` comes with it and is not a second scheduler: it runs on the tray's own
+# thread, current-thread, and GTK keeps the main loop. That is the same split
+# `ureq` exists to preserve for HTTP.
+#
+# **`default-features = false` with `tokio`.** The default features pull the
+# `async-io` executor stack, which `secret-service`'s narrower use of the same
+# crate never needed: taking them added over a hundred lockfile lines for a
+# second async runtime beside the one already here. This takes the tokio path
+# `secret-service` already selects with `rt-tokio-crypto-rust`.
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+tokio = { version = "1", default-features = false, features = ["rt", "time", "sync"] }
+
+# The transport. `ureq` rather than `reqwest` because this client needs a
+# blocking HTTP client with TLS and nothing else: no async runtime is wanted in
+# a GTK main loop, where the toolkit owns the loop and work belongs on a thread.
+# Exact-pinned as well: this is the TLS client, which is the class tenet 7
+# names and never the class that floats on a range.
+ureq = { version = "=3.4.0", features = ["rustls", "json"] }
+
+# `serde_json` only. `serde` itself was declared and unused, and so was
+# `tokio`: nothing under `src/` names either, and the runtime arrives
+# transitively through `secret-service`'s own feature. A declared dependency
+# nothing uses is one the table has to justify and nobody can.
+serde_json = "1"
+
+# **Camera capture, Linux only (WHK-1916).** A photo attached in-session needs a
+# camera, and on this desktop the camera is reached through the XDG desktop
+# portal and PipeWire, never a device node the client opens itself. The three
+# crates below are the standard path: `ashpd` asks the portal for access and
+# returns a PipeWire remote file descriptor; GStreamer renders that remote with
+# `pipewiresrc` and a `gtk4paintablesink` for the preview and encodes one frame
+# to JPEG for the attachment.
+#
+# **Target-gated to Linux**, because PipeWire and the portal are Linux
+# technologies with no macOS build, and this client also builds on macOS for
+# development. The camera module is `#[cfg(target_os = "linux")]`, so the macOS
+# build and the local Linux-client precheck lane never compile it; the Ubuntu CI
+# lane does. The runtime plugins (`pipewiresrc`, the GTK sink) resolve from the
+# installed GStreamer, which the `linux-client` job of `.github/workflows/ci.yml` installs.
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.11", default-features = false, features = ["tokio"] }
+gstreamer = "0.25"
+gstreamer-app = "0.25"
+gst-plugin-gtk4 = "0.15" # unused-deps: ok, used as `gstgtk4` (its lib name) to register the gtk4paintablesink
+
+
+[dev-dependencies]
+whelk-server-client = { path = "../whelk-server-client", features = ["fake"] }

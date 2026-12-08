@@ -1,0 +1,284 @@
+{
+  "failures": [
+    {
+      "failure": {
+        "chat": {
+          "http": {
+            "status": 404,
+            "body": ""
+          }
+        }
+      },
+      "expected": {
+        "code": "server",
+        "message_key": "no_chat_endpoint",
+        "underlying": "HTTP 404: no body"
+      }
+    },
+    {
+      "failure": {
+        "not_speaking_sse": {}
+      },
+      "expected": {
+        "code": "decode",
+        "message_key": "not_a_chat_stream",
+        "underlying": "stream ended with zero decodable chat-completion chunks"
+      }
+    },
+    {
+      "failure": {
+        "frame_too_large": {}
+      },
+      "expected": {
+        "code": "decode",
+        "message_key": "frame_too_large",
+        "message_args": {
+          "megabytes": "8"
+        },
+        "underlying": "SSE frame exceeded 8388608 bytes with no terminating newline"
+      }
+    },
+    {
+      "failure": {
+        "server_answer_unreadable": {}
+      },
+      "expected": {
+        "code": "server",
+        "message_key": "server_answer_unreadable",
+        "underlying": "the server's answer could not be read"
+      }
+    },
+    {
+      "failure": {
+        "cleartext_to_public_host": {}
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "cleartext_to_public_host",
+        "underlying": "refused plain HTTP to a routable public host"
+      }
+    },
+    {
+      "failure": {
+        "ambiguous_host_literal": {}
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "ambiguous_host_literal",
+        "underlying": "refused plain HTTP to a numeric host literal"
+      }
+    },
+    {
+      "failure": {
+        "agent_unreachable": {
+          "address": "mini.local:8787",
+          "seconds": 20,
+          "cause": "refused"
+        }
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "agent_refused",
+        "message_args": {
+          "address": "mini.local:8787"
+        },
+        "underlying": "agent at mini.local:8787 unreachable (refused) within 20s"
+      }
+    },
+    {
+      "failure": {
+        "agent_unreachable": {
+          "address": "mini.local:8787",
+          "seconds": 20,
+          "cause": "unknown_host"
+        }
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "agent_unknown_host",
+        "message_args": {
+          "address": "mini.local:8787"
+        },
+        "underlying": "agent at mini.local:8787 unreachable (unknown host) within 20s"
+      }
+    },
+    {
+      "failure": {
+        "agent_unreachable": {
+          "address": "mini.local:8787",
+          "seconds": 20,
+          "cause": "timed_out"
+        }
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "agent_timed_out",
+        "message_args": {
+          "address": "mini.local:8787",
+          "seconds": "20"
+        },
+        "underlying": "agent at mini.local:8787 unreachable (timed out) within 20s"
+      }
+    },
+    {
+      "failure": {
+        "agent_unreachable": {
+          "address": "mini.local:8787",
+          "seconds": 20,
+          "cause": "no_network"
+        }
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "agent_no_network",
+        "message_args": {
+          "address": "mini.local:8787"
+        },
+        "underlying": "agent at mini.local:8787 unreachable (no network) within 20s"
+      }
+    },
+    {
+      "failure": {
+        "agent_answered_without_session": {}
+      },
+      "expected": {
+        "code": "server",
+        "message_key": "agent_answered_without_session",
+        "underlying": "session mint answered 2xx with no session in the body"
+      }
+    },
+    {
+      "failure": {
+        "protocol_mismatch": {
+          "address": "mini.local:8787",
+          "hub": null,
+          "client": 3
+        }
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "protocol_hub_unknown_version",
+        "message_args": {
+          "address": "mini.local:8787"
+        },
+        "underlying": "hub at mini.local:8787 speaks protocol none, client speaks 3"
+      }
+    },
+    {
+      "failure": {
+        "protocol_mismatch": {
+          "address": "mini.local:8787",
+          "hub": 2,
+          "client": 3
+        }
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "protocol_hub_behind",
+        "message_args": {
+          "address": "mini.local:8787",
+          "hub": "2",
+          "client": "3"
+        },
+        "underlying": "hub at mini.local:8787 speaks protocol 2, client speaks 3"
+      }
+    },
+    {
+      "failure": {
+        "protocol_mismatch": {
+          "address": "mini.local:8787",
+          "hub": 4,
+          "client": 3
+        }
+      },
+      "expected": {
+        "code": "network",
+        "message_key": "protocol_client_behind",
+        "message_args": {
+          "address": "mini.local:8787",
+          "hub": "4",
+          "client": "3"
+        },
+        "underlying": "hub at mini.local:8787 speaks protocol 4, client speaks 3"
+      }
+    },
+    {
+      "failure": {
+        "server_refused": {
+          "said": "This device has no seat."
+        }
+      },
+      "expected": {
+        "code": "auth",
+        "message_key": "seat_required",
+        "underlying": "server refused: This device has no seat."
+      }
+    },
+    {
+      "failure": {
+        "rate_limited": {
+          "resets_at": 1791800000
+        }
+      },
+      "expected": {
+        "code": "rate_limited",
+        "message_key": "rate_limited_until",
+        "message_args": {
+          "resets_at": "1791800000"
+        },
+        "retry_after": 1791800000,
+        "underlying": "HTTP 429, resets 1791800000"
+      }
+    },
+    {
+      "failure": {
+        "rate_limited": {
+          "resets_at": null
+        }
+      },
+      "expected": {
+        "code": "rate_limited",
+        "message_key": "rate_limited",
+        "underlying": "HTTP 429, resets unstated"
+      }
+    }
+  ],
+  "server_sentences": [
+    {
+      "body": "{\"error\":\"the model is not loaded\"}",
+      "said": "the model is not loaded"
+    },
+    {
+      "body": "{\"error\":{\"message\":\"this key cannot use that model\"}}",
+      "said": "this key cannot use that model"
+    },
+    {
+      "body": "{\"message\":\"seat limit reached\"}",
+      "said": "seat limit reached"
+    },
+    {
+      "body": "The server is restarting.",
+      "said": "The server is restarting."
+    },
+    {
+      "body": "<html><body>502 Bad Gateway</body></html>",
+      "said": null
+    },
+    {
+      "body": "{\"error\": 42}",
+      "said": null
+    },
+    {
+      "body": "{not json",
+      "said": null
+    },
+    {
+      "body": "   ",
+      "said": null
+    },
+    {
+      "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "said": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+    }
+  ]
+}

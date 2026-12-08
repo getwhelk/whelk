@@ -1,0 +1,345 @@
+# The release train, and what every versioned artifact is at.
+#
+# Whelk ships several things that are built and installed separately: an Apple
+# app, an Android app, Whelk Server, which a person runs on their own machine,
+# and the crates underneath them.
+#
+# **The shipped artifacts carry one number.** Before 2026-08-03, they carried
+# five numbers. Each number then said how mature its own artifact was. At 1.0.0,
+# the launch became one product release across Apple, Android and Whelk Server.
+# A person who reads that Whelk is at 1.0.0 must not find a component at 0.0.1.
+# Duncan decided this on 2026-08-03.
+#
+# **One number applies to the artifacts that ship.** Each artifact with a
+# release lane is at the train. The `[artifacts.*]` blocks below are the list.
+# A crate underneath them keeps its own version until it gets a release lane.
+# The note of that crate says so.
+#
+# One number does **not** merge the artifacts. Each artifact declares its own
+# version in its own file, in the form its toolchain expects. Each artifact
+# also ships from its own release lane.
+#
+# This file is not the source of truth for any version. It records the versions
+# together, so that a reader can compare them. `xtask lint-versions` fails
+# the build when a number here is different from the file it came from.
+#
+# The gate also holds every version to the **shape** that semver defines: three
+# numeric components. Before the gate, `1.0` was an accepted Apple version.
+
+# The train is what every artifact with a release lane is at. Each
+# `[artifacts.*]` block below carries it, and `xtask lint-versions` holds every
+# one to a valid semantic version. No single `train` key is committed; the
+# release lanes stamp the build-number version before they build (ADR-0175). A
+# crate that ships on its own joins the train when it gets a release lane, and
+# says so in its own note until then.
+
+# Where each artifact declares itself, so the gate reads the real value rather
+# than trusting this file. Adding a versioned artifact without listing it here
+# fails the gate, which is the point: the question has to be answered once per
+# artifact rather than avoided.
+[build]
+offset = 2700
+legacy_root = "ab073491ec2e9cdb34b4cb1aef5f8b4392a09a47"
+
+[artifacts.apple]
+version = "2026.11.2"
+ships = true
+source = "project.yml"
+note = """
+The app and both app extensions take this from project-level settings, so they
+cannot disagree. They did, which is ITMS-90473 and a rejected upload.
+
+This is the version App Store Connect shows. It read `1.0` until 2026-08-03,
+which the store accepts and semver does not.
+"""
+
+[artifacts.android]
+version = "2026.11.2"
+ships = true
+source = "android/app/build.gradle.kts"
+note = """
+`versionName` only. `versionCode` is a different number with a different job:
+it comes from the commit count, and Play orders builds by it, so it has to rise
+on every upload whatever the name says.
+"""
+
+[artifacts.server]
+version = "2026.11.2"
+ships = true
+source = "whelk-server/Cargo.toml"
+note = """
+Shipped from its own release lanes as signed binaries and a container image,
+each with a published SHA-256. One number does not mean one release.
+"""
+
+[artifacts.core]
+version = "1.0.0"
+source = "whelk-core/Cargo.toml"
+note = """
+Not published to crates.io, and nothing outside this repository depends on it.
+Every dependant is a path dependency, so this number describes the build it
+ships inside rather than an API anybody can pin.
+"""
+
+[artifacts.record]
+version = "1.0.0"
+source = "whelk-record/Cargo.toml"
+note = """
+The encrypted event log and the keyring, linked by every Rust client. Not
+published to a registry: what ships is the binary that links it.
+This number describes the build it ships inside, and the schema it carries is
+held to the other clients' by its own migration tests.
+"""
+
+[artifacts.sync-fold]
+version = "1.0.0"
+source = "whelk-sync-fold/Cargo.toml"
+note = """
+The cross-device sync fold, the one place that links the record and the
+server-client sync transport so the two Rust clients fold the same way. Not
+published and never shipped on its own: what ships is the client that links it.
+This number describes the build it ships inside.
+"""
+
+[artifacts.speech]
+version = "2026.10.0"
+source = "whelk-speech/Cargo.toml"
+note = """
+On-device speech to text (whisper.cpp via whisper-rs, cpal capture) for the two
+Rust desktop clients. Not published and never shipped on its own: what ships is
+the terminal binary and the Linux client that link it. This number describes the
+build it ships inside.
+"""
+
+[artifacts.server-client]
+version = "1.0.0"
+source = "whelk-server-client/Cargo.toml"
+note = """
+Whelk Server's streaming client, linked by every client that talks to a
+server. Not published to a registry: what ships is the binary that links it. This number describes
+the build it ships inside, and the routes it calls are the ones docs/server-api.md
+already declares, so a hub and a client that disagree is a server-api change rather
+than a change here.
+"""
+
+[artifacts.libwhelk-example]
+version = "1.0.0"
+source = "libwhelk-example/Cargo.toml"
+note = """
+A minimal Rust consumer of libwhelk, for the test that proves the pinned-crate
+path. Not published and never shipped: it builds and runs only in CI. This
+number is the internal-crate 1.0.0, not a release.
+"""
+
+[artifacts.libwhelk]
+version = "2026.11.2"
+ships = true
+source = "libwhelk/Cargo.toml"
+note = """
+The C ABI over the core, for callers that are not Swift or Kotlin. On the train
+from 2026.10.0. Since RD-814 the Apache-2.0 bindings publish as packages,
+`libwhelk` on PyPI and `@getwhelk/core` and `@getwhelk/core-node` on GitHub
+Packages. Each package carries the signed library, so this number is the
+version that a consumer pins. The core and the Rust shim are Apache-2.0
+(ADR-0145), and their source is public. `WHELK_ABI_VERSION` is the ABI
+that a consumer compiles against. It changes only when a signature changes.
+This train number is the package version.
+
+The `nightly-train` schedule runs the `release-libwhelk-linux` and
+`release-libwhelk-macos` lanes at `main`. A person runs them at a beta or
+live tag. Every beta of a train carries the train's version, and each beta
+tags a different commit on `main` (ADR-0148). So one version can come from
+more than one commit. PyPI and npm
+have no build stamp to tell two commits apart. The lane skips a version that
+already exists, so the first publish of a version is permanent.
+"""
+
+[artifacts.cli]
+version = "2026.11.2"
+ships = true
+source = "whelk-cli/Cargo.toml"
+note = """
+`whelk`: the terminal binary. `whelk` on no arguments opens the terminal client
+(`whelk-tui`, linked as a library), and `whelk ask` plus the operator surface
+(`hub`, `sessions`, `loop`, `schedule`) are the same binary, so those commands
+reach a person who installs it. Not published to a registry.
+
+**This is the terminal artifact that the `release-tui-linux` and
+`release-tui-macos` lanes ship.** It builds this crate,
+signs and notarizes the macOS binary, and publishes both to
+downloads.getwhelk.com under the `whelk-tui-*` asset names, which stayed
+unchanged so the download paths and the Homebrew cask did not move. The lane
+shipped `whelk-tui/Cargo.toml` until it was found that no shipped artifact
+carried the subcommands, because that crate's binary parses no arguments; the
+build moved here.
+
+On the train, as the note above always said it would be once a lane built it:
+every shipping artifact carries `YYYY.M.D`, and `scripts/train.py` rewrites this
+number alongside the others. The lane's version guard reads `--print cli`, the
+crate it builds.
+"""
+
+[artifacts.tui]
+version = "2026.11.2"
+ships = true
+source = "whelk-tui/Cargo.toml"
+note = """
+`whelk-tui`: the terminal client's UI crate, on the shared core and the shared
+record. It is linked into the `whelk-cli` binary rather than shipped on its own:
+`whelk-cli` opens this client on no arguments and adds `ask` and the operator
+surface, so the shipped `whelk` carries both. See `[artifacts.cli]`. Not
+published to a registry.
+
+On the train from the moment it had a lane, so a release branch cannot leave it
+at 1.0.0 while everything else moves, and it stays on the train beside the
+`whelk-cli` binary that links it. `scripts/train.py` rewrites the crate and its
+lock, and the copy of this crate's version in `whelk-cli`'s lock, so all three
+move together and a `--locked` build of `whelk-cli` stays valid.
+
+The download path also carries a build stamp on the channels that pass no
+version, so two nightlies of one version are two keys rather than one
+overwritten twice.
+"""
+
+[artifacts.connectors]
+version = "1.0.0"
+source = "whelk-connectors/Cargo.toml"
+
+[artifacts.egress]
+version = "1.0.0"
+source = "whelk-egress/Cargo.toml"
+
+[artifacts.perimeter]
+version = "1.0.0"
+source = "whelk-perimeter/Cargo.toml"
+
+[artifacts.tools]
+version = "1.0.0"
+source = "whelk-tools/Cargo.toml"
+
+[artifacts.sandbox]
+version = "1.0.0"
+source = "whelk-sandbox/Cargo.toml"
+
+[artifacts.acp]
+version = "1.0.0"
+source = "whelk-acp/Cargo.toml"
+
+[artifacts.mock]
+version = "1.0.0"
+source = "mock-server/Cargo.toml"
+note = """
+whelk-mock, the mock inference server and mock Whelk Server for the tests
+(WHK-1473). No release ships it, so it keeps its own version off the train.
+"""
+
+[artifacts.eval-harness]
+version = "1.0.0"
+source = "eval-harness/Cargo.toml"
+note = """
+The per-capability local-model eval harness (WHK-1476). No release ships it, so
+it keeps its own version off the train.
+"""
+
+[artifacts.relay]
+version = "1.0.0"
+source = "relay/Cargo.toml"
+note = """
+The wake relay Worker, in Rust since WHK-1475. The `deploy-relay` lane deploys
+it to Cloudflare. No release ships it, so it keeps its own version off the
+train.
+"""
+
+[artifacts.account]
+version = "1.0.0"
+source = "account/Cargo.toml"
+note = """
+The account Worker, in Rust since WHK-1475. The `deploy-account` lane deploys
+it to Cloudflare. No release ships it, so it keeps its own version off the
+train.
+"""
+
+[artifacts.demo]
+version = "1.0.0"
+source = "demo/chat/Cargo.toml"
+note = """
+The chat demo Worker at demo.getwhelk.com, in Rust since WHK-1475. The
+`deploy-demo` lane deploys it. No release ships it, so it keeps its own
+version off the train.
+"""
+
+[artifacts.downloads]
+version = "1.0.0"
+source = "downloads/Cargo.toml"
+note = """
+The downloads Worker at downloads.getwhelk.com, in Rust since WHK-1685. It
+serves the read-only OCI registry and the npm packages from R2, and passes
+other paths through to the bucket. A manual deploy lane deploys it to
+Cloudflare. No release ships it, so it keeps its own version off the train.
+"""
+
+[artifacts.demo-hub]
+version = "1.0.0"
+source = "demo/hub/Cargo.toml"
+note = """
+The Work demo Worker at demo-hub.getwhelk.com. The `deploy-demo` lane deploys
+it beside the chat demo. Off the train, like the chat demo.
+"""
+
+[artifacts.demo-completions]
+version = "1.0.0"
+source = "demo/completions/Cargo.toml"
+note = """
+The fixed reply that the two demo Workers share. It is a library inside them,
+not a deploy of its own.
+"""
+
+[artifacts.linux]
+version = "2026.11.2"
+ships = true
+source = "linux/Cargo.toml"
+note = """
+The Linux client (RD-169). On the train, like the other artifacts that ship.
+
+The `release-linux` lane builds one AppImage and publishes it with its digest
+and a signature over that digest (RD-131). The `nightly-train` schedule runs
+the lane at `main`. A person runs it at `beta` or `live`. The branch selects
+the channel.
+
+**There is one distribution: the direct download.** Nobody published to
+Flathub or the AUR, so their packaging was deleted on 2026-08-19. Flathub also
+requires an application id on a domain that the publisher controls.
+`app.whelk.Whelk` claims `whelk.app`, which Grazier Ventures LLC does not own.
+The packaging cannot change the id. It is the Apple bundle id and the Android
+applicationId of apps already on the App Store and Google Play. See
+`docs/release-artifacts.md`.
+
+**The AppStream listing carries this number too**, in
+`linux/packaging/app.whelk.Whelk.metainfo.xml`. The lane refuses a version that
+the listing does not name. No other check finds a listing that describes the
+previous release.
+
+`scripts/train.py set-versions` changes the crate version and writes that
+`<release>` entry with the other artifacts (RD-648).
+"""
+
+# The tag shapes below are history. Since ADR-0141 (2026-10-04), each channel
+# follows a branch: `main` is nightly, `beta` is beta and `live` is live. No
+# lane creates a tag, and no tag starts a lane. `docs/RELEASING.md` is the
+# release policy.
+#
+# Before ADR-0141, these tags released the artifacts:
+#
+#   v<apple version>-<channel>.<date>   the Apple client, e.g. v1.0.0-beta.20260803
+#   android-v<android version>       the Android direct download, e.g. android-v1.0.0
+#   hub-v<hub version>               Whelk Server, e.g. hub-v1.0.0
+#   linux-v<linux version>           the Linux client, e.g. linux-v1.0.0
+#   train-<version>                  a train, e.g. train-2026.9.0
+#
+# The train tag released nothing. It marked the commit of a train cut.
+[tags]
+apple = "v<version>-<channel>.<yyyymmdd>"
+android = "android-v<version>"
+hub = "hub-v<version>"
+linux = "linux-v<version>"
+train = "train-<version>"

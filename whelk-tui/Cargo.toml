@@ -1,0 +1,80 @@
+[package]
+name = "whelk-tui"
+version = "2026.11.2"
+edition = "2021"
+description = "whelk-tui: the terminal client, on the shared core and the shared record."
+# Never published: tenet 8. What ships is the signed binary.
+publish = false
+
+[features]
+default = ["speech"]
+# `speech` turns on whelk-speech's native capture and whisper.cpp engine. It is
+# on by default, so the standalone terminal client (whelk-tui) and anything that
+# builds whelk-tui with its defaults get voice. whelk-cli builds whelk-tui with
+# no default features, so the server-install `whelk` is text only and the
+# headless server image carries no audio toolchain.
+speech = ["whelk-speech/audio"]
+
+[lib]
+name = "whelk_tui"
+path = "src/lib.rs"
+
+[[bin]]
+name = "whelk-tui"
+path = "src/main.rs"
+
+[dependencies]
+whelk-core = { path = "../whelk-core" }
+whelk-record = { path = "../whelk-record" }
+whelk-speech = { path = "../whelk-speech", default-features = false }
+
+# The hub's streaming client, so arming a session here is the same
+# implementation the GTK client drives rather than a second one.
+whelk-server-client = { path = "../whelk-server-client" }
+
+# The cross-device sync fold and the device-link handshake (WHK-123), so the
+# terminal client moves history between a person's devices with the same
+# implementation the GTK client drives.
+whelk-sync-fold = { path = "../whelk-sync-fold" }
+
+# **The terminal's own toolkit, which is what native means here.** `ratatui`
+# draws and `crossterm` owns the terminal: raw mode, the alternate screen and
+# the event stream. `ratatui` re-exports `crossterm`, but this declares it
+# directly because `main` drives the event loop itself and names its types.
+# Same reasoning as `gtk4` for the Linux client: a shared cross-platform shell
+# was refused, and parity is about the record and the identity rather than one
+# widget tree.
+#
+# **`unstable-rendered-line-info` is on, and the trade is stated** (RD-684). The
+# transcript wraps, so how far it can scroll is how many rows the widget will
+# actually draw, and `lines.len()` undercounts by however much prose is in a
+# message: scrolling by that number stops short of the end, worst on exactly the
+# long conversation somebody is trying to reach the bottom of.
+# `Paragraph::line_count` asks the widget. The alternative was reimplementing
+# word wrapping here, which the engineering principles rule out and which would
+# drift from what ratatui draws the first time either changed.
+#
+# What it costs, and the pin is part of the answer. The API is unstable
+# upstream, tracked in ratatui#293, and an unstable feature sits outside the
+# semver promise, so it can be withdrawn in a patch release: `"0.30"` resolves
+# `>=0.30.0, <0.31.0`, and a routine `cargo update` inside that range could drop
+# it with no manifest edit to review. Exact, so taking a newer one is a visible
+# edit rather than an ambient move, which is CLAUDE.md's reason for a pin even
+# though this crate is not security-sensitive.
+#
+# The failure is loud either way, but it is not the one first written here: the
+# feature vanishing fails at **resolution**, "the package `whelk-tui` depends on
+# `ratatui`, with features: `unstable-rendered-line-info` but `ratatui` does not
+# have these features", rather than at the call site.
+ratatui = { version = "=0.30.2", features = ["unstable-rendered-line-info"] }
+crossterm = "0.29"
+
+# One blocking streaming POST, the same pin and features `whelk-cli` and the
+# Linux client take. A terminal client owns its own event loop, so an async
+# runtime would be a second scheduler for no gain.
+ureq = { version = "=3.4.0", features = ["rustls", "json"] }
+serde_json = "1"
+
+[dev-dependencies]
+# The fake Whelk Server the tests arm, send and answer against.
+whelk-server-client = { path = "../whelk-server-client", features = ["fake"] }

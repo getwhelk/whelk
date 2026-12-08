@@ -1,0 +1,111 @@
+{
+  "view": [
+    {
+      "name": "a viewer who holds the label sees the text",
+      "output": { "text": "Q3 revenue is up.", "access": { "label": "finance", "rank": 2 } },
+      "viewer": ["open", "team", "finance"],
+      "expect": { "shown": "Q3 revenue is up." }
+    },
+    {
+      "name": "a viewer without the label gets a redaction that names it",
+      "output": { "text": "Q3 revenue is up.", "access": { "label": "finance", "rank": 2 } },
+      "viewer": ["open", "team"],
+      "expect": { "redacted": "not_cleared", "label": "finance" }
+    },
+    {
+      "name": "an output with no label is redacted for a viewer who holds every label",
+      "output": { "text": "written before labels existed" },
+      "viewer": ["open", "team", "finance"],
+      "expect": { "redacted": "unrecorded" }
+    },
+    {
+      "name": "an output with no label is redacted for a viewer who holds nothing",
+      "output": { "text": "written before labels existed" },
+      "viewer": [],
+      "expect": { "redacted": "unrecorded" }
+    },
+    {
+      "name": "an output with an empty label name is unrecorded",
+      "output": { "text": "secret", "access": { "label": "", "rank": 0 } },
+      "viewer": ["", "open"],
+      "expect": { "redacted": "unrecorded" }
+    },
+    {
+      "name": "a viewer with no labels does not see an open output",
+      "output": { "text": "hello", "access": { "label": "open", "rank": 0 } },
+      "viewer": [],
+      "expect": { "redacted": "not_cleared", "label": "open" }
+    },
+    {
+      "name": "every viewer who holds open sees an open output",
+      "output": { "text": "hello", "access": { "label": "open", "rank": 0 } },
+      "viewer": ["open"],
+      "expect": { "shown": "hello" }
+    },
+    {
+      "name": "the check is membership, so a higher label does not stand in for the output's label",
+      "output": { "text": "roster notes", "access": { "label": "team", "rank": 1 } },
+      "viewer": ["finance"],
+      "expect": { "redacted": "not_cleared", "label": "team" }
+    },
+    {
+      "name": "label names are exact, so case differs",
+      "output": { "text": "Q3 revenue is up.", "access": { "label": "finance", "rank": 2 } },
+      "viewer": ["Finance", "FINANCE"],
+      "expect": { "redacted": "not_cleared", "label": "finance" }
+    },
+    {
+      "name": "the rank does not decide the view, the name does",
+      "output": { "text": "plan", "access": { "label": "team", "rank": 9 } },
+      "viewer": ["team"],
+      "expect": { "shown": "plan" }
+    },
+    {
+      "name": "an empty text that is cleared is shown as empty",
+      "output": { "text": "", "access": { "label": "team", "rank": 1 } },
+      "viewer": ["team"],
+      "expect": { "shown": "" }
+    }
+  ],
+  "highest": [
+    { "name": "no labels have no highest", "labels": [], "expect": null },
+    {
+      "name": "one label is its own highest",
+      "labels": [{ "label": "team", "rank": 1 }],
+      "expect": { "label": "team", "rank": 1 }
+    },
+    {
+      "name": "the higher rank wins wherever it stands",
+      "labels": [
+        { "label": "open", "rank": 0 },
+        { "label": "finance", "rank": 2 },
+        { "label": "team", "rank": 1 }
+      ],
+      "expect": { "label": "finance", "rank": 2 }
+    },
+    {
+      "name": "on equal rank the greater name wins",
+      "labels": [
+        { "label": "hr", "rank": 2 },
+        { "label": "finance", "rank": 2 }
+      ],
+      "expect": { "label": "hr", "rank": 2 }
+    }
+  ],
+  "decode": [
+    { "name": "a whole label", "access": { "label": "team", "rank": 1 }, "expect": { "label": "team", "rank": 1 } },
+    { "name": "an extra key is ignored", "access": { "label": "team", "rank": 1, "set_by": "ops" }, "expect": { "label": "team", "rank": 1 } },
+    { "name": "the highest rank a u32 holds", "access": { "label": "top", "rank": 4294967295 }, "expect": { "label": "top", "rank": 4294967295 } },
+    { "name": "null", "access": null, "expect": null },
+    { "name": "a string", "access": "finance", "expect": null },
+    { "name": "an array", "access": [{ "label": "team", "rank": 1 }], "expect": null },
+    { "name": "no rank", "access": { "label": "team" }, "expect": null },
+    { "name": "no label", "access": { "rank": 1 }, "expect": null },
+    { "name": "an empty label", "access": { "label": "", "rank": 1 }, "expect": null },
+    { "name": "a label that is a number", "access": { "label": 7, "rank": 1 }, "expect": null },
+    { "name": "a negative rank", "access": { "label": "team", "rank": -1 }, "expect": null },
+    { "name": "a rank past a u32", "access": { "label": "team", "rank": 4294967296 }, "expect": null },
+    { "name": "a fractional rank", "access": { "label": "team", "rank": 1.5 }, "expect": null },
+    { "name": "a rank that is a string", "access": { "label": "team", "rank": "1" }, "expect": null }
+  ]
+}

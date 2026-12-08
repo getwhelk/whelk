@@ -1,0 +1,5 @@
+{"type":"session","version":3,"id":"sess-4","timestamp":"2026-07-23T00:00:00Z","cwd":"/w/repo"}
+{"type":"message_start","message":{"role":"assistant","model":"m","content":[]}}
+{"type":"message_update","assistantMessageEvent":{"type":"text_delta","contentIndex":0,"delta":"partial"}}
+{"type":"message_update","assistantMessageEvent":{"type":"error","reason":"error"}}
+{"type":"agent_settled"}

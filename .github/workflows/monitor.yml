@@ -1,0 +1,69 @@
+name: Monitor
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash ci/step.sh {0}
+
+jobs:
+  monitor:
+    name: monitor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Probe the public surfaces
+        run: |
+          set -uo pipefail
+          checks="site|https://getwhelk.com|200 account|https://account.getwhelk.com/health|200 relay|https://relay.getwhelk.com/|405"
+          down=""
+          for check in $checks; do
+            name=${check%%|*}
+            rest=${check#*|}
+            url=${rest%|*}
+            want=${rest##*|}
+            got=""
+            for attempt in 1 2; do
+              got=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$url" 2>/dev/null || echo 000)
+              [ "$got" = "$want" ] && break
+              [ "$attempt" -lt 2 ] && sleep 10
+            done
+            if [ "$got" = "$want" ]; then
+              echo "ok    $name  $got  $url"
+            else
+              echo "DOWN  $name  answered $got, expected $want  $url"
+              down="${down}${down:+, }${name}"
+            fi
+          done
+          if [ -n "$down" ]; then
+            echo "::error::monitor: DOWN: $down"
+            exit 1
+          fi
+          echo "monitor: all surfaces answered"
+
+  nightly-gate:
+    name: nightly-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the edge injects no script into getwhelk.com
+        run: |
+          set -euo pipefail
+          python3 scripts/check-site-current.py --self-test
+          python3 scripts/check-site-current.py --edge

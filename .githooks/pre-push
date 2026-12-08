@@ -1,0 +1,168 @@
+#!/bin/bash
+# Run the local mirror of CI before a push leaves the machine.
+#
+# This exists because the same mistake cost three CI rounds in one day: a shared
+# type was edited, the module defining it was tested, and the surfaces reading it
+# were not. A push is the last moment that is cheap to catch.
+#
+# It runs `scripts/precheck.sh` with its fast default (WHK-1427): the branch
+# shape, the gates, Swift formatting, and Rust format and clippy for the
+# touched crates. It runs no test. The pull request checks run every build and
+# test job.
+#
+# When each commit in the push is already on origin/main, the CI run on main
+# tested it, and the hook skips precheck (WHK-1429).
+#
+# Two escapes, narrowest first:
+#   PRECHECK_SKIP_HYGIENE=1 git push  # skip the branch-shape checks, keep the lanes
+#   git push --no-verify              # skip everything. Prefer fixing the finding.
+set -uo pipefail
+
+# Read git's ref list **before** stdin is replaced. Git feeds the hook one
+# "local_ref local_sha remote_ref remote_sha" line per ref, and `exec < /dev/tty`
+# throws it away, so the hook could not tell what was being pushed.
+#
+# That was harmless while every lane was cheap. It is not now: a branch deletion
+# (`git push origin --delete some-branch`) sends an all-zero local_sha and needs
+# no checking at all, and running the default lane selection for one can start the
+# fifteen-minute simulator suite for a push that deletes a ref.
+refs="$(cat)"
+# **Braces, so the `2>/dev/null` applies to the `exec` and not to the rest of
+# this hook.** Written unscoped, it silenced stderr for everything after it,
+# which on a terminal meant every error `precheck.sh` wrote to stderr was
+# discarded: the redirections of an `exec` with no command persist for the
+# shell. Proved both ways, because the two cases look opposite:
+#
+#   exec succeeds (a terminal)   the `2>/dev/null` persists and stderr is gone
+#   exec fails (no tty, as in a
+#   background job or CI)        bash applies no redirection at all, so the
+#                                "Device not configured" message leaks instead
+#
+# So the unscoped form was silent exactly where somebody was watching, and
+# noisy exactly where nobody was. Scoped, it is quiet and keeps stderr.
+{ exec < /dev/tty; } 2>/dev/null || true
+
+# Every line an all-zero local sha means the push only deletes refs.
+#
+# Decided in awk rather than with `grep -v`, because the exit status of `grep -v`
+# is not portable enough to gate on. The default `grep` on this machine is ugrep,
+# which returns 1 for a mixed input even when it selects a line, so a push that
+# deleted one ref and updated another read as "delete only" and skipped every
+# check. awk's `exit` is unambiguous.
+if [ -n "$refs" ] && printf '%s\n' "$refs" \
+     | awk '$2 !~ /^0+$/ { found = 1 } END { exit found ? 1 : 0 }'; then
+  echo "pre-push: deleting refs only, so there is nothing to check."
+  exit 0
+fi
+
+pushing="$(printf '%s\n' "$refs" | awk 'NF >= 2 && $2 !~ /^0+$/ { print $2 }' | sort -u)"
+if [ -n "$pushing" ] && git rev-parse --verify --quiet origin/main >/dev/null; then
+  outside=""
+  for sha in $pushing; do
+    git merge-base --is-ancestor "$sha" origin/main 2>/dev/null || { outside="$sha"; break; }
+  done
+  if [ -z "$outside" ]; then
+    echo "pre-push: each commit in this push is already on origin/main, and CI on main tested it; skipping precheck."
+    exit 0
+  fi
+fi
+
+repo="$(git rev-parse --show-toplevel)"
+[ -x "$repo/scripts/precheck.sh" ] || exit 0
+
+# **Keep the connection alive across the checks, or this hook breaks the action
+# it guards.**
+#
+# Git opens the connection to the remote **before** it runs this hook, so the
+# socket sits idle for however long the checks take. On an Apple branch that is
+# about twenty minutes, GitHub's SSH server closes it on its idle timeout, and
+# the push ends with:
+#
+#     Connection to github.com closed by remote host.
+#
+# It cost four failed pushes and about an hour to find, because every symptom
+# points elsewhere: the observed exit code was 141, which is SIGPIPE, so a shell
+# that pipes the output reports the pipe's status and the run ends on a green
+# "precheck clean for this diff." The remote simply does not move, with no
+# rejection and nothing about the lease, and it never reproduces on a branch
+# whose lanes are cheap.
+#
+# **The keepalive has to be in config before the push starts**, which is why
+# this cannot fix the push it runs inside: the connection is already open. So it
+# sets the config and refuses **this** push, which costs one immediate retry
+# rather than a second twenty-minute wait. It happens once per clone.
+#
+# **The URL git is actually pushing to, from git itself.**
+#
+# `pre-push` is called with $1 = the remote name and $2 = its location, and $2
+# is the URL the transport connects with: `insteadOf` and `remote.<name>.pushurl`
+# are already applied. Asking `origin` instead was wrong both ways: an SSH push
+# target behind an HTTPS `origin` skipped the keepalive silently, and an HTTPS
+# target behind an SSH `origin` wrote a config and refused a push that never had
+# this failure. The fallback is `--push`, which is the half of the same problem
+# `get-url` alone still gets wrong.
+push_url="${2:-$(git remote get-url --push origin 2>/dev/null || true)}"
+
+# Git's own rule for scp-style: no `://`, and a colon before the first slash.
+# `[^/:]+:[^/]` keeps `https://` and `git://` out, because the character after
+# their colon is a slash. The earlier `[^/]+@[^/]+:` required a user, so it
+# missed `gh:getwhelk/whelk.git`, which is what a `Host` alias in ~/.ssh/config
+# looks like and goes over SSH.
+if printf '%s' "$push_url" | grep -qE '^(ssh://|[^/:]+:[^/])'; then
+  # **What ssh will really do, not what one of three sources says.**
+  #
+  # `core.sshCommand` is the least likely place a keepalive lives. The usual
+  # recipe is `Host github.com` / `ServerAliveInterval 30` in ~/.ssh/config,
+  # which this cannot see, so a developer who already had it got a refused push
+  # and a redundant setting. And `GIT_SSH_COMMAND` **beats** `core.sshCommand`,
+  # so once this wrote the config the check went quiet while every push still
+  # ran a command with no keepalive: the original twenty-minute failure, now
+  # silent, which is the property this change exists to remove.
+  #
+  # `ssh -G` prints the effective options after ~/.ssh/config, the system config
+  # and the command line, so one call answers the question.
+  host="$(printf '%s' "$push_url" | sed -E 's#^ssh://##; s#^[^@]*@##; s#[:/].*$##')"
+  alive="$(ssh -G "$host" 2>/dev/null | awk '$1 == "serveraliveinterval" { print $2 }')"
+  if [ -n "${alive:-}" ] && [ "${alive:-0}" -gt 0 ] 2>/dev/null; then
+    : # ssh already keeps this host alive, from wherever it was configured.
+  elif [ -n "${GIT_SSH_COMMAND:-}" ]; then
+    # It would win over anything written here, so writing config would be a
+    # check that goes quiet while the failure stays.
+    echo "pre-push: warning, GIT_SSH_COMMAND is set and ssh reports no keepalive"
+    echo "  for $host. It overrides core.sshCommand, so a long check may still"
+    echo "  let GitHub close the connection. Add to it:"
+    echo "    -o ServerAliveInterval=30 -o ServerAliveCountMax=120"
+  elif [ -n "$(git config --get core.sshCommand || true)" ]; then
+    echo "pre-push: warning, core.sshCommand is set and ssh reports no keepalive"
+    echo "  for $host. This will not overwrite it. Add:"
+    echo "    -o ServerAliveInterval=30 -o ServerAliveCountMax=120"
+  elif ! git config core.sshCommand \
+       'ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=120'; then
+    # **Never refuse on a repair that did not happen.** `set -u` carries no
+    # `-e`, so a failed write (a stale config.lock, a read-only .git) would
+    # otherwise print "set now" and exit 1 on every push for ever, and the
+    # repair the message names could never work. That is the deadlock the
+    # escape-hatch rule is about, and the only way out would be `--no-verify`,
+    # which turns off every check this hook exists for.
+    echo "pre-push: warning, could not write core.sshCommand. Set it by hand:"
+    echo "    git config core.sshCommand 'ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=120'"
+  else
+    echo
+    echo "pre-push: this repository had no SSH keepalive, so a long check would"
+    echo "  have let GitHub close the connection and the push would have gone"
+    echo "  nowhere while reporting success."
+    echo
+    echo "  Set now, for this clone only:"
+    echo "    core.sshCommand = ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=120"
+    echo
+    echo "  Push again. It costs a retry now instead of twenty minutes later."
+    exit 1
+  fi
+fi
+
+echo "pre-push: checking the branch, then the lanes this diff touches"
+if ! "$repo/scripts/precheck.sh"; then
+  echo
+  echo "pre-push: refusing the push. CI would fail the same way."
+  exit 1
+fi

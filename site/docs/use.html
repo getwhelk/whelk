@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI &amp; Agents. Chat, Work and connectors</title>
+<meta name="description" content="Chat with a model, arm a conversation to drive an agent, reach services through connectors, and see which model answers each turn.">
+<meta property="og:title" content="Whelk: Private AI &amp; Agents. Chat, Work and connectors">
+<meta property="og:description" content="Chat with a model, arm a conversation to drive an agent, reach services through connectors, and see which model answers each turn.">
+<meta property="og:url" content="https://getwhelk.com/docs/use">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/docs/use">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+
+  <main id="main">
+    <div class="docs-layout">
+      <nav class="docs-nav" aria-label="Documentation">
+        <details class="docs-fold">
+        <summary>All pages</summary>
+        <a class="docs-search" href="/docs/search">Search the documentation</a>
+        <p class="docs-group">Start</p>
+        <ol>
+          <li><a href="/docs">Overview</a></li>
+        </ol>
+        <p class="docs-group">Install and connect</p>
+        <ol>
+          <li><a href="/docs/install">Install the app</a></li>
+          <li><a href="/docs/connect">Connect a model server</a></li>
+        </ol>
+        <p class="docs-group">Use Whelk</p>
+        <ol>
+          <li><a href="/docs/use" aria-current="page">Chat, Work and connectors</a></li>
+          <li><a href="/docs/network">Network and privacy</a></li>
+        </ol>
+        <p class="docs-group">Run Whelk Server</p>
+        <ol>
+          <li><a href="/docs/server">Run Whelk Server</a></li>
+          <li><a href="/docs/enterprise">Install Enterprise</a></li>
+        </ol>
+        <p class="docs-group">Build on Whelk</p>
+        <ol>
+          <li><a href="/protocol">The protocol</a></li>
+        </ol>
+        <p class="docs-group">Help</p>
+        <ol>
+          <li><a href="/docs/troubleshoot">When something goes wrong</a></li>
+        </ol>
+        </details>
+      </nav>
+      <header class="docs-head">
+        <p class="plate-no">Documentation</p>
+        <h1>Chat, Work and connectors</h1>
+        <p class="lede">
+          Chat with a model you run, or arm a conversation so that an agent
+          works on a machine you choose. This page also lists every setting,
+          says which model answers each turn, and says how to share a setup
+          with other people.
+        </p>
+      </header>
+      <nav class="docs-toc" aria-label="On this page">
+        <details class="docs-fold">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#chat">What the chat surface does</a></li>
+          <li><a href="#work">Drive a coding agent</a>
+            <ol>
+              <li><a href="#setting-up-opencode">Set up OpenCode</a></li>
+              <li><a href="#setting-up-pi-over-ssh">Set up pi over SSH</a></li>
+              <li><a href="#when-the-connection-drops">When the connection drops</a></li>
+              <li><a href="#which-one-to-use">Which one to use</a></li>
+              <li><a href="#what-approval-does-and-does-not-do">What an approval does, and what it does not</a></li>
+            </ol>
+          </li>
+          <li><a href="#connectors">Reach services you use</a>
+            <ol>
+              <li><a href="#how-to-use-one">How to use one</a></li>
+              <li><a href="#what-is-available">What is available</a></li>
+              <li><a href="#where-your-credentials-live">Where your credentials live</a></li>
+              <li><a href="#when-a-connector-breaks">When a connector breaks</a></li>
+              <li><a href="#why-this-does-not-contradict-the-promise">Why this does not contradict the promise</a></li>
+              <li><a href="#connecting-an-account">Connect an account</a></li>
+              <li><a href="#registering-an-app-with-a-provider">Register an app with a provider</a></li>
+              <li><a href="#what-a-connector-may-reach">What a connector may reach</a></li>
+            </ol>
+          </li>
+          <li><a href="#settings">Every setting, and what it changes</a></li>
+          <li><a href="#reference">Which model answers, and what happens when it cannot</a>
+            <ol>
+              <li><a href="#the-three-task-types">The three task types</a></li>
+              <li><a href="#what-a-pinned-rule-resolves-to">What a pinned rule resolves to</a></li>
+              <li><a href="#when-a-turn-moves-or-cannot-run">When a turn moves, or cannot run</a></li>
+              <li><a href="#trying-several-servers-in-order">Try several servers in order</a></li>
+              <li><a href="#continuing-on-another-route">Continue on another route</a></li>
+            </ol>
+          </li>
+          <li><a href="#team">Share a setup with other people</a>
+            <ol>
+              <li><a href="#sharing-the-roster">Share the roster</a></li>
+              <li><a href="#what-a-shared-row-says">What a shared row says</a></li>
+              <li><a href="#sharing-presets">Share presets</a></li>
+              <li><a href="#what-a-team-can-ask-for">What a team can ask for</a></li>
+              <li><a href="#seats-and-licenses">Seats and licenses</a></li>
+            </ol>
+          </li>
+        </ol>
+        </details>
+      </nav>
+      <article class="docs-body">
+
+    <section id="chat">
+      <p class="plate-no">Chat</p>
+      <h2>What the chat surface does</h2>
+      <p>
+        Replies stream one token at a time. Markdown renders natively: fenced
+        code with syntax highlighting, tables, block quotes and inline LaTeX. A
+        reasoning model gets a separate disclosure, which is closed by default.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Attachments</dt>
+          <dd>Photos, images, PDFs and text files, from the picker or with drag
+          and drop. Images go as image parts. The app extracts the text of a
+          document on the device and puts it in the message. Earlier turns keep
+          their attachments.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Edit and regenerate</dt>
+          <dd>Long-press a message. If you edit your last message, or
+          regenerate the last reply, the log supersedes the old item. The log
+          does not delete it.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Projects</dt>
+          <dd>A permanent system prompt and pinned text files. All conversations
+          in the project share them. The app reads the pinned files from the
+          device and puts them before the conversation as context.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Model routing</dt>
+          <dd>Pin a server and model for each task type. With automatic routing
+          on, the device classifies each message, and your rule selects the
+          model. Refer to <a href="#reference">which model answers</a>.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>On-device model</dt>
+          <dd>On Apple devices with Apple Intelligence, and on the Android Play
+          build with Gemini Nano, Whelk can answer with the on-device model and
+          no server. Linux, the terminal client and the Android build without
+          Google code have no on-device model.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Voice</dt>
+          <dd>Speak a turn and hear the reply. Recognition always occurs on the
+          device. If a language has no on-device model, voice mode is not
+          available. Whelk does not send your speech to a server.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Record a meeting</dt>
+          <dd>On a Mac, Whelk records the microphone and the audio that the Mac
+          plays. The device makes the transcript. Then the model that you
+          configured makes notes from it. iPhone and iPad cannot get system
+          audio. Thus, a recording there has only the microphone, and Whelk
+          tells you this.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Artifacts</dt>
+          <dd>An HTML page in a reply renders in a preview that cannot reach the
+          network. Whelk blocks each request below the page, where the scripts
+          of the page cannot remove the block. One gallery shows all artifacts
+          that you received.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Documents</dt>
+          <dd>In Work on Whelk Server, an agent can write a Markdown document,
+          such as a report or a plan, and revise it later. A card under the
+          reply opens a reader with a preview, the Markdown and the changes
+          between revisions. Each revision is a separate event in the record,
+          so an earlier revision stays readable and syncs with the rest of the
+          record. The gallery also shows each document.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Project board</dt>
+          <dd>In Work on Whelk Server, an agent can pin a card to the board of
+          its project: a status, a checklist or a table. The agent revises the
+          card later, and each revision is an event in the record. You can tick
+          a checklist item or change a cell. The next Work turn tells the agent
+          what you changed. On a phone the cards stack, and on a larger screen
+          they form a grid.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Images</dt>
+          <dd>Make an image with your own image server, which you identify by
+          URL. Whelk connects to that server. Whelk does not run a diffusion
+          model itself.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Presets</dt>
+          <dd>Save a system prompt, a model and a set of connectors as a named
+          start point. Export it as a file. An imported preset contains no
+          data about the servers of the sender.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Fork a conversation</dt>
+          <dd>Make a branch of a conversation from a turn. A branch copies the
+          log of the parent up to that turn. Then the two conversations continue
+          independently.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Export</dt>
+          <dd>Share a conversation as Markdown. The export uploads
+          nothing.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="work">
+      <p class="plate-no">Work</p>
+      <h2>Drive a coding agent</h2>
+      <p>
+        You can <strong>arm</strong> a conversation with an agent backend.
+        This changes it into a Work session. The agent runs commands and edits
+        files on a machine that you own. The transcript is the record of what
+        the agent did. Add a server that runs an agent, and give it a
+        workspace. After that, a new conversation opens armed with that server,
+        and you do no other step. The log records each arm and disarm, so the
+        conversation reads correctly before and after each change.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>OpenCode</dt>
+          <dd>Connect Whelk to an <code>opencode serve</code> instance over HTTP
+          and SSE. The setup is below.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>pi, over SSH</dt>
+          <dd>Drive the pi agent on a host that you reach over SSH, with a key
+          that you control. Whelk keeps the key in the device Keychain.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Whelk Server<span class="soon">in beta</span></dt>
+          <dd>The agent backend of Whelk, which runs on your server. It
+          configures itself to select the model that it drives. It adds
+          connectors, loops and schedules.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Permissions</dt>
+          <dd>The turn stops and waits. You get a card that shows the exact
+          command or a diff, the host, and the working directory. Approvals for
+          write and edit show the diff first. On the default rung of Whelk
+          Server, a read and a write inside the workspace run without a card.
+          An action that leaves the workspace asks. To approve each call, set
+          the level to <a href="/docs/network#the-approval-each-action-needs"><code>every_action</code></a>.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Send during a turn, or stop</dt>
+          <dd>During a turn, send a message. pi and OpenCode read it in the
+          turn that runs now. Whelk Server holds it and runs it next, and the
+          message shows as queued until then. A send that fails stays in place
+          with Retry. You can also stop the agent. If the connection stops,
+          the app keeps all that arrived.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Changes</dt>
+          <dd>Changes lists the files that the session changed, as a tree,
+          with the diff of each file. Stage or unstage a file or a folder,
+          accept or reject one hunk, commit with a message, and open a pull
+          request, from any device. A reject reverts that hunk in the
+          workspace and tells the agent, so its next turn accounts for it.
+          See the branches and worktrees, switch to a branch, and create a
+          branch or a worktree, from any device.
+          Each write goes through the approval level of the session. When a
+          tool returns a diff, Whelk shows it as a diff. Whelk shows terminal
+          output as terminal output.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Watch from the Lock Screen</dt>
+          <dd>A Live Activity shows the session, the host, the run time, and the
+          state: working or waiting. It shows no transcript text. The state is
+          one of three words.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Know when it needs you</dt>
+          <dd>This is optional, and it is off until you turn it on. A stopped
+          session tells you its question in its own words, and shows its real
+          choices. You can answer from the Lock Screen without an unlock. If
+          Whelk is not open, a push starts it. The push contains no data: no
+          message, no session name, no server. On an iPhone, the push goes
+          through the Apple push service, by the relay that your server names.
+          Whelk runs the first-party relay at <code>relay.getwhelk.com</code>.
+          That relay sees your device token, because it sends that token to
+          Apple. On Android, the push goes directly from your server to the
+          UnifiedPush endpoint that you registered, with no relay. When
+          you turn this off, your server deletes the token or endpoint.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>See what it built</dt>
+          <dd>Preview a web app from the toolbar. Whelk renders your dev server
+          on the machine of the session, over your own network. You select the
+          port, and the address is the address of the session. The preview can
+          reach only that server. Thus, a page cannot get a font or call an
+          analytics host. If Whelk cannot install those rules, nothing loads and
+          the sheet tells you.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Catch up</dt>
+          <dd>This shows what each session on your server did while you were
+          away. It shows turns, tool calls that ran and failed, and errors, on
+          one line each. It also shows which sessions still wait. Waiting
+          sessions are first. Whelk asks for this when you open it. The server
+          does not send it on a timer.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Server condition</dt>
+          <dd>Load, memory, uptime and thermal pressure, from the server that
+          you run. Thus, you can see if a long turn is on a hot machine or on an
+          idle machine. No other location gets these values.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>When your server says no</dt>
+          <dd>If a server refuses because of a usage limit, Whelk keeps what you
+          wrote. The prompt waits with the time when your server opens again,
+          and then sends itself. You can send it before that time, or delete
+          it.</dd>
+        </div>
+      </dl>
+
+      <h3 id="setting-up-opencode">Set up OpenCode</h3>
+      <p>
+        Run the server on the machine that does the work. Run it in the
+        directory where the agent must work. The session uses that directory.
+      </p>
+      <pre>opencode serve --port 4096</pre>
+      <p>
+        Then go to <strong>Settings, Agent Servers, Add Agent Server</strong>,
+        and enter the address: <code>http://mac-studio.local:4096</code>. Use
+        the LAN name or the IP of the host. <code>localhost</code> is the phone,
+        not the host.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>One row per host</dt>
+          <dd>An agent server is a roster entry, as a chat server is. A second
+          OpenCode host is a second row. On the arm sheet, you select one of
+          them.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Exposure notice</dt>
+          <dd>An agent port can execute code. If the address is plain HTTP to a
+          routable public host, Whelk shows an exposure notice. Whelk shows no
+          notice for loopback, LAN, <code>.local</code> names, or HTTPS.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Token storage</dt>
+          <dd>If the server requires a token, Whelk sends it as a bearer header.
+          Whelk keeps the token in the credential store of the device, never in
+          the database.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Pair by QR</dt>
+          <dd>Alternatively, the add flow can pair from a QR code. It tests each
+          address in the code to find one that this device can reach.</dd>
+        </div>
+      </dl>
+
+      <h3 id="setting-up-pi-over-ssh">Set up pi over SSH</h3>
+      <p>
+        pi opens no port. The SSH connection that you already trust is the
+        full transport. Thus, if you want to open no port, use this option.
+        Install pi on the host and give it a model:
+      </p>
+      <pre>npm install -g @earendil-works/pi-coding-agent
+pi --version
+pi "say hello"</pre>
+      <p>
+        pi has its own configuration at
+        <code>~/.pi/agent/settings.json</code>. Connect pi to a local server to
+        keep the full path on your own silicon. pi over SSH accepts only a key.
+        Thus, before you add the host, make sure that SSH login with a key
+        works:
+      </p>
+      <pre>ssh -i ~/.ssh/id_ed25519 you@gpu-box.local</pre>
+      <p>
+        If that command asks for a password, first install your key on the
+        host with <code>ssh-copy-id</code>. Then go to <strong>Settings, Agent
+        Servers, Add pi Host</strong>. The SSH form has its own editor, because
+        the private key and the pinned fingerprint are the configuration.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Host, port, user</dt>
+          <dd>Whelk keeps these as <code>ssh://you@gpu-box.local:22</code>.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Workspace</dt>
+          <dd>The remote directory where pi works, for example
+          <code>~/code/whelk</code>.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Private key</dt>
+          <dd>Whelk keeps it in the device Keychain. It is never in the database
+          and never in a backup.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Host key, pinned</dt>
+          <dd>At the first connection, Whelk records the SSH fingerprint of the
+          host. If the fingerprint changes, Whelk stops and tells you, because a
+          different machine can be in the middle. Continue only if you changed
+          the host yourself.</dd>
+        </div>
+      </dl>
+      <p>
+        Whelk runs pi in its headless mode over the SSH channel. You do not
+        start it yourself.
+      </p>
+
+      <h3 id="when-the-connection-drops">When the connection drops</h3>
+      <p>
+        A phone loses its SSH connection frequently. For example, the app goes
+        to the background, the network changes, or the VPN moves. pi keeps each
+        session on the host. Thus, Whelk connects again on the next turn, and
+        the context stays complete. A turn that stopped keeps its partial reply
+        and tells you what occurred.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Cannot reach the host</dt>
+          <dd>The host is off, the port is incorrect, or you are not on the LAN
+          or the VPN. First, test <code>ssh you@host</code> from a
+          computer.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Key rejected</dt>
+          <dd>The host does not authorize the key, or the username is
+          incorrect.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>pi will not start</dt>
+          <dd>pi is not installed, or it is not on the PATH that an SSH login
+          gets on that host.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Every turn fails at once</dt>
+          <dd>pi has no model configured on the host. Set a model in
+          <code>~/.pi/agent</code>.</dd>
+        </div>
+      </dl>
+
+      <h3 id="which-one-to-use">Which one to use</h3>
+      <p>
+        Select OpenCode if you already expose an agent port on your LAN or VPN,
+        and you want the shortest setup. Select pi if you want to expose no
+        port. You already have SSH to the box, and SSH is the stronger
+        transport. Neither option leaves your network.
+      </p>
+
+      <h3 id="what-approval-does-and-does-not-do">What an approval does, and what it does not</h3>
+      <p>
+        The permission card shows a question from the agent server. If you
+        refuse, the server blocks that one call. A refusal does not limit the
+        host. The host runs commands and edits files with the privileges that
+        you gave the server when you started it. No answer on a phone can change
+        that. The card helps you make each decision with full information, so it
+        shows the command, the directory and the paths.
+      </p>
+      <p>
+        Containment comes from the backend that you selected. OpenCode filters
+        commands by their text, and a pipe or an encoded string can get through
+        that filter. pi runs with the privileges of the host account. Whelk
+        Server runs commands inside a sandbox that the kernel enforces. The
+        file tools of Whelk start no program. A path check
+        in the server keeps them in the workspace. On each backend, the
+        transport is the real perimeter. Bind the server to loopback or to your
+        VPN, and put a token on it. Never leave a code execution port open
+        without protection on a routable address.
+      </p>
+    </section>
+
+    <section id="connectors">
+      <p class="plate-no">Connectors</p>
+      <h2>Reach services you use<span class="soon">in beta</span></h2>
+      <p>
+        A connector gives the model an outside service as a set of tools that
+        the model can call. Your server hosts connectors over MCP. Thus, the
+        phone never talks to GitHub, Notion or Google. The phone asks the
+        server, and the tools of the server talk to the service. These calls are
+        usual tool calls in the same log.
+      </p>
+
+      <h3 id="how-to-use-one">How to use one</h3>
+      <ol class="steps">
+        <li><span>Turn on the connector for your server. It stays off until you
+            turn it on. You authorize a connector that needs credentials
+            <strong>on the server</strong>, on a page that your own network
+            serves.</span></li>
+        <li><span>Enable it for a conversation. As with arming, you enable it
+            for each conversation. Only the conversations that you select can
+            reach it.</span></li>
+        <li><span>Answer the permission card. A read can have approval before
+            the call. A call that writes, opens a pull request, edits a page or
+            sends a message asks first.</span></li>
+      </ol>
+
+      <h3 id="what-is-available">What is available</h3>
+      <p>
+        Twenty-four connectors are available. The important difference is whether a
+        call leaves your network. A connector that leaves your network has a
+        <strong>badge</strong>, and the transcript marks its calls.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Badged, because they reach outside</dt>
+          <dd><code>web_search</code>, <code>web_fetch</code>,
+          <code>deep_research</code>, <code>browser</code>, <code>github</code>,
+          <code>google_drive</code>, <code>google_workspace</code>,
+          <code>notion</code>, <code>slack</code>, <code>teams</code>,
+          <code>outlook</code>, <code>sharepoint</code>, <code>weather</code>,
+          <code>places</code>, <code>news</code>, <code>markets</code>,
+          <code>chrome_devtools</code>, <code>safari</code> and
+          <code>apis</code>. Each connector
+          states its limit, and the server enforces that limit. GitHub, weather,
+          places, markets, Notion, Slack, Teams, Outlook, SharePoint, Drive and Google Workspace name their hosts. Web search and
+          news reach only the endpoint that you configured. Your APIs
+          (<code>apis</code>) reach only the base URL of each OpenAPI source
+          that you add, and each of its tools is off until you review it.
+          Fetch, browse and
+          deep research reach the host that the call names, and the permission
+          scope is the limit. Drive runs as its own program. The
+          network rule of the sandbox limits it, not a host list. Chrome and
+          Safari drive a real browser on the machine of the server. The sandbox
+          cannot allow this, so they run outside it. The permission card is
+          their limit. A page read runs without a question. Navigation, a click,
+          text entry, a script, or a save to a file asks each time. No answer
+          applies to the next call.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Unbadged, because they do not</dt>
+          <dd><code>local_files</code>, <code>doc_qa</code>,
+          <code>notebooks</code>, <code>memory</code> and <code>forge</code>.
+          These are your own machine, your own notes and your own git server,
+          inside the perimeter. <code>forge</code> pushes a feature branch to
+          the remote in <code>WHELK_FORGE_REMOTE</code>, and it asks each time.
+          It never pushes main or a release branch. <code>local_files</code>
+          only reads. A write goes through the gated tools of the session, and
+          the session asks you about it. A badge on these connectors would teach
+          you to ignore the badge.</dd>
+        </div>
+      </dl>
+
+      <h3 id="where-your-credentials-live">Where your credentials live</h3>
+      <p>
+        On the server, in the keychain of the server, with one key for each
+        connector. Never in the app, never in the event log, never in a config
+        file, and never synced. The phone sees that a connector is connected.
+        It never sees a token. The authorization completes on a server page,
+        not on the phone.
+      </p>
+
+      <h3 id="when-a-connector-breaks">When a connector breaks</h3>
+      <p>
+        An MCP server is a subprocess, and a subprocess can stop during a
+        conversation. If a connector fails at the transport, it marks itself
+        unhealthy. The server then removes it before it builds the next turn.
+        Thus, after the call that found the crash, the server stops its offer of
+        the crashed connector. When you enable it again, a new subprocess
+        starts.
+      </p>
+
+      <h3 id="why-this-does-not-contradict-the-promise">Why this does not contradict the promise</h3>
+      <p>
+        Whelk talks only to the endpoints that you configure. A connector that
+        signs in to a third party through an account is an exception: opt-in,
+        for each conversation, badged, and off by default. It has the same
+        shape as the use of a cloud model. The account is on the server. Thus,
+        the app still talks only to your server and your own model endpoints.
+        The safe connectors that need no account, like weather and a web read,
+        are on by default, so a simple question is answered with no setup. A
+        connector offers a tool; it opens no connection by itself. Whelk marks
+        each connection to the outside, and your policy controls each reach. The
+        server is your machine. Thus, when you enable GitHub, your server
+        connects to your GitHub with no Whelk account in the path.
+      </p>
+
+      <h3 id="connecting-an-account">Connect an account</h3>
+      <p>
+        For a connector that reaches GitHub, Notion or Google, you log in one
+        time. You do this on the server, on a desktop screen, behind the same
+        token as the rest of the server. The phone sees the result: connected,
+        or not connected.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>The five states</dt>
+          <dd>A connector shows one of five states. It needs nothing, it needs
+          configuration, it needs you to log in, it is connected, or it has an
+          error. The server reads the state for your current
+          conversation.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The redirect port</dt>
+          <dd>Google accepts each loopback port for the return address, so the
+          server selects one. Notion requires an exact match with the address
+          that you registered, and this includes the port. For Notion, set
+          <code>WHELK_OAUTH_&lt;ID&gt;_REDIRECT_PORT</code> to the port that you
+          registered.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Disconnect revokes first</dt>
+          <dd>Disconnect cancels the credential at the provider. Then it erases
+          the copy on the server. The revocation runs first, while the server
+          still has the token.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A failed revocation</dt>
+          <dd>The server always erases its local copy, and the answer tells you
+          the result. If the answer says that the revocation failed, the server
+          no longer has the token. But the provider can still accept it. Thus,
+          also cancel it in the settings of that provider.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Drive asks for very little</dt>
+          <dd>The Drive connector asks only for the files that you give it
+          through a picker. It does not ask for your full Drive. Until you
+          select a file, it reaches nothing. At this time, it cannot complete
+          its task. The server that it starts does not read the token that you
+          connected. Thus, Whelk refuses to turn it on, with that sentence,
+          until the server is replaced. Whelk keeps the connection that you
+          made.</dd>
+        </div>
+      </dl>
+
+      <h3 id="registering-an-app-with-a-provider">Register an app with a provider</h3>
+      <p>
+        A connector that reaches Notion or Google Drive needs an application
+        registered with that provider, because the login is between you and the
+        provider. Your server keeps that registration. Whelk ships no
+        registration.
+      </p>
+      <ol class="steps">
+        <li><span>Make an OAuth application in the developer settings of the
+            provider. Ask for the smallest access that does the task.</span></li>
+        <li><span>Set the return address to a loopback address,
+            <code>http://127.0.0.1:&lt;port&gt;/callback</code>. Google accepts
+            each loopback port. Notion requires an exact match with what you
+            registered, and this includes the port and the path.</span></li>
+        <li><span>Put the credentials in <code>~/.config/whelk/server.env</code> as
+            <code>WHELK_OAUTH_&lt;ID&gt;_CLIENT_ID</code> and
+            <code>WHELK_OAUTH_&lt;ID&gt;_CLIENT_SECRET</code>.
+            <code>&lt;ID&gt;</code> is the id of the connector in capitals.</span></li>
+        <li><span>If a provider requires an exact port match, add
+            <code>WHELK_OAUTH_&lt;ID&gt;_REDIRECT_PORT</code> with the port that
+            you registered.</span></li>
+        <li><span>Restart the server. It reads its environment one time, at
+            startup.</span></li>
+        <li><span>On a desktop, open the login page of the connector on the
+            server, and log in. The server writes the credential to its
+            keychain, with the key of that connector.</span></li>
+      </ol>
+      <pre>WHELK_OAUTH_NOTION_CLIENT_ID=&lt;from Notion&gt;
+WHELK_OAUTH_NOTION_CLIENT_SECRET=&lt;from Notion&gt;
+WHELK_OAUTH_NOTION_REDIRECT_PORT=41999</pre>
+      <p class="note">
+        The GitHub connector is different. It signs in with the <code>gh</code>
+        command on the server, not with an application that you register. Thus,
+        it needs none of these three variables.
+      </p>
+      <p class="note">
+        The server waits five minutes for you to complete the login.
+        <code>WHELK_OAUTH_CALLBACK_TIMEOUT_SECS</code> changes this time. A
+        connector with no client id says that it needs configuration. It does
+        not show a login that cannot work.
+      </p>
+
+      <h3 id="what-a-connector-may-reach">What a connector may reach</h3>
+      <p>
+        Each connector declares what it can reach, and the server holds it to
+        that declaration. Some connectors name their hosts. A GitHub connector
+        reaches GitHub, not the full internet. Fetch, browse and deep research
+        reach the host that the call names, inside the permission scope. A
+        connector that runs as a program is held by the network rule of the
+        sandbox, not by a host list. The browser drivers run outside the
+        sandbox, and the permission card is their limit.
+      </p>
+      <p>
+        The declared host names are third-party addresses that Whelk ships.
+        Whelk also ships the cloud provider presets that you select yourself.
+        The server also uses the Cloudflare API for a certificate, but only
+        when you set <code>WHELK_SERVER_CLOUDFLARE_TOKEN</code>. The declared
+        host names are in the connector configuration of the server,
+        not in the networking of the app. They apply only when you turn on that
+        connector, because the host is the capability that you selected. The
+        app itself still contains no address that it can call by itself. Your
+        server can also work in the opposite direction, as a tool server for an
+        agent on a different machine. The gateway settings in <a href="/docs/server#configuration">the server settings</a> turn this on. It is off
+        by default, it names the connectors that it exposes, and it records each
+        request.
+      </p>
+    </section>
+
+    <section id="settings">
+      <p class="plate-no">Settings</p>
+      <h2>Every setting, and what it changes</h2>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Chat Servers</dt>
+          <dd>The endpoints that answer chat turns. Add, edit and delete them.
+          Where it is available, add the on-device model. A scan finds servers
+          only on the loopback ports of this device.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Agent Servers</dt>
+          <dd>The locations where Work sessions run: an <code>opencode serve</code> instance, a Whelk Server, or pi on a machine that you
+          reach over SSH. Each has its own workspace and an optional
+          <code>provider/model</code> override. A pi host also has a user, a
+          port and the private key. If you configure none, the app does not show
+          the Work surface.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Image Server</dt>
+          <dd>The address of your own image server, and the API shape that it
+          uses. To hide image generation, leave it empty.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Model Routing</dt>
+          <dd>Automatic model selection on or off, and the rules for each task.
+          These rules select the server and model for a new chat. Before you can
+          pin a server, it must load its models.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Default System Prompt</dt>
+          <dd>The app uses it unless a conversation or its project overrides
+          it.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Usage &amp; Costs</dt>
+          <dd>Tokens, latency and estimates of cloud cost for each model. The
+          app folds these from your history on the device. Local models are
+          free. The cloud values are estimates from published prices, not a
+          bill. This data never leaves the device.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Appearance</dt>
+          <dd>Light, dark or system. On iPhone, you can turn off haptics.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Language</dt>
+          <dd>Whelk uses the language of your system settings. In addition
+          to English, it ships German, Spanish, French, Japanese, Korean,
+          Brazilian Portuguese and Simplified Chinese. The build compiles each
+          translation into the app. The app sends no text to a different
+          location for translation.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="reference">
+      <p class="plate-no">Reference</p>
+      <h2>Which model answers, and what happens when it cannot</h2>
+      <p>
+        Between your message and a server, there are two decisions. The first
+        decision selects the row for a new conversation. The second decision
+        asks that row if it can do this turn. Because the two decisions are
+        separate, the app can tell you when a turn ran on a different row than
+        the pinned row.
+      </p>
+
+      <h3 id="the-three-task-types">The three task types</h3>
+      <p>
+        A rule pins a server and a model to a type of work: general, code, or
+        research. New conversations of that type start there. With automatic
+        routing on, the device classifies each message. Thus, the
+        classification never leaves the machine.
+      </p>
+      <p class="note">
+        Work is intentionally not one of these types. Work is a separate
+        surface with its own agent server. Thus, you select it when you arm a
+        conversation, not with a routing rule.
+      </p>
+
+      <h3 id="what-a-pinned-rule-resolves-to">What a pinned rule resolves to</h3>
+      <p>
+        A rule is a preference, not a guarantee, because the roster can change.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>The server is still there</dt>
+          <dd>The rule applies. The conversation starts on that server with
+          that model.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The model has left the catalog</dt>
+          <dd>The rule falls back to the default model of that server. Thus, no
+          conversation starts that fails on its first turn.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The server is gone</dt>
+          <dd>The app ignores the rule. The conversation starts where it starts
+          with no rule.</dd>
+        </div>
+      </dl>
+
+      <h3 id="when-a-turn-moves-or-cannot-run">When a turn moves, or cannot run</h3>
+      <p>
+        If a turn runs on a different row than the row that you selected, the
+        turn tells you, and tells you why. There are four reasons, and each
+        reason names its own fix:
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>There is no server</dt>
+          <dd>No row on the roster can do the turn, and the device cannot do it
+          either.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The device cannot do it</dt>
+          <dd>This device has no on-device model. Thus, a turn for that model
+          has no destination.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The model is not downloaded yet</dt>
+          <dd>This reason is intentionally separate from the reason above. Here,
+          the model download is not complete.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>The conversation is too long for it</dt>
+          <dd>The on-device model accepts a limited quantity of context. The
+          turn moves to a server, or the app refuses it.</dd>
+        </div>
+      </dl>
+      <p class="note">
+        If you asked that no data leave the device, the app refuses a turn that
+        cannot run on the device. It does not send that turn to a server. That
+        is the one promise of this decision.
+      </p>
+
+      <h3 id="trying-several-servers-in-order">Try several servers in order</h3>
+      <p>
+        If Whelk cannot reach the server of a conversation, it tries the other
+        servers on your roster. It does not fail the turn. You do not make the
+        order. Whelk calculates it.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>The server you chose always goes first</dt>
+          <dd>This is also true when it failed at the last attempt. The record
+          gives the turn to the server that really answered. Thus, the record
+          never names a machine that did not answer.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Local stays local, and cloud stays cloud</dt>
+          <dd>Failover never goes across that line. A conversation reaches a
+          cloud server only if you selected a cloud server for it.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Then the ones most likely to answer</dt>
+          <dd>A server that was recently down is last. Before it is the server
+          that last answered this conversation, because that server still has
+          the context.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>A fallback uses its own model</dt>
+          <dd>The model that you asked for can be absent on the next machine.
+          Thus, a fallback answers with its own model. The model that you
+          selected applies only to the server that you selected.</dd>
+        </div>
+      </dl>
+      <p>
+        Only an unreachable server moves the turn to the next server. Whelk
+        never tries again on a server that answered. This is true for a
+        rejected key, an error, or a reply that is not a stream. That server is
+        reachable. To send your message to a different machine is worse than to
+        tell you the problem.
+      </p>
+      <p class="note">
+        The server that failed leaves nothing: no partial reply and no error in
+        the transcript. The app shows the skip while it occurs. The app does not
+        write the skip to the conversation.
+      </p>
+
+      <h3 id="continuing-on-another-route">Continue on another route</h3>
+      <p>
+        A turn can fail because its route cannot answer now. For example, the
+        server is down, the model is not loaded, or a cloud limit ended. Then
+        the error offers you the next step. The app does not move the turn
+        without you.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Retry</dt>
+          <dd>The app sends the turn again to the same route.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Retry at a time</dt>
+          <dd>This shows only when the route said when it accepts turns again.
+          The app sends the turn again at that time.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Continue on another route</dt>
+          <dd>The button names the next route in the local-first order: Whelk
+          Server, then a model server that you run, then the on-device model,
+          then a cloud provider. The conversation moves to that route. The app
+          sends your last message again with a recap from the record. The
+          recap uses no extra model call, and the record gets no second copy
+          of your message.</dd>
+        </div>
+      </dl>
+      <p class="note">
+        A cloud route is on offer only if you added it. Its button says that it
+        is a cloud model, and the answer keeps its cloud badge.
+      </p>
+    </section>
+
+    <section id="team">
+      <p class="plate-no">Team</p>
+      <h2>Share a setup with other people</h2>
+      <p>
+        A team shares the machines, never the conversations. Each person uses
+        the same servers and keeps their own record, keys and history. Whelk
+        puts no data in a shared pool. No server in the middle keeps this
+        data.
+      </p>
+
+      <h3 id="sharing-the-roster">Share the roster</h3>
+      <ol class="steps">
+        <li><span>Put all machines on one private network, so that one set of
+            addresses works for each person.</span></li>
+        <li><span>Set up the servers one time on your own device. Make sure
+            that each server answers.</span></li>
+        <li><span>Share the roster. Whelk writes a code that contains a maximum
+            of twelve servers. Each server has its addresses in order of
+            preference.</span></li>
+        <li><span>The other person scans or opens the code. Their app tries each
+            address, and keeps the first address that answers from their
+            location. Thus, a code from the office also works at home.</span></li>
+      </ol>
+      <p class="note">
+        A code can contain the token that a server needs, because that token
+        belongs to the team. It never contains a cloud API key, because the
+        provider bills that key to a person, not to the team. Whelk refuses to
+        write a cloud API key into a code.
+      </p>
+
+      <h3 id="what-a-shared-row-says">What a shared row says</h3>
+      <p>
+        A server from a code has a label with the name of its team. Thus, in a
+        roster with your own machines and the machines of the team, you can see
+        which is which. The name is text in the code, and the person who made
+        the code chose it. No client checks the name against a license. Pair
+        only from a code that a person you trust gave you.
+      </p>
+
+      <h3 id="sharing-presets">Share presets</h3>
+      <p>
+        The same code can contain presets, so a team starts from the same
+        personas. A preset is a system prompt, a model and a set of connectors
+        with a name. Presets are off by default, but servers are on by default.
+        A server is an address, but a preset is text that a person wrote. Thus,
+        you decide each time if you share presets.
+      </p>
+      <ol class="steps">
+        <li><span>When you share the roster, turn on <strong>Include my
+            presets</strong>. A code contains a maximum of twelve presets, in
+            addition to the servers.</span></li>
+        <li><span>The other person gets them with the servers, and the app shows
+            how many arrived.</span></li>
+      </ol>
+      <p class="note">
+        A preset from a code has the mark of the team, whatever its file says. A
+        file can claim each origin, but it cannot claim that it came from your
+        team. Each preset also keeps a fingerprint of its text from when a
+        person wrote it. Thus, an edited copy shows that it was edited. A code from an
+        older Whelk contains no presets. A build that is too old to read a
+        preset shows how many presets it could not accept.
+      </p>
+      <p class="note">
+        If a code is too large, Whelk refuses it. Whelk does not make it shorter
+        without a warning. One cause is more than twelve presets. The more
+        probable cause is size, because a preset contains a full system prompt.
+        For both causes, remove some presets, turn off presets, or share them
+        in two codes.
+      </p>
+
+      <h3 id="what-a-team-can-ask-for">What a team can ask for</h3>
+      <p>
+        A code can contain a small set of requests. The app tells you who set
+        them. It does not show a control that looks broken.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>Lock the roster</dt>
+          <dd>The servers belong to the team. On the devices that accepted the
+          code, you cannot add, edit or remove them.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>No cloud</dt>
+          <dd>Whelk does not connect to a cloud API by itself. It does not
+          change a server that a person added with their own key. In that case,
+          a person selected a cloud. That is different from a product that
+          sends a conversation to a location that no person selected.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Which connectors</dt>
+          <dd>A list of allowed connectors. Thus, a shared server gives the same
+          tools to each person.</dd>
+        </div>
+      </dl>
+      <p class="note">
+        These requests apply on the client, and Whelk says this clearly. They
+        configure the apps that your team runs. They are not a managed device
+        policy, and a person who wants to bypass one can. The Enterprise org
+        policy is the enforcement: Whelk Server applies it to each session that
+        goes through the server. A client that a person points straight at a
+        model server does not go through that policy.
+      </p>
+
+      <h3 id="seats-and-licenses">Seats and licenses</h3>
+      <p>
+        Whelk is free for personal and internal non-commercial use. Commercial
+        use of the apps needs a commercial license. That license comes with
+        each Enterprise seat. Enterprise is a separately licensed module, and
+        you buy it by the seat at
+        <a href="https://account.getwhelk.com/">account.getwhelk.com</a>.
+        Whelk counts only seats. There are no message caps, no token meters and
+        no model tiers.
+      </p>
+      <p>
+        A seat is a signed token. On the device, the app checks the signature
+        with a key in the app. Thus, Whelk contacts no Whelk service to
+        validate a license, and a licensed copy works on a machine with no
+        route out. An Enterprise seat renews every 30 days with the
+        Whelk Server that your organization runs, inside your network, with a
+        14-day grace period. When a license expires, the seat ends, and Whelk continues to work with
+        no change to your record. Whelk never locks your own text behind a
+        payment.
+      </p>
+    </section>
+
+        <nav class="docs-pager" aria-label="Previous and next">
+        <a class="docs-prev" href="/docs/connect" rel="prev"><span class="docs-step">Previous</span>Connect a model server</a>
+        <a class="docs-next" href="/docs/network" rel="next"><span class="docs-step">Next</span>Network and privacy</a>
+      </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

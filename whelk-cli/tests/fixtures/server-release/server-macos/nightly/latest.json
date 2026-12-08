@@ -1,0 +1,16 @@
+{
+  "version": "2026.11.0-1400",
+  "channel": "nightly",
+  "platforms": {
+    "whelk-llama-macos.tar.gz": {
+      "url": "https://downloads.getwhelk.com/server-macos/nightly/2026.11.0-1400/whelk-llama-macos.tar.gz",
+      "sha256": "fd216d6c29edf2dd489a3f74bd50d938ff536d21f90d7bd3e3635ca2a0a7c352",
+      "size": 469
+    },
+    "whelk-server": {
+      "url": "https://downloads.getwhelk.com/server-macos/nightly/2026.11.0-1400/whelk-server",
+      "sha256": "2d34408c206658d9ce8d9ada7b0afa0a14c21bd8c2333fe1098049ac94928d8f",
+      "size": 40
+    }
+  }
+}

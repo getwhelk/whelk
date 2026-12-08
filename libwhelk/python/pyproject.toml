@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "libwhelk"
+version = "2026.11.2"
+description = "Whelk's core over its C ABI: the event fold, pairing codes, slash commands, replay and Whelk Server sessions."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[tool.setuptools]
+packages = ["whelk"]
+
+[tool.setuptools.package-data]
+whelk = ["*.so", "*.dylib", "*.dll"]

@@ -1,0 +1,40 @@
+name: Feature request
+description: Propose a new capability or a change to an existing one.
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A feature ships on each client (Apple, Android, Linux and the Terminal) in the same change.
+        Read the tenets in docs/agent-rules/tenets.md and the decisions in docs/decisions/ first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do now? Who needs it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What must Whelk do? Describe the behavior, not the code.
+    validations:
+      required: true
+  - type: textarea
+    id: clients
+    attributes:
+      label: Clients and surfaces
+      description: Say how the feature works on each client and surface. Name a client where it is technically impossible, and why.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways to solve the problem, and why they are not as good.
+  - type: checkboxes
+    id: tenets
+    attributes:
+      label: Tenets
+      options:
+        - label: The feature adds no telemetry, no hardcoded host and no usage limit.
+          required: true

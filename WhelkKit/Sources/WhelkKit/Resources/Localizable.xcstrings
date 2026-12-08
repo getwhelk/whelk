@@ -1,0 +1,5427 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ opened %@, so this server can be reached from outside.": {
+      "comment": "Shown when the router opened the private network's port.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ hat %2$@ geöffnet, also ist dieser Server von außen erreichbar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ abrió %2$@, así que se puede llegar a este servidor desde fuera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ a ouvert %2$@, ce serveur est donc joignable depuis l’extérieur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ が %2$@ を開いたため、このサーバーは外から届きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@가 %2$@를 열어서, 이 서버는 바깥에서 닿습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ abriu %2$@, então este servidor pode ser alcançado de fora."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ 打开了 %2$@，所以这台服务器可以从外面连到。"
+          }
+        }
+      }
+    },
+    "A newer version of Whelk wrote this record, so this version cannot read it safely. The record is intact. Update Whelk to open it.": {
+      "comment": "Shown when the database on disk was written by a newer build.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eine neuere Version von Whelk hat dieses Protokoll geschrieben, diese Version kann es also nicht sicher lesen. Das Protokoll ist unversehrt. Aktualisiere Whelk, um es zu öffnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Una versión más reciente de Whelk escribió este registro, así que esta versión no puede leerlo con seguridad. El registro está intacto. Actualiza Whelk para abrirlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Une version plus récente de Whelk a écrit ce registre : cette version ne peut pas le lire sans risque. Le registre est intact. Mets Whelk à jour pour l'ouvrir."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この記録は新しいバージョンの Whelk が書いたもので、このバージョンでは安全に読めません。記録は無事です。開くには Whelk を更新してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 기록은 더 새로운 버전의 Whelk가 쓴 것이라 이 버전으로는 안전하게 읽을 수 없습니다. 기록은 온전합니다. 열려면 Whelk를 업데이트하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Uma versão mais nova do Whelk escreveu este registro, então esta versão não consegue lê-lo com segurança. O registro está intacto. Atualize o Whelk para abri-lo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这份记录是更新版本的 Whelk 写的，这个版本无法安全读取。记录完好无损。更新 Whelk 来打开它。"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "comment": "Button on a permission card that approves the agent's action.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zulassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permitir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Autoriser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "許可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "허용"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permitir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "允许"
+          }
+        }
+      }
+    },
+    "Allow %@?": {
+      "comment": "Permission card title. The placeholder is the permission the agent asked for.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ zulassen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Permitir %@?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Autoriser %@ ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ を許可しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@을(를) 허용하시겠습니까?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permitir %@?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "允许 %@ 吗？"
+          }
+        }
+      }
+    },
+    "Allow once": {
+      "comment": "Button on a permission card that approves this one action only.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Einmal zulassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permitir una vez"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Autoriser une fois"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 回だけ許可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "한 번만 허용"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permitir uma vez"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "允许一次"
+          }
+        }
+      }
+    },
+    "Always allow": {
+      "comment": "Button on a permission card that approves this action for the rest of the session.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Immer zulassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permitir siempre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toujours autoriser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "常に許可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "항상 허용"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permitir sempre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "始终允许"
+          }
+        }
+      }
+    },
+    "Assistant": {
+      "comment": "Names the model in an exported transcript, when the message records no model name.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Assistent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Asistente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Assistant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アシスタント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "어시스턴트"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Assistente"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "助手"
+          }
+        }
+      }
+    },
+    "Can't find %@. Check the name is right, and that your VPN is connected if the machine is on one.": {
+      "comment": "Shown when the agent's hostname does not resolve.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ wurde nicht gefunden. Prüfe, ob der Name stimmt und ob dein VPN verbunden ist, falls der Rechner in einem ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se encuentra %@. Comprueba que el nombre sea correcto y que tu VPN esté conectada si la máquina está en una."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible de trouver %@. Vérifie que le nom est correct, et que ton VPN est connecté si la machine est derrière un VPN."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ が見つかりません。名前が正しいか、またそのマシンが VPN 上にある場合は VPN が接続されているかを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@을(를) 찾을 수 없습니다. 이름이 맞는지, 그리고 해당 머신이 VPN에 있다면 VPN이 연결되어 있는지 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível encontrar %@. Verifique se o nome está certo e se sua VPN está conectada, caso a máquina esteja em uma."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "找不到 %@。请检查名称是否正确；如果该机器在 VPN 上，请确认你的 VPN 已连接。"
+          }
+        }
+      }
+    },
+    "Can't reach this host over SSH. Is it online, and are you on the right network or VPN?": {
+      "comment": "Shown when the SSH connection to a pi host can't be established.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Host ist über SSH nicht erreichbar. Ist er online, und bist du im richtigen Netzwerk oder VPN?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se puede conectar con este host por SSH. ¿Está en línea y estás en la red o VPN correcta?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cet hôte est injoignable en SSH. Est-il en ligne, et es-tu sur le bon réseau ou VPN ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この host に SSH で接続できません。オンラインですか。正しいネットワークまたは VPN に接続していますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH로 이 호스트에 연결할 수 없습니다. 온라인 상태이고 올바른 네트워크나 VPN에 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível acessar este host por SSH. Ele está online e você está na rede ou VPN certa?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法通过 SSH 连接到该主机。它在线吗，你是否连接了正确的网络或 VPN？"
+          }
+        }
+      }
+    },
+    "Can't reach your image server. Is it running, and is your VPN connected?": {
+      "comment": "Shown when the image server can't be reached at all.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dein Bildserver ist nicht erreichbar. Läuft er, und ist dein VPN verbunden?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se puede conectar con tu servidor de imágenes. ¿Está en marcha y tu VPN conectada?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ton serveur d'images est injoignable. Est-il en cours d'exécution, et ton VPN est-il connecté ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "画像サーバーに接続できません。起動していますか。VPN は接続されていますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이미지 서버에 연결할 수 없습니다. 실행 중이고 VPN이 연결되어 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível acessar seu servidor de imagens. Ele está em execução e sua VPN está conectada?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法连接到你的图像服务器。它在运行吗，VPN 已连接吗？"
+          }
+        }
+      }
+    },
+    "Can't reach your server. Is it running, and is your VPN connected?": {
+      "comment": "Shown for any other network failure reaching the server.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dein Server ist nicht erreichbar. Läuft er, und ist dein VPN verbunden?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se puede conectar con tu servidor. ¿Está en marcha y tu VPN conectada?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ton serveur est injoignable. Est-il en cours d'exécution, et ton VPN est-il connecté ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーに接続できません。起動していますか。VPN は接続されていますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버에 연결할 수 없습니다. 실행 중이고 VPN이 연결되어 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível acessar seu servidor. Ele está em execução e sua VPN está conectada?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法连接到你的服务器。它在运行吗，VPN 已连接吗？"
+          }
+        }
+      }
+    },
+    "Code": {
+      "comment": "Task category for programming work, shown in the new-chat menu and settings.",
+      "extractionState": "stale",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "코드"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Código"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "代码"
+          }
+        }
+      }
+    },
+    "Connected over SSH, but couldn't start pi on the host. Is `pi` installed and on PATH there?": {
+      "comment": "Shown when SSH connects but the pi agent fails to launch.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Über SSH verbunden, aber pi ließ sich auf dem Host nicht starten. Ist `pi` dort installiert und im PATH?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conectado por SSH, pero no se pudo iniciar pi en el host. ¿Está `pi` instalado y en el PATH allí?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connexion SSH établie, mais impossible de lancer pi sur l'hôte. `pi` y est-il installé et dans le PATH ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH で接続しましたが、host 上で pi を起動できませんでした。`pi` はインストールされ、PATH に含まれていますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH로 연결했지만 호스트에서 pi를 시작하지 못했습니다. 그곳에 `pi`가 설치되어 있고 PATH에 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Conectado por SSH, mas não foi possível iniciar o pi no host. O `pi` está instalado e no PATH lá?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已通过 SSH 连接，但无法在主机上启动 pi。该主机是否安装了 `pi` 并加入 PATH？"
+          }
+        }
+      }
+    },
+    "Couldn't send that to the agent. The conversation is still armed, so try again when the server is reachable.": {
+      "comment": "Shown when posting a turn to the Whelk Server fails.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das konnte nicht an den Agenten gesendet werden. Die Unterhaltung ist weiterhin scharfgeschaltet, versuche es also erneut, sobald der Server erreichbar ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo enviar eso al agente. La conversación sigue armada, así que inténtalo de nuevo cuando el servidor esté accesible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible d'envoyer cela à l'agent. La conversation est toujours armée, réessaie donc quand le serveur sera joignable."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "エージェントに送信できませんでした。この会話はアーム状態のままなので、サーバーに接続できるようになったら再試行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "에이전트로 보내지 못했습니다. 이 대화는 여전히 준비 상태이므로, 서버에 연결되면 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível enviar isso ao agente. A conversa continua armada, então tente de novo quando o servidor estiver acessível."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法把内容发送给代理。这段对话仍处于已武装状态，等服务器可以连接时再试。"
+          }
+        }
+      }
+    },
+    "Couldn't send your answer to the server. The agent is still waiting, so try again.": {
+      "comment": "Shown when an answer to a permission request does not reach the Whelk Server.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Deine Antwort konnte nicht an den Server gesendet werden. Der Agent wartet weiterhin, versuche es also erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo enviar tu respuesta al servidor. El agente sigue esperando, así que inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible d'envoyer ta réponse au serveur. L'agent attend toujours, réessaie donc."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーに回答を送信できませんでした。エージェントはまだ待機しているので、再試行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버로 답을 보내지 못했습니다. 에이전트가 아직 기다리고 있으니 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível enviar sua resposta ao servidor. O agente ainda está esperando, então tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法把你的回答发送给服务器。代理仍在等待，请再试一次。"
+          }
+        }
+      }
+    },
+    "Couldn't start a session on that server. It answered, but not with a session. Check the workspace path and try again.": {
+      "comment": "Shown when a server answers the session mint successfully but sends no session.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auf diesem Server konnte keine Sitzung gestartet werden. Er hat geantwortet, aber nicht mit einer Sitzung. Prüfe den Arbeitsbereichspfad und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo iniciar una sesión en ese servidor. Respondió, pero no con una sesión. Revisa la ruta del espacio de trabajo y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible de démarrer une session sur ce serveur. Il a répondu, mais pas avec une session. Vérifie le chemin de l'espace de travail et réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのサーバーでセッションを開始できませんでした。応答はありましたが、セッションではありませんでした。ワークスペースのパスを確認して、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "그 서버에서 세션을 시작하지 못했습니다. 응답은 왔지만 세션이 아니었습니다. 작업 공간 경로를 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível iniciar uma sessão nesse servidor. Ele respondeu, mas não com uma sessão. Confira o caminho do espaço de trabalho e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法在该服务器上启动会话。它有响应，但不是一个会话。请检查工作区路径后重试。"
+          }
+        }
+      }
+    },
+    "Don't allow": {
+      "comment": "Button on a permission card that refuses the agent's action.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nicht zulassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No permitir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ne pas autoriser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "許可しない"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "허용 안 함"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não permitir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "不允许"
+          }
+        }
+      }
+    },
+    "General": {
+      "comment": "Task category for everyday chat, shown in the new-chat menu and settings.",
+      "extractionState": "stale",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allgemein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "General"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Général"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "一般"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "일반"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Geral"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "通用"
+          }
+        }
+      }
+    },
+    "Hard to undo": {
+      "comment": "Reversibility badge: an action that is hard to reverse, like a delete.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwer rückgängig zu machen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difícil de deshacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difficile à annuler"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取り消しが困難"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "되돌리기 어려움"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difícil de desfazer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "难以撤销"
+          }
+        }
+      }
+    },
+    "Lost the SSH connection to the pi agent before it finished. Your reply so far is saved.": {
+      "comment": "Shown when the SSH channel closes mid-turn.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die SSH-Verbindung zum pi-Agenten ging verloren, bevor er fertig war. Deine bisherige Antwort ist gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se perdió la conexión SSH con el agente pi antes de terminar. Tu respuesta hasta ahora está guardada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La connexion SSH à l'agent pi a été perdue avant la fin. Ta réponse jusqu'ici est enregistrée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "完了する前に pi エージェントへの SSH 接続が切れました。ここまでの返信は保存されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "완료되기 전에 pi 에이전트와의 SSH 연결이 끊겼습니다. 지금까지의 답변은 저장되었습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A conexão SSH com o agente pi caiu antes de terminar. Sua resposta até aqui foi salva."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在完成之前与 pi 代理的 SSH 连接已断开。已保存目前的回复。"
+          }
+        }
+      }
+    },
+    "New Conversation": {
+      "comment": "Default title for a conversation before it is renamed or auto-titled.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Neue Unterhaltung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nueva conversación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nouvelle conversation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい会話"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "새 대화"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nova conversa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新对话"
+          }
+        }
+      }
+    },
+    "No answer from the agent at %@ after %@ seconds. Check it is running and that the address can be reached from this device.": {
+      "comment": "Shown when an agent never answers within the bound. Names the silence and the duration without claiming which bound ran out.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keine Antwort vom Agenten unter %1$@ nach %2$@ Sekunden. Prüfe, ob er läuft und ob die Adresse von diesem Gerät aus erreichbar ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sin respuesta del agente en %1$@ tras %2$@ segundos. Comprueba que esté en marcha y que la dirección sea accesible desde este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucune réponse de l'agent sur %1$@ après %2$@ secondes. Vérifie qu'il tourne et que l'adresse est joignable depuis cet appareil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ のエージェントから %2$@ 秒たっても応答がありません。起動しているか、このデバイスからそのアドレスに到達できるかを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@의 에이전트가 %2$@초 동안 응답하지 않았습니다. 실행 중인지, 이 기기에서 주소에 연결할 수 있는지 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sem resposta do agente em %1$@ após %2$@ segundos. Verifique se ele está rodando e se o endereço pode ser acessado deste dispositivo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ 上的代理在 %2$@ 秒后仍未响应。请检查它是否正在运行，以及此设备能否访问该地址。"
+          }
+        }
+      }
+    },
+    "No chat endpoint at this address. Is it an OpenAI-compatible server, and is the path just the host and port?": {
+      "comment": "Shown when the server answers 404 to a chat request.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unter dieser Adresse gibt es keinen Chat-Endpunkt. Ist es ein OpenAI-kompatibler Server, und besteht der Pfad nur aus Host und Port?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay ningún endpoint de chat en esta dirección. ¿Es un servidor compatible con OpenAI, y la ruta es solo el host y el puerto?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun point de terminaison de chat à cette adresse. S'agit-il d'un serveur compatible OpenAI, et le chemin se limite-t-il à l'hôte et au port ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このアドレスにチャットのエンドポイントがありません。OpenAI 互換のサーバーですか。パスは host と port だけですか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 주소에는 채팅 엔드포인트가 없습니다. OpenAI 호환 서버가 맞고, 경로가 호스트와 포트뿐인가요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não há endpoint de chat neste endereço. É um servidor compatível com OpenAI, e o caminho é apenas host e porta?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该地址上没有聊天端点。它是 OpenAI 兼容服务器吗，路径是否只有主机和端口？"
+          }
+        }
+      }
+    },
+    "No image server is configured. Add one in Settings.": {
+      "comment": "Shown when image generation is used with no endpoint configured.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Es ist kein Bildserver eingerichtet. Füge in den Einstellungen einen hinzu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay ningún servidor de imágenes configurado. Añade uno en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun serveur d'images n'est configuré. Ajoutes-en un dans les réglages."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "画像サーバーが設定されていません。設定で追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "구성된 이미지 서버가 없습니다. 설정에서 추가하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nenhum servidor de imagens configurado. Adicione um em Ajustes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "尚未配置图像服务器。请在设置中添加一个。"
+          }
+        }
+      }
+    },
+    "The agent needed the %@ connector, which is off. Turn it on to answer this, or ask something else.": {
+      "comment": "Shown when a turn needed a connector that is off. The placeholder is the connector name.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent brauchte den Connector %@, der aus ist. Schalte ihn ein, um dies zu beantworten, oder frag etwas anderes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El agente necesitaba el conector %@, que está desactivado. Actívalo para responder a esto, o pregunta otra cosa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'agent avait besoin du connecteur %@, qui est désactivé. Active-le pour répondre à ceci, ou demande autre chose."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エージェントは %@ コネクターを必要としましたが、オフになっています。これに答えるにはオンにするか、別のことを尋ねてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에이전트가 %@ 커넥터가 필요했지만 꺼져 있습니다. 이에 답하려면 켜거나 다른 것을 물어보세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O agente precisava do conector %@, que está desativado. Ative-o para responder a isto, ou pergunte outra coisa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代理需要 %@ 连接器，但它已关闭。启用它来回答此问题，或询问其他内容。"
+          }
+        }
+      }
+    },
+    "No model is known for %@ yet. Open Settings and refresh its models, then send again.": {
+      "comment": "Shown when a server is configured but has no model to route to. The placeholder is the server name.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für %@ ist noch kein Modell bekannt. Öffne die Einstellungen und aktualisiere die Modelle, dann sende erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no se conoce ningún modelo para %@. Abre Ajustes y actualiza sus modelos, luego envía de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun modèle n'est encore connu pour %@. Ouvre les Réglages et actualise ses modèles, puis renvoie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のモデルはまだ分かりません。設定を開いてモデルを更新してから、もう一度送信してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@의 모델을 아직 모릅니다. 설정을 열고 모델을 새로 고친 뒤 다시 보내세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda não há modelo conhecido para %@. Abra os Ajustes e atualize os modelos, depois envie de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚不知道 %@ 的模型。请打开设置并刷新其模型，然后重新发送。"
+          }
+        }
+      }
+    },
+    "No network path to %@. Is your VPN connected?": {
+      "comment": "Shown when there is no usable network path to the agent at all.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keine Netzwerkverbindung zu %@. Ist dein VPN verbunden?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay ruta de red hasta %@. ¿Está conectada tu VPN?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun chemin réseau vers %@. Ton VPN est-il connecté ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ へのネットワーク経路がありません。VPN は接続されていますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@(으)로 가는 네트워크 경로가 없습니다. VPN이 연결되어 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não há caminho de rede até %@. Sua VPN está conectada?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "没有通往 %@ 的网络路径。VPN 已连接吗？"
+          }
+        }
+      }
+    },
+    "No network path to your server. Is your VPN connected?": {
+      "comment": "Shown when the connectivity wait expires with no network path at all.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keine Netzwerkverbindung zu deinem Server. Ist dein VPN verbunden?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay ruta de red hasta tu servidor. ¿Está conectada tu VPN?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun chemin réseau vers ton serveur. Ton VPN est-il connecté ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーへのネットワーク経路がありません。VPN は接続されていますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버로 가는 네트워크 경로가 없습니다. VPN이 연결되어 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não há caminho de rede até seu servidor. Sua VPN está conectada?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "没有通往你的服务器的网络路径。VPN 已连接吗？"
+          }
+        }
+      }
+    },
+    "No server is configured yet. Add one in Settings, then send this again.": {
+      "comment": "Shown when routing finds no server and no on-device model for a turn.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Es ist noch kein Server eingerichtet. Füge einen in den Einstellungen hinzu und sende dies erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Todavía no hay ningún servidor configurado. Añade uno en Ajustes y envía esto de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun serveur n'est encore configuré. Ajoutes-en un dans les Réglages, puis renvoie ceci."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーがまだ設定されていません。設定で追加してから、もう一度送信してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "아직 서버가 설정되어 있지 않습니다. 설정에서 추가한 뒤 다시 보내세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ainda não há servidor configurado. Adicione um em Configurações e envie isto de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "尚未配置任何服务器。请在设置中添加一个，然后重新发送。"
+          }
+        }
+      }
+    },
+    "Not allowed": {
+      "comment": "Reversibility badge: an action the agent is never allowed to take.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht erlaubt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No permitido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non autorisé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "許可されていません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "허용되지 않음"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não permitido"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不允许"
+          }
+        }
+      }
+    },
+    "Nothing is listening at %@. The address is reachable, so check the agent is actually running there.": {
+      "comment": "Shown when a connection to an agent is refused, meaning the host is up but no agent is listening.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "An %@ lauscht nichts. Die Adresse ist erreichbar, also prüfe, ob der Agent dort wirklich läuft."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No hay nada escuchando en %@. La dirección es accesible, así que comprueba que el agente se esté ejecutando allí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rien n'écoute sur %@. L'adresse est joignable, donc vérifie que l'agent tourne vraiment là."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ で待ち受けているものがありません。アドレスには到達できるので、エージェントが実際にそこで動いているか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@에서 대기 중인 것이 없습니다. 주소에는 연결되므로, 에이전트가 실제로 그곳에서 실행 중인지 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nada está escutando em %@. O endereço é acessível, então verifique se o agente está mesmo rodando lá."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ 上没有任何服务在监听。该地址可以访问，请检查代理是否确实在那里运行。"
+          }
+        }
+      }
+    },
+    "Pinned": {
+      "comment": "Conversation list section holding pinned conversations, above the dated ones.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Angeheftet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fijado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Épinglé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ピン留め"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "고정됨"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fixado"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "已置顶"
+          }
+        }
+      }
+    },
+    "Previous 30 Days": {
+      "comment": "Conversation list section for the past month, excluding the past week.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Letzte 30 Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Últimos 30 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "30 derniers jours"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "過去 30 日間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "지난 30일"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Últimos 30 dias"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "过去 30 天"
+          }
+        }
+      }
+    },
+    "Previous 7 Days": {
+      "comment": "Conversation list section for the past week, excluding today and yesterday.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Letzte 7 Tage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Últimos 7 días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "7 derniers jours"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "過去 7 日間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "지난 7일"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Últimos 7 dias"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "过去 7 天"
+          }
+        }
+      }
+    },
+    "Reads": {
+      "comment": "Reversibility badge: a read-only action.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liest"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "읽기"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lê"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取"
+          }
+        }
+      }
+    },
+    "Research": {
+      "comment": "Task category for research work, shown in the new-chat menu and settings.",
+      "extractionState": "stale",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recherche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Investigación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recherche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "リサーチ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "리서치"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pesquisa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "研究"
+          }
+        }
+      }
+    },
+    "Result": {
+      "comment": "Labels a tool's output in an exported transcript.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ergebnis"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Resultado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Résultat"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "結果"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "결과"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Resultado"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "结果"
+          }
+        }
+      }
+    },
+    "Reversible": {
+      "comment": "Reversibility badge: a reversible action contained to the workspace.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umkehrbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reversible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réversible"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取り消し可能"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "되돌릴 수 있음"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reversível"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可撤销"
+          }
+        }
+      }
+    },
+    "SSH rejected your key for this host. Check the username and that this key is authorized.": {
+      "comment": "Shown when SSH authentication to a pi host is refused.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH hat deinen Schlüssel für diesen Host abgelehnt. Prüfe den Benutzernamen und ob dieser Schlüssel autorisiert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH rechazó tu clave para este host. Comprueba el nombre de usuario y que la clave esté autorizada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH a rejeté ta clé pour cet hôte. Vérifie le nom d'utilisateur et que cette clé est autorisée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH がこの host に対する鍵を拒否しました。ユーザー名と、この鍵が許可されているかを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH가 이 호스트에 대한 키를 거부했습니다. 사용자 이름과 이 키가 승인되었는지 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O SSH rejeitou sua chave para este host. Verifique o nome de usuário e se essa chave está autorizada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "SSH 拒绝了你用于该主机的密钥。请检查用户名以及该密钥是否已获授权。"
+          }
+        }
+      }
+    },
+    "Something went wrong talking to the agent server.": {
+      "comment": "Shown when an agent turn failed on something none of the other reasons describes.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bei der Kommunikation mit dem Agent-Server ist ein Fehler aufgetreten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo falló al comunicarse con el servidor de agente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un problème est survenu lors de la communication avec le serveur d'agent."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "エージェントサーバーとの通信で問題が発生しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "에이전트 서버와 통신하는 중 문제가 발생했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo deu errado ao falar com o servidor de agente."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "与代理服务器通信时出现问题。"
+          }
+        }
+      }
+    },
+    "Something went wrong talking to the cloud server.": {
+      "comment": "Shown when a cloud turn failed on something none of the other reasons describes.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bei der Kommunikation mit dem Cloud-Server ist ein Fehler aufgetreten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo falló al comunicarse con el servidor en la nube."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un problème est survenu lors de la communication avec le serveur cloud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "クラウドサーバーとの通信で問題が発生しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "클라우드 서버와 통신하는 중 문제가 발생했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo deu errado ao falar com o servidor na nuvem."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "与云服务器通信时出现问题。"
+          }
+        }
+      }
+    },
+    "Something went wrong talking to the server.": {
+      "comment": "Shown when a turn failed on something none of the other reasons describes.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bei der Kommunikation mit dem Server ist ein Fehler aufgetreten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo falló al comunicarse con el servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un problème est survenu lors de la communication avec le serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーとの通信で問題が発生しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버와 통신하는 중 문제가 발생했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo deu errado ao falar com o servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "与服务器通信时出现问题。"
+          }
+        }
+      }
+    },
+    "Something went wrong, and Whelk couldn't say what.": {
+      "comment": "Last-resort failure copy, shown only if a reason carries no renderable sentence.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Etwas ist schiefgelaufen, und Whelk konnte nicht sagen, was."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo salió mal, y Whelk no pudo decir qué."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quelque chose s'est mal passé, et Whelk n'a pas pu dire quoi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "問題が起きましたが、Whelk はその内容を特定できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "문제가 생겼지만 Whelk가 무엇인지 알 수 없었습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Algo deu errado, e o Whelk não conseguiu dizer o quê."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "出了问题，Whelk 无法说明是什么。"
+          }
+        }
+      }
+    },
+    "Stopped": {
+      "comment": "Shown when a Work turn stopped without finishing.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angehalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detenido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêté"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止しました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중지됨"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrompido"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止"
+          }
+        }
+      }
+    },
+    "System": {
+      "comment": "Names a system message in an exported transcript.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "System"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Système"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "システム"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "시스템"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sistema"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "系统"
+          }
+        }
+      }
+    },
+    "That doesn't look like a Whelk pairing code. Copy it again, or scan the QR your server shows.": {
+      "comment": "Shown when a pasted pairing code can't be decoded at all.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das sieht nicht nach einem Whelk-Kopplungscode aus. Kopiere ihn erneut, oder scanne den QR-Code, den dein Server anzeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eso no parece un código de emparejamiento de Whelk. Cópialo de nuevo, o escanea el QR que muestra tu servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cela ne ressemble pas à un code d'appairage Whelk. Copie-le à nouveau, ou scanne le QR affiché par ton serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk のペアリングコードではないようです。もう一度コピーするか、サーバーに表示された QR を読み取ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk 페어링 코드가 아닌 것 같습니다. 다시 복사하거나 서버에 표시된 QR을 스캔하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Isso não parece um código de pareamento do Whelk. Copie novamente, ou escaneie o QR que seu servidor mostra."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这看起来不是 Whelk 配对码。请重新复制，或扫描服务器显示的二维码。"
+          }
+        }
+      }
+    },
+    "That doesn't look like a Whelk preset file.": {
+      "comment": "Shown when an imported preset file can't be decoded.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das sieht nicht nach einer Whelk-Vorlagendatei aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eso no parece un archivo de preajuste de Whelk."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cela ne ressemble pas à un fichier de préréglage Whelk."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk のプリセットファイルではないようです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk 프리셋 파일이 아닌 것 같습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Isso não parece um arquivo de predefinição do Whelk."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这看起来不是 Whelk 预设文件。"
+          }
+        }
+      }
+    },
+    "That image server address doesn't look like a URL. Try something like http://mac-studio.local:7860.": {
+      "comment": "Shown when the configured image server address can't be parsed.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Bildserveradresse sieht nicht wie eine URL aus. Versuche etwas wie http://mac-studio.local:7860."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esa dirección del servidor de imágenes no parece una URL. Prueba algo como http://mac-studio.local:7860."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette adresse de serveur d'images ne ressemble pas à une URL. Essaie quelque chose comme http://mac-studio.local:7860."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "その画像サーバーアドレスは URL に見えません。http://mac-studio.local:7860 のような形式を試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "해당 이미지 서버 주소는 URL로 보이지 않습니다. http://mac-studio.local:7860 같은 형식을 사용해 보세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse endereço do servidor de imagens não parece uma URL. Tente algo como http://mac-studio.local:7860."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该图像服务器地址看起来不是 URL。可以试试 http://mac-studio.local:7860 这样的格式。"
+          }
+        }
+      }
+    },
+    "That pairing code has no usable server address. Regenerate it on your server.": {
+      "comment": "Shown when a pairing code decodes but carries no reachable server address.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Kopplungscode enthält keine nutzbare Serveradresse. Erzeuge ihn auf deinem Server neu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese código de emparejamiento no tiene una dirección de servidor utilizable. Vuelve a generarlo en tu servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce code d'appairage ne contient aucune adresse de serveur utilisable. Régénère-le sur ton serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのペアリングコードには使用できるサーバーアドレスがありません。サーバーで再生成してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "해당 페어링 코드에는 사용할 수 있는 서버 주소가 없습니다. 서버에서 다시 생성하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse código de pareamento não tem um endereço de servidor utilizável. Gere-o novamente no seu servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该配对码没有可用的服务器地址。请在服务器上重新生成。"
+          }
+        }
+      }
+    },
+    "That pairing code is for a kind of server this version of Whelk doesn't run. Update the app, or pair a server it knows.": {
+      "comment": "Shown when a pairing code names a backend this build does not support.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Kopplungscode ist für eine Art Server, die diese Version von Whelk nicht betreibt. Aktualisiere die App, oder kopple einen Server, den sie kennt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese código de emparejamiento es para un tipo de servidor que esta versión de Whelk no ejecuta. Actualiza la app, o empareja un servidor que conozca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce code d'appairage est pour un type de serveur que cette version de Whelk ne fait pas tourner. Mets l'app à jour, ou appaire un serveur qu'elle connaît."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのペアリングコードは、このバージョンの Whelk が扱わない種類のサーバー用です。アプリを更新するか、扱えるサーバーをペアリングしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "해당 페어링 코드는 이 버전의 Whelk가 다루지 않는 종류의 서버용입니다. 앱을 업데이트하거나, 다룰 수 있는 서버를 페어링하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse código de pareamento é para um tipo de servidor que esta versão do Whelk não roda. Atualize o app, ou pareie um servidor que ele conheça."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该配对码对应的服务器类型，此版本的 Whelk 不运行。请更新应用，或配对一个它认识的服务器。"
+          }
+        }
+      }
+    },
+    "That pairing code is for a newer version of Whelk. Update the app to use it.": {
+      "comment": "Shown when a pairing code's version is newer than this build understands.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Kopplungscode ist für eine neuere Version von Whelk. Aktualisiere die App, um ihn zu verwenden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese código de emparejamiento es de una versión más reciente de Whelk. Actualiza la app para usarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce code d'appairage provient d'une version plus récente de Whelk. Mets l'app à jour pour l'utiliser."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのペアリングコードは新しいバージョンの Whelk のものです。アプリを更新して使用してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "해당 페어링 코드는 최신 버전의 Whelk용입니다. 앱을 업데이트한 뒤 사용하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse código de pareamento é de uma versão mais recente do Whelk. Atualize o app para usá-lo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该配对码来自更新版本的 Whelk。请更新应用后再使用。"
+          }
+        }
+      }
+    },
+    "That preset is from a newer version of Whelk. Update the app to use it.": {
+      "comment": "Shown when a preset file's version is newer than this build understands.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Vorlage stammt aus einer neueren Version von Whelk. Aktualisiere die App, um sie zu verwenden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese preajuste es de una versión más reciente de Whelk. Actualiza la app para usarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce préréglage provient d'une version plus récente de Whelk. Mets l'app à jour pour l'utiliser."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのプリセットは新しいバージョンの Whelk のものです。アプリを更新して使用してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "해당 프리셋은 최신 버전의 Whelk용입니다. 앱을 업데이트한 뒤 사용하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Essa predefinição é de uma versão mais recente do Whelk. Atualize o app para usá-la."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该预设来自更新版本的 Whelk。请更新应用后再使用。"
+          }
+        }
+      }
+    },
+    "That server address doesn't look like a URL. Try something like http://mac-studio.local:1234.": {
+      "comment": "Shown when the server address the user typed can't be parsed as a URL.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Serveradresse sieht nicht wie eine URL aus. Versuche etwas wie http://mac-studio.local:1234."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esa dirección de servidor no parece una URL. Prueba algo como http://mac-studio.local:1234."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette adresse de serveur ne ressemble pas à une URL. Essaie quelque chose comme http://mac-studio.local:1234."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのサーバーアドレスは URL に見えません。http://mac-studio.local:1234 のような形式を試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "해당 서버 주소는 URL로 보이지 않습니다. http://mac-studio.local:1234 같은 형식을 사용해 보세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse endereço de servidor não parece uma URL. Tente algo como http://mac-studio.local:1234."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该服务器地址看起来不是 URL。可以试试 http://mac-studio.local:1234 这样的格式。"
+          }
+        }
+      }
+    },
+    "That server is refusing new requests for now, and didn't say for how long.": {
+      "comment": "Shown when a server returns a usage limit with no Retry-After header.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Server lehnt neue Anfragen vorerst ab und hat nicht gesagt, wie lange."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese servidor rechaza nuevas solicitudes por ahora y no dijo durante cuánto tiempo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce serveur refuse les nouvelles requêtes pour l'instant, sans dire pour combien de temps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのサーバーは現在新しいリクエストを拒否しており、いつまでかは示していません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "그 서버는 지금 새 요청을 거부하고 있으며, 얼마나 오래인지 알려 주지 않았습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse servidor está recusando novas solicitações por enquanto e não disse por quanto tempo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该服务器暂时拒绝新请求，且未说明要持续多久。"
+          }
+        }
+      }
+    },
+    "That server is refusing new requests until %@.": {
+      "comment": "Shown when a server returns a usage limit; the placeholder is the local time it resets.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Server lehnt neue Anfragen bis %@ ab."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese servidor rechaza nuevas solicitudes hasta las %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce serveur refuse les nouvelles requêtes jusqu'à %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "そのサーバーは %@ まで新しいリクエストを拒否しています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "그 서버는 %@까지 새 요청을 거부합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse servidor está recusando novas solicitações até %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该服务器在 %@ 之前拒绝新请求。"
+          }
+        }
+      }
+    },
+    "The agent needs a decision": {
+      "comment": "Permission card title when the agent supplied none of its own.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Agent braucht eine Entscheidung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El agente necesita una decisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'agent attend une décision"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "エージェントが判断を待っています"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "에이전트가 결정을 기다리고 있습니다"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O agente precisa de uma decisão"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "代理需要你做出决定"
+          }
+        }
+      }
+    },
+    "The agent reported an error.": {
+      "comment": "Shown when the pi agent reports an error with no message of its own.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Agent hat einen Fehler gemeldet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El agente informó de un error."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'agent a signalé une erreur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "エージェントがエラーを報告しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "에이전트가 오류를 보고했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O agente relatou um erro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "代理报告了一个错误。"
+          }
+        }
+      }
+    },
+    "The agent server reported an error.": {
+      "comment": "Shown when the agent server reports an error with no message of its own.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Agent-Server hat einen Fehler gemeldet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor de agente informó de un error."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur d'agent a signalé une erreur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "エージェントサーバーがエラーを報告しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "에이전트 서버가 오류를 보고했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor de agente relatou um erro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "代理服务器报告了一个错误。"
+          }
+        }
+      }
+    },
+    "The cloud model reported an error.": {
+      "comment": "Shown when a cloud model reports an error with no message of its own.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das Cloud-Modell hat einen Fehler gemeldet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El modelo en la nube informó de un error."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le modèle cloud a signalé une erreur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "クラウドモデルがエラーを報告しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "클라우드 모델이 오류를 보고했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O modelo na nuvem relatou um erro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "云端模型报告了一个错误。"
+          }
+        }
+      }
+    },
+    "The connection dropped mid-response. Your partial reply is saved.": {
+      "comment": "Shown when the connection drops while a reply is streaming.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Verbindung ist mitten in der Antwort abgebrochen. Deine Teilantwort ist gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La conexión se cortó a mitad de la respuesta. Tu respuesta parcial está guardada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La connexion a été perdue en cours de réponse. Ta réponse partielle est enregistrée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "応答の途中で接続が切れました。ここまでの返信は保存されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "응답 도중 연결이 끊겼습니다. 지금까지의 답변은 저장되었습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A conexão caiu no meio da resposta. Sua resposta parcial foi salva."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "响应过程中连接断开。已保存收到的部分回复。"
+          }
+        }
+      }
+    },
+    "The device is out of storage, so Whelk did not change the record. Free some space and try again.": {
+      "comment": "Shown when the record cannot open because the disk is full.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Auf dem Gerät ist kein Speicher mehr frei, deshalb hat Whelk das Protokoll nicht verändert. Gib etwas Speicher frei und versuch es noch einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El dispositivo no tiene espacio, así que Whelk no cambió el registro. Libera algo de espacio e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L'appareil n'a plus d'espace, donc Whelk n'a pas modifié le registre. Libère de l'espace et réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "端末の空き容量がないため、Whelk は記録を変更しませんでした。空き容量を確保して、もう一度試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "기기의 저장 공간이 부족해 Whelk가 기록을 바꾸지 않았습니다. 공간을 확보한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O aparelho está sem espaço, então o Whelk não alterou o registro. Libere um pouco de espaço e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "设备存储空间已满，所以 Whelk 没有改动这份记录。请腾出一些空间后再试。"
+          }
+        }
+      }
+    },
+    "The image server answered but sent no image. Is a model loaded?": {
+      "comment": "Shown when the image server responds successfully but the response carries no image.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Bildserver hat geantwortet, aber kein Bild gesendet. Ist ein Modell geladen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor de imágenes respondió pero no envió ninguna imagen. ¿Hay un modelo cargado?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur d'images a répondu sans envoyer d'image. Un modèle est-il chargé ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "画像サーバーは応答しましたが、画像は届きませんでした。モデルは読み込まれていますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이미지 서버가 응답했지만 이미지를 보내지 않았습니다. 모델이 로드되어 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor de imagens respondeu mas não enviou imagem. Há um modelo carregado?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "图像服务器有响应，但没有返回图像。是否已加载模型？"
+          }
+        }
+      }
+    },
+    "The image server returned an error (HTTP %lld). Check the server's logs.": {
+      "comment": "Shown when the image server answers with an error status. The placeholder is the status code.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Bildserver hat einen Fehler zurückgegeben (HTTP %lld). Sieh in den Server-Logs nach."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor de imágenes devolvió un error (HTTP %lld). Revisa los registros del servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur d'images a renvoyé une erreur (HTTP %lld). Consulte les journaux du serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "画像サーバーがエラーを返しました (HTTP %lld)。サーバーのログを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이미지 서버가 오류를 반환했습니다 (HTTP %lld). 서버 로그를 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor de imagens retornou um erro (HTTP %lld). Verifique os logs do servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "图像服务器返回了错误 (HTTP %lld)。请查看服务器日志。"
+          }
+        }
+      }
+    },
+    "The key that unlocks this record is not in the keychain, or the file is damaged. This can happen after a restore. Try again first.": {
+      "comment": "Shown when the record does not open with the key in the keychain.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Schlüssel, der dieses Protokoll entsperrt, ist nicht im Schlüsselbund, oder die Datei ist beschädigt. Das kann nach einer Wiederherstellung passieren. Versuch es zuerst noch einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La clave que desbloquea este registro no está en el llavero, o el archivo está dañado. Puede pasar después de una restauración. Inténtalo de nuevo primero."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La clé qui déverrouille ce registre n'est pas dans le trousseau, ou le fichier est endommagé. Cela peut arriver après une restauration. Réessaie d'abord."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この記録を開く鍵がキーチェーンにないか、ファイルが壊れています。復元のあとに起こることがあります。まずもう一度試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 기록을 여는 키가 키체인에 없거나 파일이 손상되었습니다. 복원 후에 생길 수 있습니다. 먼저 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A chave que desbloqueia este registro não está nas chaves, ou o arquivo está danificado. Isso pode acontecer depois de uma restauração. Tente de novo primeiro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "解锁这份记录的密钥不在钥匙串里，或者文件已损坏。恢复备份后可能会这样。请先再试一次。"
+          }
+        }
+      }
+    },
+    "The model server did not answer. Trying again in %@ s (attempt %@ of %@).": {
+      "comment": "Shown while Whelk Server waits to send a failed model request again. The placeholders are the wait in seconds, the attempt number and the number of attempts.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Modellserver hat nicht geantwortet. Neuer Versuch in %1$@ s (Versuch %2$@ von %3$@)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor del modelo no respondió. Se vuelve a intentar en %1$@ s (intento %2$@ de %3$@)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur du modèle n’a pas répondu. Nouvel essai dans %1$@ s (essai %2$@ sur %3$@)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モデルサーバーが応答しませんでした。%1$@ 秒後に再試行します（%3$@ 回中 %2$@ 回目）。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "모델 서버가 응답하지 않았습니다. %1$@초 후에 다시 시도합니다(%3$@회 중 %2$@회째)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor do modelo não respondeu. Tentando de novo em %1$@ s (tentativa %2$@ de %3$@)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "模型服务器没有回应。%1$@ 秒后重试（第 %2$@ 次，共 %3$@ 次）。"
+          }
+        }
+      }
+    },
+    "The on-device model couldn't finish this response.": {
+      "comment": "Shown when the on-device model fails part-way through a reply.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das Modell auf dem Gerät konnte diese Antwort nicht abschließen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El modelo en el dispositivo no pudo terminar esta respuesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le modèle sur l'appareil n'a pas pu terminer cette réponse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "オンデバイスモデルはこの応答を完了できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "온디바이스 모델이 이 응답을 끝내지 못했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O modelo no dispositivo não conseguiu terminar esta resposta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "设备端模型未能完成这次响应。"
+          }
+        }
+      }
+    },
+    "The on-device model hasn't downloaded yet. Finish the download, or pick a server.": {
+      "comment": "Shown when the on-device model is supported but not yet on the device.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das Modell auf dem Gerät ist noch nicht heruntergeladen. Schließe den Download ab, oder wähle einen Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El modelo del dispositivo aún no se ha descargado. Termina la descarga o elige un servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le modèle sur l'appareil n'est pas encore téléchargé. Termine le téléchargement, ou choisis un serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "デバイス上のモデルはまだダウンロードされていません。ダウンロードを完了するか、サーバーを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "기기 내 모델이 아직 다운로드되지 않았습니다. 다운로드를 완료하거나 서버를 선택하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O modelo no dispositivo ainda não foi baixado. Termine o download ou escolha um servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "设备上的模型尚未下载。请完成下载，或选择一个服务器。"
+          }
+        }
+      }
+    },
+    "The on-device model isn't available. Turn on Apple Intelligence in your device's settings, or pick a server.": {
+      "comment": "Shown when the on-device model cannot be used on this device.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das Modell auf dem Gerät ist nicht verfügbar. Schalte Apple Intelligence in den Einstellungen deines Geräts ein, oder wähle einen Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El modelo del dispositivo no está disponible. Activa Apple Intelligence en los ajustes de tu dispositivo o elige un servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le modèle sur l'appareil n'est pas disponible. Active Apple Intelligence dans les réglages de ton appareil, ou choisis un serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "デバイス上のモデルを利用できません。デバイスの設定で Apple Intelligence をオンにするか、サーバーを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "기기 내 모델을 사용할 수 없습니다. 기기 설정에서 Apple Intelligence를 켜거나 서버를 선택하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O modelo no dispositivo não está disponível. Ative a Apple Intelligence nos ajustes do seu dispositivo ou escolha um servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "设备上的模型不可用。请在设备的设置中打开 Apple Intelligence，或选择一个服务器。"
+          }
+        }
+      }
+    },
+    "The response couldn't be read.": {
+      "comment": "Shown when a streamed frame cannot be decoded.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Antwort konnte nicht gelesen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo leer la respuesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La réponse n'a pas pu être lue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "応答を読み取れませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "응답을 읽을 수 없었습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível ler a resposta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法读取响应。"
+          }
+        }
+      }
+    },
+    "The router was asked and said nothing this build understands.": {
+      "comment": "Shown when the router's answer to the reachability check cannot be read.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Router wurde gefragt und hat nichts gesagt, was dieser Build versteht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se preguntó al router y no dijo nada que esta versión entienda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le routeur a été interrogé et n’a rien dit que cette version comprenne."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ルーターに尋ねましたが、このビルドが理解できる応答はありませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "라우터에 물었지만 이 빌드가 이해하는 응답은 없었습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O roteador foi perguntado e não disse nada que esta versão entenda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "问过路由器了，它没有说出这个版本能理解的内容。"
+          }
+        }
+      }
+    },
+    "The server answered but not with a chat stream. Double-check the address points at an OpenAI-compatible endpoint.": {
+      "comment": "Shown when the server responds but never sends a decodable chat chunk.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat geantwortet, aber nicht mit einem Chat-Stream. Prüfe, ob die Adresse auf einen OpenAI-kompatiblen Endpunkt zeigt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor respondió, pero no con un flujo de chat. Comprueba que la dirección apunta a un endpoint compatible con OpenAI."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a répondu, mais pas par un flux de chat. Vérifie que l'adresse pointe vers un point de terminaison compatible OpenAI."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーは応答しましたが、チャットのストリームではありませんでした。アドレスが OpenAI 互換のエンドポイントを指しているか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 응답했지만 채팅 스트림이 아닙니다. 주소가 OpenAI 호환 엔드포인트를 가리키는지 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor respondeu, mas não com um stream de chat. Confira se o endereço aponta para um endpoint compatível com OpenAI."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器有响应，但不是聊天流。请确认该地址指向 OpenAI 兼容端点。"
+          }
+        }
+      }
+    },
+    "The server answered without an address, so this device did not join. Check that it is running a private network.": {
+      "comment": "Shown when the enrollment answer is missing fields the tunnel needs.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat ohne Adresse geantwortet, also ist dieses Gerät nicht beigetreten. Prüfe, ob er ein privates Netzwerk betreibt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor respondió sin una dirección, así que este dispositivo no se unió. Comprueba que tenga una red privada en marcha."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a répondu sans adresse, cet appareil n’a donc pas rejoint. Vérifie qu’il fait tourner un réseau privé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーがアドレスなしで応答したため、この端末は参加しませんでした。プライベートネットワークが動いているか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 주소 없이 응답해서 이 기기는 참여하지 않았습니다. 사설 네트워크가 돌고 있는지 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor respondeu sem um endereço, então este aparelho não entrou. Verifique se ele está rodando uma rede privada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器的回答里没有地址，所以这台设备没有加入。请检查它是否在运行私有网络。"
+          }
+        }
+      }
+    },
+    "The server at %@ is older than this app, and doesn't say which version of the connection it speaks. Update the server, then try again.": {
+      "comment": "Shown when a server predates the protocol field in its handshake.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server unter %@ ist älter als diese App und gibt nicht an, welche Version der Verbindung er spricht. Aktualisiere den Server und versuche es dann erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor en %@ es más antiguo que esta app y no indica qué versión de la conexión habla. Actualiza el servidor y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur sur %@ est plus ancien que cette app, et n'indique pas quelle version de la connexion il parle. Mets à jour le serveur, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ のサーバーはこのアプリより古く、どの接続バージョンを使うかを示していません。サーバーを更新してから、もう一度試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@의 서버는 이 앱보다 오래되었고, 어떤 연결 버전을 쓰는지 알려 주지 않습니다. 서버를 업데이트한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor em %@ é mais antigo que este app e não informa qual versão da conexão ele usa. Atualize o servidor e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ 上的服务器比此应用旧，且没有说明它使用哪个连接版本。请更新服务器，然后重试。"
+          }
+        }
+      }
+    },
+    "The server at %@ speaks version %@ of the connection, and this app speaks %@. Update the app, then try again.": {
+      "comment": "Shown when the server's wire protocol is newer than the client's.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server unter %1$@ spricht Version %2$@ der Verbindung, und diese App spricht %3$@. Aktualisiere die App und versuche es dann erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor en %1$@ habla la versión %2$@ de la conexión, y esta app habla la %3$@. Actualiza la app y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur sur %1$@ parle la version %2$@ de la connexion, et cette app parle la %3$@. Mets à jour l'app, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ のサーバーは接続バージョン %2$@ を使い、このアプリは %3$@ を使います。アプリを更新してから、もう一度試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@의 서버는 연결 버전 %2$@을(를) 쓰고, 이 앱은 %3$@을(를) 씁니다. 앱을 업데이트한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor em %1$@ usa a versão %2$@ da conexão, e este app usa a %3$@. Atualize o app e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ 上的服务器使用连接版本 %2$@，而此应用使用 %3$@。请更新应用，然后重试。"
+          }
+        }
+      }
+    },
+    "The server at %@ speaks version %@ of the connection, and this app speaks %@. Update the server, then try again.": {
+      "comment": "Shown when the server's wire protocol is older than the client's.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server unter %1$@ spricht Version %2$@ der Verbindung, und diese App spricht %3$@. Aktualisiere den Server und versuche es dann erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor en %1$@ habla la versión %2$@ de la conexión, y esta app habla la %3$@. Actualiza el servidor y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur sur %1$@ parle la version %2$@ de la connexion, et cette app parle la %3$@. Mets à jour le serveur, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ のサーバーは接続バージョン %2$@ を使い、このアプリは %3$@ を使います。サーバーを更新してから、もう一度試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@의 서버는 연결 버전 %2$@을(를) 쓰고, 이 앱은 %3$@을(를) 씁니다. 서버를 업데이트한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor em %1$@ usa a versão %2$@ da conexão, e este app usa a %3$@. Atualize o servidor e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ 上的服务器使用连接版本 %2$@，而此应用使用 %3$@。请更新服务器，然后重试。"
+          }
+        }
+      }
+    },
+    "The server could not be asked to open the port. Is it still reachable?": {
+      "comment": "Shown when the reachability check cannot reach the server.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server konnte nicht gebeten werden, den Port zu öffnen. Ist er noch erreichbar?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo pedir al servidor que abriera el puerto. ¿Sigue accesible?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible de demander au serveur d'ouvrir le port. Est-il toujours joignable ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーにポートを開くよう頼めませんでした。サーバーにはまだ接続できますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버에 포트를 열어 달라고 요청하지 못했습니다. 서버에 아직 연결할 수 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível pedir ao servidor que abrisse a porta. Ele ainda está acessível?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法请求服务器打开端口。它还能连接吗？"
+          }
+        }
+      }
+    },
+    "The server no longer holds the rest of this answer. What arrived is saved. Send the prompt again for a new answer.": {
+      "comment": "Shown when a dropped answer cannot be resumed because the server no longer holds it.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hält den Rest dieser Antwort nicht mehr vor. Was angekommen ist, ist gespeichert. Sende die Nachricht erneut für eine neue Antwort."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor ya no guarda el resto de esta respuesta. Lo que llegó está guardado. Envía el mensaje de nuevo para obtener una respuesta nueva."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur ne conserve plus la suite de cette réponse. Ce qui est arrivé est enregistré. Renvoie le message pour obtenir une nouvelle réponse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーはこの回答の残りをもう保持していません。届いた部分は保存されています。新しい回答を得るには、もう一度送信してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 이 답변의 나머지를 더 이상 보관하지 않습니다. 받은 부분은 저장되었습니다. 새 답변을 받으려면 다시 보내세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor não guarda mais o resto desta resposta. O que chegou está salvo. Envie de novo para uma nova resposta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器已不再保留此回答的其余部分。已收到的部分已保存。请重新发送以获得新的回答。"
+          }
+        }
+      }
+    },
+    "The server refused to put this device on its private network.": {
+      "comment": "Shown when the private network enrollment fails with no reason given.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat sich geweigert, dieses Gerät in sein privates Netzwerk aufzunehmen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor se negó a añadir este dispositivo a su red privada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a refusé d'ajouter cet appareil à son réseau privé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーはこの端末をプライベートネットワークに参加させることを拒否しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 이 기기를 사설 네트워크에 넣기를 거부했습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor recusou colocar este aparelho na rede privada dele."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器拒绝把这台设备加入它的私有网络。"
+          }
+        }
+      }
+    },
+    "The server rejected your API key. Check it in server settings.": {
+      "comment": "Shown when the server answers 401 or 403.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat deinen API-Schlüssel abgelehnt. Prüfe ihn in den Servereinstellungen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor rechazó tu clave de API. Compruébala en los ajustes del servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a rejeté ta clé API. Vérifie-la dans les réglages du serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーが API キーを拒否しました。サーバー設定で確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 API 키를 거부했습니다. 서버 설정에서 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor rejeitou sua chave de API. Verifique-a nos ajustes do servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器拒绝了你的 API 密钥。请在服务器设置中检查。"
+          }
+        }
+      }
+    },
+    "The server returned an error (HTTP %@). Check the server's logs.": {
+      "comment": "Shown for any other HTTP error status. The placeholder is the status code.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat einen Fehler zurückgegeben (HTTP %@). Sieh in den Server-Logs nach."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor devolvió un error (HTTP %@). Revisa los registros del servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a renvoyé une erreur (HTTP %@). Consulte les journaux du serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーがエラーを返しました (HTTP %@)。サーバーのログを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 오류를 반환했습니다 (HTTP %@). 서버 로그를 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor retornou um erro (HTTP %@). Verifique os logs do servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器返回了错误 (HTTP %@)。请查看服务器日志。"
+          }
+        }
+      }
+    },
+    "The server sent one reply frame larger than %@ MB without ending it, so Whelk stopped reading rather than run out of memory. Check the server is sending a chat stream and not something else.": {
+      "comment": "Shown when one streamed frame exceeds the parser's size bound.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat einen Antwortblock größer als %@ MB geschickt, ohne ihn zu beenden. Whelk hat deshalb aufgehört zu lesen, statt keinen Speicher mehr zu haben. Prüf, ob der Server einen Chat-Stream schickt und nicht etwas anderes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor envió un fragmento de respuesta de más de %@ MB sin terminarlo, así que Whelk dejó de leer en lugar de quedarse sin memoria. Comprueba que el servidor envía un flujo de chat y no otra cosa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a envoyé un fragment de réponse de plus de %@ Mo sans le terminer : Whelk a arrêté de lire plutôt que de manquer de mémoire. Vérifie que le serveur envoie bien un flux de chat et pas autre chose."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーが %@ MB を超える応答フレームを終端せずに送ってきたため、Whelk はメモリを使い切る代わりに読み取りを止めました。サーバーがチャットのストリームを送っているか確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 %@ MB가 넘는 응답 프레임을 끝내지 않고 보내서, Whelk는 메모리를 다 쓰는 대신 읽기를 멈췄습니다. 서버가 채팅 스트림을 보내는지 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor mandou um quadro de resposta maior que %@ MB sem encerrá-lo, então o Whelk parou de ler em vez de ficar sem memória. Confira se o servidor está mandando um fluxo de chat e não outra coisa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器发来一个超过 %@ MB 的回复帧却没有结束它，所以 Whelk 停止读取，而不是耗尽内存。检查服务器发的是不是聊天流。"
+          }
+        }
+      }
+    },
+    "The server sent something this version of Whelk cannot read, so following stopped rather than showing a transcript that may be wrong.": {
+      "comment": "Shown when an armed session's tail stops on a frame this app can't decode.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat etwas gesendet, das diese Version von Whelk nicht lesen kann, daher wurde das Verfolgen gestoppt, statt einen möglicherweise falschen Verlauf zu zeigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor envió algo que esta versión de Whelk no puede leer, así que el seguimiento se detuvo en vez de mostrar una transcripción que podría estar mal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a envoyé quelque chose que cette version de Whelk ne peut pas lire, donc le suivi s’est arrêté au lieu d’afficher une transcription peut-être fausse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーがこのバージョンの Whelk では読み取れないものを送ってきたため、誤ったトランスクリプトを表示するのではなく追跡を停止しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 이 버전의 Whelk가 읽을 수 없는 것을 보내와, 잘못된 대화 기록을 보여 주는 대신 추적을 멈췄습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor enviou algo que esta versão do Whelk não consegue ler, então o acompanhamento parou em vez de mostrar uma transcrição que pode estar errada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器发来了这个版本的 Whelk 无法读取的内容，所以停止了跟随，以免显示可能有误的对话记录。"
+          }
+        }
+      }
+    },
+    "The server stopped answering, so this session is no longer being followed. Arming again attaches to it.": {
+      "comment": "Shown when an armed session's tail gives up after the server stops answering.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server antwortet nicht mehr, daher wird diese Sitzung nicht länger verfolgt. Erneutes Scharfschalten verbindet sich wieder mit ihr."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor dejó de responder, así que esta sesión ya no se está siguiendo. Armar de nuevo vuelve a conectarse a ella."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a cessé de répondre, donc cette session n’est plus suivie. L’armer de nouveau s’y rattache."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーが応答しなくなったため、このセッションはもう追跡されていません。もう一度実行可能にすると、また接続します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버가 더 이상 응답하지 않아 이 세션을 더는 추적하지 않습니다. 다시 실행 가능하게 하면 다시 연결됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor parou de responder, então esta sessão não está mais sendo seguida. Armar de novo se reconecta a ela."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器不再回应，所以不再跟随这个会话。再次让它可执行就会重新连接。"
+          }
+        }
+      }
+    },
+    "The server took too long to respond. Is a model loaded?": {
+      "comment": "Shown when the request times out, most often because no model is loaded.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Server hat zu lange gebraucht. Ist ein Modell geladen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El servidor tardó demasiado en responder. ¿Hay un modelo cargado?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le serveur a mis trop de temps à répondre. Un modèle est-il chargé ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーの応答に時間がかかりすぎました。モデルは読み込まれていますか。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버 응답이 너무 오래 걸렸습니다. 모델이 로드되어 있나요?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O servidor demorou demais para responder. Há um modelo carregado?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "服务器响应超时。是否已加载模型？"
+          }
+        }
+      }
+    },
+    "The server's answer could not be read. Check the server's logs.": {
+      "comment": "Shown when the server's response could not be parsed into a usable value.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Die Antwort des Servers konnte nicht gelesen werden. Sieh in den Server-Logs nach."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No se pudo leer la respuesta del servidor. Revisa los registros del servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La réponse du serveur est illisible. Consulte les journaux du serveur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サーバーの応答を読み取れませんでした。サーバーのログを確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "서버의 응답을 읽을 수 없습니다. 서버 로그를 확인하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Não foi possível ler a resposta do servidor. Verifique os logs do servidor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法读取服务器的响应。请查看服务器日志。"
+          }
+        }
+      }
+    },
+    "The system blocked an insecure connection to this server. Use HTTPS, or reach the server over your LAN or VPN.": {
+      "comment": "Shown when App Transport Security refuses a plain-HTTP server.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Das System hat eine unsichere Verbindung zu diesem Server blockiert. Verwende HTTPS, oder erreiche den Server über dein LAN oder VPN."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El sistema bloqueó una conexión no segura a este servidor. Usa HTTPS o accede al servidor por tu LAN o VPN."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le système a bloqué une connexion non sécurisée vers ce serveur. Utilise HTTPS, ou joins le serveur via ton réseau local ou ton VPN."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "システムがこのサーバーへの安全でない接続をブロックしました。HTTPS を使うか、LAN または VPN 経由でサーバーに接続してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "시스템이 이 서버로의 안전하지 않은 연결을 차단했습니다. HTTPS를 사용하거나 LAN 또는 VPN을 통해 서버에 접근하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O sistema bloqueou uma conexão insegura com este servidor. Use HTTPS ou acesse o servidor pela sua LAN ou VPN."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "系统阻止了与此服务器的不安全连接。请使用 HTTPS，或通过局域网或 VPN 访问该服务器。"
+          }
+        }
+      }
+    },
+    "This address is on the public internet and uses plain HTTP, so everything sent to it (your prompts, any API key) would travel unencrypted. Use HTTPS, or reach the server over your LAN, a VPN or Tailscale.": {
+      "comment": "Shown when the client refuses to send to a public host over plain HTTP.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Adresse liegt im öffentlichen Internet und nutzt einfaches HTTP, also würde alles, was du an sie sendest (deine Prompts, jeder API-Schlüssel), unverschlüsselt übertragen. Nutze HTTPS, oder erreiche den Server über dein LAN, ein VPN oder Tailscale."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta dirección está en internet pública y usa HTTP sin cifrar, así que todo lo que le envíes (tus prompts, cualquier clave de API) viajaría sin cifrar. Usa HTTPS, o accede al servidor por tu LAN, una VPN o Tailscale."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette adresse est sur l'internet public et utilise HTTP simple, donc tout ce qui lui est envoyé (tes prompts, toute clé d'API) circulerait sans chiffrement. Utilise HTTPS, ou joins le serveur via ton réseau local, un VPN ou Tailscale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このアドレスは公開インターネット上にあり、暗号化されていない HTTP を使っているため、送信するすべて（プロンプト、API キー）が暗号化されずに送られます。HTTPS を使うか、LAN、VPN、または Tailscale 経由でサーバーに接続してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 주소는 공개 인터넷에 있고 일반 HTTP를 사용하므로, 보내는 모든 것(프롬프트, API 키)이 암호화되지 않은 채 전송됩니다. HTTPS를 사용하거나, LAN, VPN 또는 Tailscale로 서버에 연결하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este endereço está na internet pública e usa HTTP simples, então tudo o que for enviado a ele (seus prompts, qualquer chave de API) trafegaria sem criptografia. Use HTTPS, ou acesse o servidor pela sua LAN, uma VPN ou Tailscale."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此地址位于公共互联网上并使用明文 HTTP，因此发送给它的一切（你的提示词、任何 API 密钥）都会以未加密形式传输。请使用 HTTPS，或通过你的局域网、VPN 或 Tailscale 访问服务器。"
+          }
+        }
+      }
+    },
+    "This address writes the host as a number, so Whelk can't tell whether it stays on your network. Write the host in full, like 192.168.1.50 or mac-studio.local, or use HTTPS.": {
+      "comment": "Shown when the client refuses to send to a host written as an integer or hex literal.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Adresse schreibt den Host als Zahl, daher kann Whelk nicht erkennen, ob er in deinem Netzwerk bleibt. Schreibe den Host vollständig, etwa 192.168.1.50 oder mac-studio.local, oder nutze HTTPS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta dirección escribe el host como un número, así que Whelk no puede saber si se queda en tu red. Escribe el host completo, como 192.168.1.50 o mac-studio.local, o usa HTTPS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette adresse écrit l'hôte sous forme de nombre, donc Whelk ne peut pas savoir s'il reste sur ton réseau. Écris l'hôte en entier, comme 192.168.1.50 ou mac-studio.local, ou utilise HTTPS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このアドレスはホストを数値で書いているため、ネットワーク内にとどまるかどうかを Whelk は判断できません。192.168.1.50 や mac-studio.local のようにホストを完全に書くか、HTTPS を使ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 주소는 호스트를 숫자로 적고 있어, 네트워크 안에 머무는지 Whelk가 알 수 없습니다. 192.168.1.50이나 mac-studio.local처럼 호스트를 전체로 적거나 HTTPS를 사용하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este endereço escreve o host como um número, então o Whelk não consegue saber se ele fica na sua rede. Escreva o host completo, como 192.168.1.50 ou mac-studio.local, ou use HTTPS."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该地址把主机写成了数字，Whelk 无法判断它是否留在你的网络内。请完整写出主机，例如 192.168.1.50 或 mac-studio.local，或使用 HTTPS。"
+          }
+        }
+      }
+    },
+    "This conversation is already running a turn. Wait for it to finish, or stop it.": {
+      "comment": "Shown when a turn is started while one is already running.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Unterhaltung führt bereits einen Durchgang aus. Warte, bis er fertig ist, oder stoppe ihn."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta conversación ya está ejecutando un turno. Espera a que termine, o detenlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette conversation exécute déjà un tour. Attends qu'il se termine, ou arrête-le."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この会話ではすでにターンを実行中です。終わるまで待つか、停止してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 대화는 이미 턴을 실행하고 있습니다. 끝날 때까지 기다리거나 중지하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta conversa já está executando um turno. Espere terminar, ou interrompa-o."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这段对话已经在运行一轮。请等它完成，或者停止它。"
+          }
+        }
+      }
+    },
+    "This conversation is armed, but its Work backend is no longer in your servers. Add it back, or disarm to continue as a chat.": {
+      "comment": "Shown when an armed conversation's Work backend was removed from the servers.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Unterhaltung ist scharfgeschaltet, aber ihr Work-Backend ist nicht mehr in deinen Servern. Füge es wieder hinzu, oder schalte ab, um als Chat fortzufahren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta conversación está armada, pero su backend de Work ya no está en tus servidores. Vuelve a añadirlo, o desarma para continuar como chat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette conversation est armée, mais son backend Work n'est plus dans tes serveurs. Rajoute-le, ou désarme pour continuer en chat."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この会話はアーム状態ですが、その Work バックエンドはサーバー一覧にありません。追加し直すか、アームを解除してチャットとして続けてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 대화는 준비 상태이지만 Work 백엔드가 서버 목록에 없습니다. 다시 추가하거나, 해제하고 채팅으로 계속하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta conversa está armada, mas o backend de Work dela não está mais nos seus servidores. Adicione-o de volta, ou desarme para continuar como chat."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这段对话已武装，但它的 Work 后端已不在你的服务器列表中。请重新添加，或解除武装以聊天方式继续。"
+          }
+        }
+      }
+    },
+    "This conversation is longer than the on-device model accepts. Pick a server to continue it.": {
+      "comment": "Shown when a turn is too long for the on-device model.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Unterhaltung ist länger, als das Modell auf dem Gerät annimmt. Wähle einen Server, um sie fortzusetzen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta conversación es más larga de lo que acepta el modelo del dispositivo. Elige un servidor para continuarla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette conversation est plus longue que ce que le modèle sur l'appareil accepte. Choisis un serveur pour la continuer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この会話はデバイス上のモデルが受け付ける長さを超えています。続けるにはサーバーを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 대화는 기기 내 모델이 받는 길이를 넘습니다. 계속하려면 서버를 선택하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta conversa é mais longa do que o modelo no dispositivo aceita. Escolha um servidor para continuá-la."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这段对话超出了设备上的模型能接受的长度。请选择一个服务器以继续。"
+          }
+        }
+      }
+    },
+    "This device could not record what the server sent, so following stopped rather than losing events. The record is unchanged.": {
+      "comment": "Shown when an armed session's tail stops because this device can't save events.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses Gerät konnte nicht aufzeichnen, was der Server gesendet hat, daher wurde das Verfolgen gestoppt, statt Ereignisse zu verlieren. Das Protokoll ist unverändert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este dispositivo no pudo registrar lo que envió el servidor, así que el seguimiento se detuvo en vez de perder eventos. El registro no cambia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cet appareil n’a pas pu enregistrer ce que le serveur a envoyé, donc le suivi s’est arrêté au lieu de perdre des évènements. Le registre est inchangé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この端末はサーバーが送ってきた内容を記録できなかったため、イベントを失うのではなく追跡を停止しました。記録は変わりません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 기기가 서버가 보낸 내용을 기록하지 못해, 이벤트를 잃는 대신 추적을 멈췄습니다. 기록은 그대로입니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este dispositivo não conseguiu registrar o que o servidor enviou, então o acompanhamento parou em vez de perder eventos. O registro não muda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这台设备无法记录服务器发来的内容，所以停止了跟随，以免丢失事件。记录没有改变。"
+          }
+        }
+      }
+    },
+    "This device refused to write to the conversation record, so the reply stopped part way through and what you see is incomplete. Check free storage, then try again.": {
+      "comment": "Shown when the event log cannot be written during a turn.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieses Gerät hat das Schreiben ins Gesprächsprotokoll verweigert, deshalb ist die Antwort auf halbem Weg stehen geblieben und unvollständig. Prüfe den freien Speicher und versuch es noch einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este dispositivo se negó a escribir en el registro de la conversación, así que la respuesta se detuvo a medias y lo que ves está incompleto. Comprueba el almacenamiento libre y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cet appareil a refusé d’écrire dans le registre de la conversation : la réponse s’est arrêtée en chemin et ce que tu vois est incomplet. Vérifie l’espace libre, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この端末が会話の記録への書き込みを拒否したため、返答は途中で止まり、表示は不完全です。空き容量を確認してからもう一度試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 기기가 대화 기록에 쓰기를 거부해서 답변이 도중에 멈췄고 보이는 내용은 완전하지 않습니다. 남은 저장 공간을 확인한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este aparelho recusou escrever no registro da conversa, então a resposta parou no meio e o que você vê está incompleto. Verifique o espaço livre e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这台设备拒绝写入对话记录，所以回复中途停下，你看到的并不完整。检查可用空间，然后再试一次。"
+          }
+        }
+      }
+    },
+    "This host's SSH key changed since you first connected. If you didn't expect this, do not proceed: it could be a machine-in-the-middle.": {
+      "comment": "Shown when a pi host's SSH key no longer matches the pinned one.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der SSH-Schlüssel dieses Hosts hat sich seit deiner ersten Verbindung geändert. Wenn du das nicht erwartet hast, fahre nicht fort: Es könnte ein Machine-in-the-Middle sein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La clave SSH de este host cambió desde tu primera conexión. Si no lo esperabas, no continúes: podría ser una máquina interpuesta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La clé SSH de cet hôte a changé depuis ta première connexion. Si tu ne t'y attendais pas, ne va pas plus loin : il pourrait s'agir d'une machine intercalée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この host の SSH 鍵は最初に接続したときから変わっています。心当たりがなければ続行しないでください。中間者の可能性があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 호스트의 SSH 키가 처음 연결한 이후 변경되었습니다. 예상하지 못한 일이라면 진행하지 마세요. 중간자 공격일 수 있습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A chave SSH deste host mudou desde a sua primeira conexão. Se você não esperava por isso, não prossiga: pode ser uma máquina intermediária."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "自你首次连接以来，该主机的 SSH 密钥已更改。如果这不在预期之内，请不要继续：可能存在中间人。"
+          }
+        }
+      }
+    },
+    "This reply stopped part way through because Whelk closed. What arrived is saved.": {
+      "comment": "Shown for a turn that log repair found interrupted by the app closing.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Antwort ist auf halbem Weg stehen geblieben, weil Whelk geschlossen wurde. Was angekommen ist, ist gespeichert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta respuesta se detuvo a medias porque Whelk se cerró. Lo que llegó está guardado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette réponse s’est arrêtée en chemin parce que Whelk s’est fermé. Ce qui est arrivé est enregistré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk が終了したため、この返答は途中で止まりました。届いた分は保存されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk가 닫혀서 이 답변이 도중에 멈췄습니다. 도착한 부분은 저장되었습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta resposta parou no meio porque o Whelk fechou. O que chegou está salvo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk 关闭了，所以这条回复中途停下。已到达的部分已保存。"
+          }
+        }
+      }
+    },
+    "This response was cut off: Whelk closed while it was streaming. What arrived is saved; regenerate to try again.": {
+      "comment": "Shown on a reply that was still streaming when the app was killed.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Antwort wurde abgeschnitten: Whelk wurde während des Streamens beendet. Das Empfangene ist gespeichert. Erzeuge sie neu, um es erneut zu versuchen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta respuesta se cortó: Whelk se cerró mientras se transmitía. Lo recibido está guardado. Regenérala para volver a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette réponse a été interrompue : Whelk s'est fermé pendant la diffusion. Ce qui est arrivé est enregistré. Régénère pour réessayer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この応答は途中で終了しました。ストリーミング中に Whelk が終了したためです。届いた分は保存されています。再生成してもう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 응답은 중간에 끊겼습니다. 스트리밍 중 Whelk가 종료되었습니다. 도착한 내용은 저장되었으며, 다시 생성해 보세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta resposta foi cortada: o Whelk fechou durante o streaming. O que chegou foi salvo. Gere novamente para tentar de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该响应被中断：Whelk 在流式传输时关闭。已收到的内容已保存，可重新生成再试一次。"
+          }
+        }
+      }
+    },
+    "This server is reached over plain HTTP on a public address. Everything sent (prompts, tool output, any API key) travels unencrypted, on a link that also runs code on that host. Use HTTPS, or reach it over a VPN/Tailscale or your LAN instead.": {
+      "comment": "Warning shown when a configured server is plain HTTP on a public address.",
+      "extractionState": "stale",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Server wird über einfaches HTTP unter einer öffentlichen Adresse erreicht. Alles Gesendete (Prompts, Werkzeugausgaben, jeder API-Schlüssel) läuft unverschlüsselt über eine Verbindung, die auf diesem Host auch Code ausführt. Verwende HTTPS, oder erreiche ihn stattdessen über ein VPN/Tailscale oder dein LAN."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este servidor se alcanza por HTTP simple en una dirección pública. Todo lo enviado (prompts, salida de herramientas, cualquier clave de API) viaja sin cifrar, por un enlace que además ejecuta código en ese host. Usa HTTPS, o alcánzalo por VPN/Tailscale o tu LAN."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce serveur est joint en HTTP simple sur une adresse publique. Tout ce qui est envoyé (prompts, sorties d'outils, toute clé API) circule en clair, sur un lien qui exécute aussi du code sur cet hôte. Utilise HTTPS, ou joins-le plutôt via un VPN/Tailscale ou ton réseau local."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このサーバーには公開アドレス上の平文 HTTP で接続します。送信されるすべて (プロンプト、ツールの出力、API キー) が暗号化されずに流れ、その経路はその host 上でコードも実行します。HTTPS を使うか、VPN/Tailscale または LAN 経由で接続してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 서버는 공개 주소에서 일반 HTTP로 연결됩니다. 전송되는 모든 것 (프롬프트, 도구 출력, API 키) 이 암호화되지 않은 채 오가며, 그 경로는 해당 호스트에서 코드도 실행합니다. HTTPS를 사용하거나 VPN/Tailscale 또는 LAN을 통해 접근하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este servidor é acessado por HTTP simples em um endereço público. Tudo o que é enviado (prompts, saída de ferramentas, qualquer chave de API) trafega sem criptografia, por um link que também executa código nesse host. Use HTTPS, ou acesse por VPN/Tailscale ou sua LAN."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该服务器通过公网地址上的明文 HTTP 访问。发送的一切 (提示词、工具输出、任何 API 密钥) 都以未加密方式传输，而这条链路还会在该主机上执行代码。请改用 HTTPS，或通过 VPN/Tailscale 或局域网访问。"
+          }
+        }
+      }
+    },
+    "This server is reached through a public tunnel service, which decrypts everything on its way through. Prompts, tool output and any API key are readable by that service. Tailscale or a VPN reaches the same machine without a third party in the path.": {
+      "comment": "Warning shown when a configured server's address belongs to a public tunnel service such as Cloudflare's.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dieser Server wird über einen öffentlichen Tunneldienst erreicht, der alles auf dem Weg entschlüsselt. Prompts, Werkzeugausgaben und jeder API-Schlüssel sind für diesen Dienst lesbar. Tailscale oder ein VPN erreicht denselben Rechner ohne Dritte im Pfad."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "A este servidor se accede a través de un servicio de túnel público, que descifra todo lo que pasa por él. Ese servicio puede leer los prompts, la salida de herramientas y cualquier clave de API. Tailscale o una VPN llegan a la misma máquina sin terceros en el camino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce serveur est joint via un service de tunnel public, qui déchiffre tout ce qui le traverse. Les prompts, la sortie des outils et toute clé d'API sont lisibles par ce service. Tailscale ou un VPN joint la même machine sans tiers sur le chemin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このサーバーへは公開トンネルサービスを経由して接続しており、そのサービスは通過するすべてを復号します。プロンプト、ツールの出力、API キーはそのサービスから読み取れます。Tailscale や VPN なら、第三者を経由せずに同じマシンに接続できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 서버는 공개 터널 서비스를 거쳐 연결되며, 이 서비스는 지나가는 모든 것을 복호화합니다. 프롬프트, 도구 출력, API 키를 그 서비스가 읽을 수 있습니다. Tailscale이나 VPN을 쓰면 제3자 없이 같은 머신에 연결됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este servidor é acessado por um serviço público de túnel, que descriptografa tudo o que passa por ele. Prompts, saída de ferramentas e qualquer chave de API ficam legíveis para esse serviço. Tailscale ou uma VPN chegam à mesma máquina sem terceiros no caminho."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此服务器通过公共隧道服务访问，该服务会解密经过它的一切。提示词、工具输出和任何 API 密钥都可被该服务读取。Tailscale 或 VPN 可以在没有第三方的情况下访问同一台机器。"
+          }
+        }
+      }
+    },
+    "Today": {
+      "comment": "Conversation list section for conversations updated today.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Heute"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hoy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aujourd'hui"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "今日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "오늘"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hoje"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "今天"
+          }
+        }
+      }
+    },
+    "Untitled artifact": {
+      "comment": "Name for an HTML artifact that carries no title or heading.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Unbenanntes Artefakt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Artefacto sin título"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Artefact sans titre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "無題のアーティファクト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "제목 없는 아티팩트"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Artefato sem título"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "未命名工件"
+          }
+        }
+      }
+    },
+    "Whelk closed before the model replied. Tap Retry to ask again.": {
+      "comment": "Shown on a turn where the app was killed before the reply started.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk wurde beendet, bevor das Modell geantwortet hat. Tippe auf Wiederholen, um erneut zu fragen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk se cerró antes de que el modelo respondiera. Toca Reintentar para preguntar de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk s'est fermé avant la réponse du modèle. Touche Réessayer pour redemander."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モデルが応答する前に Whelk が終了しました。「再試行」をタップしてもう一度尋ねてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "모델이 답하기 전에 Whelk가 종료되었습니다. 다시 시도를 눌러 한 번 더 물어보세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Whelk fechou antes de o modelo responder. Toque em Tentar novamente para perguntar de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "模型回复前 Whelk 已关闭。点按“重试”再问一次。"
+          }
+        }
+      }
+    },
+    "Whelk closed before this reply started, so nothing was received. Send it again.": {
+      "comment": "Shown for a prompt that log repair found had no reply at all.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk wurde geschlossen, bevor diese Antwort begann, es kam also nichts an. Schick sie noch einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk se cerró antes de que empezara esta respuesta, así que no se recibió nada. Vuelve a enviarla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk s’est fermé avant que cette réponse commence : rien n’a été reçu. Envoie-la de nouveau."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この返答が始まる前に Whelk が終了したため、何も受け取っていません。もう一度送ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 답변이 시작되기 전에 Whelk가 닫혀서 아무것도 받지 못했습니다. 다시 보내세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Whelk fechou antes de esta resposta começar, então nada foi recebido. Mande de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "这条回复开始之前 Whelk 就关闭了，所以什么也没有收到。再发一次。"
+          }
+        }
+      }
+    },
+    "Whelk could not bring this record up to date, so it left the record as it was. The record is intact. Update Whelk, then try again.": {
+      "comment": "Shown when the first open of a record from an older build refuses the upgrade.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk konnte dieses Protokoll nicht auf den neuesten Stand bringen und hat es deshalb so gelassen, wie es war. Das Protokoll ist unversehrt. Aktualisiere Whelk und versuch es dann noch einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk no pudo actualizar este registro, así que lo dejó como estaba. El registro está intacto. Actualiza Whelk y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk n'a pas pu mettre ce registre à jour, il l'a donc laissé tel quel. Le registre est intact. Mets Whelk à jour, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk はこの記録を最新の形式に更新できなかったため、元のままにしました。記録は無事です。Whelk を更新してから、もう一度試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk가 이 기록을 최신 상태로 바꾸지 못해 원래대로 두었습니다. 기록은 온전합니다. Whelk를 업데이트한 뒤 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Whelk não conseguiu atualizar este registro, então o deixou como estava. O registro está intacto. Atualize o Whelk e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk 无法把这份记录更新到最新格式，所以保留了原样。记录完好无损。请更新 Whelk 后再试。"
+          }
+        }
+      }
+    },
+    "Whelk won't send to this server. It is reached over plain HTTP on a public address, so everything sent (prompts, tool output, any API key) would travel unencrypted, on a link that also runs code on that host. Use HTTPS, or reach it over a VPN, Tailscale or your LAN instead.": {
+      "comment": "Warning shown when a configured server is plain HTTP on a public address.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk sendet nicht an diesen Server. Er wird über einfaches HTTP an einer öffentlichen Adresse erreicht, also würde alles Gesendete (Prompts, Werkzeugausgaben, jeder API-Schlüssel) unverschlüsselt übertragen, über eine Verbindung, die auf diesem Host auch Code ausführt. Nutze HTTPS, oder erreiche ihn stattdessen über ein VPN, Tailscale oder dein LAN."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk no enviará nada a este servidor. Se accede por HTTP sin cifrar en una dirección pública, así que todo lo enviado (prompts, salida de herramientas, cualquier clave de API) viajaría sin cifrar, por un enlace que además ejecuta código en ese host. Usa HTTPS, o accede a él por una VPN, Tailscale o tu LAN."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk n'enverra rien à ce serveur. Il est joint en HTTP simple sur une adresse publique, donc tout ce qui est envoyé (prompts, sortie des outils, toute clé d'API) circulerait sans chiffrement, sur un lien qui exécute aussi du code sur cet hôte. Utilise HTTPS, ou joins-le plutôt via un VPN, Tailscale ou ton réseau local."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk はこのサーバーに送信しません。公開アドレス上の暗号化されていない HTTP で接続するため、送信するすべて（プロンプト、ツールの出力、API キー）が暗号化されずに、そのホストでコードも実行する経路を通ります。HTTPS を使うか、VPN、Tailscale、または LAN 経由で接続してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk는 이 서버로 보내지 않습니다. 공개 주소의 일반 HTTP로 연결되므로, 보내는 모든 것(프롬프트, 도구 출력, API 키)이 암호화되지 않은 채 그 호스트에서 코드도 실행하는 연결을 거칩니다. HTTPS를 사용하거나, VPN, Tailscale 또는 LAN으로 연결하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Whelk não envia nada para este servidor. Ele é acessado por HTTP simples em um endereço público, então tudo o que for enviado (prompts, saída de ferramentas, qualquer chave de API) trafegaria sem criptografia, por um link que também executa código nesse host. Use HTTPS, ou acesse-o por uma VPN, Tailscale ou sua LAN."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk 不会向此服务器发送内容。它通过公共地址上的明文 HTTP 访问，因此发送的一切（提示词、工具输出、任何 API 密钥）都会以未加密形式，经由一条也会在该主机上运行代码的链路传输。请使用 HTTPS，或改为通过 VPN、Tailscale 或你的局域网访问。"
+          }
+        }
+      }
+    },
+    "Whelk won't send to this server. The address writes the host as a number, so Whelk can't tell whether it stays on your network. Write the host in full, like 192.168.1.50 or mac-studio.local, or use HTTPS.": {
+      "comment": "Warning shown when a configured server's host is an integer or hex literal rather than a name or a dotted quad.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk sendet nicht an diesen Server. Die Adresse schreibt den Host als Zahl, daher kann Whelk nicht erkennen, ob er in deinem Netzwerk bleibt. Schreibe den Host vollständig, etwa 192.168.1.50 oder mac-studio.local, oder nutze HTTPS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk no enviará nada a este servidor. La dirección escribe el host como un número, así que Whelk no puede saber si se queda en tu red. Escribe el host completo, como 192.168.1.50 o mac-studio.local, o usa HTTPS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk n'enverra rien à ce serveur. L'adresse écrit l'hôte sous forme de nombre, donc Whelk ne peut pas savoir s'il reste sur ton réseau. Écris l'hôte en entier, comme 192.168.1.50 ou mac-studio.local, ou utilise HTTPS."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk はこのサーバーに送信しません。アドレスがホストを数値で書いているため、ネットワーク内にとどまるかどうかを Whelk は判断できません。192.168.1.50 や mac-studio.local のようにホストを完全に書くか、HTTPS を使ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk는 이 서버로 보내지 않습니다. 주소가 호스트를 숫자로 적고 있어, 네트워크 안에 머무는지 Whelk가 알 수 없습니다. 192.168.1.50이나 mac-studio.local처럼 호스트를 전체로 적거나 HTTPS를 사용하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O Whelk não envia nada para este servidor. O endereço escreve o host como um número, então o Whelk não consegue saber se ele fica na sua rede. Escreva o host completo, como 192.168.1.50 ou mac-studio.local, ou use HTTPS."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Whelk 不会向此服务器发送内容。该地址把主机写成了数字，Whelk 无法判断它是否留在你的网络内。请完整写出主机，例如 192.168.1.50 或 mac-studio.local，或使用 HTTPS。"
+          }
+        }
+      }
+    },
+    "Wide effect": {
+      "comment": "Reversibility badge: a reversible action that reaches beyond the workspace.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Große Wirkung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efecto amplio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effet étendu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "影響が広い"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "넓은 영향"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efeito amplo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "影响广泛"
+          }
+        }
+      }
+    },
+    "Yesterday": {
+      "comment": "Conversation list section for conversations updated yesterday.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gestern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ayer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "昨日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "어제"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ontem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "昨天"
+          }
+        }
+      }
+    },
+    "You": {
+      "comment": "Names the person in an exported transcript.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Du"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tú"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Toi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "あなた"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "나"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Você"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "你"
+          }
+        }
+      }
+    },
+    "You need a seat for this. Join with an invite, then try again.": {
+      "comment": "Shown when a member route refuses because the caller has no valid seat lease.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dafür brauchst du einen Platz. Tritt mit einer Einladung bei und versuche es dann erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Para esto necesitas un puesto. Únete con una invitación e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il te faut une place pour cela. Rejoins avec une invitation, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "これには席が必要です。招待で参加してから、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 작업에는 좌석이 필요합니다. 초대로 참여한 후 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Você precisa de um assento para isso. Entre com um convite e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此操作需要席位。请使用邀请加入，然后重试。"
+          }
+        }
+      }
+    },
+    "Couldn't send that to the agent. The conversation still uses the server, so try again when it is reachable.": {
+      "comment": "Shown when posting a turn to the Whelk Server fails.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das konnte nicht an den Agenten gesendet werden. Die Unterhaltung nutzt weiterhin den Server, versuche es erneut, sobald er erreichbar ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo enviar eso al agente. La conversación sigue usando el servidor, así que inténtalo de nuevo cuando esté accesible."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'envoyer cela à l'agent. La conversation utilise toujours le serveur, réessayez quand il est joignable."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "それをエージェントに送信できませんでした。会話は引き続きサーバーを使用するため、到達可能になったら再試行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에이전트에 전송할 수 없습니다. 대화는 여전히 서버를 사용하므로 서버에 연결되면 다시 시도하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível enviar isso ao agente. A conversa ainda usa o servidor, então tente novamente quando estiver acessível."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法将其发送给代理。此对话仍在使用该服务器，请在可连接时重试。"
+          }
+        }
+      }
+    },
+    "The server stopped answering, so this session is no longer being followed. Open it again to reconnect.": {
+      "comment": "Shown when a Work session's tail gives up after the server stops answering.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server antwortet nicht mehr, daher wird diese Sitzung nicht mehr verfolgt. Öffne sie erneut, um die Verbindung wiederherzustellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor dejó de responder, por lo que esta sesión ya no se sigue. Ábrela de nuevo para reconectar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur a cessé de répondre, donc cette session n'est plus suivie. Rouvrez-la pour vous reconnecter."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバーが応答しなくなったため、このセッションは追跡されなくなりました。再び開いて接続し直してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서버가 응답을 멈춰 이 세션은 더 이상 추적되지 않습니다. 다시 열어 재연결하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O servidor parou de responder, então esta sessão não está mais sendo acompanhada. Abra-a novamente para reconectar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器已停止响应，因此不再跟踪此会话。请重新打开以重新连接。"
+          }
+        }
+      }
+    },
+    "This conversation's Work backend is no longer in your servers. Add it back, or continue as a chat.": {
+      "comment": "Shown when a conversation's Work backend was removed from the servers.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Work-Backend dieser Unterhaltung ist nicht mehr in deinen Servern. Füge es wieder hinzu oder fahre als Chat fort."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El backend de Work de esta conversación ya no está en tus servidores. Vuelve a añadirlo o continúa como un chat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le backend Work de cette conversation n'est plus dans vos serveurs. Rajoutez-le ou poursuivez comme chat."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この会話の Work バックエンドはサーバーに存在しなくなりました。再度追加するか、チャットとして続行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 대화의 Work 백엔드가 서버에 더 이상 없습니다. 다시 추가하거나 채팅으로 계속하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O backend Work desta conversa não está mais nos seus servidores. Adicione-o de volta ou continue como um chat."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此对话的 Work 后端已不在你的服务器中。请重新添加，或作为聊天继续。"
+          }
+        }
+      }
+    },
+    "%@ has no model yet. Choose a model to start.": {
+      "comment": "Shown when a server is configured but has no model to route to. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat noch kein Modell. Wähle ein Modell, um zu starten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ todavía no tiene modelo. Elige un modelo para empezar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ n'a pas encore de modèle. Choisissez un modèle pour commencer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ にはまだモデルがありません。モデルを選択して開始してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 아직 모델이 없습니다. 모델을 선택해 시작하세요."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ainda não tem modelo. Escolha um modelo para começar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 还没有模型。选择一个模型即可开始。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

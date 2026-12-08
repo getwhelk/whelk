@@ -1,0 +1,49 @@
+{
+  // The downloads service at downloads.getwhelk.com. It serves the release
+  // artifacts, a read-only OCI registry and the @getwhelk npm packages from the
+  // whelk-downloads R2 bucket. It holds no state and no secret: the R2 binding
+  // is the whole of what it reads, so tenet 3 has no host to hardcode.
+  //
+  // The Worker is the Rust crate in this directory, built to wasm by
+  // workers-rs. `cargo install` is a no-op when that worker-build is already
+  // present, so `wrangler deploy` from this directory is the whole deploy.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whelk-downloads",
+  "main": "build/index.js",
+  "compatibility_date": "2026-01-01",
+
+  "build": {
+    "command": "cargo install -q worker-build --version 0.8.7 --locked && worker-build --release --locked",
+    "watch_dir": "src"
+  },
+
+  // The one binding. `whelk-downloads` is the bucket that scripts/publish-to-r2.sh
+  // already writes, bound today to downloads.getwhelk.com as an R2 custom domain.
+  // The Worker reads it by key only.
+  "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "whelk-downloads" }],
+
+  // The route is the custom domain. The cutover from the R2 custom domain to
+  // this Worker is a separate step (WHK-1685 step 2), because it removes the R2
+  // custom domain binding and points the subdomain at the Worker in one change.
+  // This file states the target shape; it is not deployed in this change.
+  "routes": [{ "pattern": "downloads.getwhelk.com", "custom_domain": true }],
+
+  // Off. A request log of this service is a record of who downloaded what and
+  // when, which the service exists to hold as little of as possible.
+  "observability": {
+    "enabled": false
+  },
+
+  // Staging, behind Cloudflare Access on the staging domain, the same shape as
+  // the account and the relay. The bucket is the same whelk-downloads bucket,
+  // because the artifacts it serves are the published record and do not change
+  // with the environment.
+  "env": {
+    "staging": {
+      "name": "whelk-downloads-staging",
+      "routes": [{ "pattern": "downloads.__STAGING_DOMAIN__", "custom_domain": true }],
+      "r2_buckets": [{ "binding": "DOWNLOADS", "bucket_name": "whelk-downloads" }],
+      "observability": { "enabled": false }
+    }
+  }
+}

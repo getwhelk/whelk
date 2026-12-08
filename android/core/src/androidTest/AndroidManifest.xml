@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Test-only manifest. It is merged into the instrumentation APK and never into
+  the app, so nothing here reaches a shipped build.
+
+  The instrumentation APK is its own package with its own manifest, so it does
+  not inherit the app's network configuration. Without these two lines a test
+  that talks to the mock daemon over plain HTTP on the emulator's host loopback
+  fails to connect, the availability assumption fails, and every test reports
+  as skipped — which reads as a pass.
+
+  The app's own cleartext policy is unaffected and is enforced in code
+  (`ServerExposure`), which is where it can actually be expressed.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:usesCleartextTraffic="true" />
+</manifest>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whelk: Private AI &amp; Agents. Install the app</title>
+<meta name="description" content="Install Whelk on iPhone, iPad, Mac, Android, Linux and the terminal, and check that a download is the one that was built.">
+<meta property="og:title" content="Whelk: Private AI &amp; Agents. Install the app">
+<meta property="og:description" content="Install Whelk on iPhone, iPad, Mac, Android, Linux and the terminal, and check that a download is the one that was built.">
+<meta property="og:url" content="https://getwhelk.com/docs/install">
+<meta property="og:image" content="https://getwhelk.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://getwhelk.com/docs/install">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/whelk.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+
+  <header class="masthead">
+    <a class="brand" href="/">
+      <img src="/apple-touch-icon.png" alt="" width="30" height="30" draggable="false">
+      <span>Whelk</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="/features">Platform</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Documentation</a>
+    </nav>
+  </header>
+
+
+  <main id="main">
+    <div class="docs-layout">
+      <nav class="docs-nav" aria-label="Documentation">
+        <details class="docs-fold">
+        <summary>All pages</summary>
+        <a class="docs-search" href="/docs/search">Search the documentation</a>
+        <p class="docs-group">Start</p>
+        <ol>
+          <li><a href="/docs">Overview</a></li>
+        </ol>
+        <p class="docs-group">Install and connect</p>
+        <ol>
+          <li><a href="/docs/install" aria-current="page">Install the app</a></li>
+          <li><a href="/docs/connect">Connect a model server</a></li>
+        </ol>
+        <p class="docs-group">Use Whelk</p>
+        <ol>
+          <li><a href="/docs/use">Chat, Work and connectors</a></li>
+          <li><a href="/docs/network">Network and privacy</a></li>
+        </ol>
+        <p class="docs-group">Run Whelk Server</p>
+        <ol>
+          <li><a href="/docs/server">Run Whelk Server</a></li>
+          <li><a href="/docs/enterprise">Install Enterprise</a></li>
+        </ol>
+        <p class="docs-group">Build on Whelk</p>
+        <ol>
+          <li><a href="/protocol">The protocol</a></li>
+        </ol>
+        <p class="docs-group">Help</p>
+        <ol>
+          <li><a href="/docs/troubleshoot">When something goes wrong</a></li>
+        </ol>
+        </details>
+      </nav>
+      <header class="docs-head">
+        <p class="plate-no">Documentation</p>
+        <h1>Install the app</h1>
+        <p class="lede">
+          Install Whelk from the store for your platform, or download the
+          signed build and check it. On a Mac, the shortest path is
+          <code>brew install --cask whelk</code> after
+          <code>brew tap getwhelk/whelk</code>. No step asks for an account.
+        </p>
+      </header>
+      <nav class="docs-toc" aria-label="On this page">
+        <details class="docs-fold">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#install">Get the app</a></li>
+          <li><a href="#verifying">Check that a download is the one that was built</a>
+            <ol>
+              <li><a href="#the-signature-on-a-digest">The signature on a digest</a></li>
+              <li><a href="#the-mac-disk-image">The Mac disk image</a></li>
+              <li><a href="#the-android-download">The Android download</a></li>
+              <li><a href="#what-cannot-be-checked-this-way">What this does not prove</a></li>
+            </ol>
+          </li>
+        </ol>
+        </details>
+      </nav>
+      <article class="docs-body">
+
+    <section id="install">
+      <p class="plate-no">Install</p>
+      <h2>Get the app</h2>
+      <p>
+        The method to get the app changes with the platform. Each client has a
+        source: a store, a cask, or a signed file with its digest next to it.
+      </p>
+      <dl class="notes">
+        <div class="note-entry">
+          <dt>iPhone and iPad</dt>
+          <dd>On the
+          <a href="https://apps.apple.com/app/whelk-private-ai-platform/id6792924119">App
+          Store</a>. The
+          <a href="https://testflight.apple.com/join/qGguG8u2">TestFlight
+          build</a> gives the beta before each release.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Mac</dt>
+          <dd>The same app, with several sources. It is on the
+          <a href="https://apps.apple.com/app/whelk-private-ai-platform/id6792924119">App
+          Store</a>, built from the same target as the iPhone app.
+          <a href="https://testflight.apple.com/join/qGguG8u2">TestFlight</a>
+          gives the beta before each release. Outside the
+          store, the Homebrew cask is the shortest path:
+          <code>brew tap getwhelk/whelk &amp;&amp; brew install --cask whelk</code>.
+          Each release also publishes a signed, notarized disk image. Check the
+          image first, as <a href="#verifying">verifying</a> describes. Then
+          drag <code>Whelk.app</code> to Applications. The cask follows the
+          live channel and needs macOS 26. It verifies the digest of the
+          build that it installs. The direct download and the cask contain the
+          terminal client inside the app. Settings shows the one command that
+          puts <code>whelk</code> on your path: a link into the app on the Mac,
+          and a copy on Linux. The TestFlight and App Store build cannot contain
+          the terminal client. The store requires a sandbox for each binary, and
+          a sandboxed terminal client cannot open your record. For that build,
+          use the Terminal entry below.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Android</dt>
+          <dd>In beta, with two builds. The build that you download directly
+          has no Google code. If a Google service library gets into a release of
+          that build, the build fails. The Google Play build contains Google's
+          ML Kit, which is the only way to reach Gemini Nano on a phone. At this
+          time, the Play build is a closed test for invited testers. To get
+          access, join the
+          <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Discord</a>.</dd>
+        </div>
+        <!-- downloads:begin -->
+        <div class="note-entry">
+          <dt>Linux</dt>
+          <dd>An AppImage, 2026.11.2, for x86_64; there is no aarch64
+          build, no Flatpak and no AUR package today. It needs no install
+          and no root: make it executable and run it. Run in place, an
+          AppImage registers nothing with the desktop, so a
+          <code>whelk://</code> link opens in Whelk and the tray icon draws
+          its themed image only once an integrator such as
+          <code>appimaged</code> or AppImageLauncher has installed the
+          desktop entry and icon the image carries.
+          Its web views run in the WebKit sandbox, which needs
+          <code>/usr/bin/bwrap</code> and <code>/usr/bin/xdg-dbus-proxy</code>
+          on the host, from the <code>bubblewrap</code> and
+          <code>xdg-dbus-proxy</code> packages. Each release starts on
+          Ubuntu 24.04 before it publishes, and Ubuntu 24.04 is the one
+          distribution it is checked on.
+          <pre><code>curl -fLO https://downloads.getwhelk.com/linux/live/2026.11.2/Whelk-2026.11.2-x86_64.AppImage
+chmod +x Whelk-2026.11.2-x86_64.AppImage
+./Whelk-2026.11.2-x86_64.AppImage</code></pre>
+          The digest is <code>eedc5f947d6438d8e94b174d50d5346298d0127268a81394cd44e7ef62e86131</code>, and the
+          signature beside it is checked the same way the
+          <a href="#verifying">verifying</a> section describes. The client is
+          native GTK4 on the shared core and holds its own encrypted record.</dd>
+        </div>
+        <div class="note-entry">
+          <dt>Terminal</dt>
+          <dd>A single binary, 2026.11.2.
+          It holds its own encrypted record, in the format every Whelk
+          client reads, and is not a view of a hub. Put it on your path as
+          <code>whelk</code>: run it with nothing after it to open the
+          client, and <code>whelk help</code> for the commands that pipe,
+          such as <code>whelk ask</code>.
+          The desktop apps carry it: the Mac app you download directly
+          and the Linux AppImage both put it on your path from
+          Settings, so the binaries below are for a machine without
+          either app.
+          <p class="label">Linux</p>
+          <pre><code>curl -fLO https://downloads.getwhelk.com/tui/live/2026.11.2/whelk-tui-linux-x86_64
+chmod +x whelk-tui-linux-x86_64
+./whelk-tui-linux-x86_64</code></pre>
+          <p class="note">Digest <code>f56ea9fe211d98dd4d2a6b802644a8a97556400889bed6b650a2276ac6b13368</code></p>
+          </dd>
+        </div>
+        <!-- downloads:end -->
+      </dl>
+      <p class="note">
+        No step here asks for an account. No platform has a sign-in step at
+        any time.
+      </p>
+    </section>
+
+    <section id="verifying">
+      <p class="plate-no">Verifying</p>
+      <h2>Check that a download is the one that was built</h2>
+      <p>
+        A build that arrives outside a store has only one guarantee: what you
+        can check yourself. Each release publishes the values to check.
+      </p>
+
+      <h3 id="the-signature-on-a-digest">The signature on a digest</h3>
+      <p>
+        A digest next to a file proves that the file did not change on its way
+        to you. It does not prove who published the file. A person who can
+        replace the download can also replace the digest next to it. Thus, each
+        digest has a signature, and this is the key that signs them:
+      </p>
+      <pre>RWQof2d6E1vZlPwcvChl4E4FDMiPP8Y35oFnpKxk8r9wOrVUFwfYmi9k</pre>
+      <p>
+        Each release uses the same key. The signature is next to the digest, as
+        <code>&lt;file&gt;.sha256.minisig</code>. Download both, and check the
+        digest with
+        <a href="https://jedisct1.github.io/minisign/" rel="noreferrer">minisign</a>
+        before you trust it:
+      </p>
+      <pre>minisign -Vm Whelk-2026.9.0.dmg.sha256 -P RWQof2d6E1vZlPwcvChl4E4FDMiPP8Y35oFnpKxk8r9wOrVUFwfYmi9k</pre>
+      <p>
+        The correct answer is <code>Signature and comment signature verified</code>.
+        Then check the file with the digest. This is the second step for each
+        channel below.
+      </p>
+      <p>
+        The key is on this page, not on a code host. To verify, you need only
+        the file, the digest and this page. If the key changed, stop.
+      </p>
+
+      <h3 id="the-mac-disk-image">The Mac disk image</h3>
+      <p>
+        The image is signed and notarized, and the ticket is stapled to it.
+        Thus, the check works with no network. Before you open the app, ask
+        macOS to assess it:
+      </p>
+      <pre>spctl --assess --type execute --verbose /Applications/Whelk.app</pre>
+      <p>
+        The correct answer is <code>accepted</code> with
+        <code>source=Notarized Developer ID</code>. A different answer means
+        that the file is not the published file. Then delete it.
+      </p>
+      <p>The release also publishes the digest of the image, in a file next to it:</p>
+      <pre>shasum -a 256 -c Whelk-2026.9.0.dmg.sha256</pre>
+
+      <h3 id="the-android-download">The Android download</h3>
+      <p>
+        The direct APK is the channel with no store in the middle. Thus, it is
+        the channel to check. There are two values, and they prove different
+        items.
+      </p>
+      <ol class="steps">
+        <li><span>The <strong>digest</strong> proves that the file did not
+            change on its way to you. It is next to the APK, with its
+            signature. First check the signature as above. Then check the file
+            with the digest:</span></li>
+      </ol>
+      <pre>shasum -a 256 -c whelk-2026.9.0.apk.sha256</pre>
+      <ol class="steps" style="counter-reset: step 1">
+        <li><span>The <strong>signature</strong> proves who built the file. It
+            is the stronger proof of the two. It needs <code>apksigner</code>
+            from the Android build tools:</span></li>
+      </ol>
+      <pre>apksigner verify --print-certs whelk-2026.9.0.apk</pre>
+      <p>
+        Compare the <code>SHA-256 digest</code> that it shows with the signing
+        key fingerprint in the release notes. One key signs each direct
+        download. If you installed one before and the fingerprint changed, stop.
+        This applies whatever the digest says.
+      </p>
+      <p class="note">
+        A digest that matches with a fingerprint that does not match is worse
+        than no match. It means that the file arrived complete from a different
+        person.
+      </p>
+
+      <h3 id="what-cannot-be-checked-this-way">What this does not prove</h3>
+      <p>
+        These checks tell you that the file is the file that was built and
+        signed. They are not a build provenance attestation. To read the
+        source, go to
+        <a href="https://github.com/getwhelk/whelk" rel="noreferrer">github.com/getwhelk/whelk</a>.
+        You can check the network behavior of
+        the app in a different way. It opens connections only to the endpoints
+        that you configure, and you can see this from your own router.
+        <a href="/docs/network#nothing-leaves">How to check that nothing leaves</a> lists
+        each check that you can do today.
+      </p>
+    </section>
+
+        <nav class="docs-pager" aria-label="Previous and next">
+        <a class="docs-prev" href="/docs" rel="prev"><span class="docs-step">Previous</span>Overview</a>
+        <a class="docs-next" href="/docs/connect" rel="next"><span class="docs-step">Next</span>Connect a model server</a>
+      </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <span class="badge"><img src="/favicon-64.png" alt="" width="16" height="16" draggable="false">Private by Whelk</span>
+    <br><br>
+    Whelk is a platform, not a cloud. Your models run on hardware you
+    own. Your models. Your agents. Your network.
+    <br>
+    The record stays on your hardware. Nothing is sent to Whelk.
+    <br><br>
+    <span class="links">
+    <a href="/">Home</a>
+    &middot; <a href="/features">Platform</a>
+    &middot; <a href="/docs">Documentation</a>
+    &middot; <a href="/support">Support</a>
+    &middot; <a href="/protocol">Protocol</a>
+    </span>
+    <span class="links">
+    <a href="/pricing">Pricing</a>
+    &middot; <a href="/industries">Industries</a>
+    &middot; <a href="/enterprise">Enterprise</a>
+    &middot; <a href="/hardware">Hardware</a>
+    &middot; <a href="/developers">Developers</a>
+    &middot; <a href="/sandbox">Sandbox</a>
+    &middot; <a href="/privacy">Privacy</a>
+    &middot; <a href="/changelog">Changelog</a>
+    </span>
+    <span class="links">
+    <a href="mailto:hello@getwhelk.com">hello@getwhelk.com</a>
+    &middot; <a href="https://discord.gg/kqPnzFhVf5" rel="noreferrer">Community</a>
+    &middot; <a href="https://github.com/getwhelk/whelk" rel="noreferrer">GitHub</a>
+    </span>
+    <br><br>
+    This site is static HTML and one stylesheet. No JavaScript, no cookies, no
+    analytics, and no requests to anyone else's servers. The site keeps the
+    promises Whelk makes. &copy; 2026 Grazier Ventures LLC. Founded by
+    <a href="https://itsmeduncan.com/about-duncan-grazier/">Duncan Grazier</a>.
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[package]
+name = "whelk-perimeter"
+version = "1.0.0"
+edition = "2021"
+description = "One classifier for the operator perimeter: the IP range and metadata rules that decide whether an address is loopback, a private or tailnet range, a cloud-metadata address, or a public host. The egress guard and the server-exposure check both read it, so the ranges have one definition. Standard library only."
+publish = false
+
+[dependencies]

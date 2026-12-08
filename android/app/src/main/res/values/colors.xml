@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="whelk_background">#FBF7F0</color>
+    <color name="whelk_surface">#F1EFEA</color>
+    <color name="whelk_foreground">#1A1B1E</color>
+    <color name="whelk_hairline">#E0DDD6</color>
+    <color name="whelk_accent">#17726B</color>
+    <!-- The launcher plate is obsidian in both appearances: an app icon does
+         not change with the system theme, and the mark reads on the dark plate. -->
+    <color name="ic_launcher_background">#FBF7F0</color>
+</resources>

@@ -1,0 +1,46 @@
+name: Set up Rust
+description: Install the Rust toolchain that rust-toolchain.toml pins, the Linux build packages and cargo-nextest, and restore the cargo cache.
+inputs:
+  packages:
+    description: More apt packages to install on Linux, separated by spaces.
+    required: false
+    default: ""
+  nextest:
+    description: Install cargo-nextest 0.9.145 on Linux.
+    required: false
+    default: "false"
+  cache-key:
+    description: A key that keeps the cache of this job apart from the cache of other jobs.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install the build packages
+      if: runner.os == 'Linux'
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+      run: |
+        read -ra extra <<<"$PACKAGES"
+        sudo apt-get -o Acquire::Retries=5 update -qq
+        sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=5 install -y -qq --no-install-recommends \
+          cmake pkg-config libasound2-dev libclang-dev libseccomp-dev mold "${extra[@]}"
+    - name: Install the pinned toolchain
+      shell: bash
+      run: rustup toolchain install || rustup show
+    - name: Restore the cargo cache
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        key: ${{ inputs.cache-key }}
+        cache-on-failure: "true"
+    - name: Install cargo-nextest
+      if: inputs.nextest == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        archive=cargo-nextest-0.9.145-x86_64-unknown-linux-gnu.tar.gz
+        curl -fsSL --retry 5 -o "$RUNNER_TEMP/$archive" \
+          "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.145/$archive"
+        echo "32aa82416099eb12fffae9cf1a279ad201fecbd3f74826c613e32e9006b29867  $RUNNER_TEMP/$archive" | sha256sum -c -
+        tar -xzf "$RUNNER_TEMP/$archive" -C "${CARGO_HOME:-$HOME/.cargo}/bin"
+        cargo nextest --version

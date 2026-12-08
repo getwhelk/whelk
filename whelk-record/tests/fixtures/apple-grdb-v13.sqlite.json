@@ -1,0 +1,73 @@
+{
+  "commit" : "8d6b4bfa161df9540b0789f925a59e0dd261ac69",
+  "conversations" : [
+    {
+      "created_at_ms" : 1704164649001,
+      "events" : [
+        {
+          "device" : "",
+          "seq" : 1,
+          "timestamp_ms" : 1704164650500,
+          "type" : "message_start"
+        },
+        {
+          "device" : "",
+          "seq" : 2,
+          "timestamp_ms" : 1704164651500,
+          "type" : "message_delta"
+        },
+        {
+          "device" : "",
+          "seq" : 3,
+          "timestamp_ms" : 1704164652500,
+          "type" : "message_end"
+        },
+        {
+          "device" : "",
+          "seq" : 4,
+          "timestamp_ms" : 1704164653500,
+          "type" : "message_start"
+        },
+        {
+          "device" : "",
+          "seq" : 5,
+          "timestamp_ms" : 1704164654500,
+          "type" : "message_delta"
+        },
+        {
+          "device" : "",
+          "seq" : 6,
+          "timestamp_ms" : 1704164655500,
+          "type" : "message_end"
+        },
+        {
+          "device" : "",
+          "seq" : 7,
+          "timestamp_ms" : 1704164656500,
+          "type" : "done"
+        }
+      ],
+      "id" : "conv-old",
+      "seal" : {
+        "signature" : "unsigned",
+        "state" : "unsealed"
+      },
+      "title" : "Old conversation",
+      "updated_at_ms" : 1704164652999
+    }
+  ],
+  "device_seed_hex" : "0707070707070707070707070707070707070707070707070707070707070707",
+  "fixture" : "apple-grdb-v13.sqlite",
+  "key_bytes_hex" : "3363316630653961376235643432633638653066316132623363346435653666373038313932613362346335643665376638303931613262336334643565366637",
+  "tables" : {
+    "attachment" : 1,
+    "conversation" : 1,
+    "event" : 7,
+    "grdb_migrations" : 13,
+    "preset" : 1,
+    "project" : 1,
+    "projectFile" : 1,
+    "server" : 1
+  },
+  "writer" : "WhelkDatabase.migratorForTesting up to v13-preset-provenance, raw rows"
+}

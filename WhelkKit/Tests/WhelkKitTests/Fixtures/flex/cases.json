@@ -1,0 +1,12 @@
+[
+  {"name": "a horizontal fold across the chat gives the composer the lower half", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": {"x": 0, "y": 490, "width": 800, "height": 20}, "expected": 490},
+  {"name": "no fold means no split", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": null, "expected": null},
+  {"name": "a vertical book fold is not a tabletop", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": {"x": 390, "y": 0, "width": 20, "height": 1000}, "expected": null},
+  {"name": "a narrow horizontal fold does not span the chat", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": {"x": 0, "y": 490, "width": 600, "height": 20}, "expected": null},
+  {"name": "exactly four fifths of the width spans the chat", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": {"x": 80, "y": 490, "width": 640, "height": 20}, "expected": 490},
+  {"name": "a fold near the top leaves the layout alone", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": {"x": 0, "y": 40, "width": 800, "height": 20}, "expected": null},
+  {"name": "a fold near the bottom leaves the layout alone", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": {"x": 0, "y": 900, "width": 800, "height": 20}, "expected": null},
+  {"name": "a tall region is not a hinge", "chat": {"top": 0, "height": 1000, "width": 800}, "fold": {"x": 0, "y": 300, "width": 800, "height": 400}, "expected": null},
+  {"name": "a quarter-height test is fractional, not integer", "chat": {"top": 0, "height": 2001, "width": 800}, "fold": {"x": 0, "y": 750, "width": 800, "height": 500}, "expected": 751},
+  {"name": "a chat below the status bar measures from its own top", "chat": {"top": 80, "height": 1000, "width": 800}, "fold": {"x": 0, "y": 570, "width": 800, "height": 20}, "expected": 490}
+]

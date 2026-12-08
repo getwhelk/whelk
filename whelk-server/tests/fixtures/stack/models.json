@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "upstreams": [
+    { "name": "lmstudio", "url": "http://127.0.0.1:1234/v1", "exposure": "local" },
+    { "name": "cloud", "url": "https://api.example.com/v1", "exposure": "cloud", "context": 128000 }
+  ],
+  "routes": {
+    "general": ["lmstudio/qwen3"],
+    "code": ["lmstudio/qwen3-coder", "cloud/large"]
+  }
+}

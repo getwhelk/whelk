@@ -1,0 +1,72 @@
+# Every ErrorReason wire value, one per line, in declaration order.
+#
+# The shared vocabulary, read by all three suites, the way samples.jsonl is the
+# shared vocabulary for event types. A reason is a persisted value: it is written
+# into an error event, stored forever, and read by whichever client opens the
+# conversation next. So a reason that exists on one side and not another is a
+# sentence one client can render and another cannot, in the same log.
+#
+# Each suite derives its own list from an exhaustive match over its enum, so
+# adding a case is a compile error until that list is updated, and then a test
+# failure here until this file is. The two together are what make the coupling
+# mechanical rather than a reviewer remembering three places.
+#
+# `unknown` is deliberately absent. It is not a reason anything writes: it is
+# what each decoder produces for a value it does not recognize, so a client that
+# had it in this list would be claiming to write a reason no reader can render.
+#
+# Add a line, never rename or remove one. Comments and blank lines are ignored.
+invalid_base_url
+api_key_rejected
+no_chat_endpoint
+server_error_status
+model_slow_to_respond
+connection_dropped
+transport_security_blocked
+server_unreachable
+not_a_chat_stream
+frame_too_large
+no_network_path
+cleartext_to_public_host
+ambiguous_host_literal
+agent_refused
+agent_unknown_host
+agent_timed_out
+agent_no_network
+protocol_hub_behind
+protocol_hub_unknown_version
+protocol_client_behind
+rate_limited
+rate_limited_until
+turn_cut_off
+turn_never_started
+stream_unreadable
+on_device_interrupted
+on_device_unavailable
+no_server
+on_device_not_downloaded
+on_device_too_long
+agent_reported_error
+agent_server_reported_error
+cloud_model_reported_error
+agent_answered_without_session
+server_failed_unclassified
+cloud_failed_unclassified
+agent_failed_unclassified
+server_said
+seat_required
+server_answer_unreadable
+armed_tail_stopped
+answer_gone
+upstream_retrying
+agent_send_failed
+agent_answer_failed
+agent_missing_backend
+record_write_refused
+ssh_unreachable
+ssh_key_rejected
+ssh_host_key_changed
+pi_launch_failed
+ssh_connection_dropped
+no_model_known
+connector_off

@@ -1,0 +1,34 @@
+{"url": "http://localhost:4096", "exposure": "loopback", "note": "the ordinary local server"}
+{"url": "http://127.0.0.1:1234", "exposure": "loopback", "note": "loopback by address"}
+{"url": "http://127.1.2.3:8080", "exposure": "loopback", "note": "the whole 127/8 is loopback"}
+{"url": "http://[::1]:4096", "exposure": "loopback", "note": "IPv6 loopback, bracketed"}
+{"url": "http://192.168.1.50:1234", "exposure": "private", "note": "RFC1918"}
+{"url": "http://10.0.0.5:11434", "exposure": "private", "note": "RFC1918"}
+{"url": "http://172.16.4.4:8080", "exposure": "private", "note": "RFC1918 lower bound"}
+{"url": "http://172.31.255.255:8080", "exposure": "private", "note": "RFC1918 upper bound"}
+{"url": "http://169.254.10.10:4096", "exposure": "private", "note": "link-local"}
+{"url": "http://100.100.20.20:4096", "exposure": "private", "note": "CGNAT, which is where Tailscale lives"}
+{"url": "http://mac-studio.local:4096", "exposure": "private", "note": "Bonjour name"}
+{"url": "http://mac-studio:4096", "exposure": "private", "note": "bare LAN name"}
+{"url": "http://box.ts.net:4096", "exposure": "private", "note": "tailnet MagicDNS"}
+{"url": "http://[fe80::1]:4096", "exposure": "private", "note": "IPv6 link-local"}
+{"url": "http://[fd00::1]:4096", "exposure": "private", "note": "IPv6 unique local"}
+{"url": "https://api.anthropic.com", "exposure": "encrypted", "note": "a cloud API over TLS"}
+{"url": "https://192.168.1.50:1234", "exposure": "encrypted", "note": "TLS wins wherever the host sits"}
+{"url": "https://example.com", "exposure": "encrypted", "note": "TLS to a public host"}
+{"url": "http://example.com:4096", "exposure": "exposed", "note": "the case the guard exists for"}
+{"url": "http://agent.mydomain.io", "exposure": "exposed", "note": "a routable name over plain HTTP"}
+{"url": "http://1.2.3.4:4096", "exposure": "exposed", "note": "a routable address over plain HTTP"}
+{"url": "http://172.32.0.1:8080", "exposure": "exposed", "note": "just outside RFC1918"}
+{"url": "http://16843009:4096", "exposure": "ambiguous", "note": "the integer spelling of 1.1.1.1, which used to read as a bare LAN name"}
+{"url": "http://0x01010101:4096", "exposure": "ambiguous", "note": "the hex spelling of 1.1.1.1"}
+{"url": "http://0xc0a80132:4096", "exposure": "ambiguous", "note": "the hex spelling of 192.168.1.50: private in fact, but refused because the app cannot read it as one"}
+{"url": "http://010.0.0.1:1234", "exposure": "ambiguous", "note": "a resolver reads the leading zero as octal, so this is 8.0.0.1 and not 10.0.0.1"}
+{"url": "http://1.2.3.4.5:4096", "exposure": "ambiguous", "note": "five labels, all numeric, so it is no address this file can range-check"}
+{"url": "https://sunny-forest-1234.trycloudflare.com/v1", "exposure": "tunneled", "note": "a Cloudflare quick tunnel: HTTPS, and terminated by somebody else"}
+{"url": "https://abc123.ngrok-free.app", "exposure": "tunneled", "note": "ngrok, current suffix"}
+{"url": "https://box.localhost.run", "exposure": "tunneled", "note": "another named tunnel service"}
+{"url": "https://mac.tail1234.ts.net:1234/v1", "exposure": "encrypted", "note": "a tailnet host over HTTPS: a Funnel URL is the same shape, so nothing here can badge one without badging the other"}
+{"url": "https://nottrycloudflare.com/v1", "exposure": "encrypted", "note": "a lookalike domain: the suffix match is on a label boundary, not a substring"}
+{"url": "https://api.example.com/v1", "exposure": "encrypted", "note": "ordinary HTTPS stays unbadged"}
+{"url": "https://abc.trycloudflare.com./v1", "exposure": "tunneled", "note": "a fully-qualified name with the trailing dot: still the same tunnel"}

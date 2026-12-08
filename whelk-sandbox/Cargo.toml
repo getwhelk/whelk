@@ -1,0 +1,35 @@
+[package]
+name = "whelk-sandbox"
+version = "1.0.0"
+edition = "2021"
+description = "OS-level isolation for Whelk Server's tools. One Sandbox trait, cfg-split backends: macOS Seatbelt (SBPL via sandbox-exec) and Linux namespaces + Landlock + seccomp, both with executable allowlisting, writes confined to the workspace (reads reach the rest of the machine, minus the user's home on macOS), and network egress denied by default (docs/server-api.md §8)."
+publish = false
+
+# The macOS backend is std-only — it drives /usr/bin/sandbox-exec with a
+# generated SBPL profile, no crate needed. The Linux backend needs the kernel
+# isolation primitives, which are unsafe syscalls; these crates are the audited
+# safe wrappers and are Linux-only + scoped to this crate, so they never touch
+# whelk-core / whelk-tools / the app (the same containment as swift-nio-ssh in
+# WhelkSSH). Justified in CLAUDE.md's dependency table.
+# Both unix backends put the command in its own process group and kill the whole
+# group on exit/timeout (so a backgrounded grandchild can't outlive it and hold
+# the pipes open) — that needs `killpg`, and Linux also needs `prctl`.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Landlock LSM: filesystem confined to the workspace + a read-only system view,
+# execute only for allowlisted binaries.
+landlock = "0.4"
+# seccomp-bpf: deny socket/connect (no network egress) + the dangerous syscall
+# classes (ptrace, mount, kexec, …).
+seccompiler = "0.4"
+# seccomp user-notification: the reference libseccomp, for the connect/bind
+# filter that lets a Work session reach only the per-session egress proxy on
+# loopback (WHK-1594). seccompiler has no notify action. Needs the system
+# libseccomp and pkg-config at build; libseccomp at runtime.
+libseccomp = "0.4"
+
+[dev-dependencies]
+# Tests clear FD_CLOEXEC on a raw fd to prove the sandbox scrubs inherited fds.
+libc = "0.2"

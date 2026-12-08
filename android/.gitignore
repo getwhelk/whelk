@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.kotlin/
+# The Gradle wrapper jar MUST be committed: without it `./gradlew` cannot
+# bootstrap on a fresh clone and CI fails with a confusing classpath error. This
+# negation is here because a global `*.jar` ignore (which is a common thing to
+# have) would otherwise drop it silently, and the omission is invisible locally
+# — the file is on disk and everything works right up until someone else clones.
+!gradle/wrapper/gradle-wrapper.jar
+# Older builds of scripts/build-whelk-core-android.sh put a compiled whelk-core
+# here. It now goes to core/build/jniLibs/<profile>. Never commit a stale copy.
+core/src/main/jniLibs/
+# Copied from Whelk/Resources/Fonts by the :app copyBrandFonts task, so the TTFs
+# have exactly one home in the repo.
+app/src/main/res/font/

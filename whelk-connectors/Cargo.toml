@@ -1,0 +1,78 @@
+[package]
+name = "whelk-connectors"
+version = "1.0.0"
+edition = "2021"
+description = "Whelk Server's connector framework (docs/connectors.md): hosts external-service capabilities as tools the model can call, sourced hub-side. A ConnectorRegistry advertises the union of every enabled connector's tools (name-prefixed) to the agent loop and dispatches calls by prefix. Connectors: the in-process local-files connector, and McpConnector, which hosts an MCP server subprocess (rmcp) over stdio. OAuth-on-hub + the egress allowlist are later steps."
+publish = false
+
+[dependencies]
+# The connector contract is JSON (tool args in, a result string out), same as
+# whelk-tools. serde for decoding, and whelk-tools for the in-process file
+# connector to delegate to (its jailed read tools).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+whelk-tools = { path = "../whelk-tools" }
+# A brought stdio MCP server runs inside the OS sandbox: Seatbelt on macOS,
+# Landlock and seccomp on Linux, with network egress denied unless the operator
+# opened it for that server (RD-634, Duncan's answer of three options). This is
+# the first caller outside whelk-tools, and the modularity rule is deliberate
+# about which crate reaches the kernel primitives, so the edge is stated rather
+# than assumed: the filters come from whelk-sandbox as it already writes them,
+# because tenet 7 says a wrong filter is a silent escape.
+whelk-sandbox = { path = "../whelk-sandbox" }
+# The egress boundary (host guard + CONNECT proxy), std-only, so it also builds
+# as the container-sidecar proxy binary. Kept its own crate for that reason.
+whelk-egress = { path = "../whelk-egress", features = ["async-resolve"] }
+# The official Rust MCP SDK — hosts a subprocess MCP server as a connector
+# (docs/connectors.md §4 shape (a); framework decision: reuse an existing MCP
+# client crate rather than hand-roll the protocol). Client role + child-process
+# stdio transport only; default features (server/macros) are off to keep the tree
+# to what a client needs. `tokio` is the runtime rmcp's async client rides, plus
+# the process spawn and the `Handle` the sync `Connector::call` blocks on.
+#
+# `transport-streamable-http-client` is the remote half (RD-349), and the
+# feature chosen is deliberate: `…-client-reqwest` would pull **reqwest** into
+# the crate whose whole networking story is the hub's own. The plain feature is
+# generic over a `StreamableHttpClient`, so this crate supplies one built on the
+# same `hyper` and `tokio-rustls` the hub already links.
+#
+# The dependency saving is the smaller reason. The larger one is that a
+# third-party HTTP client opens sockets `egress_guard` never sees, and this is
+# the crate the egress boundary lives in: a connector nobody here reviewed is
+# exactly the case that rule exists for.
+rmcp = { version = "2.2.0", default-features = false, features = [
+    "client",
+    "transport-child-process",
+    "transport-streamable-http-client",
+] }
+tokio = { version = "1", default-features = false, features = ["process", "rt", "net"] }
+# The HTTP client behind the remote MCP transport. Same stack, same versions and
+# the same reasoning as `whelk-server`'s inference proxy, which is where the
+# justification is written: `tokio-rustls` rather than `hyper-rustls` because
+# the connection is driven through `hyper::client::conn::http1::handshake`
+# directly, and `ring` rather than `aws-lc-rs` to avoid a C and assembly build.
+# Exact-pinned there and here, so the two cannot drift.
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+tokio-rustls = { version = "=0.26.4", default-features = false, features = [
+    "ring",
+    "tls12",
+] }
+webpki-roots = "=1.0.9"
+# Named rather than reached through `rmcp` because implementing its
+# `StreamableHttpClient` trait means naming the types in its signatures: the
+# stream it returns is a `futures` `BoxStream` of `sse_stream::Sse`. Both are
+# already in the tree as `rmcp`'s own dependencies, and both are pinned to the
+# versions it resolves so this crate cannot drift to a second copy of either.
+# Both exact, which `futures` was not: a caret range takes any later 0.3.x on
+# the next `cargo update` without an edit here, which is the drift the
+# swift-nio pins were tightened to stop.
+futures = { version = "=0.3.33", default-features = false, features = ["std"] }
+sse-stream = "=0.2.5"
+# An operator can name an OpenAPI document, and the server makes one connector
+# tool from each operation in it (WHK-1529). The crate reads OpenAPI 3.0 in
+# JSON into typed structs, so this crate writes no parser for the format. It
+# depends only on serde, serde_json and indexmap, which the tree already has.
+openapiv3 = "=2.2.0"

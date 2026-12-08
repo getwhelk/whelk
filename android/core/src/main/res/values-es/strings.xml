@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spanish, informally addressed (tú), because the Apple catalogs are. This file
+  was written with usted and review caught it: one ErrorReason, opened on a
+  Spanish iPhone and a Spanish Android phone, would have read in two registers.
+
+  See `values-de/strings.xml` for the conventions this file follows:
+  the language of custody in ordinary Spanish, no em dashes, and the product
+  name, the protocol names, the command names and the example hosts left in
+  English because a translated command name is a command that does not work.
+-->
+<resources>
+    <string name="error_invalid_base_url">Esa dirección de servidor no parece una URL. Prueba algo como http://mac-studio.local:1234.</string>
+    <string name="error_http_auth">El servidor rechazó tu clave de API. Compruébala en los ajustes del servidor.</string>
+    <string name="error_seat_required">Necesitas un puesto de Enterprise para esto. Canjea una invitación y vuelve a intentarlo.</string>
+    <string name="error_server_answer_unreadable">No se pudo leer la respuesta del servidor. Revisa los registros del servidor.</string>
+    <string name="error_http_not_found">No hay ningún endpoint de chat en esta dirección. ¿Es un servidor compatible con OpenAI, y la ruta es solo el host y el puerto?</string>
+    <string name="error_http_other">El servidor devolvió un error (HTTP %1$d). Revisa los registros del servidor.</string>
+    <string name="error_network_timeout">El servidor tardó demasiado en responder. ¿Hay un modelo cargado?</string>
+    <string name="error_network_lost">La conexión se cortó a mitad de la respuesta. Tu respuesta parcial está guardada.</string>
+    <string name="error_cleartext_public">Esta dirección está en la internet pública y usa HTTP sin cifrar, así que todo lo que envíes (tus mensajes, cualquier clave de API) viajaría sin cifrar. Usa HTTPS, o llega al servidor por tu LAN, una VPN o Tailscale.</string>
+    <string name="exposure_cleartext_public">Whelk no enviará a este servidor. Se alcanza por HTTP sin cifrar en una dirección pública, así que todo lo enviado (mensajes, salida de herramientas, cualquier clave de API) viajaría sin cifrar, por un enlace que además ejecuta código en ese host. Usa HTTPS, o llega a él por una VPN, Tailscale o tu LAN.</string>
+    <string name="exposure_ambiguous_host">Whelk no enviará a este servidor. La dirección escribe el host como un número, así que Whelk no puede saber si se queda en tu red. Escribe el host completo, como 192.168.1.50 o mac-studio.local, o usa HTTPS.</string>
+    <string name="exposure_tunneled">Este servidor se alcanza a través de un servicio de túnel público, que descifra todo a su paso. Los mensajes, la salida de herramientas y cualquier clave de API son legibles para ese servicio. Tailscale o una VPN llega a la misma máquina sin un tercero en el camino.</string>
+    <string name="error_ambiguous_host">Esta dirección escribe el host como un número, así que Whelk no puede saber si se queda en tu red. Escribe el host completo, como 192.168.1.50 o mac-studio.local, o usa HTTPS.</string>
+    <string name="error_network_other">No se puede conectar con tu servidor. ¿Está en marcha, y tu VPN está conectada?</string>
+    <string name="error_not_speaking_sse">El servidor respondió, pero no con un flujo de chat. Comprueba que la dirección apunta a un endpoint compatible con OpenAI.</string>
+    <string name="error_connectivity_timeout">No hay ruta de red hacia tu servidor. ¿Está conectada tu VPN?</string>
+    <string name="error_rate_limited_unstated">Ese servidor rechaza nuevas peticiones por ahora, y no dijo por cuánto tiempo.</string>
+    <string name="error_rate_limited_until">Ese servidor rechaza nuevas peticiones hasta %1$s.</string>
+    <string name="error_unclassified">Algo salió mal al hablar con el servidor.</string>
+    <string name="error_stream_unreadable">No se pudo leer la respuesta.</string>
+    <string name="error_unclassified_cloud">Algo salió mal en la conversación con el servidor en la nube.</string>
+    <string name="error_unclassified_agent">Algo salió mal en la conversación con el servidor del agente.</string>
+    <string name="image_not_configured">No hay ningún servidor de imágenes configurado. Añade uno en Ajustes.</string>
+    <string name="image_invalid_endpoint">Esa dirección de servidor de imágenes no parece una URL. Prueba algo como http://mac-studio.local:7860.</string>
+    <string name="image_http">El servidor de imágenes devolvió un error (HTTP %1$s). Revisa los registros del servidor.</string>
+    <string name="image_no_image">El servidor de imágenes respondió pero no envió ninguna imagen. ¿Hay un modelo cargado?</string>
+    <string name="image_transport">No se puede conectar con tu servidor de imágenes. ¿Está en marcha, y tu VPN está conectada?</string>
+    <string name="error_log_unreadable">Esta conversación no se puede leer. Su registro en disco está intacto, así que no se ha perdido nada; volver a abrir la aplicación puede ayudar.</string>
+    <string name="error_protocol_hub_unknown">El servidor en %1$s es más antiguo que esta aplicación y no dice qué versión de la conexión habla. Actualiza el servidor y vuelve a intentarlo.</string>
+    <string name="error_protocol_hub_behind">El servidor en %1$s habla la versión %2$d de la conexión, y esta aplicación habla la %3$d. Actualiza el servidor y vuelve a intentarlo.</string>
+    <string name="error_protocol_app_behind">El servidor en %1$s habla la versión %2$d de la conexión, y esta aplicación habla la %3$d. Actualiza la aplicación y vuelve a intentarlo.</string>
+    <string name="error_on_device_unavailable">El modelo en el dispositivo no está disponible en este dispositivo. Elige un servidor en su lugar.</string>
+    <string name="error_on_device_interrupted">El modelo en el dispositivo no pudo terminar esta respuesta.</string>
+    <string name="repair_cut_off">Esta respuesta se cortó: Whelk se cerró mientras se transmitía. Lo que llegó está guardado. Envía de nuevo para reintentar.</string>
+    <string name="repair_no_reply">Whelk se cerró antes de que el modelo respondiera. Envía de nuevo para preguntar.</string>
+    <string name="agent_send_failed">No se pudo enviar eso al agente. La conversación sigue teniendo un espacio de trabajo, así que inténtalo de nuevo cuando el servidor esté accesible.</string>
+    <string name="agent_answer_failed">No se pudo enviar tu respuesta al servidor. El agente sigue esperando, así que inténtalo de nuevo.</string>
+    <string name="agent_missing_backend">Esta conversación tiene un espacio de trabajo, pero su backend de Work ya no está en tus servidores. Vuelve a añadirlo, o continúa como chat.</string>
+    <string name="agent_arm_failed">No se pudo iniciar una sesión en ese servidor. Respondió, pero no con una sesión. Revisa la ruta del espacio de trabajo y vuelve a intentarlo.</string>
+    <string name="agent_refused">No hay nada escuchando en %1$s. La dirección es accesible, así que comprueba que el agente esté realmente en marcha allí.</string>
+    <string name="agent_unknown_host">No se encuentra %1$s. Comprueba que el nombre sea correcto, y que tu VPN esté conectada si la máquina está en una.</string>
+    <string name="agent_timed_out">Sin respuesta del agente en %1$s tras %2$d segundos. Comprueba que esté en marcha y que la dirección sea accesible desde este dispositivo.</string>
+    <string name="agent_no_network">No hay ruta de red hacia %1$s. ¿Está conectada tu VPN?</string>
+    <string name="command_unknown">No existe el comando /%1$s. Están /loop, /stop, /model, /spend, /folder y /net.</string>
+    <string name="command_unknown_flag">/loop no tiene --%1$s. Acepta --iterations, --until y --spend.</string>
+    <string name="command_flag_needs_value">--%1$s necesita un valor detrás.</string>
+    <string name="command_iterations_range">--iterations acepta un número entero del 1 al %1$s.</string>
+    <string name="command_spend_amount">--spend acepta una cantidad como 2.50, no \"%1$s\".</string>
+    <string name="command_prompt_required">/loop necesita algo que hacer, después de cualquier flag.</string>
+    <string name="command_unclosed_quote">--%1$s tiene una comilla de apertura y ninguna de cierre.</string>
+    <string name="command_needs_hub">Un bucle se ejecuta en una sesión de Whelk Server. Añade un espacio de trabajo primero.</string>
+    <string name="command_loop_armed_free">Bucle configurado para %1$s turnos. Sin llamadas de pago.</string>
+    <string name="command_loop_armed_capped">Bucle configurado para %1$s turnos, hasta %2$s en llamadas de pago.</string>
+    <string name="command_loop_already_running">Ya hay un bucle en marcha en esta sesión. Detenlo primero.</string>
+    <string name="command_takes_no_arguments">/%1$s no acepta nada detrás.</string>
+    <string name="command_model_required">/model necesita el id de un modelo, tal como lo muestra el selector.</string>
+    <string name="command_folder_name_required">/folder forget necesita el nombre de una carpeta, tal como /folder la lista.</string>
+    <string name="command_unknown_folder_action">/folder no tiene %1$s. Acepta add, list y forget.</string>
+    <string name="folder_none_granted">Aún no hay carpetas. /folder add deja que \@ alcance una.</string>
+    <string name="folder_reachable">\@ puede alcanzar: %1$s</string>
+    <string name="folder_not_granted">\@%1$s no es una carpeta que este dispositivo pueda alcanzar.</string>
+    <string name="folder_forgotten">\@%1$s ya no alcanza nada.</string>
+    <string name="folder_granted">\@%1$s ahora alcanza esa carpeta.</string>
+    <string name="folder_not_kept">Esa carpeta se concedió solo para esta ejecución, así que no se guardó.</string>
+    <string name="folder_name_taken">\@%1$s ya nombra otra carpeta. Olvida esa primero.</string>
+    <string name="folder_add_opens_picker">/folder add abre aquí el selector de carpetas. Una ruta escrita no se puede leer en esta plataforma.</string>
+    <string name="snapshot_limit_bytes">truncado: más grande de lo que una mención puede llevar</string>
+    <string name="snapshot_limit_files">truncado: más archivos de los que una mención puede llevar</string>
+    <string name="snapshot_limit_binary">algunos archivos omitidos porque no son texto</string>
+    <string name="snapshot_limit_excluded">algunas carpetas omitidas, como los directorios de control de versiones</string>
+    <string name="snapshot_limit_unknown">se omitió una parte de la carpeta</string>
+    <string name="command_model_next_turn">El próximo turno de esta sesión usa %1$s.</string>
+    <string name="command_not_on_hub">Esta conversación no está conectada a un Whelk Server.</string>
+    <string name="command_loop_stopped">Bucle detenido.</string>
+    <string name="command_no_loop_running">No hay ningún bucle en marcha en esta conversación.</string>
+    <string name="command_spend_session">%1$s gastado en esta sesión.</string>
+    <string name="command_spend_with_loop">%1$s gastado en esta sesión. Límite del bucle %2$s, %3$s usado.</string>
+    <string name="command_spend_unsupported">Este servidor no informa de lo que ha gastado una sesión.</string>
+    <string name="command_model_switched">Esta conversación ahora usa %1$s.</string>
+    <string name="command_model_unknown">%1$s no ofrece %2$s.</string>
+    <string name="command_no_server">No hay ningún servidor configurado para ejecutar un modelo.</string>
+    <string name="command_loop_failed">El bucle no se inició: %1$s</string>
+    <string name="unroutable_no_server">Todavía no hay ningún servidor configurado. Añade uno en Ajustes y envía esto de nuevo.</string>
+    <string name="unroutable_no_model_known">%1$s todavía no tiene modelo. Elige un modelo para empezar.</string>
+    <string name="unroutable_on_device_unavailable">El enrutamiento está fijado a solo en el dispositivo, y este dispositivo no tiene modelo en el dispositivo. Cámbialo en Ajustes para usar un servidor.</string>
+    <string name="unroutable_on_device_not_downloaded">El enrutamiento está fijado a solo en el dispositivo, y el sistema aún no ha terminado de obtener el modelo en el dispositivo. Vuelve a intentarlo más tarde, o cambia a un servidor.</string>
+    <string name="unroutable_on_device_too_long">El enrutamiento está fijado a solo en el dispositivo, y esta conversación es más larga de lo que acepta el modelo en el dispositivo. Cambia a un servidor para continuarla.</string>
+    <string name="unroutable_unknown">Este turno no se pudo enrutar a ningún modelo.</string>
+    <string name="artifact_untitled">Artefacto sin título</string>
+    <string name="export_speaker_you">Tú</string>
+    <string name="export_speaker_assistant">Asistente</string>
+    <string name="export_speaker_system">Sistema</string>
+    <string name="export_speaker_result">Resultado</string>
+    <string name="moved_on_device_too_long">Respondido por %1$s. Este turno es más largo de lo que acepta el modelo en el dispositivo.</string>
+    <string name="moved_on_device_not_downloaded">Respondido por %1$s. El modelo en el dispositivo aún no se ha descargado.</string>
+    <string name="moved_on_device_unsupported">Respondido por %1$s. El modelo en el dispositivo no está disponible.</string>
+    <string name="moved_no_server">Respondido por %1$s.</string>
+    <string name="conversation_group_today">Hoy</string>
+    <string name="conversation_group_yesterday">Ayer</string>
+    <string name="conversation_group_previous_seven_days">Últimos 7 días</string>
+    <string name="conversation_group_previous_thirty_days">Últimos 30 días</string>
+    <string name="conversation_group_pinned">Fijados</string>
+    <string name="command_unknown_net_action">/net no tiene %1$s. Acepta status, join, leave y open.</string>
+    <string name="net_title">Red privada</string>
+    <string name="net_explains">Una dirección para este dispositivo en una red donde solo están tus propios dispositivos. Tu servidor la reparte, y la clave se queda aquí.</string>
+    <string name="net_tailscale_collides">No uses esto y Tailscale en el mismo dispositivo. Ambos reparten direcciones de 100.64.0.0/10, así que la ruta que gane se lleva la otra red, y el fallo parece que Tailscale se ha roto.</string>
+    <string name="net_join">Unirse</string>
+    <string name="net_leave">Salir</string>
+    <string name="net_open">Abrir el puerto</string>
+    <string name="net_off">No estás en una red privada. /net join le pide una dirección a tu servidor.</string>
+    <string name="net_joined">En la red privada como %1$s, alcanzando tu servidor en %2$s.</string>
+    <string name="net_no_server">Este dispositivo no tiene un Whelk Server, así que no hay red privada a la que unirse.</string>
+    <string name="net_key_unreadable">La clave de red privada de este dispositivo no se puede leer, así que no publicó nada. Sal de la red privada y vuelve a unirte para generar una nueva.</string>
+    <string name="net_tunnel_refused">El servidor le dio una dirección a este dispositivo y el túnel no se levantó, así que salió de nuevo en lugar de quedarse con una dirección que no puede usar.</string>
+    <string name="net_consent_wanted">Android pregunta antes de que una app pueda construir un túnel de red. Whelk no puede unirse sin eso.</string>
+    <string name="net_consent_refused">Android no recibió permiso para construir el túnel, así que este dispositivo no se unió. Pulsa Unirse para que te lo pregunte otra vez.</string>
+    <string name="net_consent_from_settings">Android debe pedir permiso para construir el túnel, y solo una pantalla puede preguntarlo. Abre Ajustes y pulsa Unirse allí.</string>
+    <string name="net_answer_incomplete">El servidor respondió sin una dirección, así que este dispositivo no se unió. Comprueba que tenga una red privada en marcha.</string>
+    <string name="net_server_unreachable">No se pudo alcanzar el servidor, así que no se le pidió nada.</string>
+    <string name="net_router_silent">Se preguntó al router y no dijo nada que esta versión entienda.</string>
+    <string name="net_port_opened">%1$s abrió %2$s, así que se puede llegar a este servidor desde fuera.</string>
+</resources>

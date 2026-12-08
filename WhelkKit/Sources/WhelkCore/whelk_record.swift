@@ -1,0 +1,1 @@
+../../../whelk-record/bindings/whelk_record.swift

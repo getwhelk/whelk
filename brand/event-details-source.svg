@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 904" role="img">
+<rect class="shade" x="0" y="0" width="430" height="560"/>
+<rect class="body" x="3" y="3" width="424" height="554"/>
+<rect class="shade" x="44" y="56" width="330" height="14"/>
+<rect class="shade" x="44" y="100" width="260" height="14"/>
+<rect class="shade" x="44" y="144" width="300" height="14"/>
+<rect class="shade" x="44" y="188" width="220" height="14"/>
+<rect class="shade" x="44" y="280" width="150" height="100"/>
+<rect class="body" x="47" y="283" width="144" height="94"/>
+<rect class="shade" x="470" y="0" width="430" height="560"/>
+<rect class="body" x="473" y="3" width="424" height="554"/>
+<rect class="shade" x="514" y="56" width="300" height="14"/>
+<rect class="shade" x="514" y="100" width="330" height="14"/>
+<rect class="shade" x="514" y="144" width="220" height="14"/>
+<rect class="shade" x="514" y="188" width="280" height="14"/>
+<g class="tuck" transform="translate(170 420) scale(0.7650)"/>
+<g transform="translate(629.0 505.6) rotate(-8) scale(1.2)">
+<rect class="edge" x="0" y="0" width="150" height="100"/>
+<rect class="paper" x="3" y="3" width="144" height="94"/>
+<rect class="accent" x="3" y="3" width="4" height="94"/>
+<rect class="shade" x="24" y="28" width="96" height="10"/>
+<rect class="shade" x="24" y="52" width="72" height="10"/>
+<rect class="shade" x="24" y="76" width="84" height="10"/>
+</g>
+</svg>

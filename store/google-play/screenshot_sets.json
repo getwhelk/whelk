@@ -1,0 +1,46 @@
+{
+  "phone": {
+    "canvas": [1440, 2560],
+    "shots": [
+      "phone/arm",
+      "phone/approval",
+      "phone/output",
+      "phone/children",
+      "phone/chat",
+      "phone/sync"
+    ]
+  },
+  "tablet-7": {
+    "canvas": [1440, 2560],
+    "shots": [
+      "tablet7/arm",
+      "tablet7/approval",
+      "tablet7/output",
+      "tablet7/children",
+      "tablet7/chat",
+      "tablet7/sync"
+    ]
+  },
+  "tablet-10": {
+    "canvas": [2560, 1440],
+    "shots": [
+      "tablet10/arm",
+      "fold/approval",
+      "fold/output",
+      "tablet10/children",
+      "fold/chat",
+      "tablet10/sync"
+    ]
+  },
+  "chromebook": {
+    "canvas": [2560, 1440],
+    "shots": [
+      "chromebook/arm",
+      "chromebook/approval",
+      "chromebook/output",
+      "chromebook/children",
+      "chromebook/chat",
+      "chromebook/sync"
+    ]
+  }
+}

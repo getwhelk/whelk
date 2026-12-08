@@ -1,0 +1,51 @@
+name: Play assign track
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: The versionCode that is already in Play.
+        type: string
+        required: true
+      track:
+        description: The Play track that gets the versionCode.
+        type: choice
+        options: [internal, alpha, beta, production]
+      package_id:
+        description: The Play package.
+        type: string
+        default: app.whelk.Whelk
+      notes:
+        description: The release notes for the track.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash ci/step.sh {0}
+
+jobs:
+  play-assign-track:
+    name: play-assign-track
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: store
+    env:
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      VERSION_CODE: ${{ inputs.version_code }}
+      TRACK: ${{ inputs.track }}
+      PACKAGE_ID: ${{ inputs.package_id }}
+      NOTES: ${{ inputs.notes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Assign the versionCode to the track
+        run: |
+          set -euo pipefail
+          [ -n "${PLAY_SERVICE_ACCOUNT_JSON:-}" ] || { echo "play-assign-track: PLAY_SERVICE_ACCOUNT_JSON not set; skipping."; exit 78; }
+          ./scripts/play-upload.sh --assign "$VERSION_CODE" "${PACKAGE_ID:-app.whelk.Whelk}" "$TRACK" "${NOTES:-}"
+          echo "play-assign-track: assigned $VERSION_CODE to $TRACK."

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Mac App Store requires the sandbox. Whelk reaches out only to the
+	     servers you configure (network.client), reads files the user explicitly
+	     picks in the Files importer to attach them to a chat
+	     (files.user-selected.read-only), and captures the microphone for meeting
+	     recording (device.audio-input, below): no incoming server and no
+	     arbitrary file access. Without the user-selected entitlement the
+	     open-panel returns a URL that grants no access, so a picked file reads
+	     as empty and the attach silently no-ops under the sandbox. -->
+	<!-- Background pushes, for the opt-in wake when a Work session parks on a
+	     question. "development" here; the Mac App Store build takes the
+	     production environment from its provisioning profile. A token minted
+	     against one environment is rejected outright by the other, which reads
+	     as a broken relay rather than as the wrong setting. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-only</key>
+	<true/>
+	<!-- Meeting recording captures the microphone through AVAudioEngine. Under
+	     the Mac App Store sandbox the mic needs this entitlement as well as the
+	     NSMicrophoneUsageDescription prompt, or every capture fails and Record a
+	     Meeting reports an error. iOS needs only the prompt. -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<key>com.apple.security.device.camera</key>
+	<true/>
+	<!-- The private network. The app installs and starts a packet tunnel that
+	     WhelkTunnel runs; the app itself moves no packets. Without this the
+	     manager saves and the tunnel never starts, which reads as a server
+	     that will not answer. -->
+	<key>com.apple.developer.networking.networkextension</key>
+	<array>
+		<string>packet-tunnel-provider</string>
+	</array>
+	<!-- The app and the WhelkTunnel extension must share this group for macOS
+	     to host the packet-tunnel provider. The extension declares it; without
+	     the match the manager saves but the tunnel never activates, so the join
+	     reads as "not on a private network". iOS carries the group on both
+	     sides, which is why the join works there and not here. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.app.whelk.Whelk</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)app.whelk.Whelk</string>
+		<string>$(AppIdentifierPrefix)app.whelk.overlay</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,25 @@
+An agent that answers to you.
+
+Whelk is private AI on hardware you own. Chat with your own models, then arm a conversation with an agent and let it do the work. The record stays on your phone, encrypted with a key from the hardware keystore.
+
+YOUR MODELS, IN THE RIGHT ORDER
+Whelk connects first to Whelk Server, the free server you run on your own Mac or Linux machine. It can also connect straight to a model server you already run, such as LM Studio or Ollama. On a supported phone, it can use Gemini Nano on device. A cloud provider is used only if you add one, and every answer from it is labeled.
+
+CHAT AND WORK, ONE SURFACE
+- Chat with any model you run.
+- Arm a conversation with an agent, and it works in place. It asks before anything that reaches past its workspace.
+- Watch a command's output as it runs, read the diff of each edit, and rewind the workspace to a checkpoint.
+- Start child sessions for parallel work.
+- Fork a conversation to try another path.
+- Dictate on device. Your voice stays on the phone.
+- Turn on sync to carry your history between your devices, end to end encrypted, through your own Whelk Server.
+- On a foldable, the chat splits at the tabletop fold, and your draft stays where it was.
+- Drag a message out of a conversation, and drop text into the composer.
+
+PRIVATE BY WHELK
+No account. No telemetry. No analytics. Whelk talks only to the servers you choose. This Google Play build carries Google's own data-transport component, which arrives with the on-device Gemini Nano tier. Whelk writes nothing to it and cannot see that traffic. The direct Android download carries no Google code.
+
+Whelk is open core: Whelk Server is Apache-2.0, the apps are source-available, and the source is public on GitHub.
+
+FREE FOR EVERYONE
+Nothing is metered, and personal use is free in full. Organizations can add Enterprise governance to the Whelk Server they run.

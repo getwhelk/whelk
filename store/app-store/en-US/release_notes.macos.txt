@@ -1,0 +1,9 @@
+Your history now follows you between your own devices.
+
+- Sync: turn it on to carry chat history, settings and presets between your devices, through the Whelk Server you run. The record is sealed on your devices, and the server cannot read it.
+- Drag a message out of a conversation into another app, and drop text into the composer.
+- Work: start child sessions for parallel work, watch a command's output as it runs, read the diff of each edit, and rewind the workspace to a checkpoint.
+- An answer that drops with the connection resumes where it stopped.
+- A new look: warm paper, near-black ink and a tide green accent.
+- First run reads in every language the app speaks.
+- The licenses and third-party notices are in the app.

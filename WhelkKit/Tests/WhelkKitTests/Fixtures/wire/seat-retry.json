@@ -1,0 +1,93 @@
+{
+  "_comment": "The sans-I/O seat credential-retry decision, held across every client (RD-809), the way protocol.json holds the wire number. The one implementation lives in whelk-core (seat_report::seat_is_refusal and seat_has_other_credential, exported as hub_is_refusal and hub_retry_bearer). whelk-server-client (Rust), WhelkKit (Swift) and android/core (Kotlin) call it, and each has a test that runs these cases through its own binding, so no client can reimplement the decision and drift the way ARCHITECTURE decision 40 records for SessionTail. is_refusal is whether the status is a credential refusal (401 or 403). has_other is whether a distinct member credential is worth a retry: the member is present, non-blank, and, once both are trimmed, not the lease already tried. RD-793 caught a real drift here: one copy trimmed the member token and the others did not. The trimmed cases catch that, and a tab case reaches past a plain space. Each platform uses its own string trim, so this pins the behavior on the whitespace it exercises rather than asserting parity across all of Unicode; a client that stopped trimming, or trimmed a narrower set, fails these.",
+  "cases": [
+    {
+      "name": "success is not a refusal",
+      "status": 200,
+      "lease": "L",
+      "member": "M",
+      "is_refusal": false,
+      "has_other": true
+    },
+    {
+      "name": "401 is a refusal",
+      "status": 401,
+      "lease": "L",
+      "member": "M",
+      "is_refusal": true,
+      "has_other": true
+    },
+    {
+      "name": "403 is a refusal",
+      "status": 403,
+      "lease": "L",
+      "member": "M",
+      "is_refusal": true,
+      "has_other": true
+    },
+    {
+      "name": "500 is not a refusal",
+      "status": 500,
+      "lease": "L",
+      "member": "M",
+      "is_refusal": false,
+      "has_other": true
+    },
+    {
+      "name": "a tab-wrapped member that trims to the lease is not",
+      "status": 403,
+      "lease": "L",
+      "member": "\tL\t",
+      "is_refusal": true,
+      "has_other": false
+    },
+    {
+      "name": "the member equal to the lease is not",
+      "status": 403,
+      "lease": "M",
+      "member": "M",
+      "is_refusal": true,
+      "has_other": false
+    },
+    {
+      "name": "a member that trims to the lease is not",
+      "status": 403,
+      "lease": "L",
+      "member": " L ",
+      "is_refusal": true,
+      "has_other": false
+    },
+    {
+      "name": "a lease that trims to the member is not",
+      "status": 403,
+      "lease": " M ",
+      "member": "M",
+      "is_refusal": true,
+      "has_other": false
+    },
+    {
+      "name": "a blank member is not",
+      "status": 403,
+      "lease": "L",
+      "member": "   ",
+      "is_refusal": true,
+      "has_other": false
+    },
+    {
+      "name": "an absent member is not",
+      "status": 403,
+      "lease": "L",
+      "member": null,
+      "is_refusal": true,
+      "has_other": false
+    },
+    {
+      "name": "a member with no lease is worth a retry",
+      "status": 403,
+      "lease": null,
+      "member": "M",
+      "is_refusal": true,
+      "has_other": true
+    }
+  ]
+}

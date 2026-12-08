@@ -1,0 +1,1 @@
+../../../whelk-core/bindings/whelk_core.swift

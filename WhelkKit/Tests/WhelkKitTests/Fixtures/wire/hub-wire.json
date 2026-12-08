@@ -1,0 +1,1056 @@
+{
+  "base_url": "http://mini.local:8787/",
+  "bearer": "lease",
+  "calls": [
+    {
+      "call": "handshake",
+      "args": {},
+      "expected": {
+        "url": "http://mini.local:8787/app",
+        "method": "GET",
+        "headers": {
+          "Authorization": "Bearer lease"
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "mint",
+      "args": {
+        "ask": {
+          "workspace": "~/code/whelk",
+          "model": "qwen3",
+          "model_endpoint": "  ",
+          "system_prompt": "Be brief.",
+          "policy": "writes",
+          "mcp_servers": ["scriptorium"]
+        },
+        "path": "/session/"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "workspace": "~/code/whelk",
+          "model": "qwen3",
+          "system_prompt": "Be brief.",
+          "policy": "writes",
+          "mcp_servers": ["scriptorium"]
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "events",
+      "args": {
+        "session_id": "ses 1",
+        "since": 41
+      },
+      "expected": {
+        "url": "http://mini.local:8787/events?session=ses%201&since=41",
+        "method": "GET",
+        "headers": {
+          "Accept": "text/event-stream",
+          "Authorization": "Bearer lease"
+        },
+        "timeout_seconds": 0
+      }
+    },
+    {
+      "call": "message",
+      "args": {
+        "session_id": "ses_1",
+        "text": "hi",
+        "queue_id": "q-1",
+        "message_id": "u-1",
+        "images": ["data:image/png;base64,AA=="],
+        "timeout_seconds": 3600
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/message",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "text": "hi",
+          "queue_id": "q-1",
+          "message_id": "u-1",
+          "images": ["data:image/png;base64,AA=="]
+        },
+        "timeout_seconds": 3600
+      }
+    },
+    {
+      "call": "model",
+      "args": {
+        "session_id": "ses_1",
+        "model": "qwen3"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/model",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "model": "qwen3"
+        },
+        "timeout_seconds": 0
+      }
+    },
+    {
+      "call": "permission",
+      "args": {
+        "session_id": "ses_1",
+        "request_id": "perm/7",
+        "option_id": "once"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/permissions/perm%2F7",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "option_id": "once"
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "abort",
+      "args": {
+        "session_id": "ses_1"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/abort",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {},
+        "timeout_seconds": 0
+      }
+    },
+    {
+      "call": "change_diff",
+      "args": {
+        "session_id": "ses_1",
+        "path": "src/a b.rs"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/changes/diff?path=src%2Fa%20b.rs",
+        "method": "GET",
+        "headers": {
+          "Authorization": "Bearer lease"
+        },
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "call": "write_changes",
+      "args": {
+        "session_id": "ses_1",
+        "action": "commit",
+        "fields": {
+          "message": "Fix it"
+        }
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/changes/commit",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "message": "Fix it"
+        },
+        "timeout_seconds": 600
+      }
+    },
+    {
+      "call": "rewind",
+      "args": {
+        "session_id": "ses_1",
+        "index": 2
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/rewind",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "index": 2
+        },
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "call": "start_loop",
+      "args": {
+        "session_id": "ses_1",
+        "prompt": "Fix the build",
+        "max_iterations": 5,
+        "done_marker": "",
+        "max_spend_micros": 2000000
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/loop",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "prompt": "Fix the build",
+          "max_iterations": 5,
+          "max_spend_micros": 2000000
+        },
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "call": "verdict",
+      "args": {
+        "session_id": "ses_1",
+        "message_id": "a-1",
+        "verdict": "wrong",
+        "correction": "Use main."
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/verdict",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "message_id": "a-1",
+          "verdict": "wrong",
+          "correction": "Use main."
+        },
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "call": "stop_loop",
+      "args": {
+        "session_id": "ses_1"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/loop/stop",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer lease"
+        },
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "call": "set_connector",
+      "args": {
+        "session_id": "ses_1",
+        "connector_id": "github",
+        "enabled": true
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/connectors/github",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "enabled": true
+        },
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "call": "connector_access",
+      "args": {
+        "connector_id": "github",
+        "access": "read"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/connectors/github/access",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "access": "read"
+        },
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "call": "mentions",
+      "args": {
+        "session_id": "ses_1",
+        "prefix": "src/"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/session/ses_1/mentions?prefix=src%2F",
+        "method": "GET",
+        "headers": {
+          "Authorization": "Bearer lease"
+        },
+        "timeout_seconds": 5
+      }
+    },
+    {
+      "call": "rollback_tool",
+      "args": {
+        "name": "github.issues",
+        "version": 3
+      },
+      "expected": {
+        "url": "http://mini.local:8787/tools/github.issues/rollback",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "version": 3
+        },
+        "timeout_seconds": 15
+      }
+    }
+  ],
+  "handshakes": [
+    {
+      "status": 200,
+      "body": "{\"name\":\"whelk-hub\",\"version\":\"0.2.0\",\"protocol\":1}",
+      "expected": {
+        "name": "whelk-hub",
+        "version": "0.2.0",
+        "wire_protocol": 1
+      },
+      "compatible": true
+    },
+    {
+      "status": 200,
+      "body": "{\"name\":\"whelk-hub\",\"version\":\"0.2.0\",\"protocol\":\"1\"}",
+      "expected": {
+        "name": "whelk-hub",
+        "version": "0.2.0",
+        "wire_protocol": 1
+      },
+      "compatible": true
+    },
+    {
+      "status": 200,
+      "body": "{\"name\":\"whelk-hub\",\"version\":\"9.9.9\",\"protocol\":2}",
+      "expected": {
+        "name": "whelk-hub",
+        "version": "9.9.9",
+        "wire_protocol": 2
+      },
+      "compatible": false
+    },
+    {
+      "status": 200,
+      "body": "{\"name\":\"whelk-hub\",\"version\":\"0.0.1\"}",
+      "expected": {
+        "name": "whelk-hub",
+        "version": "0.0.1",
+        "wire_protocol": null
+      },
+      "compatible": false
+    },
+    {
+      "status": 200,
+      "body": "<html>captive portal</html>",
+      "expected": {
+        "name": "",
+        "version": "",
+        "wire_protocol": null
+      },
+      "compatible": false
+    },
+    {
+      "status": 404,
+      "body": "{\"error\":\"not found\"}",
+      "expected": {
+        "name": "",
+        "version": "",
+        "wire_protocol": null
+      },
+      "compatible": false
+    }
+  ],
+  "refusals": [
+    {
+      "status": 403,
+      "body": "{\"error\":\"This conversation needs a seat.\"}",
+      "expected": "server_refused"
+    },
+    {
+      "status": 403,
+      "body": "{\"error\":\"That model is not on the roster.\"}",
+      "expected": "http"
+    },
+    {
+      "status": 401,
+      "body": "{\"error\":\"This conversation needs a seat.\"}",
+      "expected": "http"
+    },
+    {
+      "status": 403,
+      "body": "",
+      "expected": "http"
+    }
+  ],
+  "retries": [
+    {
+      "status": 401,
+      "token": "lease",
+      "member": "member",
+      "bearer": "member"
+    },
+    {
+      "status": 403,
+      "token": "lease",
+      "member": " lease ",
+      "bearer": null
+    },
+    {
+      "status": 403,
+      "token": "lease",
+      "member": null,
+      "bearer": null
+    },
+    {
+      "status": 500,
+      "token": "lease",
+      "member": "member",
+      "bearer": null
+    }
+  ],
+  "decodes": {
+    "session_id": [
+      {
+        "body": "{\"session_id\":\"ses_new\"}",
+        "expected": "ses_new"
+      },
+      {
+        "body": "{\"ok\":true}",
+        "expected": null
+      }
+    ],
+    "images_withheld": [
+      {
+        "body": "{\"images_withheld\":true}",
+        "expected": true
+      },
+      {
+        "body": "{}",
+        "expected": false
+      }
+    ],
+    "auth_url": [
+      {
+        "body": "{\"auth_path\":\"/connectors/github/auth/start?s=1\"}",
+        "base_url": "http://mini.local:8787/",
+        "expected": "http://mini.local:8787/connectors/github/auth/start?s=1"
+      }
+    ],
+    "checkpoints": [
+      {
+        "body": "{\"checkpoints\":[{\"reference\":\"refs/whelk/1\",\"commit\":\"abc\",\"turn\":1,\"label\":\"First turn\",\"created_at\":1791700000}]}",
+        "expected": [
+          {
+            "reference": "refs/whelk/1",
+            "commit": "abc",
+            "turn": 1,
+            "label": "First turn",
+            "created_at": 1791700000
+          }
+        ]
+      }
+    ],
+    "connectors": [
+      {
+        "body": "{\"connectors\":[{\"id\":\"github\",\"display_name\":\"GitHub\",\"badged\":true,\"enabled\":true,\"auth\":\"connected\",\"access\":\"read\",\"cost_micros\":120,\"egress\":{\"policy\":\"declared\",\"hosts\":[\"api.github.com\"]}},{\"id\":\"fetch\"},{\"display_name\":\"no id\"}]}",
+        "expected": [
+          {
+            "id": "github",
+            "display_name": "GitHub",
+            "badged": true,
+            "egress": {
+              "policy": "declared",
+              "hosts": ["api.github.com"]
+            },
+            "enabled": true,
+            "auth": "connected",
+            "access": "read",
+            "cost_micros": 120
+          },
+          {
+            "id": "fetch",
+            "display_name": "fetch",
+            "badged": false,
+            "egress": null,
+            "enabled": false,
+            "auth": "not_required",
+            "access": null,
+            "cost_micros": null
+          }
+        ]
+      },
+      {
+        "body": "{\"connectors\":[{\"id\":\"fetch\",\"display_name\":\"Fetch\",\"badged\":true,\"cost_micros\":\"9000\"}]}",
+        "expected": null
+      },
+      {
+        "body": "{\"connectors\":[{\"id\":\"odd\",\"display_name\":\"Odd\",\"badged\":false,\"egress\":\"declared\"},{\"id\":\"next\",\"display_name\":\"Next\",\"badged\":false,\"egress\":{\"policy\":7,\"hosts\":\"a\"}}]}",
+        "expected": [
+          {
+            "id": "odd",
+            "display_name": "Odd",
+            "badged": false,
+            "egress": null,
+            "enabled": false,
+            "auth": "not_required",
+            "access": null,
+            "cost_micros": null
+          },
+          {
+            "id": "next",
+            "display_name": "Next",
+            "badged": false,
+            "egress": {
+              "policy": null,
+              "hosts": null
+            },
+            "enabled": false,
+            "auth": "not_required",
+            "access": null,
+            "cost_micros": null
+          }
+        ]
+      }
+    ],
+    "mentions": [
+      {
+        "body": "{\"candidates\":[\"src/a.rs\",\"src/b.rs\"],\"total\":40}",
+        "expected": {
+          "candidates": ["src/a.rs", "src/b.rs"],
+          "total": 40
+        }
+      },
+      {
+        "body": "{\"candidates\":[\"a\"]}",
+        "expected": {
+          "candidates": ["a"],
+          "total": 1
+        }
+      }
+    ],
+    "mcp_servers": [
+      {
+        "body": "{\"servers\":[{\"name\":\"scriptorium\",\"healthy\":true},{\"name\":\"broken\",\"problem\":\"exited\"}]}",
+        "expected": [
+          {
+            "name": "scriptorium",
+            "healthy": true,
+            "problem": null
+          },
+          {
+            "name": "broken",
+            "healthy": false,
+            "problem": "exited"
+          }
+        ]
+      }
+    ],
+    "brought": [
+      {
+        "body": "{\"gateway_enabled\":true,\"brought\":[{\"id\":\"notes\",\"transport\":\"stdio\",\"program\":\"notes-mcp\",\"verified\":true,\"boundary\":\"local\"},{\"id\":\"odd\",\"transport\":\"carrier-pigeon\",\"served\":false,\"refusal\":\"not allowed\"}]}",
+        "expected": {
+          "gateway_enabled": true,
+          "brought": [
+            {
+              "id": "notes",
+              "transport": "stdio",
+              "reaches": null,
+              "program": "notes-mcp",
+              "verified": true,
+              "tier": null,
+              "served": true,
+              "refusal": null,
+              "boundary": "local"
+            },
+            {
+              "id": "odd",
+              "transport": "unknown",
+              "reaches": null,
+              "program": null,
+              "verified": false,
+              "tier": null,
+              "served": false,
+              "refusal": "not allowed",
+              "boundary": null
+            }
+          ]
+        }
+      }
+    ],
+    "loop_status": [
+      {
+        "body": "{\"active\":true,\"spent_micros\":500,\"rule_flags\":[\"no-push\"],\"hooks_run\":[]}",
+        "expected": {
+          "active": true,
+          "spent_micros": 500,
+          "spend_cap_micros": null,
+          "loop_spent_micros": null,
+          "rule_flags": ["no-push"],
+          "hooks_run": []
+        }
+      },
+      {
+        "body": "{\"active\":true,\"spent_micros\":\"1250000\"}",
+        "expected": null
+      },
+      {
+        "body": "{\"active\":false,\"spent_micros\":0,\"spend_cap_micros\":null}",
+        "expected": {
+          "active": false,
+          "spent_micros": 0,
+          "spend_cap_micros": null,
+          "loop_spent_micros": null,
+          "rule_flags": [],
+          "hooks_run": []
+        }
+      }
+    ],
+    "sessions": [
+      {
+        "body": "{\"sessions\":[{\"session_id\":\"ses_1\",\"workspace\":\"~/w\",\"model\":\"qwen3\",\"looping\":true,\"loop_remaining\":2,\"loop_total\":5,\"scheduled\":false,\"awaiting_you\":true,\"turns\":7},{\"workspace\":\"no id\"}]}",
+        "expected": [
+          {
+            "session_id": "ses_1",
+            "workspace": "~/w",
+            "model": "qwen3",
+            "looping": true,
+            "loop_remaining": 2,
+            "loop_total": 5,
+            "scheduled": false,
+            "interval_secs": null,
+            "awaiting_you": true,
+            "turns": 7,
+            "status": "idle",
+            "parent_id": null,
+            "shared": false
+          }
+        ]
+      },
+      {
+        "body": "{\"sessions\":[{\"session_id\":\"ses_2\",\"status\":\"working\",\"shared\":true}]}",
+        "expected": [
+          {
+            "session_id": "ses_2",
+            "workspace": "",
+            "model": "",
+            "looping": false,
+            "loop_remaining": 0,
+            "loop_total": 0,
+            "scheduled": false,
+            "interval_secs": null,
+            "awaiting_you": false,
+            "turns": 0,
+            "status": "working",
+            "parent_id": null,
+            "shared": true
+          }
+        ]
+      }
+    ],
+    "vitals": [
+      {
+        "body": "{\"load\":[1.5,1.0,0.5],\"cores\":10,\"memory_total\":64,\"memory_free\":16,\"sessions\":2,\"loops\":1}",
+        "expected": {
+          "load": [1.5, 1.0, 0.5],
+          "cores": 10,
+          "memory_total": 64,
+          "memory_free": 16,
+          "uptime": null,
+          "thermal_pressure": null,
+          "sessions": 2,
+          "loops": 1
+        }
+      }
+    ],
+    "digest": [
+      {
+        "body": "{\"sessions\":[{\"session_id\":\"ses_1\",\"workspace\":\"~/w\",\"turns\":3,\"tools_run\":9,\"tools_failed\":1,\"awaiting_you\":false,\"errors\":0,\"last_word\":\"Done.\"}],\"quiet\":2,\"awaiting_you\":0}",
+        "expected": {
+          "sessions": [
+            {
+              "session_id": "ses_1",
+              "workspace": "~/w",
+              "turns": 3,
+              "tools_run": 9,
+              "tools_failed": 1,
+              "awaiting_you": false,
+              "errors": 0,
+              "last_word": "Done."
+            }
+          ],
+          "quiet": 2,
+          "awaiting_you": 0
+        }
+      }
+    ],
+    "away": [
+      {
+        "body": "{\"finished\":[{\"title\":\"whelk-x\",\"detail\":\"4 turns\",\"link\":\"ses_1\",\"at_ms\":1794530000000}],\"waiting\":[{\"title\":\"whelk-y\",\"detail\":\"waiting for you\",\"link\":\"ses_2\",\"at_ms\":null}],\"approvals\":[{\"title\":\"Approved: push to main\",\"detail\":\"whelk-x\",\"link\":\"ses_1\",\"at_ms\":1794530500000}],\"facts\":[{\"title\":\"Payroll moves to Gusto.\",\"detail\":\"finance\",\"link\":\"[b:0badc0de]\",\"at_ms\":null}]}",
+        "expected": {
+          "finished": [
+            {
+              "title": "whelk-x",
+              "detail": "4 turns",
+              "link": "ses_1",
+              "at_ms": 1794530000000
+            }
+          ],
+          "waiting": [
+            {
+              "title": "whelk-y",
+              "detail": "waiting for you",
+              "link": "ses_2",
+              "at_ms": null
+            }
+          ],
+          "approvals": [
+            {
+              "title": "Approved: push to main",
+              "detail": "whelk-x",
+              "link": "ses_1",
+              "at_ms": 1794530500000
+            }
+          ],
+          "facts": [
+            {
+              "title": "Payroll moves to Gusto.",
+              "detail": "finance",
+              "link": "[b:0badc0de]",
+              "at_ms": null
+            }
+          ]
+        }
+      }
+    ],
+    "tool_review": [
+      {
+        "body": "{\"tools\":[{\"name\":\"github.issues\",\"source\":\"github\",\"kind\":\"openapi\",\"enabled\":false,\"reads\":true,\"description\":\"List issues.\",\"version\":2,\"versions\":[{\"version\":2,\"kind\":\"draft\",\"text\":\"List issues.\",\"at\":1791700000,\"from\":1,\"diff\":[{\"op\":\"add\",\"text\":\"List issues.\"}]}]}],\"sources\":[{\"id\":\"github\",\"title\":\"GitHub\",\"base_url\":\"https://api.github.com\",\"credential\":true,\"skipped\":[\"/admin\"]}]}",
+        "expected": {
+          "tools": [
+            {
+              "name": "github.issues",
+              "source": "github",
+              "kind": "openapi",
+              "enabled": false,
+              "reads": true,
+              "description": "List issues.",
+              "version": 2,
+              "versions": [
+                {
+                  "version": 2,
+                  "kind": "draft",
+                  "text": "List issues.",
+                  "at": 1791700000,
+                  "from": 1,
+                  "diff": [
+                    {
+                      "op": "add",
+                      "text": "List issues."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "id": "github",
+              "title": "GitHub",
+              "document": "",
+              "base_url": "https://api.github.com",
+              "credential": true,
+              "skipped": ["/admin"],
+              "drafting": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "server_calls": [
+    {
+      "call": "seat_accept",
+      "args": {
+        "code": "WHK-123",
+        "sub": "device-1"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/seat/accept",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "code": "WHK-123",
+          "sub": "device-1"
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "partner_grant",
+      "args": {
+        "partner": "acme",
+        "allowed_models": ["qwen3"],
+        "rate_per_min": 30,
+        "expires_seconds": 86400,
+        "renewable": true
+      },
+      "expected": {
+        "url": "http://mini.local:8787/partner/grant",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "partner": "acme",
+          "allowed_models": ["qwen3"],
+          "rate_per_min": 30,
+          "expires_seconds": 86400,
+          "renewable": true
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "revoke_partner_grant",
+      "args": {
+        "id": "g/1"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/partner/grants/g%2F1",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": "Bearer lease"
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "sync_segment",
+      "args": {
+        "space": "sp-1",
+        "conversation_tag": "c",
+        "device_tag": "d",
+        "seq": 4,
+        "sealed_base64": "AAEC"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/sync/sp-1/segments",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "conversation": "c",
+          "device": "d",
+          "seq": 4,
+          "sealed": "AAEC"
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "sync_list",
+      "args": {
+        "space": "sp-1",
+        "since": 12,
+        "limit": 500
+      },
+      "expected": {
+        "url": "http://mini.local:8787/sync/sp-1/segments?since=12&limit=500",
+        "method": "GET",
+        "headers": {
+          "Authorization": "Bearer lease"
+        },
+        "timeout_seconds": 10
+      }
+    },
+    {
+      "call": "sync_put_slot",
+      "args": {
+        "link": "l1",
+        "slot": "answer",
+        "data_base64": "AQID"
+      },
+      "expected": {
+        "url": "http://mini.local:8787/sync/links/l1/answer",
+        "method": "PUT",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer lease"
+        },
+        "body": {
+          "data": "AQID"
+        },
+        "timeout_seconds": 10
+      }
+    }
+  ],
+  "server_decodes": {
+    "seat_lease": [
+      {
+        "body": "{\"lease\":\"v4.public.abc\"}",
+        "expected": "v4.public.abc"
+      },
+      {
+        "body": "{\"lease\":\"\"}",
+        "expected": null
+      }
+    ],
+    "license_info": [
+      {
+        "body": "{\"license\":\"lic\",\"org\":\"GV\",\"seats\":5,\"assigned\":2,\"exp\":1800000000}",
+        "expected": {
+          "license": "lic",
+          "org": "GV",
+          "seats": 5,
+          "assigned": 2,
+          "exp": 1800000000
+        }
+      },
+      {
+        "body": "{\"active\":false,\"license\":\"lic\"}",
+        "expected": null
+      }
+    ],
+    "served_models": [
+      {
+        "body": "{\"data\":[{\"id\":\"qwen3\",\"whelk_exposure\":\"local\"},{\"id\":\"whelk/router\"},{\"id\":\"gpt\",\"whelk_exposure\":\"cloud\"}]}",
+        "expected": [
+          {
+            "id": "qwen3",
+            "exposure": "local"
+          },
+          {
+            "id": "gpt",
+            "exposure": "cloud"
+          }
+        ]
+      }
+    ],
+    "renewable_grants": [
+      {
+        "body": "{\"grants\":[{\"id\":\"g1\",\"partner\":\"acme\",\"allowed_models\":[\"qwen3\"],\"expires_at\":1800000000}]}",
+        "expected": [
+          {
+            "id": "g1",
+            "partner": "acme",
+            "allowed_models": ["qwen3"],
+            "expires_at": 1800000000
+          }
+        ]
+      },
+      {
+        "body": "{\"grants\":[{\"id\":\"g1\"},{\"partner\":\"no id\"}]}",
+        "expected": [
+          {
+            "id": "g1",
+            "partner": "",
+            "allowed_models": [],
+            "expires_at": 0
+          }
+        ]
+      }
+    ],
+    "sync_cursor": [
+      {
+        "body": "{\"cursor\":42}",
+        "expected": 42
+      }
+    ],
+    "sync_slot": [
+      {
+        "body": "{\"data\":\"AQID\"}",
+        "expected": {
+          "Filled": {
+            "data": [1, 2, 3]
+          }
+        }
+      },
+      {
+        "body": "{\"data\":null}",
+        "expected": "Empty"
+      },
+      {
+        "body": "{}",
+        "expected": "Unreadable"
+      }
+    ],
+    "sync_segments": [
+      {
+        "body": "{\"next\":9,\"segments\":[{\"cursor\":9,\"conversation\":\"c\",\"device\":\"d\",\"seq\":1,\"sealed\":\"AAEC\"}]}",
+        "expected": {
+          "segments": [
+            {
+              "cursor": 9,
+              "conversation_tag": "c",
+              "device_tag": "d",
+              "seq": 1,
+              "sealed": [0, 1, 2]
+            }
+          ],
+          "next": 9
+        }
+      },
+      {
+        "body": "{\"next\":9,\"segments\":[{\"cursor\":9}]}",
+        "expected": null
+      }
+    ]
+  },
+  "seat_warning_days": [
+    {
+      "exp": 260200,
+      "now": 1000,
+      "expected": 3
+    },
+    {
+      "exp": 2593000,
+      "now": 1000,
+      "expected": null
+    },
+    {
+      "exp": 900,
+      "now": 1000,
+      "expected": null
+    }
+  ]
+}

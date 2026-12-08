@@ -1,0 +1,6 @@
+{"blob": {"version": 1, "urls": ["http://mac-studio.local:4096"]}, "kind": "opencode", "note": "no kind field at all: every code printed before the field existed, and it must keep pairing as opencode forever"}
+{"blob": {"version": 1, "urls": ["http://mac-studio.local:4096"], "kind": "opencode"}, "kind": "opencode", "note": "the same thing said out loud"}
+{"blob": {"version": 1, "urls": ["http://mac-studio.local:7777"], "kind": "whelk_daemon"}, "kind": "whelk_daemon", "note": "the case this field exists for: a hub used to pair as opencode and fail naming nothing"}
+{"blob": {"version": 1, "name": "Studio", "urls": ["http://10.0.0.5:7777", "http://mac-studio.local:7777"], "token": "t0ken", "kind": "whelk_daemon"}, "kind": "whelk_daemon", "note": "every field at once, with candidates in preference order"}
+{"blob": {"version": 1, "urls": ["http://mac-studio.local:4096"], "kind": "openai_compat"}, "error": "unsupportedKind", "note": "a chat kind is not a Work backend, and pairing one would write a row nothing can arm"}
+{"blob": {"version": 1, "urls": ["http://mac-studio.local:4096"], "kind": "holographic"}, "error": "unsupportedKind", "note": "a kind from a newer Whelk is refused, not quietly treated as opencode: defaulting is the defect this field removed"}

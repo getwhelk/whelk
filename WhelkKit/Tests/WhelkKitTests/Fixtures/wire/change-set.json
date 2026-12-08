@@ -1,0 +1,202 @@
+{
+  "porcelain": "M  src/a.rs\u0000 M src/b.rs\u0000MM src/ui/c.rs\u0000?? docs/new note [1].md\u0000R  docs/moved.md\u0000docs/old.md\u0000 D gone.txt\u0000A  README.md\u0000",
+  "change_set": {
+    "branch": "feature/changes",
+    "repo": "owner/name",
+    "files": [
+      {
+        "path": "src/a.rs",
+        "status": "modified",
+        "staged": true,
+        "unstaged": false
+      },
+      {
+        "path": "src/b.rs",
+        "status": "modified",
+        "staged": false,
+        "unstaged": true
+      },
+      {
+        "path": "src/ui/c.rs",
+        "status": "modified",
+        "staged": true,
+        "unstaged": true
+      },
+      {
+        "path": "docs/new note [1].md",
+        "status": "untracked",
+        "staged": false,
+        "unstaged": true
+      },
+      {
+        "path": "docs/moved.md",
+        "status": "renamed",
+        "staged": true,
+        "unstaged": false
+      },
+      {
+        "path": "gone.txt",
+        "status": "deleted",
+        "staged": false,
+        "unstaged": true
+      },
+      {
+        "path": "README.md",
+        "status": "added",
+        "staged": true,
+        "unstaged": false
+      }
+    ]
+  },
+  "rows": [
+    {
+      "path": "docs",
+      "name": "docs",
+      "depth": 0,
+      "folder": true,
+      "status": "",
+      "stage": "partial"
+    },
+    {
+      "path": "docs/moved.md",
+      "name": "moved.md",
+      "depth": 1,
+      "folder": false,
+      "status": "renamed",
+      "stage": "staged"
+    },
+    {
+      "path": "docs/new note [1].md",
+      "name": "new note [1].md",
+      "depth": 1,
+      "folder": false,
+      "status": "untracked",
+      "stage": "unstaged"
+    },
+    {
+      "path": "src",
+      "name": "src",
+      "depth": 0,
+      "folder": true,
+      "status": "",
+      "stage": "partial"
+    },
+    {
+      "path": "src/ui",
+      "name": "ui",
+      "depth": 1,
+      "folder": true,
+      "status": "",
+      "stage": "partial"
+    },
+    {
+      "path": "src/ui/c.rs",
+      "name": "c.rs",
+      "depth": 2,
+      "folder": false,
+      "status": "modified",
+      "stage": "partial"
+    },
+    {
+      "path": "src/a.rs",
+      "name": "a.rs",
+      "depth": 1,
+      "folder": false,
+      "status": "modified",
+      "stage": "staged"
+    },
+    {
+      "path": "src/b.rs",
+      "name": "b.rs",
+      "depth": 1,
+      "folder": false,
+      "status": "modified",
+      "stage": "unstaged"
+    },
+    {
+      "path": "README.md",
+      "name": "README.md",
+      "depth": 0,
+      "folder": false,
+      "status": "added",
+      "stage": "staged"
+    },
+    {
+      "path": "gone.txt",
+      "name": "gone.txt",
+      "depth": 0,
+      "folder": false,
+      "status": "deleted",
+      "stage": "unstaged"
+    }
+  ],
+  "hunks": {
+    "patch": "diff --git a/src/a.rs b/src/a.rs\nindex 1111111..2222222 100644\n--- a/src/a.rs\n+++ b/src/a.rs\n@@ -1,3 +1,3 @@\n fn main() {\n-    old();\n+    new();\n }\n@@ -10,2 +10,3 @@\n fn helper() {\n+    added();\n }\n",
+    "split": [
+      {
+        "index": 0,
+        "header": "@@ -1,3 +1,3 @@",
+        "additions": 1,
+        "deletions": 1
+      },
+      {
+        "index": 1,
+        "header": "@@ -10,2 +10,3 @@",
+        "additions": 1,
+        "deletions": 0
+      }
+    ]
+  },
+  "refs": {
+    "listing": {
+      "refs": [
+        {
+          "name": "main",
+          "kind": "branch",
+          "current": false
+        },
+        {
+          "name": "feature/changes",
+          "kind": "branch",
+          "current": true
+        },
+        {
+          "name": "feature/hotfix",
+          "kind": "worktree",
+          "path": "/work/whelk-hotfix",
+          "current": false
+        }
+      ]
+    },
+    "decoded": [
+      {
+        "name": "main",
+        "kind": "branch",
+        "current": false
+      },
+      {
+        "name": "feature/changes",
+        "kind": "branch",
+        "current": true
+      },
+      {
+        "name": "feature/hotfix",
+        "kind": "worktree",
+        "path": "/work/whelk-hotfix",
+        "current": false
+      }
+    ],
+    "filter": {
+      "query": "hotfix",
+      "names": [
+        "feature/hotfix"
+      ]
+    },
+    "filter_path": {
+      "query": "/work/",
+      "names": [
+        "feature/hotfix"
+      ]
+    }
+  }
+}

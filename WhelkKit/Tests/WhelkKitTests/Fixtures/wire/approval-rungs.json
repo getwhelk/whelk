@@ -1,0 +1,6 @@
+{
+  "_comment": "The approval ladder contract (WHK-1270). `rungs` is every policy word Whelk Server accepts on POST /session, in ladder order from the most cards to the fewest. `default` is the rung a client selects when a person arms a session and changes nothing, and the built-in rung the server takes when the body has no policy. An operator can move the server default in the stack file rungs.json (WHK-1189); a client that sends a policy keeps it. A client sends the picked rung as `policy`. A word that is not in `rungs` decodes to no rung, never to an error.",
+  "rungs": ["every_action", "writes", "leaves_workspace", "network_only"],
+  "default": "leaves_workspace",
+  "unknown": "ask_me_maybe"
+}

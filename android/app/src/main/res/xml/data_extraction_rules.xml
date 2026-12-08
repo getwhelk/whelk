@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nothing leaves the device, including by backup. Cloud backup and device
+  transfer are both refused outright rather than filtered: the event log is the
+  user's record, it is encrypted with a key that lives in this device's
+  keystore, and a copy of it anywhere else is the thing tenet 2 exists to
+  prevent. `android:allowBackup="false"` says the same thing in the manifest;
+  this file is the belt to that pair of braces.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="file" />
+        <exclude domain="external" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="file" />
+        <exclude domain="external" />
+    </device-transfer>
+</data-extraction-rules>

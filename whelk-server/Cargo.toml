@@ -1,0 +1,126 @@
+[package]
+name = "whelk-server"
+version = "2026.11.2"
+edition = "2021"
+description = "Whelk Server: a first-party Work backend. It drives an OpenAI-compatible model, runs tools inside the OS sandbox, records each session as whelk-core SessionEvents, and serves them over HTTP and SSE (docs/server-api.md)."
+publish = false
+
+[features]
+test-roots = []
+
+[[bin]]
+name = "whelk-server"
+path = "src/main.rs"
+
+[dependencies]
+# The event model, SSE parser, and OpenAI→SessionEvent mapper are reused
+# verbatim from the portable core — the hub emits NATIVE SessionEvents with
+# no mapper of its own, so the app decodes them without drift (docs/server-api.md).
+whelk-core = { path = "../whelk-core" }
+# The agent tools (read_file/list_dir/search/write_file/edit_file) the loop
+# advertises to the model and executes against the session workspace.
+whelk-tools = { path = "../whelk-tools" }
+# The connector host: per-conversation opt-in tools sourced hub-side. The hub
+# unions an enabled connector's tools into the loop and routes owned calls to it,
+# stamping ToolSource for badging. The registry is agent-agnostic by design, so
+# the same host can later be exposed as an MCP endpoint (roadmap Decision, lean
+# yes) without coupling to this loop.
+whelk-connectors = { path = "../whelk-connectors" }
+# The ACP client: drives an agent-client-protocol harness (dsh) as a Work
+# backend. RD-865 wires it in — until now nothing linked it and its tests ran
+# unit-only. The mapping (ACP SessionUpdate -> Whelk SessionEvent) is reused
+# verbatim; the driver over it lives in `acp.rs`.
+whelk-acp = { path = "../whelk-acp" }
+# The ACP SDK itself, so the driver can name the protocol's own types
+# (Client/Agent roles, ByteStreams transport, the v1 request/response schema)
+# that whelk-acp's mapping already takes. Exact-pinned to the one version
+# whelk-acp pins, so both crates resolve to a single copy; the pin is there to
+# share that exact version rather than to track the newest release.
+agent-client-protocol = "=1.2.0"
+# Bridges the spawned harness's tokio child pipes to the SDK's `ByteStreams`,
+# which speaks the `futures` IO traits. Already resolved in this tree as a
+# transitive dependency; `compat` is the only added feature.
+tokio-util = { version = "0.7", features = ["compat"] }
+
+# The chosen stack (roadmap Decision, resolved 2026-07-24): tokio + hyper, no
+# axum/reqwest — the smallest tree over the audited async base, closest to the
+# serde-only core's ethos. The HTTP surface is ~6 routes and we already
+# hand-roll SSE framing, so a framework earns nothing here.
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "net",
+    "macros",
+    "sync",
+    "io-util",
+    "time",
+    "fs",
+    # The operator's hooks spawn a program per matching call (RD-413).
+    # Declared rather than inherited: it compiled without this because
+    # `whelk-connectors` asks for `process` for rmcp's stdio transport and
+    # cargo unifies features, so dropping that transport would have broken
+    # `hooks.rs` from a diff touching neither file.
+    "process",
+    "signal",
+] }
+hyper = { version = "1", features = ["server", "client", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+tokio-stream = "0.1"
+bytes = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+
+# TLS for the inference proxy's cloud upstreams (RD-593; Duncan's decision,
+# 2026-08-11). Tenet 7 names TLS as the class that must be taken rather than
+# written, so this is a taken, pinned implementation like swift-nio-ssh,
+# swift-crypto, landlock and seccompiler before it.
+#
+# `tokio-rustls` rather than `hyper-rustls`: the proxy drives
+# `hyper::client::conn::http1::handshake` directly, so all it needs is a stream
+# to hand it. `hyper-rustls` integrates with the higher-level `hyper-util`
+# client this crate does not use, and would bring that tree for nothing.
+#
+# `ring` rather than the default `aws-lc-rs`: the default pulls a C and assembly
+# build with a cmake requirement, and this crate is built on two platforms plus
+# CI. `ring` is the portable backend and rustls supports both first-class.
+#
+# Exact-pinned, and both are past the 7-day minimum release age.
+tokio-rustls = { version = "=0.26.4", default-features = false, features = [
+  "ring",
+  "tls12",
+  "logging",
+] }
+# Mozilla's root store, bundled. Deliberately NOT `rustls-native-certs`: reading
+# the platform trust store is what native-tls would have done, and the reason
+# rustls was chosen over it is that the hub must behave the same on macOS and
+# Linux. A bundled root store is the same set of roots on both.
+webpki-roots = "=1.0.9"
+
+# AES-256-GCM and PBKDF2 to open the sealed org sub-key the account delivers
+# to the operator (RD-737). Tenet 7 names key derivation and AEAD as the class
+# taken rather than written. Already in the tree as the rustls backend above,
+# so this declares a crate the binary already carries. Exact-pinned.
+ring = "=0.17.14"
+# Renders the whelk://seat invite as a QR on the /admin page (RD-737). A QR
+# encoder is common functionality with Reed-Solomon error correction, taken
+# rather than reimplemented. Default features off, `svg` only, so the heavy
+# `image` backend stays out. The CLI takes the same crate for a terminal QR.
+qrcode = { version = "=0.14.1", default-features = false, features = ["svg"] }
+instant-acme = { version = "=0.8.5", default-features = false, features = ["ring", "rcgen"] }
+aws-sigv4 = { version = "=1.6.0", default-features = false, features = ["sign-http", "http1"] }
+aws-credential-types = "=1.3.0"
+aws-smithy-runtime-api = { version = "=1.18.0", default-features = false, features = ["client"] }
+lettre = { version = "=0.11.23", default-features = false, features = [
+  "smtp-transport",
+  "tokio1-rustls",
+  "ring",
+  "webpki-roots",
+] }
+web-push-native = { version = "=0.5.0", default-features = false }
+p256 = { version = "=0.13.2", features = ["ecdsa", "pem"] }
+
+[dev-dependencies]
+rcgen = { version = "=0.14.10", default-features = false, features = ["ring", "pem", "x509-parser"] }
+whelk-server = { path = ".", features = ["test-roots"] }
+tokio = { version = "1", features = ["test-util"] }

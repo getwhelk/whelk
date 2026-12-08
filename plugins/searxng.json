@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "searxng",
+  "name": "SearXNG",
+  "author": "Whelk",
+  "origin": "https://github.com/searxng/searxng",
+  "transport": {
+    "kind": "http_service",
+    "container_port": 8080,
+    "health_path": "/"
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Search the web through the SearXNG that this server runs. Returns a list of results with a title, a URL and a snippet.",
+      "reaches_third_party": true
+    }
+  ],
+  "placement": {
+    "kind": "container"
+  },
+  "runtime": {
+    "kind": "container",
+    "image": "searxng/searxng@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "egress": {
+    "declared": {
+      "hosts": ["duckduckgo.com", "lite.duckduckgo.com", "html.duckduckgo.com"]
+    }
+  },
+  "lifecycle": "shared",
+  "boundary": "local"
+}

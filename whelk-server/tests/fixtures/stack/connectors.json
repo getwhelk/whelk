@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mcp_servers": [
+    { "name": "scriptorium", "url": "https://scriptorium.example/mcp", "bearer_env": "SCRIPTORIUM_TOKEN" }
+  ],
+  "stdio_network": ["notes"],
+  "searxng_url": "http://127.0.0.1:8888",
+  "feeds": ["https://news.example/feed.xml"],
+  "gateway": { "enabled": true, "connectors": ["notion"] }
+}

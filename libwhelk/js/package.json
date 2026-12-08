@@ -1,0 +1,28 @@
+{
+  "name": "@getwhelk/core",
+  "version": "2026.11.2",
+  "description": "Whelk's core over its C ABI: the event fold, pairing codes, slash commands, replay and Whelk Server sessions.",
+  "type": "module",
+  "module": "whelk.ts",
+  "types": "whelk.ts",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getwhelk/libwhelk.git"
+  },
+  "publishConfig": {
+    "registry": "https://downloads.getwhelk.com"
+  },
+  "files": [
+    "whelk.ts",
+    "partner.ts",
+    "libwhelk.so",
+    "libwhelk.dylib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Only to tell you a Work session is waiting on your answer. The wake
+         itself carries an opaque id and a countdown and nothing else. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Voice mode. The audio is recognized by the device's own on-device
+         recognizer and never leaves: VoiceTranscriber asks for
+         createOnDeviceSpeechRecognizer and refuses rather than falling back to
+         the ordinary recognizer, which streams the microphone to a remote
+         service on most phones. Asked for only when the microphone control is
+         pressed. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Scanning the QR of a sync link. Asked for only when the scan control is
+         pressed. Frames are decoded on the device and never stored. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+
+    <!-- Package visibility for the UnifiedPush distributor.
+         From API 30 a query for another app's components returns nothing
+         unless it is declared here, and the protocol is spoken directly rather
+         than through the connector library that would otherwise supply this.
+         Without it `queryBroadcastReceivers` finds no distributor however many
+         are installed, Settings reports "No distributor installed", and the
+         whole wake path behind it is unreachable. An explicit broadcast to an
+         invisible package is silently dropped too, so registration could not
+         work either. -->
+    <queries>
+        <intent>
+            <action android:name="org.unifiedpush.android.distributor.REGISTER" />
+        </intent>
+        <!-- The synthesizer that reads a reply aloud. From API 30 a query for
+             another package's components returns nothing unless it is declared,
+             so without this TextToSpeech finds no engine and voice mode is
+             silent on the way back. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".WhelkApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Whelk"
+        tools:targetApi="34"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- singleTask so a share reaches the running app. onNewIntent is only
+             delivered to a singleTop, singleTask or singleInstance activity,
+             and the share sheet launches with NEW_TASK. Left as the default,
+             sharing into an open Whelk stacked a second copy of the whole app
+             instead: a fresh composition, a fresh nav stack, and the previous
+             screen's pending draft write thrown away. -->
+        <activity
+            android:name=".WhelkActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Whelk">
+            <!-- Share-sheet ingestion, the Android half of WhelkShareExtension.
+                 Declared now that WhelkActivity reads the intent: text becomes a
+                 new conversation's opening prompt, a file becomes an attachment
+                 on it. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="whelk" android:host="seat" />
+            </intent-filter>
+
+            <!-- A pairing code opened from a message: whelk://pair?blob=...
+                 WhelkActivity opens the pair screen with the code filled in and
+                 read, so the person only confirms what it adds. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="whelk" android:host="pair" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="whelk" android:host="watch" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="whelk" />
+                <data android:host="new" />
+                <data android:host="conversation" />
+                <data android:host="settings" />
+            </intent-filter>
+
+        </activity>
+
+        <activity-alias
+            android:name=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".WhelkActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".TuckLauncher"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_tuck"
+            android:roundIcon="@mipmap/ic_launcher_tuck"
+            android:targetActivity=".WhelkActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <service
+            android:name="app.whelk.quick.NewChatTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_kind_chat"
+            android:label="@string/new_chat"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name="app.whelk.quick.NewChatWidget"
+            android:exported="false"
+            android:label="@string/new_chat">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/new_chat_widget" />
+        </receiver>
+
+        <receiver
+            android:name="app.whelk.push.UnifiedPushReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.NEW_ENDPOINT" />
+                <action android:name="org.unifiedpush.android.connector.UNREGISTERED" />
+                <action android:name="org.unifiedpush.android.connector.MESSAGE" />
+                <action android:name="org.unifiedpush.android.connector.REGISTRATION_FAILED" />
+            </intent-filter>
+        </receiver>
+    
+        <!-- Answers a parked question from a notification button, without
+             opening the app: the same call the chat's card makes. -->
+        <receiver
+            android:name="app.whelk.push.WakeAnswerReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            tools:node="remove" />
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            tools:node="remove" />
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            tools:node="remove" />
+
+        <!-- Hands an exported transcript to another app as a stream.
+
+             An Intent's extras travel through the Binder buffer, which is about
+             1 MB and shared across the process, so a long conversation put in
+             EXTRA_TEXT throws TransactionTooLargeException and crashes the share.
+             A content:// URI has no such ceiling, which is also what the Apple
+             client's transfer representation gets from the OS.
+
+             Not exported, and no permission of its own: a reader is granted one
+             URI at a time by the Intent that carries it, and only for as long as
+             that Intent lives. `file_paths.xml` names the one directory this can
+             ever publish. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.exports"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

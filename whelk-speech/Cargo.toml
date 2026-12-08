@@ -1,0 +1,22 @@
+[package]
+name = "whelk-speech"
+version = "2026.10.0"
+edition = "2021"
+description = "whelk-speech: on-device speech to text for the Rust clients, over whisper.cpp."
+publish = false
+
+[lib]
+name = "whelk_speech"
+path = "src/lib.rs"
+
+[features]
+default = ["audio"]
+# `audio` carries the native capture and whisper.cpp engine. It is on by
+# default, so the clients that a person runs get voice. The server-install CLI
+# builds without it (whelk-cli -> whelk-tui with no `speech`), so the headless
+# server image needs no ALSA, pkg-config or whisper.cpp toolchain.
+audio = ["dep:cpal", "dep:whisper-rs"]
+
+[dependencies]
+cpal = { version = "=0.18.2", optional = true }
+whisper-rs = { version = "=0.16.0", optional = true }

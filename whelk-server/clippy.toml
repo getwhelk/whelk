@@ -1,0 +1,13 @@
+# `Mutex::lock` is disallowed in the hub.
+#
+# It returns a poisoned error for the rest of the process once any thread panics
+# while holding the lock, and the hub's sessions live behind one process-wide
+# mutex: a single panic in a request handler used to make every route 500 until
+# someone restarted the hub. `crate::lock::LockRecover::lock_recover` takes the
+# lock and recovers the value instead. See src/lock.rs for why recovery is right
+# for this state and not a general rule.
+disallowed-methods = [
+  { path = "std::sync::Mutex::lock", reason = "use crate::lock::LockRecover::lock_recover, which a panic elsewhere cannot brick" },
+  { path = "std::sync::RwLock::read", reason = "use crate::lock::RwLockRecover::read_recover" },
+  { path = "std::sync::RwLock::write", reason = "use crate::lock::RwLockRecover::write_recover" },
+]

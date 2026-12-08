@@ -1,0 +1,145 @@
+{
+  "conversation": "c-merged-order",
+  "rows": [
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 1,
+      "timestamp": 1759500001000,
+      "type": "message_start",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"u1\",\"role\":\"user\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 2,
+      "timestamp": 1759500002000,
+      "type": "message_delta",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"u1\",\"channel\":\"text\",\"text\":\"Plan the trip.\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 3,
+      "timestamp": 1759500003000,
+      "type": "message_end",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"u1\",\"stop_reason\":\"natural\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 4,
+      "timestamp": 1759500004000,
+      "type": "message_start",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"a-note\",\"role\":\"user\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 5,
+      "timestamp": 1759500005000,
+      "type": "message_delta",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"a-note\",\"channel\":\"text\",\"text\":\"Add the ferry.\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 6,
+      "timestamp": 1759500006000,
+      "type": "message_end",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"a-note\",\"stop_reason\":\"natural\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 7,
+      "timestamp": 1759500007000,
+      "type": "message_start",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"a-late\",\"role\":\"user\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 8,
+      "timestamp": 1759500008000,
+      "type": "message_delta",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"a-late\",\"channel\":\"text\",\"text\":\"Book it.\"}"
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 9,
+      "timestamp": 1759500009000,
+      "type": "message_end",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"a-late\",\"stop_reason\":\"natural\"}"
+    },
+    {
+      "device": "bfd79bee5730679daae2cb9af1636d0446509838c2474fffb5247d92ed89aa6c",
+      "seq": 4,
+      "timestamp": 1759500604000,
+      "type": "message_start",
+      "event": "{\"type\":\"message_start\",\"message_id\":\"b-note\",\"role\":\"user\"}"
+    },
+    {
+      "device": "bfd79bee5730679daae2cb9af1636d0446509838c2474fffb5247d92ed89aa6c",
+      "seq": 5,
+      "timestamp": 1759500605000,
+      "type": "message_delta",
+      "event": "{\"type\":\"message_delta\",\"message_id\":\"b-note\",\"channel\":\"text\",\"text\":\"Add the train.\"}"
+    },
+    {
+      "device": "bfd79bee5730679daae2cb9af1636d0446509838c2474fffb5247d92ed89aa6c",
+      "seq": 6,
+      "timestamp": 1759500606000,
+      "type": "message_end",
+      "event": "{\"type\":\"message_end\",\"message_id\":\"b-note\",\"stop_reason\":\"natural\"}"
+    }
+  ],
+  "merged": [
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 1
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 2
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 3
+    },
+    {
+      "device": "bfd79bee5730679daae2cb9af1636d0446509838c2474fffb5247d92ed89aa6c",
+      "seq": 4
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 4
+    },
+    {
+      "device": "bfd79bee5730679daae2cb9af1636d0446509838c2474fffb5247d92ed89aa6c",
+      "seq": 5
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 5
+    },
+    {
+      "device": "bfd79bee5730679daae2cb9af1636d0446509838c2474fffb5247d92ed89aa6c",
+      "seq": 6
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 6
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 7
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 8
+    },
+    {
+      "device": "dd5e8641af47e250fe2bdb2b4e4d0cb910154cee5c4122d814b5b7ce6b78f3bb",
+      "seq": 9
+    }
+  ],
+  "messages": [
+    "u1",
+    "b-note",
+    "a-note",
+    "a-late"
+  ]
+}

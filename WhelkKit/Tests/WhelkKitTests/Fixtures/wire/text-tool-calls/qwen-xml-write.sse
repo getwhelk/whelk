@@ -1,0 +1,16 @@
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "Writing it.\n\n<", "role": "assistant"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "tool_"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "call>\n<function=write_"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "file>\n<parameter=path>\nsrc/main.rs\n</param"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "eter>\n<parameter=content>\nfn main() {\n    println!(\"<hi>\");\n}\n\n</parameter>\n<parameter=mode>\n420\n</parameter>\n</function>\n</tool_call>"}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {"content": "\nWrote it."}, "finish_reason": null}]}
+
+data: {"model": "qwen3.8-27b-mlx", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+
+data: [DONE]
+

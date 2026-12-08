@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Background pushes, for the opt-in wake when a Work session parks on a
+	     question. "development" here; the TestFlight/App Store build takes the
+	     production environment from its provisioning profile. A token minted
+	     against one environment is rejected outright by the other, which reads
+	     as a broken relay rather than as the wrong setting. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- The App Group the share extension hands files across. A custom-scheme
+	     URL is a string, so bytes can't ride whelk://share; the extension
+	     writes a drop into this shared container and the URL carries only its
+	     id. Read-once on the app side, so nothing shared lingers there. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.app.whelk.Whelk</string>
+	</array>
+	<!-- The private network. The app installs and starts a packet tunnel that
+	     WhelkTunnel runs; the app itself moves no packets. Without this the
+	     manager saves and the tunnel never starts, which reads as a server
+	     that will not answer. -->
+	<key>com.apple.developer.networking.networkextension</key>
+	<array>
+		<string>packet-tunnel-provider</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)app.whelk.Whelk</string>
+		<string>$(AppIdentifierPrefix)app.whelk.overlay</string>
+	</array>
+</dict>
+</plist>

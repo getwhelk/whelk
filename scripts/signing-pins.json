@@ -1,0 +1,5 @@
+{
+  "_comment": "Signing certificates the Android channels ship under, held by xtask lint-signing-pins because a user's record depends on them and nothing else notices when one moves. Both are now checked against a real certificate rather than trusted: foss against the built APK by apksigner, play against the Play Developer API by play-signing-cert.sh before a release publishes. The play value was corrected on 2026-08-09 after that check fired on its first real run: the recorded value matched neither Play nor the keystore, so it had been read off the wrong place in the console.",
+  "foss_signing_key_sha256": "DA:30:C1:0E:8A:82:7F:FD:CE:47:20:80:C8:A2:FF:4D:04:9B:E9:37:25:07:37:54:2C:46:AF:1F:4D:1A:DB:12",
+  "play_app_signing_key_sha256": "05:A1:E8:D0:CC:37:67:74:97:66:A0:27:98:56:52:30:11:38:21:C8:FF:8A:84:EC:C6:C9:C6:69:CB:3B:D7:60"
+}
