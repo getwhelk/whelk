@@ -17,6 +17,11 @@ lists each secret and each environment that the repository needs.
 - `scripts/actionlint.sh` checks each workflow with actionlint 1.7.12. The script
   downloads the binary and checks its SHA-256. The `lint` job and
   `precheck.sh` run it.
+- `ci.yml` and `release.yml` each have a `fail-fast` job. It reads the jobs of
+  the run every 20 seconds. At the first failed job, it cancels the run, so the
+  other jobs stop. `ci.yml` runs it only for a pull request or a push, not when
+  `release.yml` calls `ci.yml`. A pull request from a fork gets a read-only
+  token, so its run continues to the end.
 - Dependabot opens one grouped pull request each week for the pinned actions. It
   waits seven days after a release (`.github/dependabot.yml`).
 
