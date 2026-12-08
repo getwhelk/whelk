@@ -204,7 +204,7 @@ def read_profile(path: Path) -> dict | None:
         return None
 
 
-def newest_profiles(report: Report, directory: Path) -> dict[str, tuple[datetime.datetime, Path, dict]]:
+def newest_profiles(report: Report, directories: list[Path]) -> dict[str, tuple[datetime.datetime, Path, dict]]:
     """The newest profile found for each profile *name*, keyed by that name.
 
     Newest wins. A browser saves a regenerated profile beside the stale one as
@@ -212,7 +212,8 @@ def newest_profiles(report: Report, directory: Path) -> dict[str, tuple[datetime
     picking by name picks exactly the wrong file.
     """
     by_name: dict[str, tuple[datetime.datetime, Path, dict]] = {}
-    for path in sorted(directory.glob("*.mobileprovision")) + sorted(directory.glob("*.provisionprofile")):
+    paths = [p for d in directories for pattern in ("*.mobileprovision", "*.provisionprofile") for p in sorted(d.glob(pattern))]
+    for path in paths:
         payload = read_profile(path)
         if not payload:
             report.warn(f"{path.name} could not be decoded; skipped.")
@@ -257,7 +258,9 @@ def check_profiles(report: Report, by_name: dict[str, tuple[datetime.datetime, P
         entitlements = payload.get("Entitlements", {})
 
         wanted_bundle = requirement["bundle_id"]
-        actual = entitlements.get("application-identifier", "")
+        actual = entitlements.get("application-identifier") or entitlements.get(
+            "com.apple.application-identifier", ""
+        )
         if wanted_bundle and not actual.endswith("." + wanted_bundle):
             report.blocker(
                 f'"{profile_name}" is bound to {actual or "nothing"}, but target '
@@ -785,8 +788,8 @@ def main() -> int:
     parser.add_argument(
         "--profiles",
         type=Path,
-        default=Path.home() / "Downloads",
-        help="Where to look for .mobileprovision files (default: ~/Downloads).",
+        action="append",
+        help="A folder to read .mobileprovision files from. Repeat it for more folders (default: ~/Downloads).",
     )
     parser.add_argument(
         "--apns-key",
@@ -801,7 +804,7 @@ def main() -> int:
     args = parser.parse_args()
 
     report = Report()
-    profiles = newest_profiles(report, args.profiles)
+    profiles = newest_profiles(report, args.profiles or [Path.home() / "Downloads"])
     check_profiles(report, profiles)
     check_secrets(report)
     check_secret_freshness(report, profiles)
