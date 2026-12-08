@@ -551,9 +551,12 @@ pub fn run_curl(curl: &str, url: &str, config: &str) -> Result<(u16, String), St
         format!("couldn't run curl for the API call: {e}. Install curl on the server.")
     })?;
     if let Some(mut stdin) = child.stdin.take() {
-        stdin
-            .write_all(config.as_bytes())
-            .map_err(|e| format!("couldn't hand the request to curl: {e}"))?;
+        match stdin.write_all(config.as_bytes()) {
+            Err(e) if e.kind() != std::io::ErrorKind::BrokenPipe => {
+                return Err(format!("couldn't hand the request to curl: {e}"));
+            }
+            _ => {}
+        }
     }
     let output = child
         .wait_with_output()
