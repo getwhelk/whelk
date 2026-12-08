@@ -226,6 +226,19 @@ def newest_profiles(report: Report, directories: list[Path]) -> dict[str, tuple[
     return by_name
 
 
+def profile_carries(claim: str, entitlements: dict) -> bool:
+    """Does a profile grant this entitlement claim?
+
+    The App Sandbox claims (com.apple.security.*) are the app's own, and no
+    profile carries them. App Groups have their own check. A macOS profile
+    spells a portal capability with the com.apple.developer. prefix that the
+    entitlements file leaves out, as in aps-environment.
+    """
+    if claim.startswith("com.apple.security."):
+        return True
+    return claim in entitlements or f"com.apple.developer.{claim}" in entitlements
+
+
 def check_profiles(report: Report, by_name: dict[str, tuple[datetime.datetime, Path, dict]]) -> None:
     """Do the profiles on disk honor what the targets claim?
 
@@ -269,9 +282,7 @@ def check_profiles(report: Report, by_name: dict[str, tuple[datetime.datetime, P
             )
 
         for claim in sorted(requirement["entitlements"]):
-            if claim == "com.apple.security.application-groups":
-                continue
-            if claim not in entitlements:
+            if not profile_carries(claim, entitlements):
                 report.blocker(
                     f'{requirement["target"]} declares {claim} but "{profile_name}" does not '
                     "carry it. Enable the capability on the App ID and regenerate the profile: "
@@ -769,6 +780,30 @@ def self_test() -> int:
             )
         if found != expected:
             print(f"  FAIL {label}: expected {expected}, got {found}")
+            failures += 1
+        else:
+            print(f"  ok   {label}")
+
+    carry_cases = [
+        ("an iOS profile carries aps-environment as is", "aps-environment", {"aps-environment": "production"}, True),
+        (
+            "a macOS profile carries it with the developer prefix",
+            "aps-environment",
+            {"com.apple.developer.aps-environment": "production"},
+            True,
+        ),
+        ("an App Sandbox claim needs no profile", "com.apple.security.device.camera", {}, True),
+        ("a portal capability that the profile lacks is missing", "aps-environment", {}, False),
+        (
+            "a networkextension claim must be in the profile",
+            "com.apple.developer.networking.networkextension",
+            {},
+            False,
+        ),
+    ]
+    for label, claim, entitlements, expected in carry_cases:
+        if profile_carries(claim, entitlements) != expected:
+            print(f"  FAIL {label}: expected {expected}")
             failures += 1
         else:
             print(f"  ok   {label}")
