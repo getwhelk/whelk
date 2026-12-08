@@ -28,6 +28,26 @@ env:
   WHELK_CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
 
 jobs:
+  fail-fast:
+    name: fail-fast
+    if: inputs.select == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/cancel-on-failure.sh
+          sparse-checkout-cone-mode: false
+      - name: Cancel the run at the first failed job
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/cancel-on-failure.sh
+
   changes:
     name: Select the check jobs
     runs-on: ubuntu-latest

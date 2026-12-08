@@ -25,6 +25,25 @@ defaults:
     shell: bash ci/step.sh {0}
 
 jobs:
+  fail-fast:
+    name: fail-fast
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/cancel-on-failure.sh
+          sparse-checkout-cone-mode: false
+      - name: Cancel the run at the first failed job
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/cancel-on-failure.sh
+
   plan:
     name: Plan the release
     runs-on: ubuntu-latest
