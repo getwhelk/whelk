@@ -152,6 +152,17 @@ impl RelayConfig {
 
 pub const RELAY_TIMEOUT: Duration = Duration::from_secs(10);
 
+fn hand_config(child: &mut std::process::Child, config: &str) -> std::io::Result<()> {
+    use std::io::Write;
+    let Some(mut stdin) = child.stdin.take() else {
+        return Ok(());
+    };
+    match stdin.write_all(config.as_bytes()) {
+        Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => Ok(()),
+        other => other,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -456,7 +467,6 @@ fn opaque_id() -> String {
 }
 
 fn send_unified_wake(endpoint: &str, expires_in: u64) -> Result<WakeDelivery, String> {
-    use std::io::Write;
     use std::process::Stdio;
 
     let body = serde_json::json!({
@@ -482,11 +492,8 @@ fn send_unified_wake(endpoint: &str, expires_in: u64) -> Result<WakeDelivery, St
         .spawn()
         .map_err(|e| format!("could not run curl: {e}"))?;
 
-    if let Some(mut stdin) = child.stdin.take() {
-        stdin
-            .write_all(config.as_bytes())
-            .map_err(|e| format!("could not write the wake request: {e}"))?;
-    }
+    hand_config(&mut child, &config)
+        .map_err(|e| format!("could not write the wake request: {e}"))?;
     let output = child
         .wait_with_output()
         .map_err(|e| format!("curl did not finish: {e}"))?;
@@ -531,7 +538,6 @@ mod delivery_tests {
 }
 
 fn send_wake(relay: &RelayConfig, wake: &WakeRequest) -> Result<Vec<String>, String> {
-    use std::io::Write;
     use std::process::Stdio;
 
     let body = serde_json::to_string(wake).map_err(|e| e.to_string())?;
@@ -560,12 +566,7 @@ fn send_wake(relay: &RelayConfig, wake: &WakeRequest) -> Result<Vec<String>, Str
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|e| format!("could not run curl: {e}"))?;
-    child
-        .stdin
-        .take()
-        .ok_or_else(|| "curl stdin unavailable".to_string())?
-        .write_all(config.as_bytes())
-        .map_err(|e| e.to_string())?;
+    hand_config(&mut child, &config).map_err(|e| e.to_string())?;
     let output = child.wait_with_output().map_err(|e| e.to_string())?;
     if !output.status.success() {
         return Err(String::from_utf8_lossy(&output.stderr).trim().to_string());

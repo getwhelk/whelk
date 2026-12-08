@@ -1,4 +1,3 @@
-use std::io::Write;
 use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
@@ -550,14 +549,8 @@ pub fn run_curl(curl: &str, url: &str, config: &str) -> Result<(u16, String), St
     let mut child = command.spawn().map_err(|e| {
         format!("couldn't run curl for the API call: {e}. Install curl on the server.")
     })?;
-    if let Some(mut stdin) = child.stdin.take() {
-        match stdin.write_all(config.as_bytes()) {
-            Err(e) if e.kind() != std::io::ErrorKind::BrokenPipe => {
-                return Err(format!("couldn't hand the request to curl: {e}"));
-            }
-            _ => {}
-        }
-    }
+    crate::curl_stdin::hand_config(&mut child, config)
+        .map_err(|e| format!("couldn't hand the request to curl: {e}"))?;
     let output = child
         .wait_with_output()
         .map_err(|e| format!("curl stopped before it answered: {e}"))?;

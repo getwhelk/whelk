@@ -1,4 +1,3 @@
-use std::io::Write;
 use std::process::Stdio;
 
 use crate::openapi::Credential;
@@ -338,16 +337,9 @@ impl NotionConnector {
                 "Could not run curl for the Notion call: {e}. Install curl on the server."
             ))
         })?;
-        if let Some(mut stdin) = child.stdin.take() {
-            match stdin.write_all(config.as_bytes()) {
-                Err(e) if e.kind() != std::io::ErrorKind::BrokenPipe => {
-                    return Err(ConnectorError::Failed(format!(
-                        "Could not hand the request to curl: {e}"
-                    )));
-                }
-                _ => {}
-            }
-        }
+        crate::curl_stdin::hand_config(&mut child, &config).map_err(|e| {
+            ConnectorError::Failed(format!("Could not hand the request to curl: {e}"))
+        })?;
         let output = child
             .wait_with_output()
             .map_err(|e| ConnectorError::Failed(format!("curl did not finish: {e}")))?;
