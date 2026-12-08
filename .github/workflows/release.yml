@@ -730,6 +730,9 @@ jobs:
       group: release-server
       cancel-in-progress: false
     env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
       WHELK_CI_SHA: ${{ github.sha }}
       WHELK_CI_REF: ${{ github.ref }}
       WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
@@ -992,6 +995,9 @@ jobs:
       group: release-linux
       cancel-in-progress: false
     env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
       WHELK_CI_SHA: ${{ github.sha }}
       WHELK_CI_REF: ${{ github.ref }}
       WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
@@ -1085,6 +1091,9 @@ jobs:
       group: release-tui-linux
       cancel-in-progress: false
     env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
       WHELK_CI_SHA: ${{ github.sha }}
       WHELK_CI_REF: ${{ github.ref }}
       WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
@@ -1272,6 +1281,9 @@ jobs:
       group: release-libwhelk-linux
       cancel-in-progress: false
     env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
       WHELK_CI_SHA: ${{ github.sha }}
       WHELK_CI_REF: ${{ github.ref }}
       WHELK_CI_CHANNEL: ${{ needs.plan.outputs.channel }}
@@ -1391,6 +1403,9 @@ jobs:
     timeout-minutes: 30
     container: docker.io/library/debian:bookworm-slim
     env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
       WHELK_CI_BUILD: ${{ needs.plan.outputs.build }}
     steps:
       - name: Install the test tools

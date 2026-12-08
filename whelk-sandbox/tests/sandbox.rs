@@ -12,7 +12,12 @@ struct TempWorkspace {
 
 impl TempWorkspace {
     fn new() -> Self {
-        let raw = PathBuf::from("/private/tmp").join(format!(
+        let base = if cfg!(target_os = "macos") {
+            PathBuf::from("/private/tmp")
+        } else {
+            std::env::temp_dir()
+        };
+        let raw = base.join(format!(
             "whelk-sandbox-{}-{}",
             std::process::id(),
             N.fetch_add(1, Ordering::SeqCst)
@@ -342,14 +347,39 @@ fn a_non_allowlisted_program_is_refused_before_launch() {
 #[test]
 fn a_non_allowlisted_binary_cannot_be_exec_d_from_the_shell() {
     let ws = TempWorkspace::new();
+    let probe = unallowed_probe();
     let out = default_sandbox()
-        .run(&bash(&ws, "/usr/bin/id; echo AFTER"))
+        .run(&bash(
+            &ws,
+            &format!("{} >/dev/null 2>&1; echo rc=$?", probe.display()),
+        ))
         .unwrap();
     assert!(
-        !out.stdout.contains("uid="),
-        "a non-allowlisted binary must not execute: {}",
+        out.stdout.contains("rc=126"),
+        "{} is not allowlisted and must not execute: {}",
+        probe.display(),
         out.stdout
     );
+}
+
+fn unallowed_probe() -> PathBuf {
+    use std::os::unix::fs::MetadataExt;
+    let allowed: Vec<(u64, u64)> = Allowlist::coding_defaults()
+        .paths()
+        .iter()
+        .filter_map(|p| std::fs::metadata(p).ok())
+        .map(|m| (m.dev(), m.ino()))
+        .collect();
+    [
+        "/usr/bin/id",
+        "/usr/bin/getent",
+        "/usr/bin/locale",
+        "/usr/bin/iconv",
+    ]
+    .iter()
+    .map(PathBuf::from)
+    .find(|p| std::fs::metadata(p).is_ok_and(|m| !allowed.contains(&(m.dev(), m.ino()))))
+    .expect("no probe program outside the allowlist exists on this host")
 }
 
 #[cfg(any(target_os = "macos", target_os = "linux"))]
