@@ -92,6 +92,7 @@ jobs:
     if: needs.plan.outputs.nightly == 'true'
     permissions:
       contents: read
+      actions: write
     uses: ./.github/workflows/ci.yml
     with:
       select: rust first-answer
@@ -102,6 +103,7 @@ jobs:
     if: needs.plan.outputs.nightly == 'true'
     permissions:
       contents: read
+      actions: write
     uses: ./.github/workflows/ci.yml
     with:
       select: apple-ui
@@ -112,6 +114,7 @@ jobs:
     if: needs.plan.outputs.nightly == 'true'
     permissions:
       contents: read
+      actions: write
     uses: ./.github/workflows/ci.yml
     with:
       select: android
