@@ -20,8 +20,11 @@ lists each secret and each environment that the repository needs.
 - `ci.yml` and `release.yml` each have a `fail-fast` job. It reads the jobs of
   the run every 20 seconds. At the first failed job, it cancels the run, so the
   other jobs stop. `ci.yml` runs it only for a pull request or a push, not when
-  `release.yml` calls `ci.yml`. A pull request from a fork gets a read-only
-  token, so its run continues to the end.
+  `release.yml` calls `ci.yml`. GitHub does not start a called workflow that
+  asks for more access than its caller gives. So each `release.yml` job that
+  calls `ci.yml` grants `actions: write`, although the `fail-fast` job is then
+  skipped. A pull request from a fork gets a read-only token, so its run
+  continues to the end.
 - Dependabot opens one grouped pull request each week for the pinned actions. It
   waits seven days after a release (`.github/dependabot.yml`).
 
