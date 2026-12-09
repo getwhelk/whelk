@@ -16,7 +16,7 @@ final class SeatPairedGoldenPathUITests: XCTestCase {
       "-whelk-seed-model", model,
       "-whelk-seed-seat",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let newChat = app.buttons["New chat"].firstMatch
     XCTAssertTrue(

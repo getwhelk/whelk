@@ -18,7 +18,7 @@ final class AgentWorkE2ETests: XCTestCase {
     if let model = env["WHELK_OPENCODE_MODEL"] {
       app.launchArguments += ["-agentModel", model]
     }
-    app.launch()
+    app.launchAndSettle()
 
     let armEntry = app.buttons["Add a workspace…"].firstMatch
     XCTAssertTrue(

@@ -16,7 +16,7 @@ final class WaitingForYouUITests: XCTestCase {
       "-whelk-seed-armed",
       "-whelk-seed-parked",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let entry = app.buttons["waiting-entry"].firstMatch
     let row = app.buttons["waiting-row"].firstMatch

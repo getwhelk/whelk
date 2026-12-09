@@ -13,7 +13,7 @@ final class PairServerUITests: XCTestCase {
   private func launchedOnTheAnswerStep() -> XCUIApplication {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
     XCTAssertTrue(
       app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10),
       "First run should open on the one setup flow"
@@ -52,7 +52,7 @@ final class PairServerUITests: XCTestCase {
 
     app.buttons["setup-pair-button"].firstMatch.tap()
 
-    let blobField = app.textFields["pairing-blob-field"].firstMatch
+    let blobField = app.descendants(matching: .any)["pairing-blob-field"].firstMatch
     XCTAssertTrue(
       blobField.waitForExistence(timeout: 5), "The pair entry opens the paste field")
     blobField.tapAndType(Self.pairingBlobURL, in: app)

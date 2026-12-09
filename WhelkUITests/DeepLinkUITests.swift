@@ -13,7 +13,7 @@ final class DeepLinkUITests: XCTestCase {
       "-whelk-seed-server", "http://127.0.0.1:9",
       "-whelk-seed-model", "deep-link-model",
     ]
-    app.launch()
+    app.launchAndSettle()
     XCTAssertTrue(app.descendants(matching: .any)["Whelk"].firstMatch.waitForExistence(timeout: 10))
     return app
   }

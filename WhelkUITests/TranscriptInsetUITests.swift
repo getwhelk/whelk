@@ -67,7 +67,7 @@ final class TranscriptInsetUITests: XCTestCase {
       "-whelk-seed-model", model,
       "-agentServerURL", mockServerURL,
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let newChat = app.buttons["New chat"].firstMatch
     XCTAssertTrue(newChat.waitForExistence(timeout: 10), "Main UI should appear")

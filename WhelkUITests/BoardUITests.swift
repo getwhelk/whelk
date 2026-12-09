@@ -12,7 +12,7 @@ final class BoardUITests: XCTestCase {
       "-whelk-reset", "-whelk-seed-server", mockServerURL, "-whelk-seed-model", "seed-model",
       "-whelk-seed-board",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let projects = app.buttons["Projects"].firstMatch
     XCTAssertTrue(projects.waitForExistence(timeout: 10), "The projects button shows")

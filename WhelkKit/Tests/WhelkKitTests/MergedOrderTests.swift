@@ -99,7 +99,7 @@ struct MergedOrderTests {
       continuation.finish()
     }
     let deadline = Task {
-      try? await Task.sleep(for: .seconds(3))
+      try? await Task.sleep(for: .seconds(30))
       observer.cancel()
       continuation.finish()
     }

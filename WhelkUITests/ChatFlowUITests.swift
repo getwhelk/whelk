@@ -36,7 +36,7 @@ final class ChatFlowUITests: XCTestCase {
   private func launchOnboardAndStartChat() throws -> (app: XCUIApplication, composer: XCUIElement) {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(
       app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10),
@@ -49,7 +49,7 @@ final class ChatFlowUITests: XCTestCase {
       "The answer step offers the direct runtime option under the other ways to answer")
     direct.tap()
 
-    let urlField = app.textFields["setup-address-field"].firstMatch
+    let urlField = app.descendants(matching: .any)["setup-address-field"].firstMatch
     XCTAssertTrue(urlField.waitForExistence(timeout: 5), "The direct path needs its address field")
     urlField.typeExactlyOnOneLine(mockServerURL, in: app)
 
@@ -228,7 +228,7 @@ final class ChatFlowUITests: XCTestCase {
       "-whelk-seed-model", model,
       "-automaticRouting", "YES",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let newChat = app.buttons["New chat"].firstMatch
     XCTAssertTrue(newChat.waitForExistence(timeout: 5), "Main UI should offer New chat")

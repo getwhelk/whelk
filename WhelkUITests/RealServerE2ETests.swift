@@ -18,7 +18,7 @@ final class RealServerE2ETests: XCTestCase {
 
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10))
     app.buttons["Continue"].firstMatch.tap()
@@ -27,7 +27,7 @@ final class RealServerE2ETests: XCTestCase {
     XCTAssertTrue(direct.waitForExistence(timeout: 10))
     direct.tap()
 
-    let urlField = app.textFields["setup-address-field"].firstMatch
+    let urlField = app.descendants(matching: .any)["setup-address-field"].firstMatch
     XCTAssertTrue(urlField.waitForExistence(timeout: 5))
     urlField.typeExactlyOnOneLine(serverURL, in: app)
 

@@ -10,7 +10,7 @@ final class WorkOnlyOnboardingUITests: XCTestCase {
   private func launchedOnTheAnswerStep() -> XCUIApplication {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
     XCTAssertTrue(
       app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10),
       "First run should open on the one setup flow"
@@ -39,7 +39,7 @@ final class WorkOnlyOnboardingUITests: XCTestCase {
       disclosureText.tap()
     }
 
-    let agentField = app.textFields["setup-agent-url-field"].firstMatch
+    let agentField = app.descendants(matching: .any)["setup-agent-url-field"].firstMatch
     XCTAssertTrue(
       agentField.waitForExistence(timeout: 5), "The flow should offer an agent-server path")
     // On a device with an on-device model, the answer step is long, so the

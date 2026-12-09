@@ -12,7 +12,7 @@ final class FollowUpUITests: XCTestCase {
       "-whelk-reset", "-whelk-seed-server", mockServerURL, "-whelk-seed-model",
       "whelk/mock-slow-70b",
     ]
-    app.launch()
+    app.launchAndSettle()
     let newChat = app.buttons["New chat"].firstMatch
     XCTAssertTrue(newChat.waitForExistence(timeout: 10))
     newChat.tap()

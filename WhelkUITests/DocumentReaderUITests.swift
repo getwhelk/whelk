@@ -12,7 +12,7 @@ final class DocumentReaderUITests: XCTestCase {
       "-whelk-reset", "-whelk-seed-server", mockServerURL, "-whelk-seed-model", "seed-model",
       "-whelk-seed-document",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts["Seeded document"].firstMatch
     XCTAssertTrue(seeded.waitForExistence(timeout: 10), "The seeded conversation is listed")

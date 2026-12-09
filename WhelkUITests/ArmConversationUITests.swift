@@ -25,7 +25,7 @@ final class ArmConversationUITests: XCTestCase {
       app.swipeUpUntilHittable(openCode, from: app.staticTexts["ON YOUR NETWORK"].firstMatch),
       "The flow should offer adding an agent backend by address")
     openCode.tap()
-    let agentField = app.textFields["server-url-field"].firstMatch
+    let agentField = app.descendants(matching: .any)["server-url-field"].firstMatch
     XCTAssertTrue(
       agentField.waitForExistence(timeout: 5), "The agent form should expose a base URL field")
     agentField.typeExactlyOnOneLine(mockServerURL, in: app)

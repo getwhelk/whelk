@@ -15,7 +15,7 @@ final class RouteContinuityUITests: XCTestCase {
       "-whelk-seed-model", model,
       "-whelk-seed-failed-route",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts.matching(
       NSPredicate(format: "label CONTAINS %@", "Seeded failed route")

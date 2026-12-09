@@ -32,7 +32,7 @@ final class SettingsStatesUITests: XCTestCase {
   func testRosterLockedShowsSharedSectionAndHidesAdd() throws {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset", "-whelk-seed-shared-server"]
-    app.launch()
+    app.launchAndSettle()
     XCTAssertTrue(
       app.openSettingsCategory("whelkServer"),
       "Settings should open and the Whelk Server category should be reachable")

@@ -23,7 +23,7 @@ final class SetupFlowUITests: XCTestCase {
     // the device model off for a deterministic answer step; the pre-armed path
     // has its own test that forces it on.
     app.launchArguments = ["-whelk-reset", "-whelk-force-off-device-setup"]
-    app.launch()
+    app.launchAndSettle()
     return app
   }
 
@@ -171,7 +171,7 @@ final class SetupFlowUITests: XCTestCase {
   func testThePreArmedDeviceModelNeedsNoTap() throws {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset", "-whelk-force-on-device-setup"]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(
       app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10),
@@ -202,7 +202,7 @@ final class SetupFlowUITests: XCTestCase {
   func testAnAddressChoiceOffersAFieldThatSaysWhatItCosts() throws {
     let app = launchedOnTheAnswerStep()
 
-    let field = app.textFields["setup-address-field"].firstMatch
+    let field = app.descendants(matching: .any)["setup-address-field"].firstMatch
     XCTAssertFalse(
       field.exists,
       "The address field belongs to a choice, so it is not on screen before one is made"
