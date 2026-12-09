@@ -120,7 +120,8 @@ final class ChangesUITests: XCTestCase {
 
     let newName = app.descendants(matching: .any)["new-ref-name"].firstMatch
     XCTAssertTrue(newName.waitForExistence(timeout: 10), "The branch bar offers a new-branch field")
-    XCTAssertTrue(app.descendants(matching: .any)["ref-search"].firstMatch.exists, "and a branch search field")
+    XCTAssertTrue(
+      app.descendants(matching: .any)["ref-search"].firstMatch.exists, "and a branch search field")
     newName.tapAndType("feature/experiment", in: app)
     keepScreenshot("changes-branch-bar")
     app.buttons["create-branch"].firstMatch.tap()
