@@ -14,7 +14,7 @@ final class PresetsInSettingsUITests: XCTestCase {
       "-whelk-seed-server", mockServerURL,
       "-whelk-seed-model", model,
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let settings = app.buttons["Settings"].firstMatch
     XCTAssertTrue(settings.waitForExistence(timeout: 10), "Settings is reachable")

@@ -4,6 +4,26 @@ extension XCUIApplication {
   var chatComposer: XCUIElement {
     descendants(matching: .any)["chat-composer"].firstMatch
   }
+
+  func launchAndSettle(
+    timeout: TimeInterval = 30, file: StaticString = #filePath, line: UInt = #line
+  ) {
+    launch()
+    let screen = XCUIApplication(bundleIdentifier: "com.apple.springboard").frame
+    let window = windows.firstMatch
+    var last = CGRect.null
+    let deadline = Date().addingTimeInterval(timeout)
+    while Date() < deadline {
+      let frame = window.exists ? window.frame : .null
+      if frame == screen, frame == last { return }
+      last = frame
+      Thread.sleep(forTimeInterval: 0.2)
+    }
+    XCTFail(
+      "The app window did not settle at full screen in \(Int(timeout)) seconds after launch. "
+        + "The simulator is too slow, or the window opens at another size.",
+      file: file, line: line)
+  }
 }
 
 extension XCUIElement {
@@ -285,7 +305,7 @@ extension XCUIApplication {
   ) -> XCUIApplication {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
     app.completeSetupFlow(file: file, line: line)
     return app
   }
@@ -298,7 +318,7 @@ extension XCUIApplication {
       "-whelk-seed-server", mockServerURL,
       "-whelk-seed-model", model,
     ]
-    app.launch()
+    app.launchAndSettle()
     return app
   }
 

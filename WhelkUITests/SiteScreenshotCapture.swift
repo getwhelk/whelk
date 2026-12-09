@@ -69,7 +69,7 @@ final class SiteScreenshotCapture: XCTestCase {
       "-whelk-reset", "-appearance", "dark",
       "-whelk-window-size", windowSize,
     ]
-    app.launch()
+    app.launchAndSettle()
     return brought(app)
   }
 
@@ -82,7 +82,7 @@ final class SiteScreenshotCapture: XCTestCase {
       "-whelk-seed-server", mockServerURL,
       "-whelk-seed-model", model,
     ]
-    app.launch()
+    app.launchAndSettle()
     return brought(app)
   }
 
@@ -142,7 +142,7 @@ final class SiteScreenshotCapture: XCTestCase {
     if let model = env["WHELK_OPENCODE_MODEL"] {
       app.launchArguments += ["-agentModel", model]
     }
-    app.launch()
+    app.launchAndSettle()
     brought(app)
 
     let armEntry = app.buttons["Add a workspace…"].firstMatch

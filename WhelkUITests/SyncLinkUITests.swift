@@ -15,7 +15,7 @@ final class SyncLinkUITests: XCTestCase {
       "-whelk-seed-model", model,
       "-whelk-seed-shared-server",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let settings = app.buttons["Settings"].firstMatch
     XCTAssertTrue(settings.waitForExistence(timeout: 10), "Settings is reachable")

@@ -36,7 +36,7 @@ final class ChatFlowUITests: XCTestCase {
   private func launchOnboardAndStartChat() throws -> (app: XCUIApplication, composer: XCUIElement) {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(
       app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10),
@@ -228,7 +228,7 @@ final class ChatFlowUITests: XCTestCase {
       "-whelk-seed-model", model,
       "-automaticRouting", "YES",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let newChat = app.buttons["New chat"].firstMatch
     XCTAssertTrue(newChat.waitForExistence(timeout: 5), "Main UI should offer New chat")

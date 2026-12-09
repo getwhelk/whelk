@@ -15,7 +15,7 @@ final class WorkTurnSummaryUITests: XCTestCase {
       "-whelk-seed-armed",
       "-whelk-seed-parked",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts.matching(
       NSPredicate(format: "label CONTAINS %@", "Seeded work session")

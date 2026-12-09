@@ -18,7 +18,7 @@ final class RealServerE2ETests: XCTestCase {
 
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10))
     app.buttons["Continue"].firstMatch.tap()

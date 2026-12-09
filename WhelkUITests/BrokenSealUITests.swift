@@ -15,7 +15,7 @@ final class BrokenSealUITests: XCTestCase {
       "-whelk-seed-model", model,
       "-whelk-seed-broken-seal",
     ]
-    app.launch()
+    app.launchAndSettle()
     return app
   }
 

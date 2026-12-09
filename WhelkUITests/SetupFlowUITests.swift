@@ -23,7 +23,7 @@ final class SetupFlowUITests: XCTestCase {
     // the device model off for a deterministic answer step; the pre-armed path
     // has its own test that forces it on.
     app.launchArguments = ["-whelk-reset", "-whelk-force-off-device-setup"]
-    app.launch()
+    app.launchAndSettle()
     return app
   }
 
@@ -171,7 +171,7 @@ final class SetupFlowUITests: XCTestCase {
   func testThePreArmedDeviceModelNeedsNoTap() throws {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset", "-whelk-force-on-device-setup"]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(
       app.staticTexts["Your private AI"].firstMatch.waitForExistence(timeout: 10),

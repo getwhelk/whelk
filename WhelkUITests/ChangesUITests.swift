@@ -16,7 +16,7 @@ final class ChangesUITests: XCTestCase {
       "-whelk-seed-armed",
       "-whelk-seed-changes",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts.matching(
       NSPredicate(format: "label CONTAINS %@", "Seeded work session")
@@ -69,7 +69,7 @@ final class ChangesUITests: XCTestCase {
       "-whelk-seed-armed",
       "-whelk-seed-changes",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts.matching(
       NSPredicate(format: "label CONTAINS %@", "Seeded work session")
@@ -106,7 +106,7 @@ final class ChangesUITests: XCTestCase {
       "-whelk-seed-armed",
       "-whelk-seed-changes",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts.matching(
       NSPredicate(format: "label CONTAINS %@", "Seeded work session")

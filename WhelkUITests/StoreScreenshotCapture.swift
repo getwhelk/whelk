@@ -27,10 +27,10 @@ final class StoreScreenshotCapture: XCTestCase {
     app.launchArguments = [
       "-whelk-reset", "-whelk-seed-server", mockServerURL, "-whelk-seed-model", chatModel,
     ]
-    app.launch()
+    app.launchAndSettle()
     if !app.buttons["New chat"].firstMatch.waitForExistence(timeout: 20) {
       app.terminate()
-      app.launch()
+      app.launchAndSettle()
     }
     brought(app)
 

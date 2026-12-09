@@ -57,7 +57,7 @@ final class SpeedUITests: XCTestCase {
   func testLaunch() throws {
     let app = try seededApp(longConversation: false)
     measure(metrics: [XCTApplicationLaunchMetric(), signpost("OpenRecord")]) {
-      app.launch()
+      app.launchAndSettle()
       app.terminate()
     }
   }
@@ -65,10 +65,10 @@ final class SpeedUITests: XCTestCase {
   @MainActor
   func testLaunchOnTheRecord() throws {
     let app = XCUIApplication()
-    app.launch()
+    app.launchAndSettle()
     app.terminate()
     measure(metrics: [XCTApplicationLaunchMetric(), signpost("OpenRecord")]) {
-      app.launch()
+      app.launchAndSettle()
       app.terminate()
     }
   }
@@ -79,7 +79,7 @@ final class SpeedUITests: XCTestCase {
     let options = XCTMeasureOptions()
     options.invocationOptions = [.manuallyStart, .manuallyStop]
     measure(metrics: [signpost("OpenConversation"), signpost("MarkdownParse")], options: options) {
-      app.launch()
+      app.launchAndSettle()
       let row = app.staticTexts["Long conversation"].firstMatch
       XCTAssertTrue(row.waitForExistence(timeout: 60), "the seeded conversation should be listed")
       startMeasuring()
@@ -99,7 +99,7 @@ final class SpeedUITests: XCTestCase {
       metrics: [signpost("FlushToFrame"), signpost("MarkdownParse"), XCTClockMetric()],
       options: options
     ) {
-      app.launch()
+      app.launchAndSettle()
       openLongConversation(in: app)
       let composer = app.chatComposer
       XCTAssertTrue(composer.waitForExistence(timeout: 30), "the composer should show")

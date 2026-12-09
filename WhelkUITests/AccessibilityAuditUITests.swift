@@ -28,7 +28,7 @@ final class AccessibilityAuditUITests: XCTestCase {
   func testTheSetupFlowPassesTheAccessibilityAudit() throws {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset"]
-    app.launch()
+    app.launchAndSettle()
 
     for (index, step) in XCUIApplication.setupFlowSteps.enumerated() {
       XCTAssertTrue(
@@ -78,7 +78,7 @@ final class AccessibilityAuditUITests: XCTestCase {
   func testArmingPassesTheAccessibilityAudit() throws {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset", "-agentServerURL", mockServerURL]
-    app.launch()
+    app.launchAndSettle()
 
     let armEntry = app.buttons["Add a workspace"].firstMatch
     XCTAssertTrue(armEntry.waitForExistence(timeout: 10), "A Work-only install should offer arming")

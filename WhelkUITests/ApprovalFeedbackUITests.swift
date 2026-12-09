@@ -17,7 +17,7 @@ final class ApprovalFeedbackUITests: XCTestCase {
       "-whelk-seed-armed",
       "-whelk-seed-parked",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts.matching(
       NSPredicate(format: "label CONTAINS %@", "Seeded work session")
@@ -56,7 +56,7 @@ final class ApprovalFeedbackUITests: XCTestCase {
       "-whelk-seed-parked",
       "-whelk-slow-answer",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let seeded = app.staticTexts.matching(
       NSPredicate(format: "label CONTAINS %@", "Seeded work session")

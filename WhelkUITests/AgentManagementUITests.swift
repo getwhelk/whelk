@@ -12,7 +12,7 @@ final class AgentManagementUITests: XCTestCase {
       "-whelk-reset", "-whelk-seed-server", mockServerURL, "-whelk-seed-model", "seed-model",
       "-whelk-seed-agents", "-whelk-agents-preview",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     let row = app.descendants(matching: .any)["agent-row-tuck"].firstMatch
     XCTAssertTrue(row.waitForExistence(timeout: 15), "The seeded agent is listed")
@@ -51,7 +51,7 @@ final class AgentManagementUITests: XCTestCase {
   func testEmptyStateWithNoServer() throws {
     let app = XCUIApplication()
     app.launchArguments = ["-whelk-reset", "-whelk-agents-preview"]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(
       app.descendants(matching: .any)["agents-empty"].firstMatch.waitForExistence(timeout: 15),
@@ -65,7 +65,7 @@ final class AgentManagementUITests: XCTestCase {
       "-whelk-reset", "-whelk-seed-server", mockServerURL, "-whelk-seed-model", "seed-model",
       "-whelk-seed-agents-unreachable", "-whelk-agents-preview",
     ]
-    app.launch()
+    app.launchAndSettle()
 
     XCTAssertTrue(
       app.descendants(matching: .any)["agents-error"].firstMatch.waitForExistence(timeout: 20),
