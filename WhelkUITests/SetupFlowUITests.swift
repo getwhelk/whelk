@@ -202,7 +202,7 @@ final class SetupFlowUITests: XCTestCase {
   func testAnAddressChoiceOffersAFieldThatSaysWhatItCosts() throws {
     let app = launchedOnTheAnswerStep()
 
-    let field = app.textFields["setup-address-field"].firstMatch
+    let field = app.descendants(matching: .any)["setup-address-field"].firstMatch
     XCTAssertFalse(
       field.exists,
       "The address field belongs to a choice, so it is not on screen before one is made"

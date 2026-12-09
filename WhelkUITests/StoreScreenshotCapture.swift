@@ -214,7 +214,7 @@ final class StoreScreenshotCapture: XCTestCase {
     let pairEntry = app.buttons["add-server-button"].firstMatch
     XCTAssertTrue(pairEntry.waitForExistence(timeout: 10), "Settings should offer Add a server")
     pairEntry.tap()
-    let field = app.textFields["pairing-blob-field"].firstMatch
+    let field = app.descendants(matching: .any)["pairing-blob-field"].firstMatch
     XCTAssertTrue(field.waitForExistence(timeout: 10), "Pairing should show the paste field")
     field.tapAndType(url, in: app)
     app.buttons["pair-button"].firstMatch.tap()

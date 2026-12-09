@@ -118,14 +118,14 @@ final class ChangesUITests: XCTestCase {
     XCTAssertTrue(changes.waitForExistence(timeout: 10), "A Whelk Server session offers Changes")
     changes.tap()
 
-    let newName = app.textFields["new-ref-name"].firstMatch
+    let newName = app.descendants(matching: .any)["new-ref-name"].firstMatch
     XCTAssertTrue(newName.waitForExistence(timeout: 10), "The branch bar offers a new-branch field")
-    XCTAssertTrue(app.textFields["ref-search"].firstMatch.exists, "and a branch search field")
+    XCTAssertTrue(app.descendants(matching: .any)["ref-search"].firstMatch.exists, "and a branch search field")
     newName.tapAndType("feature/experiment", in: app)
     keepScreenshot("changes-branch-bar")
     app.buttons["create-branch"].firstMatch.tap()
     XCTAssertTrue(
-      app.textFields["new-ref-name"].firstMatch.waitForExistence(timeout: 10),
+      app.descendants(matching: .any)["new-ref-name"].firstMatch.waitForExistence(timeout: 10),
       "The view stays after a create")
   }
 

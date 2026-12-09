@@ -27,7 +27,7 @@ final class RealServerE2ETests: XCTestCase {
     XCTAssertTrue(direct.waitForExistence(timeout: 10))
     direct.tap()
 
-    let urlField = app.textFields["setup-address-field"].firstMatch
+    let urlField = app.descendants(matching: .any)["setup-address-field"].firstMatch
     XCTAssertTrue(urlField.waitForExistence(timeout: 5))
     urlField.typeExactlyOnOneLine(serverURL, in: app)
 

@@ -49,7 +49,7 @@ final class ChatFlowUITests: XCTestCase {
       "The answer step offers the direct runtime option under the other ways to answer")
     direct.tap()
 
-    let urlField = app.textFields["setup-address-field"].firstMatch
+    let urlField = app.descendants(matching: .any)["setup-address-field"].firstMatch
     XCTAssertTrue(urlField.waitForExistence(timeout: 5), "The direct path needs its address field")
     urlField.typeExactlyOnOneLine(mockServerURL, in: app)
 

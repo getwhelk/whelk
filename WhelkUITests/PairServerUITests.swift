@@ -52,7 +52,7 @@ final class PairServerUITests: XCTestCase {
 
     app.buttons["setup-pair-button"].firstMatch.tap()
 
-    let blobField = app.textFields["pairing-blob-field"].firstMatch
+    let blobField = app.descendants(matching: .any)["pairing-blob-field"].firstMatch
     XCTAssertTrue(
       blobField.waitForExistence(timeout: 5), "The pair entry opens the paste field")
     blobField.tapAndType(Self.pairingBlobURL, in: app)
