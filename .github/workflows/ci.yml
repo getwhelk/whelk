@@ -403,7 +403,8 @@ jobs:
           [ "$workers" -ge 1 ] || workers=1
           [ "$workers" -le 3 ] || workers=3
           echo "apple-ui: $ios_destination, $workers simulator worker(s)"
-          sh scripts/xcodebuild-guarded.sh 2700 -project Whelk.xcodeproj -scheme Whelk \
+          # A pass takes 26 to 28 minutes on a fast hosted runner and about 50 on a slow one.
+          sh scripts/xcodebuild-guarded.sh 4500 -project Whelk.xcodeproj -scheme Whelk \
             -destination "$ios_destination" \
             -clonedSourcePackagesDirPath .spm-packages \
             -derivedDataPath build/DerivedData \
