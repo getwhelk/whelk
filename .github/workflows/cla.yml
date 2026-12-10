@@ -1,0 +1,67 @@
+name: CLA
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cla-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  cla:
+    name: cla
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check that the author signed the CLA
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          sentence="I agree to the Whelk Contributor License Agreement in CLA.md."
+
+          case "$ASSOCIATION" in
+            OWNER|MEMBER|COLLABORATOR)
+              echo "cla: $AUTHOR is a $ASSOCIATION of $REPO, so no CLA is needed."
+              exit 0 ;;
+          esac
+          if [ "$AUTHOR_TYPE" = Bot ]; then
+            echo "cla: $AUTHOR is a bot, so no CLA is needed."
+            exit 0
+          fi
+
+          # The sentence may sit in a quote block or wrap across lines.
+          flat=$(printf '%s' "${BODY:-}" | sed 's/^[[:space:]]*>[[:space:]]*//' | tr -s '[:space:]' ' ')
+          if printf '%s' "$flat" | grep -qiF "$sentence"; then
+            echo "cla: $AUTHOR signs the CLA in this pull request."
+            exit 0
+          fi
+
+          query="repo:$REPO is:pr is:merged author:$AUTHOR \"I agree to the Whelk Contributor License Agreement\""
+          signed=$(gh api -X GET search/issues -f q="$query" --jq '.total_count')
+          if [ "${signed:-0}" -gt 0 ]; then
+            echo "cla: $AUTHOR signed the CLA in an earlier merged pull request."
+            exit 0
+          fi
+
+          {
+            echo "## The CLA is not signed"
+            echo
+            echo "@$AUTHOR has not signed the contributor license agreement. Read [CLA.md](https://github.com/$REPO/blob/main/CLA.md), then add this sentence to the description of this pull request:"
+            echo
+            echo "> $sentence"
+            echo
+            echo "This check runs again when you save the description."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=CLA not signed::$AUTHOR has not signed the CLA. Add this sentence to the pull request description: $sentence"
+          exit 1

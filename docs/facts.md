@@ -64,7 +64,8 @@ Source: dg, 2026-10-04.
   other repository host.
 - Retired: copy must not say that the source opens at launch, or that the
   source or the repository is not public yet.
-- `pip install libwhelk` from PyPI installs the Python binding with no token.
+- The Python binding is a wheel on the downloads site,
+  `https://downloads.getwhelk.com/libwhelk/<channel>/<version>/`. It is not on PyPI: copy must not tell a reader to install it from PyPI by name.
 - The npm packages `@getwhelk/core` and `@getwhelk/core-node` ship from the
   public download registry at `https://downloads.getwhelk.com`, which needs no
   token. Set the `@getwhelk` scope to that registry in an `.npmrc`. The retired

@@ -138,8 +138,8 @@ source = "libwhelk/Cargo.toml"
 note = """
 The C ABI over the core, for callers that are not Swift or Kotlin. On the train
 from 2026.10.0. Since RD-814 the Apache-2.0 bindings publish as packages,
-`libwhelk` on PyPI and `@getwhelk/core` and `@getwhelk/core-node` on GitHub
-Packages. Each package carries the signed library, so this number is the
+the `libwhelk` Python wheel on the downloads site, and
+`@getwhelk/core` and `@getwhelk/core-node` on the download registry. Each package carries the signed library, so this number is the
 version that a consumer pins. The core and the Rust shim are Apache-2.0
 (ADR-0145), and their source is public. `WHELK_ABI_VERSION` is the ABI
 that a consumer compiles against. It changes only when a signature changes.
@@ -149,7 +149,7 @@ The `nightly-train` schedule runs the `release-libwhelk-linux` and
 `release-libwhelk-macos` lanes at `main`. A person runs them at a beta or
 live tag. Every beta of a train carries the train's version, and each beta
 tags a different commit on `main` (ADR-0148). So one version can come from
-more than one commit. PyPI and npm
+more than one commit. npm and the wheel
 have no build stamp to tell two commits apart. The lane skips a version that
 already exists, so the first publish of a version is permanent.
 """

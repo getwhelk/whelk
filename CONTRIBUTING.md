@@ -157,8 +157,9 @@ To sign, write this sentence in the description of your first pull request:
 > I agree to the Whelk Contributor License Agreement in CLA.md.
 
 The name and the email address in the commits of that pull request identify
-you. You sign one time. The maintainer does not merge a pull request from a
-person who has not signed. If your employer has rights in your work, get its
+you. You sign one time. The `cla` check on each pull request looks for the
+sentence, and it runs again when you edit the description. The maintainer does
+not merge a pull request from a person who has not signed. If your employer has rights in your work, get its
 permission before you sign.
 
 ## Get help

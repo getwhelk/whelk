@@ -43,21 +43,20 @@ assets. Nobody does work in `getwhelk/libwhelk`.
 channel decides what the script publishes (the maintainer, 2026-10-01):
 
 - `nightly` (main): the library, the header and a `libwhelk/<channel>/latest.json`
-  pointer go to the downloads site. There is no PyPI or npm package.
-- `beta` (a `beta-<build>` tag): PyPI `<version>rcN` and npm
+  pointer go to the downloads site. There is no wheel or npm package.
+- `beta` (a `beta-<build>` tag): the wheel `<version>rcN` and npm
   `<version>-rc.N` under the `next` tag, such as `2113.0.0rc1400`. N is the
   build number.
-- `live`: PyPI and npm `<version>`, such as `2113.0.0`, with the npm tag
+- `live`: the wheel and npm `<version>`, such as `2113.0.0`, with the npm tag
   `latest`.
 
 The packages:
 
-- Python: `libwhelk` on PyPI.
-  - The upload uses an API token with the project as its scope
-    (`WHELK_PYPI_TOKEN`).
+- Python: the `libwhelk` wheel, on the downloads site at
+  `libwhelk/<channel>/<version>/` and on the `libwhelk-v<version>` release. Whelk does not publish to PyPI (the maintainer,
+  2026-12-09).
   - The package has no dependency, because ctypes is stdlib.
-  - The plain `whelk` name on PyPI is an unrelated package. Thus the
-    distribution is `libwhelk`, and the import stays `whelk`.
+  - The distribution is `libwhelk`, and the import is `whelk`.
   - Each platform lane uploads its own wheel. The macOS wheel is a signed,
     notarized universal binary with the tag `macosx_11_0_universal2`.
   - `cargo zigbuild` builds the Linux library against glibc 2.28. The lane

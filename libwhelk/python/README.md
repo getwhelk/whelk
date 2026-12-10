@@ -3,11 +3,12 @@
 This is a `ctypes` binding over `libwhelk`, the stable C ABI on `whelk-core`.
 **It has no dependencies**: `ctypes` is in the standard library.
 
-Install the distribution `libwhelk`. The import name stays `whelk` (the plain
-`whelk` name on PyPI is a different, unrelated package):
+The wheel is not on PyPI. Install it from the downloads site. The platform is
+`macosx_11_0_universal2` or `manylinux_2_28_x86_64`. The distribution is
+`libwhelk`, and the import name is `whelk`:
 
 ```
-pip install libwhelk
+pip install https://downloads.getwhelk.com/libwhelk/live/<version>/libwhelk-<version>-py3-none-<platform>.whl
 ```
 
 ```python
