@@ -150,8 +150,8 @@ of the Worker sends the 405. Thus a 405 proves DNS, TLS, the route binding and
 the isolate.
 
 The monitor tries each surface two times before it reports. When a surface
-does not give the expected status, the lane fails. The red run in the CI record
-is the notification.
+does not give the expected status, the `monitor` job of `monitor.yml` fails.
+The red run in GitHub Actions is the notification.
 
 **This monitor is not telemetry.** Tenet 1 controls what the product collects
 from its users. This monitor makes unauthenticated requests to the endpoints of
@@ -160,11 +160,11 @@ because that service puts a third party in front of the endpoints.
 
 **The limits of the monitor:**
 
-- The lane runs one time each day. Thus an outage can continue for up to a
-  day before a run sees it.
+- The job runs one time each day, at 00:00 UTC. Thus an outage can continue
+  for up to a day before a run sees it.
 - The monitor finds a sustained outage. It does not measure uptime. A
   percentage from these runs measures the scheduler.
-- A red run is visible only to a person who reads the CI record.
+- A red run is visible only to a person who reads the runs in GitHub Actions.
 
 ## Return a development build to first run
 

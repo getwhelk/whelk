@@ -610,7 +610,7 @@ The policy is in `docs/agent-rules/code.md`. This is the table it points to: eve
 - It gives the fetch entry point, the request and the response, and the bindings: KV, Durable Objects, the rate limiter and `send_email`.
 - `wasm-bindgen` is a direct dependency because the `#[durable_object]` macro names it.
 - `wasm-bindgen-futures` runs the scripted turn of the demo session in the background, the same as a promise that nothing awaits.
-- The build tool is `worker-build` 0.8.7. The lane image and the `build` command of each `wrangler.jsonc` pin it.
+- The build tool is `worker-build` 0.8.7. The `setup-workers` action in `.github/actions/` and the `build` command of each `wrangler.jsonc` pin it.
 - `worker-build` downloads `wasm-opt` and `esbuild` at build time. Its own release pins both.
 - The pins are exact. The workers-rs line moves fast, so an update is a visible edit.
 

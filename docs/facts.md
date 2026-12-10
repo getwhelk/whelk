@@ -78,8 +78,8 @@ Source: dg, 2026-10-04.
 Source: ADR-0145, which supersedes ADR-0143 and ADR-0088. The public source:
 ADR-0193. The download
 registry: WHK-1685 moved the npm packages and the `whelk-server` image off
-GitHub to `downloads.getwhelk.com` (Cloudflare R2). A forge release lane
-publishes them, and the download Worker serves them.
+GitHub to `downloads.getwhelk.com` (Cloudflare R2). A release job of
+`release.yml` publishes them, and the download Worker serves them.
 
 ## F3. Whelk Server runs models
 
