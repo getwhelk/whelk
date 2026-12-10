@@ -52,6 +52,16 @@ pub struct DeclaredHostClient {
     head_timeout: std::time::Duration,
 }
 
+/// The ring crypto provider that every TLS config here uses.
+///
+/// rustls 0.23.48 deprecates `ring::default_provider` because ring has no
+/// post-quantum key exchange. Moving to aws-lc-rs is a separate decision, so
+/// this one function allows the deprecation and keeps today's behavior.
+#[allow(deprecated)]
+fn ring_provider() -> tokio_rustls::rustls::crypto::CryptoProvider {
+    tokio_rustls::rustls::crypto::ring::default_provider()
+}
+
 const STEP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
 
 pub const DEFAULT_HEAD_TIMEOUT: std::time::Duration = STEP_TIMEOUT;
@@ -63,13 +73,12 @@ impl DeclaredHostClient {
         let roots = tokio_rustls::rustls::RootCertStore {
             roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
         };
-        let config = tokio_rustls::rustls::ClientConfig::builder_with_provider(
-            tokio_rustls::rustls::crypto::ring::default_provider().into(),
-        )
-        .with_safe_default_protocol_versions()
-        .expect("ring supports the default protocol versions")
-        .with_root_certificates(roots)
-        .with_no_client_auth();
+        let config =
+            tokio_rustls::rustls::ClientConfig::builder_with_provider(ring_provider().into())
+                .with_safe_default_protocol_versions()
+                .expect("ring supports the default protocol versions")
+                .with_root_certificates(roots)
+                .with_no_client_auth();
         Self {
             declared: declared.into().to_lowercase().into(),
             tls: tokio_rustls::TlsConnector::from(Arc::new(config)),

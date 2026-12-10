@@ -213,8 +213,18 @@ fn certified(stored: &Stored) -> Result<rustls::sign::CertifiedKey, String> {
         .map_err(|e| format!("the certificate chain is not PEM: {e}"))?;
     let key = PrivateKeyDer::from_pem_slice(stored.key.as_bytes())
         .map_err(|e| format!("the private key is not PEM: {e}"))?;
-    rustls::sign::CertifiedKey::from_der(chain, key, &rustls::crypto::ring::default_provider())
+    rustls::sign::CertifiedKey::from_der(chain, key, &ring_provider())
         .map_err(|e| format!("the certificate does not match its key: {e}"))
+}
+
+/// The ring crypto provider that every TLS config in whelk-server uses.
+///
+/// rustls 0.23.48 deprecates `ring::default_provider` because ring has no
+/// post-quantum key exchange. Moving to aws-lc-rs is a separate decision, so
+/// this one function allows the deprecation and keeps today's behavior.
+#[allow(deprecated)]
+pub fn ring_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::ring::default_provider()
 }
 
 fn write_private_dir(dir: &Path) -> std::io::Result<()> {
@@ -619,13 +629,11 @@ impl Ingress {
     }
 
     pub async fn serve_https(self: Arc<Self>, listener: TcpListener, products: Products) {
-        let mut config = rustls::ServerConfig::builder_with_provider(Arc::new(
-            rustls::crypto::ring::default_provider(),
-        ))
-        .with_safe_default_protocol_versions()
-        .expect("ring supports the default protocol versions")
-        .with_no_client_auth()
-        .with_cert_resolver(self.certs.clone());
+        let mut config = rustls::ServerConfig::builder_with_provider(Arc::new(ring_provider()))
+            .with_safe_default_protocol_versions()
+            .expect("ring supports the default protocol versions")
+            .with_no_client_auth()
+            .with_cert_resolver(self.certs.clone());
         config.alpn_protocols = vec![b"http/1.1".to_vec()];
         let acceptor = tokio_rustls::TlsAcceptor::from(Arc::new(config));
         loop {
@@ -1281,13 +1289,11 @@ mod tests {
     ) -> String {
         let mut roots = rustls::RootCertStore::empty();
         roots.add(root.clone()).unwrap();
-        let config = rustls::ClientConfig::builder_with_provider(Arc::new(
-            rustls::crypto::ring::default_provider(),
-        ))
-        .with_safe_default_protocol_versions()
-        .unwrap()
-        .with_root_certificates(roots)
-        .with_no_client_auth();
+        let config = rustls::ClientConfig::builder_with_provider(Arc::new(ring_provider()))
+            .with_safe_default_protocol_versions()
+            .unwrap()
+            .with_root_certificates(roots)
+            .with_no_client_auth();
         let tcp = TcpStream::connect(("127.0.0.1", port)).await.unwrap();
         let name = rustls::pki_types::ServerName::try_from(HOST).unwrap();
         let tls = tokio_rustls::TlsConnector::from(Arc::new(config))
