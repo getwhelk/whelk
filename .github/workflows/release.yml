@@ -1307,8 +1307,12 @@ jobs:
 
   release-libwhelk-linux:
     name: release-libwhelk-linux
-    needs: plan
-    if: needs.plan.outputs.nightly == 'true'
+    needs: [plan, approve]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && (needs.plan.outputs.nightly == 'true'
+          || (needs.plan.outputs.promote == 'true' && contains(fromJSON('["beta","live"]'), needs.plan.outputs.channel)))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     container: docker.io/library/rust:1-bookworm
@@ -1370,8 +1374,12 @@ jobs:
 
   release-libwhelk-macos:
     name: release-libwhelk-macos
-    needs: plan
-    if: needs.plan.outputs.nightly == 'true'
+    needs: [plan, approve]
+    if: >-
+      !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.approve.result)
+      && (needs.plan.outputs.nightly == 'true'
+          || (needs.plan.outputs.promote == 'true' && contains(fromJSON('["beta","live"]'), needs.plan.outputs.channel)))
     runs-on: [self-hosted, macOS, ARM64, whelk-release]
     timeout-minutes: 60
     concurrency:

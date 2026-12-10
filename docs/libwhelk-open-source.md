@@ -50,9 +50,9 @@ channel decides what the script publishes (the maintainer, 2026-10-01):
 - `live`: the wheel and npm `<version>`, such as `2113.0.0`, with the npm tag
   `latest`.
 
-**Known gap.** `release.yml` runs `release-libwhelk-linux` and
-`release-libwhelk-macos` only on the nightly. No beta or live run starts them
-now. Thus no job publishes the wheel or the npm packages at this time.
+`release.yml` runs `release-libwhelk-linux` and `release-libwhelk-macos` on
+the nightly, beta and live channels. A beta or live run waits for the release
+approval. The rc channel has no package version, so an rc run skips them.
 
 The packages:
 

@@ -83,8 +83,10 @@ calls `deploy.yml`, and `deploy-site` deploys the site of the tag:
 - For an urgent site fix, dg dispatches `deploy.yml` with `lane: site` at a
   commit on `main`.
 
-The libwhelk jobs are not promotion jobs. The nightly runs them, and they
-publish on the nightly channel.
+The libwhelk jobs run on the nightly, beta and live channels. A beta or live
+run waits for the release approval. The nightly publishes the library and the
+header only. Beta and live also publish the wheel and the npm packages. An rc
+run skips the libwhelk jobs.
 
 ## The channel comes from the ref
 
