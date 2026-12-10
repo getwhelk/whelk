@@ -203,7 +203,7 @@
         events you already read.
       </p>
       <ul class="points">
-        <li><strong>Python.</strong> <code>pip install libwhelk</code>, then <code>import whelk</code>. No dependency: it is ctypes over the C ABI, and the platform library ships in the wheel.</li>
+        <li><strong>Python.</strong> <code>pip install https://downloads.getwhelk.com/libwhelk/live/&lt;version&gt;/libwhelk-&lt;version&gt;-py3-none-&lt;platform&gt;.whl</code>, where the platform is <code>macosx_11_0_universal2</code> or <code>manylinux_2_28_x86_64</code>, then <code>import whelk</code>. It is not on PyPI. No dependency: it is ctypes over the C ABI, and the platform library ships in the wheel.</li>
         <li><strong>Rust.</strong> Pin the <code>libwhelk</code> crate and call it with cargo. No FFI and no shared library: a Rust product links the native crate and drives a remote coding run and model discovery through <code>whelk::server</code>.</li>
         <li><strong>Apps on libwhelk.</strong><span class="soon">not published</span> A client for the Whelk Server you run, so an app can list its models, stream a chat and hold a Work session through the library. It is built, and it is not in a published package yet.</li>
         <li><strong>The honest limit.</strong> It reads Whelk's record format, pairing codes, slash commands and exported sessions, and it scores two records against each other. It runs no model, and it holds no session of its own: the Server client reaches the sessions your Whelk Server holds. A replay that runs a model is your Whelk Server's to do, from <code>whelk sessions replay</code>; the package scores the two records it leaves behind.</li>

@@ -34,7 +34,7 @@ struct Allow {
     reason: &'static str,
 }
 
-const RULES: [Rule; 16] = [
+const RULES: [Rule; 17] = [
     Rule {
         id: "source-not-public",
         pattern: concat!(
@@ -72,7 +72,15 @@ const RULES: [Rule; 16] = [
         pattern: r"npm\.pkg\.github\.com",
         ignore_case: false,
         fact: "F2: the npm packages moved off GitHub Packages to the download registry at downloads.getwhelk.com (WHK-1685).",
-        fix: "Name the download registry `https://downloads.getwhelk.com`, which installs with no token, or `pip install libwhelk`.",
+        fix: "Name the download registry `https://downloads.getwhelk.com`, which installs with no token.",
+        unless: None,
+    },
+    Rule {
+        id: "pypi-install",
+        pattern: r"pip install libwhelk\b",
+        ignore_case: false,
+        fact: "F2: the libwhelk Python wheel ships on downloads.getwhelk.com, not on PyPI.",
+        fix: "Give the wheel URL: `pip install https://downloads.getwhelk.com/libwhelk/live/<version>/libwhelk-<version>-py3-none-<platform>.whl`.",
         unless: None,
     },
     Rule {
@@ -647,7 +655,8 @@ mod tests {
                 "Add <code>@getwhelk:registry=https://npm.pkg.github.com</code> to your <code>.npmrc</code>.",
                 vec!["github-packages-install"],
             ),
-            ("the PyPI install passes", "site/developers.html", "<code>pip install libwhelk</code>", vec![]),
+            ("the PyPI install fires", "site/developers.html", "<code>pip install libwhelk</code>", vec!["pypi-install"]),
+            ("the release wheel install passes", "site/developers.html", "<code>pip install ./libwhelk-2113.0.0-py3-none-any.whl</code>", vec![]),
             ("the old command fires", "docs/x.md", "Run `whelk hub update`.", vec!["server-command"]),
             ("an old setting fires", "site/x.html", "<p>Set WHELK_HUB_TOKEN.</p>", vec!["server-command"]),
             (

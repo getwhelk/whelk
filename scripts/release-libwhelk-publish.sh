@@ -46,11 +46,11 @@ if [ "$pep440" = none ]; then
   echo "release-libwhelk-$platform: the $channel channel publishes the library, the header and the pointer to downloads only."
   exit 0
 fi
-: "${WHELK_PYPI_TOKEN:?WHELK_PYPI_TOKEN is not set. Declare it on the lane; the secret store holds it.}"
-
+# The Python wheel ships on the downloads site and the getwhelk/libwhelk
+# release, not on PyPI.
 venv="${TMPDIR:-/tmp}/libwhelk-publish"
 python3 -m venv "$venv"
-"$venv/bin/pip" install --quiet --upgrade build wheel twine
+"$venv/bin/pip" install --quiet --upgrade build wheel
 sed -i.orig "s/^version = \".*\"/version = \"$pep440\"/" libwhelk/python/pyproject.toml
 cp "$library" "libwhelk/python/whelk/$packaged"
 rm -rf build/wheel
@@ -60,13 +60,12 @@ rm -f "libwhelk/python/whelk/$packaged"
 mv libwhelk/python/pyproject.toml.orig libwhelk/python/pyproject.toml
 wheel_file="build/wheel/libwhelk-${pep440}-py3-none-${wheel_tag}.whl"
 [ -f "$wheel_file" ] || { echo "::error::the wheel was not retagged to $wheel_tag" >&2; exit 1; }
-"$venv/bin/twine" upload --non-interactive --skip-existing -u __token__ -p "$WHELK_PYPI_TOKEN" "$wheel_file"
 
 python3 scripts/publish-libwhelk.py npm --channel "$channel" --build "$build" --base "$base" \
   --platform "$platform" --library "$library"
-# The static library ships at beta and live only. The header already shipped
-# above, on every channel.
-for extra in "$static"; do
+# The static library and the Python wheel ship at beta and live only. The
+# header already shipped above, on every channel.
+for extra in "$static" "$wheel_file"; do
   extra_digest="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$extra")"
   ./scripts/publish-to-r2.sh "libwhelk/${channel}" "$pep440" "$extra" "$extra_digest"
 done
@@ -81,4 +80,4 @@ gh release view "$release_tag" --repo getwhelk/libwhelk >/dev/null 2>&1 \
        --notes "Signed libwhelk libraries, the C header and the Python wheel for ${npm_version}. The source is libwhelk/ in https://github.com/getwhelk/whelk." \
   || gh release view "$release_tag" --repo getwhelk/libwhelk >/dev/null
 gh release upload "$release_tag" --repo getwhelk/libwhelk --clobber "$library" "$static" build/dist/libwhelk.h "$wheel_file"
-echo "release-libwhelk-$platform: published $pep440 ($npm_version, npm tag $tag) to downloads, PyPI and the getwhelk/libwhelk release $release_tag."
+echo "release-libwhelk-$platform: published $pep440 ($npm_version, npm tag $tag) to downloads, npm and the getwhelk/libwhelk release $release_tag."

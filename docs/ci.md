@@ -39,6 +39,7 @@ lists each secret and each environment that the repository needs.
 | `monitor.yml`              | schedule 00:00 UTC, dispatch                                   | `ubuntu-latest`                                           |
 | `android-instrumented.yml` | dispatch                                                       | `ubuntu-latest` with KVM                                  |
 | `play-assign-track.yml`    | dispatch                                                       | `ubuntu-latest`                                           |
+| `cla.yml`                  | `pull_request` opened, edited, reopened, synchronized          | `ubuntu-latest`                                           |
 
 The self-hosted Macs carry the labels `self-hosted`, `macOS`, `ARM64` and
 `whelk-release`. Only `release.yml` names them. A cron in GitHub Actions is in
@@ -187,6 +188,18 @@ waits for dg in the `approve` job. A live promotion has no schedule.
 - `play-assign-track` assigns a `versionCode` that is already in Play to a
   track. It uses the `store` environment.
 
+### `cla.yml`
+
+The `cla` check passes when one of these is true:
+
+- The author is an owner, member or collaborator of the repository, or a bot.
+- The pull request description holds the sentence from `CONTRIBUTING.md`.
+- A merged pull request by the same author holds the sentence.
+
+Otherwise it fails and tells the author what to add. It runs again when the
+author edits the description. It uses only the read-only token and checks out
+no code.
+
 ## The `WHELK_CI_*` variables
 
 The scripts read these names. The workflows set them.
@@ -256,7 +269,6 @@ uses it.
 | `ASC_KEY_ID`                | the Apple jobs                                              |
 | `ASC_ISSUER_ID`             | the Apple jobs                                              |
 | `WHELK_TAP_TOKEN`           | `release-apple`, for the Homebrew cask on live              |
-| `WHELK_PYPI_TOKEN`          | `release-libwhelk-linux`, `release-libwhelk-macos`          |
 | `WHELK_LIBWHELK_TOKEN`      | `release-libwhelk-linux`, `release-libwhelk-macos`          |
 | `ANDROID_KEYSTORE_BASE64`   | `release-android`                                           |
 | `ANDROID_KEYSTORE_PASSWORD` | `release-android`                                           |
