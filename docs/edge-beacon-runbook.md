@@ -11,9 +11,10 @@ is behind the tree, not the beacon. A beacon adds approximately 359 bytes to
 each page. Production serves **fewer** bytes than the tree holds, not more.
 
 Thus the procedure below is for a beacon that comes back. It is not a fix that
-waits for use. The `deploy-site` lane runs the check after each deploy, as a
-hard gate. The `nightly-gate` lane runs `--edge` each day, whether `main` changed or
-not: it fails when a served page holds a `<script>`, because `site/` holds none.
+waits for use. The `deploy-site` job of `deploy.yml` runs the check after each
+deploy, as a hard gate. The `nightly-gate` job of `monitor.yml` runs `--edge`
+each day, whether `main` changed or not. It fails when a served page holds a
+`<script>`, because `site/` holds none.
 
 ## What happened
 
@@ -54,13 +55,13 @@ The correct result is `0`. Then compare the served bytes with the repository:
 
 ## Keep it fixed
 
-The `deploy-site` lane runs this check after each deploy, and fails when the
-site is not current. The `nightly-monitor` schedule starts the `nightly-gate`
-lane each day at 16:00, with `skip_if_unchanged = false`. The lane runs
-`check-site-current.py --edge`. Thus a day when `main` did not change also gets
-the check. Only a scheduled run can find a beacon that comes back between
-deploys. A
-toggle at the edge makes no commit, so only a recurring check finds it. The
+The `deploy-site` job of `deploy.yml` runs this check after each deploy, and
+fails when the site is not current. The schedule of `monitor.yml` starts the
+`nightly-gate` job each day at 00:00 UTC. The schedule does not look for a
+change on `main`. The job runs `check-site-current.py --edge`. Thus a day when
+`main` did not change also gets the check. Only a scheduled run can find a
+beacon that comes back between deploys. A toggle at the edge makes no commit,
+so only a recurring check finds it. The
 nightly check needs no tree: `site/` holds no `<script>`, so any script that a
 page serves is one the edge injected.
 
@@ -75,4 +76,6 @@ script.
 To run the check manually at any time, use
 `python3 scripts/check-site-current.py` from a checkout of the live tag, or
 `python3 scripts/check-site-current.py --edge` from any checkout.
-Alternatively, trigger the `nightly-gate` lane.
+Alternatively, start `monitor.yml`, which runs the `nightly-gate` job:
+
+    gh workflow run monitor.yml --ref main

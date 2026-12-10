@@ -145,9 +145,9 @@ version that a consumer pins. The core and the Rust shim are Apache-2.0
 that a consumer compiles against. It changes only when a signature changes.
 This train number is the package version.
 
-The `nightly-train` schedule runs the `release-libwhelk-linux` and
-`release-libwhelk-macos` lanes at `main`. A person runs them at a beta or
-live tag. Every beta of a train carries the train's version, and each beta
+The nightly run of `release.yml` runs the `release-libwhelk-linux` and
+`release-libwhelk-macos` jobs at `main`. `release.yml` does not run them at a
+beta, rc or live tag now. Every beta of a train carries the train's version, and each beta
 tags a different commit on `main` (ADR-0148). So one version can come from
 more than one commit. npm and the wheel
 have no build stamp to tell two commits apart. The lane skips a version that
@@ -301,10 +301,10 @@ source = "linux/Cargo.toml"
 note = """
 The Linux client (RD-169). On the train, like the other artifacts that ship.
 
-The `release-linux` lane builds one AppImage and publishes it with its digest
-and a signature over that digest (RD-131). The `nightly-train` schedule runs
-the lane at `main`. A person runs it at `beta` or `live`. The branch selects
-the channel.
+The `release-linux` job builds one AppImage and publishes it with its digest
+and a signature over that digest (RD-131). The nightly run of `release.yml`
+runs the job at `main`. A beta or live promotion publishes the nightly build of
+the same commit. The ref selects the channel.
 
 **There is one distribution: the direct download.** Nobody published to
 Flathub or the AUR, so their packaging was deleted on 2026-08-19. Flathub also

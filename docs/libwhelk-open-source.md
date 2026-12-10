@@ -50,6 +50,10 @@ channel decides what the script publishes (the maintainer, 2026-10-01):
 - `live`: the wheel and npm `<version>`, such as `2113.0.0`, with the npm tag
   `latest`.
 
+`release.yml` runs `release-libwhelk-linux` and `release-libwhelk-macos` on
+the nightly, beta and live channels. A beta or live run waits for the release
+approval. The rc channel has no package version, so an rc run skips them.
+
 The packages:
 
 - Python: the `libwhelk` wheel, on the downloads site at
@@ -72,9 +76,11 @@ The packages:
     end to end against a fake server, so the Rust binding is proven in CI.
   - `libwhelk/README.md` documents it, and `docs/libwhelk-remote-run.md` is the
     run contract.
-- JavaScript and Node: `@getwhelk/core` and `@getwhelk/core-node` on GitHub
-  Packages.
-  - The upload authenticates with `GHCR_TOKEN`.
+- JavaScript and Node: `@getwhelk/core` and `@getwhelk/core-node` on the
+  download registry at `https://downloads.getwhelk.com`. An install needs no
+  token.
+  - `scripts/publish-libwhelk.py npm` writes each package and its packument to
+    R2 with wrangler. The upload authenticates with `CLOUDFLARE_API_TOKEN`.
   - Each package holds the two platform libraries next to the file. The loader
     selects one by its suffix.
   - Each lane first uploads its library to the downloads site. The lane that

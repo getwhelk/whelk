@@ -107,9 +107,9 @@ gives the channel, the build and the jobs to run.
 | The ref           | The channel | What runs                                                         |
 | ----------------- | ----------- | ----------------------------------------------------------------- |
 | `refs/heads/main` | `nightly`   | the nightly checks, every release job, the install tests, libwhelk |
-| `beta-<build>`    | `beta`      | the release jobs, `store-apple`, `store-android` and the deploys   |
+| `beta-<build>`    | `beta`      | the release jobs, libwhelk, `store-apple`, `store-android`, deploys |
 | `rc-<build>`      | `rc`        | `review-apple` and `review-android`                                |
-| `v<build>`        | `live`      | the release jobs, the store jobs, the deploys and the announcement |
+| `v<build>`        | `live`      | the release jobs, libwhelk, the store jobs, deploys, announcement  |
 
 Another ref has no channel, and the `plan` job fails. Dispatch with
 `stage: review` at a beta or rc tag runs only `review-apple` and

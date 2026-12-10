@@ -107,9 +107,7 @@ Text in `legal/licenses/MIT.txt`.
 
   The declaration is `ITSAppUsesNonExemptEncryption` in `project.yml`,
   which the generated `Whelk/Info.plist` follows. The annual self-classification
-  report to BIS is Duncan's. Scriptorium tracks it as WBZ-46 in the
-  `whelk-bizops` project, "File the annual encryption self-classification
-  report with BIS", due 1 February.
+  report to BIS is Duncan's. It is due on 1 February each year.
 
   The vendored OpenBSD `bcrypt_pbkdf` and Blowfish below are the second reason.
   Both are third-party cryptographic source compiled into the binary, so the

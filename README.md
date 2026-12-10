@@ -300,7 +300,7 @@ xcodebuild -project Whelk.xcodeproj -scheme WhelkTests \
 xcodebuild -project Whelk.xcodeproj -scheme Whelk \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
 
-# every Rust crate, as the rust lane runs it
+# every Rust crate, as the rust job of ci.yml runs it
 scripts/test-rust-workspace.sh
 ```
 
@@ -327,8 +327,8 @@ prose is a second source of truth that nothing checks.
 **"No build step" means no build step between the repository and the
 visitor.** A page can come from a source of truth in this repo, if it is
 committed and gated. `xtask build-docs-site` does this for the docs
-navigation, the contents lists and the search page. Cloudflare serves committed files, and the `deploy-site` lane
-needs no toolchain. CLAUDE.md gives the rule, and what it allows and does not allow.
+navigation, the contents lists and the search page. Cloudflare serves committed files, and the `deploy-site` job
+needs no toolchain. `docs/agent-rules/site.md` gives the rule, and what it allows and does not allow.
 
 ```bash
 bunx wrangler dev     # preview on :8787, matching production routing

@@ -384,8 +384,9 @@ server, waits until `whelk server status` says `ready`, reads the code from
 `whelk server pair`, sends the first message, and arms a session in the
 workspace that the code carries. It adds the steps that CI cannot run, from
 the table above, and fails when the sum is over 300 seconds or when a step
-fails. The `first-answer` lane runs it on a change to the server, the CLI or
-the core, and the `nightly-train` schedule runs it with the release lanes.
+fails. The `first-answer` job of `ci.yml` runs it on a change to the server,
+the CLI or the core. The nightly run of `release.yml` also runs it, with the
+release jobs.
 
 ## What stays, and why
 
