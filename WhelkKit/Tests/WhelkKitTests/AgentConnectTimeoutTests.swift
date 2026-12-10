@@ -7,33 +7,35 @@ import Testing
 struct AgentConnectTimeoutTests {
   private var deadURL: URL { URL(string: "http://127.0.0.1:9")! }
 
-  private let mustFailWithin: Duration = .seconds(30)
+  // The mint must fail as unreachable and name its own bound. A wall-clock
+  // check here only measured how long the simulator stalled. ConnectivityWaitTests
+  // proves that a wait past the bound cancels the task.
+  private func expectUnreachableWithItsBound(_ error: AdapterError?) throws {
+    guard case .agentUnreachable(let address, let seconds, _) = try #require(error) else {
+      Issue.record("expected agentUnreachable, got \(String(describing: error))")
+      return
+    }
+    #expect(address == "127.0.0.1:9")
+    #expect(seconds == 1, "the mint reports the bound it was given")
+  }
 
   @Test("an opencode mint against nothing fails rather than hanging")
   func opencodeMintFails() async throws {
-    let started = ContinuousClock.now
-    await #expect(throws: (any Error).self) {
+    let error = await #expect(throws: AdapterError.self) {
       _ = try await OpenCodeAdapter.createSession(baseURL: deadURL, timeout: 1)
     }
-    #expect(
-      ContinuousClock.now - started < mustFailWithin,
-      "the mint must give up inside its own bound"
-    )
+    try expectUnreachableWithItsBound(error)
   }
 
   @Test("a server mint against nothing fails rather than hanging")
   func hubMintFails() async throws {
-    let started = ContinuousClock.now
-    await #expect(throws: (any Error).self) {
+    let error = await #expect(throws: AdapterError.self) {
       _ = try await WhelkHubAdapter.createSession(
         baseURL: deadURL, workspace: "~/whelk",
         modelEndpoint: "http://127.0.0.1:9", model: "test", timeout: 1
       )
     }
-    #expect(
-      ContinuousClock.now - started < mustFailWithin,
-      "the mint must give up inside its own bound"
-    )
+    try expectUnreachableWithItsBound(error)
   }
 
   @Test("every failure names the address, and only one of them names a wait")

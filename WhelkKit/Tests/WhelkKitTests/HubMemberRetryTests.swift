@@ -199,7 +199,7 @@ struct HubMemberRetryTests {
     }
   }
 
-  @Test func aMentionLookupRetriesTheMemberButNeverProbesForSkew() async throws {
+  @Test func aMentionLookupNeverProbesForSkew() async throws {
     let host = "d-mention-noskew.local"
     let current = WhelkHubAdapter.expectedProtocol
     StubURLProtocol.register(
@@ -219,12 +219,30 @@ struct HubMemberRetryTests {
       sessionID: "ses_1", token: "lease", member: "member", urlSession: session()
     )
     _ = try? await adapter.mentionCandidates(prefix: "READ")
-    let mentionHits = StubURLProtocol.recordedRequests(host: host).filter {
-      $0.path == "/session/ses_1/mentions"
-    }
-    #expect(mentionHits.count == 2, "the lease is tried, then the member")
     let appHits = StubURLProtocol.recordedRequests(host: host).filter { $0.path == "/app" }
     #expect(appHits.isEmpty, "a mention lookup must not open the skew probe on the draw loop")
+  }
+
+  // The mention call's 5-second draw-loop bound is shorter than a stall on a
+  // loaded CI simulator, so the retry is checked on the same call with no bound.
+  @Test func aMentionCallRetriesTheMemberWithoutTheSkewProbe() async throws {
+    let host = "d-mention-retry.local"
+    StubURLProtocol.register(
+      host: host,
+      pathResponses: [
+        "/session/ses_1/mentions": [
+          .http(status: 403, body: Data()), .http(status: 403, body: Data()),
+        ]
+      ])
+    var call = hubMentionsCall(sessionId: "ses_1", prefix: "READ")
+    call.timeoutSeconds = 0
+    await #expect(throws: AdapterError.self) {
+      _ = try await WhelkHubAdapter.send(
+        call, baseURL: URL(string: "http://\(host):41235")!, token: "lease",
+        member: "member", urlSession: WhelkURLSession(session()), probeSkew: false)
+    }
+    #expect(bearer(host, path: "/session/ses_1/mentions", nth: 0) == "Bearer lease")
+    #expect(bearer(host, path: "/session/ses_1/mentions", nth: 1) == "Bearer member")
   }
 
   @Test func a403IsASeatRefusalAndA401IsABadToken() async throws {
