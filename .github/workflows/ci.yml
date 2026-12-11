@@ -399,18 +399,17 @@ jobs:
           status=0
           e2e_result="$RUNNER_TEMP/e2e.xcresult"
           ios_destination="$(sh scripts/ios-sim-destination.sh)"
-          workers=$(( $(sysctl -n hw.ncpu) / 3 ))
-          [ "$workers" -ge 1 ] || workers=1
-          [ "$workers" -le 3 ] || workers=3
-          echo "apple-ui: $ios_destination, $workers simulator worker(s)"
-          # A pass takes 26 to 28 minutes on a fast hosted runner and about 50 on a slow one.
+          echo "apple-ui: $ios_destination, tests run one at a time"
+          # The hosted runner has room for one simulator. With parallel testing on,
+          # Swift Testing starts every unit test at once in that simulator, and the
+          # tests with real timeouts fail.
           sh scripts/xcodebuild-guarded.sh 4500 -project Whelk.xcodeproj -scheme Whelk \
             -destination "$ios_destination" \
             -clonedSourcePackagesDirPath .spm-packages \
             -derivedDataPath build/DerivedData \
             -resultBundlePath "$e2e_result" \
             -collect-test-diagnostics never \
-            -parallel-testing-enabled YES -parallel-testing-worker-count "$workers" \
+            -parallel-testing-enabled NO \
             CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO test | tail -60 || status=$?
           if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$e2e_result"; exit "$status"; fi
           echo "apple-ui: WhelkUITests clean on the simulator."
