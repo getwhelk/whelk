@@ -116,6 +116,7 @@ fun AddServerScreen(
         mutableStateOf(existing?.kind == ServerKind.OPENCODE || initialKind == ServerKind.OPENCODE)
     }
     var workspace by remember { mutableStateOf(existing?.workspace.orEmpty()) }
+    var workspaceRefusal by remember { mutableStateOf<String?>(null) }
 
     var defaultModel by remember { mutableStateOf(existing?.defaultModel) }
 
@@ -425,6 +426,13 @@ fun AddServerScreen(
                 )
             }
 
+            workspaceRefusal?.let { message ->
+                Text(
+                    text = message,
+                    style = WhelkTheme.type.ui(15),
+                    color = WhelkTheme.colors.failure,
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(WhelkSpacing.small)) {
                 if (!agent) {
                     app.whelk.ui.components.OutlineButton(
@@ -433,15 +441,16 @@ fun AddServerScreen(
                         enabled = host.isNotBlank(),
                     )
                 }
-                val workspaceRefusal = stringResource(R.string.workspace_relative)
+                val relativeText = stringResource(R.string.workspace_relative)
                 AccentButton(
                     label = stringResource(R.string.save),
                     onClick = {
                         try {
                             workspacePath(workspace)
+                            workspaceRefusal = null
                             onSave(draft(), apiKey.takeIf { it.isNotBlank() })
                         } catch (problem: WorkspacePathProblem) {
-                            test = ConnectionTest.Failed(workspaceRefusal)
+                            workspaceRefusal = relativeText
                         }
                     },
                     enabled = host.isNotBlank(),
