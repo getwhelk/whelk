@@ -122,7 +122,7 @@ struct PiHostSettingsView: View {
         name: ServerKind.pi.displayName, baseURL: url, kind: .pi
       )
     config.baseURL = url
-    config.workspace = trimmedWorkspace.isEmpty ? nil : trimmedWorkspace
+    config.workspace = trimmedWorkspace
     try? appEnvironment.servers.save(config)
   }
 
