@@ -29,8 +29,8 @@
          it actionable: the user picked several and needs to know how many are
          missing, not merely that something went wrong. -->
     <plurals name="attachment_refused">
-        <item quantity="one">One file was not attached. It is over 10 MB or its contents could not be read.</item>
-        <item quantity="other">%d files were not attached. They are over 10 MB or their contents could not be read.</item>
+        <item quantity="one">One file was not attached. It is over 20 MB, or it is not an image, a PDF or a text file.</item>
+        <item quantity="other">%d files were not attached. They are over 20 MB, or they are not images, PDFs or text files.</item>
     </plurals>
     <string name="armed_images_withheld">The model of this session takes text only, so the images were not sent. Pick a model that takes images with /model, or describe the picture.</string>
     <!-- Refused because the turn is already carrying as many files as it can.

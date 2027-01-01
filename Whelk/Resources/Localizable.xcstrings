@@ -37479,6 +37479,102 @@
         }
       }
     },
+    "That file is not an image, a PDF or a text file, so it was not attached.": {
+      "comment": "Shown when a picked file is a kind the app cannot attach.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Datei ist kein Bild, keine PDF-Datei und keine Textdatei und wurde daher nicht angehängt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese archivo no es una imagen, un PDF ni un archivo de texto, así que no se adjuntó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce fichier n’est ni une image, ni un PDF, ni un fichier texte ; il n’a donc pas été joint."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このファイルは画像、PDF、テキストファイルではないため、添付されませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 파일은 이미지, PDF, 텍스트 파일이 아니어서 첨부되지 않았습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse arquivo não é uma imagem, um PDF nem um arquivo de texto, então não foi anexado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该文件不是图片、PDF 或文本文件，因此没有附加。"
+          }
+        }
+      }
+    },
+    "That file is over 20 MB, so it was not attached.": {
+      "comment": "Shown when a picked file is larger than the attachment limit.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Datei ist über 20 MB groß und wurde daher nicht angehängt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ese archivo ocupa más de 20 MB, así que no se adjuntó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce fichier dépasse 20 Mo ; il n’a donc pas été joint."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このファイルは 20 MB を超えているため、添付されませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 파일은 20 MB를 넘어서 첨부되지 않았습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esse arquivo passa de 20 MB, então não foi anexado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "该文件超过 20 MB，因此没有附加。"
+          }
+        }
+      }
+    },
     "That invite is refused or has expired. Ask whoever runs the server for a new invite.": {
       "extractionState": "manual",
       "localizations": {

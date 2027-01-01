@@ -33,8 +33,8 @@
     <string name="wake_choose_distributor">Welche App hält die Verbindung</string>
     <string name="wake_no_server">Noch kein Whelk Server auf diesem Gerät, also gibt es kein Ziel für ein Wecksignal. Füge unter Server einen hinzu und schalte dies dann ein.</string>
     <plurals name="attachment_refused">
-        <item quantity="one">Eine Datei wurde nicht angehängt. Sie ist über 10 MB groß, oder ihr Inhalt ließ sich nicht lesen.</item>
-        <item quantity="other">%d Dateien wurden nicht angehängt. Sie sind über 10 MB groß, oder ihr Inhalt ließ sich nicht lesen.</item>
+        <item quantity="one">Eine Datei wurde nicht angehängt. Sie ist über 20 MB groß oder kein Bild, keine PDF-Datei und keine Textdatei.</item>
+        <item quantity="other">%d Dateien wurden nicht angehängt. Sie sind über 20 MB groß oder keine Bilder, PDF-Dateien oder Textdateien.</item>
     </plurals>
     <string name="armed_images_withheld">Das Modell dieser Sitzung nimmt nur Text an, daher wurden die Bilder nicht gesendet. Wähle mit /model ein Modell, das Bilder annimmt, oder beschreibe das Bild.</string>
     <plurals name="attachment_over_limit">

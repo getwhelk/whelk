@@ -10,18 +10,24 @@ pub struct Attachment {
     pub bytes: Vec<u8>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AttachmentRefusal {
+    TooLarge,
+    Unsupported,
+}
+
 impl Attachment {
-    pub fn from_path(path: &Path) -> Result<Option<Attachment>, std::io::Error> {
+    pub fn from_path(path: &Path) -> Result<Result<Attachment, AttachmentRefusal>, std::io::Error> {
         let metadata = std::fs::metadata(path)?;
-        if metadata.len() > MAX_BYTES {
-            return Ok(None);
+        if metadata.len() > MAX_ATTACHMENT_BYTES {
+            return Ok(Err(AttachmentRefusal::TooLarge));
         }
         let bytes = std::fs::read(path)?;
         let mime = mime_for(path);
         let Some(kind) = classify(mime.as_deref(), &bytes) else {
-            return Ok(None);
+            return Ok(Err(AttachmentRefusal::Unsupported));
         };
-        Ok(Some(Attachment {
+        Ok(Ok(Attachment {
             kind,
             mime_type: mime.unwrap_or_else(|| default_mime(kind).to_string()),
             filename: path
@@ -48,7 +54,7 @@ impl Attachment {
     }
 }
 
-pub const MAX_BYTES: u64 = 20 * 1024 * 1024;
+pub use whelk_core::document_ingest::MAX_ATTACHMENT_BYTES;
 
 fn mime_for(path: &Path) -> Option<String> {
     let extension = path.extension()?.to_string_lossy().to_lowercase();
@@ -182,7 +188,10 @@ mod tests {
 
         let other = directory.join("clip.mp4");
         std::fs::write(&other, b"\x00\x00\x00\x18ftyp").expect("write");
-        assert!(Attachment::from_path(&other).expect("reads").is_none());
+        assert_eq!(
+            Attachment::from_path(&other).expect("reads").err(),
+            Some(AttachmentRefusal::Unsupported)
+        );
 
         let _ = std::fs::remove_dir_all(&directory);
     }
@@ -193,8 +202,11 @@ mod tests {
             std::env::temp_dir().join(format!("whelk-attach-big-{}", std::process::id()));
         std::fs::create_dir_all(&directory).expect("temp dir");
         let path = directory.join("big.txt");
-        std::fs::write(&path, vec![b'a'; (MAX_BYTES + 1) as usize]).expect("write");
-        assert!(Attachment::from_path(&path).expect("reads").is_none());
+        std::fs::write(&path, vec![b'a'; (MAX_ATTACHMENT_BYTES + 1) as usize]).expect("write");
+        assert_eq!(
+            Attachment::from_path(&path).expect("reads").err(),
+            Some(AttachmentRefusal::TooLarge)
+        );
         let _ = std::fs::remove_dir_all(&directory);
     }
 

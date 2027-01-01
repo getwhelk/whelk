@@ -31,9 +31,9 @@
     <string name="wake_choose_distributor">Qual app mantém a conexão</string>
     <string name="wake_no_server">Ainda não há nenhum Whelk Server neste aparelho, então não há para onde enviar um despertar. Adicione um em Servidores e depois ative isto.</string>
     <plurals name="attachment_refused">
-        <item quantity="one">%d arquivo não foi anexado. Ele passa de 10 MB ou o conteúdo dele não pôde ser lido.</item>
-        <item quantity="many">%d arquivos não foram anexados. Eles passam de 10 MB ou o conteúdo deles não pôde ser lido.</item>
-        <item quantity="other">%d arquivos não foram anexados. Eles passam de 10 MB ou o conteúdo deles não pôde ser lido.</item>
+        <item quantity="one">%d arquivo não foi anexado. Ele passa de 20 MB ou não é uma imagem, um PDF ou um arquivo de texto.</item>
+        <item quantity="many">%d arquivos não foram anexados. Eles passam de 20 MB ou não são imagens, PDFs ou arquivos de texto.</item>
+        <item quantity="other">%d arquivos não foram anexados. Eles passam de 20 MB ou não são imagens, PDFs ou arquivos de texto.</item>
     </plurals>
     <string name="armed_images_withheld">O modelo desta sessão aceita só texto, então as imagens não foram enviadas. Escolha com /model um modelo que aceite imagens, ou descreva a imagem.</string>
     <plurals name="attachment_over_limit">

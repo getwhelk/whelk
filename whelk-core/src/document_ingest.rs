@@ -17,6 +17,14 @@ pub struct PromptDocument {
     pub text: Option<String>,
 }
 
+pub const MAX_ATTACHMENT_BYTES: u64 = 20 * 1024 * 1024;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum IngestRefusal {
+    TooLarge,
+    Unsupported,
+}
+
 const TEXT_TYPES: [&str; 8] = [
     "application/json",
     "application/xml",
@@ -36,7 +44,25 @@ fn text_shaped(mime: &str) -> bool {
 }
 
 #[uniffi::export]
+pub fn attachment_limit_bytes() -> u64 {
+    MAX_ATTACHMENT_BYTES
+}
+
+#[uniffi::export]
+pub fn ingest_refusal(mime_type: Option<String>, bytes: Vec<u8>) -> Option<IngestRefusal> {
+    if bytes.len() as u64 > MAX_ATTACHMENT_BYTES {
+        return Some(IngestRefusal::TooLarge);
+    }
+    ingest_rule(mime_type, bytes)
+        .is_none()
+        .then_some(IngestRefusal::Unsupported)
+}
+
+#[uniffi::export]
 pub fn ingest_rule(mime_type: Option<String>, bytes: Vec<u8>) -> Option<IngestRule> {
+    if bytes.len() as u64 > MAX_ATTACHMENT_BYTES {
+        return None;
+    }
     let mime = mime_type.map(|it| {
         it.to_lowercase()
             .split(';')

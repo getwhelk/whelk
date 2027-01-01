@@ -1098,6 +1098,17 @@ RustBuffer uniffi_whelk_core_fn_func_document_diff(RustBuffer old, RustBuffer ne
 RustBuffer uniffi_whelk_core_fn_func_fold_documents(RustBuffer events, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_ATTACHMENT_LIMIT_BYTES
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_ATTACHMENT_LIMIT_BYTES
+uint64_t uniffi_whelk_core_fn_func_attachment_limit_bytes(RustCallStatus *_Nonnull out_status
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_INGEST_REFUSAL
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_INGEST_REFUSAL
+RustBuffer uniffi_whelk_core_fn_func_ingest_refusal(RustBuffer mime_type, RustBuffer bytes, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_INGEST_RULE
 #define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_INGEST_RULE
 RustBuffer uniffi_whelk_core_fn_func_ingest_rule(RustBuffer mime_type, RustBuffer bytes, RustCallStatus *_Nonnull out_status
@@ -3757,6 +3768,18 @@ uint16_t uniffi_whelk_core_checksum_func_document_diff(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_FOLD_DOCUMENTS
 #define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_FOLD_DOCUMENTS
 uint16_t uniffi_whelk_core_checksum_func_fold_documents(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_ATTACHMENT_LIMIT_BYTES
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_ATTACHMENT_LIMIT_BYTES
+uint16_t uniffi_whelk_core_checksum_func_attachment_limit_bytes(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_INGEST_REFUSAL
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_INGEST_REFUSAL
+uint16_t uniffi_whelk_core_checksum_func_ingest_refusal(void
     
 );
 #endif

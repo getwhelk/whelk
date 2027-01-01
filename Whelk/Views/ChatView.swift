@@ -1139,6 +1139,7 @@ struct ChatView: View {
 
   private func importFiles(_ urls: [URL]) {
     var failed = false
+    var refused: IngestRefusal?
     for url in urls {
       let scoped = url.startAccessingSecurityScopedResource()
       defer { if scoped { url.stopAccessingSecurityScopedResource() } }
@@ -1151,12 +1152,22 @@ struct ChatView: View {
         data: data, type: type, filename: url.lastPathComponent)
       {
         composerDraft.attachments.append(attachment)
+      } else if let why = attachmentRefusal(data: data, type: type) {
+        refused = why
       }
     }
     if failed {
       noticeText = String(
         localized: "Couldn't read that file. Whelk may not have permission to open it.",
         comment: "Shown when a picked file could not be read.")
+    } else if refused == .tooLarge {
+      noticeText = String(
+        localized: "That file is over 20 MB, so it was not attached.",
+        comment: "Shown when a picked file is larger than the attachment limit.")
+    } else if refused == .unsupported {
+      noticeText = String(
+        localized: "That file is not an image, a PDF or a text file, so it was not attached.",
+        comment: "Shown when a picked file is a kind the app cannot attach.")
     }
   }
 

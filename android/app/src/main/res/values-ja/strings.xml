@@ -31,7 +31,7 @@
     <string name="wake_choose_distributor">接続を保持するアプリ</string>
     <string name="wake_no_server">この端末にはまだ Whelk Server がないため、起動通知の送り先がありません。サーバーで追加してから、これをオンにしてください。</string>
     <plurals name="attachment_refused">
-        <item quantity="other">%d 件のファイルを添付しませんでした。10 MB を超えているか、内容を読めませんでした。</item>
+        <item quantity="other">%d 件のファイルを添付しませんでした。20 MB を超えているか、画像、PDF、テキストファイルではありません。</item>
     </plurals>
     <string name="armed_images_withheld">このセッションのモデルはテキストしか受け付けないため、画像は送られませんでした。/model で画像を受け付けるモデルを選ぶか、画像の内容を説明してください。</string>
     <plurals name="attachment_over_limit">
