@@ -118,3 +118,43 @@ pub fn prompt_with_documents(text: String, documents: Vec<PromptDocument>) -> St
         format!("{text}\n\n{documents}")
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_file_over_the_limit_is_too_large() {
+        let bytes = vec![b'a'; (MAX_ATTACHMENT_BYTES + 1) as usize];
+        assert_eq!(
+            ingest_refusal(Some("text/plain".into()), bytes.clone()),
+            Some(IngestRefusal::TooLarge)
+        );
+        assert!(ingest_rule(Some("text/plain".into()), bytes).is_none());
+    }
+
+    #[test]
+    fn a_file_of_a_kind_that_cannot_be_attached_is_unsupported() {
+        assert_eq!(
+            ingest_refusal(Some("video/mp4".into()), b"\x00\x00\x00\x18ftyp".to_vec()),
+            Some(IngestRefusal::Unsupported)
+        );
+    }
+
+    #[test]
+    fn an_allowed_file_has_no_refusal() {
+        assert_eq!(
+            ingest_refusal(Some("text/plain".into()), b"hello".to_vec()),
+            None
+        );
+        assert_eq!(
+            ingest_refusal(Some("image/png".into()), vec![1, 2, 3]),
+            None
+        );
+    }
+
+    #[test]
+    fn the_limit_is_the_same_number_for_each_client() {
+        assert_eq!(attachment_limit_bytes(), MAX_ATTACHMENT_BYTES);
+    }
+}
