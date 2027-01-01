@@ -294,6 +294,7 @@
          export one conversation as one file; the speaker labels inside it live in
          the core module's strings, beside the code that builds the file. -->
     <string name="export_share_markdown">Share as Markdown</string>
+    <string name="export_share_json">Share as JSON</string>
     <string name="export_share_title">Share this chat</string>
     <!-- Names an untitled conversation in the exported file's heading. -->
     <string name="export_untitled">Chat</string>

@@ -1119,6 +1119,11 @@ RustBuffer uniffi_whelk_core_fn_func_streamed_event_types(RustCallStatus *_Nonnu
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_EXPORT_JSON
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_EXPORT_JSON
+RustBuffer uniffi_whelk_core_fn_func_export_json(RustBuffer event_json, RustBuffer title, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_EXPORT_MARKDOWN
 #define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_EXPORT_MARKDOWN
 RustBuffer uniffi_whelk_core_fn_func_export_markdown(RustBuffer event_json, RustBuffer title, RustBuffer labels, RustCallStatus *_Nonnull out_status
@@ -3781,6 +3786,12 @@ uint16_t uniffi_whelk_core_checksum_func_prompt_with_documents(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_STREAMED_EVENT_TYPES
 #define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_STREAMED_EVENT_TYPES
 uint16_t uniffi_whelk_core_checksum_func_streamed_event_types(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_EXPORT_JSON
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_EXPORT_JSON
+uint16_t uniffi_whelk_core_checksum_func_export_json(void
     
 );
 #endif

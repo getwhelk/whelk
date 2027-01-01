@@ -531,6 +531,14 @@ public final class ConversationStore: Sendable {
     return markdown
   }
 
+  public func exportJSON(for conversationID: ConversationID, title: String) throws -> String {
+    let json = try store.exportJson(conversationId: conversationID.rawValue, title: title)
+    guard !json.isEmpty else {
+      throw LogDecodeError(detail: "whelk-record refused the event log")
+    }
+    return json
+  }
+
   public func sealedRows(for conversationID: ConversationID) throws -> [SealedRow] {
     try store.sealedRows(conversationId: conversationID.rawValue)
   }

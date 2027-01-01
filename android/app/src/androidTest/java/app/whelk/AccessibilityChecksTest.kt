@@ -277,6 +277,7 @@ class AccessibilityChecksTest {
                 onBack = {},
                 onChangesTapped = {},
                 onShareMarkdown = {},
+                onShareJson = {},
                 onConnectors = null,
                 onPluginStore = null,
                 onRewind = null,

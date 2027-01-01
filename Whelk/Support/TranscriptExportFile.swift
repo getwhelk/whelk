@@ -16,14 +16,14 @@ enum TranscriptExportFile {
     for file in held { try? manager.removeItem(at: file) }
   }
 
-  static func write(title: String, markdown: String) throws -> URL {
+  static func write(title: String, body: String, fileExtension: String) throws -> URL {
     clear()
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     let file =
       directory
       .appendingPathComponent(safeFileName(title: title))
-      .appendingPathExtension("md")
-    try markdown.write(to: file, atomically: true, encoding: .utf8)
+      .appendingPathExtension(fileExtension)
+    try body.write(to: file, atomically: true, encoding: .utf8)
     return file
   }
 }

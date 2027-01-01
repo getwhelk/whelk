@@ -199,6 +199,7 @@
     <string name="conversation_delete_confirm">Gespräch löschen</string>
     <string name="conversation_delete_cancel">Behalten</string>
     <string name="export_share_markdown">Als Markdown teilen</string>
+    <string name="export_share_json">Als JSON teilen</string>
     <string name="export_share_title">Dieses Gespräch teilen</string>
     <string name="export_untitled">Gespräch</string>
     <string name="export_failed">Das Protokoll dieses Gesprächs lässt sich nicht lesen, es gibt also nichts zu exportieren. Es wurde nichts geteilt.</string>

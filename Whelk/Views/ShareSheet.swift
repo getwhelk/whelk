@@ -43,16 +43,52 @@ struct ShareSheet {
 }
 
 extension ShareSheet {
+  enum Format: Sendable {
+    case markdown
+    case json
+
+    var fileExtension: String {
+      switch self {
+      case .markdown: "md"
+      case .json: "json"
+      }
+    }
+  }
+
   @MainActor
   static func shareMarkdown(
     from store: ConversationStore,
     conversationID: ConversationID,
     title: String
   ) async -> String? {
-    let markdown: String
+    await share(from: store, conversationID: conversationID, title: title, format: .markdown)
+  }
+
+  @MainActor
+  static func shareJSON(
+    from store: ConversationStore,
+    conversationID: ConversationID,
+    title: String
+  ) async -> String? {
+    await share(from: store, conversationID: conversationID, title: title, format: .json)
+  }
+
+  @MainActor
+  private static func share(
+    from store: ConversationStore,
+    conversationID: ConversationID,
+    title: String,
+    format: Format
+  ) async -> String? {
+    let body: String
     do {
-      markdown = try await Task.detached {
-        try store.exportMarkdown(for: conversationID, title: title)
+      body = try await Task.detached {
+        switch format {
+        case .markdown:
+          return try store.exportMarkdown(for: conversationID, title: title)
+        case .json:
+          return try store.exportJSON(for: conversationID, title: title)
+        }
       }.value
     } catch {
       return String(
@@ -62,7 +98,8 @@ extension ShareSheet {
     }
     let file: URL
     do {
-      file = try TranscriptExportFile.write(title: title, markdown: markdown)
+      file = try TranscriptExportFile.write(
+        title: title, body: body, fileExtension: format.fileExtension)
     } catch {
       return String(
         localized: "That transcript could not be prepared for sharing.",

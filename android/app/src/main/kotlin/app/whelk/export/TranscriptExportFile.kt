@@ -16,13 +16,14 @@ object TranscriptExportFile {
     fun write(
         context: Context,
         title: String,
-        markdown: String,
+        body: String,
+        fileExtension: String,
     ): Uri {
         val directory = File(context.cacheDir, DIRECTORY)
         clear(context)
         directory.mkdirs()
-        val file = File(directory, "${safeName(title)}.md")
-        file.writeText(markdown)
+        val file = File(directory, "${safeName(title)}.$fileExtension")
+        file.writeText(body)
         return FileProvider.getUriForFile(context, "${context.packageName}.exports", file)
     }
 

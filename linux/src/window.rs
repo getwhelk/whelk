@@ -945,7 +945,7 @@ pub fn build(application: &adw::Application, window: &adw::ApplicationWindow, ap
             let Some(id) = app.selected.borrow().clone() else {
                 return;
             };
-            export_conversation(&app, &window, &transcript, &id);
+            export_conversation(&app, &window, &transcript, &id, ExportFormat::Markdown);
         });
     }
 
@@ -6596,6 +6596,7 @@ fn install_app_menu(
     conversation.append(Some("New chat"), Some("app.new-chat"));
     conversation.append(Some("Open last chat beside"), Some("app.open-beside"));
     conversation.append(Some("Export as Markdown"), Some("app.export"));
+    conversation.append(Some("Export as JSON"), Some("app.export-json"));
     menu.append_section(None, &conversation);
 
     let places = gtk4::gio::Menu::new();
@@ -6643,6 +6644,18 @@ fn install_app_menu(
         action.connect_activate(move |_, _| button.emit_clicked());
         application.add_action(&action);
     }
+
+    let export_json_action = gtk4::gio::SimpleAction::new("export-json", None);
+    {
+        let (app, window, transcript) = (app.clone(), window.clone(), transcript.clone());
+        export_json_action.connect_activate(move |_, _| {
+            let Some(id) = app.selected.borrow().clone() else {
+                return;
+            };
+            export_conversation(&app, &window, &transcript, &id, ExportFormat::Json);
+        });
+    }
+    application.add_action(&export_json_action);
 
     let open =
         gtk4::gio::SimpleAction::new("open-conversation", Some(gtk4::glib::VariantTy::STRING));
@@ -6830,11 +6843,27 @@ fn event_json(app: &Rc<App>, conversation_id: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum ExportFormat {
+    Markdown,
+    Json,
+}
+
+impl ExportFormat {
+    fn extension(self) -> &'static str {
+        match self {
+            ExportFormat::Markdown => "md",
+            ExportFormat::Json => "json",
+        }
+    }
+}
+
 fn export_conversation(
     app: &Rc<App>,
     window: &adw::ApplicationWindow,
     transcript: &gtk4::Box,
     conversation_id: &str,
+    format: ExportFormat,
 ) {
     let title = app
         .store
@@ -6845,18 +6874,23 @@ fn export_conversation(
         .map(|row| row.title)
         .unwrap_or_else(|| "Chat".to_string());
 
-    let markdown = whelk_core::export::export_markdown(
-        event_json(app, conversation_id),
-        title.clone(),
-        whelk_core::export::SpeakerLabels {
-            user: "You".to_string(),
-            assistant: "Assistant".to_string(),
-            system: "System".to_string(),
-            tool_result: "Result".to_string(),
-        },
-    );
+    let body = match format {
+        ExportFormat::Markdown => whelk_core::export::export_markdown(
+            event_json(app, conversation_id),
+            title.clone(),
+            whelk_core::export::SpeakerLabels {
+                user: "You".to_string(),
+                assistant: "Assistant".to_string(),
+                system: "System".to_string(),
+                tool_result: "Result".to_string(),
+            },
+        ),
+        ExportFormat::Json => {
+            whelk_core::export::export_json(event_json(app, conversation_id), title.clone())
+        }
+    };
 
-    if markdown.trim().is_empty() {
+    if body.trim().is_empty() {
         present_failure_in(
             transcript,
             "That chat could not be read, so there was nothing to export.",
@@ -6867,8 +6901,9 @@ fn export_conversation(
     let dialog = gtk4::FileDialog::new();
     dialog.set_title("Export chat");
     dialog.set_initial_name(Some(&format!(
-        "{}.md",
-        whelk_core::export::safe_file_name(title.clone())
+        "{}.{}",
+        whelk_core::export::safe_file_name(title.clone()),
+        format.extension()
     )));
     let window = window.clone();
     let transcript = transcript.clone();
@@ -6883,7 +6918,7 @@ fn export_conversation(
             );
             return;
         };
-        if let Err(error) = std::fs::write(&path, markdown) {
+        if let Err(error) = std::fs::write(&path, body) {
             present_failure_in(
                 &transcript,
                 &format!("{} was not written: {error}", path.display()),
@@ -7135,7 +7170,7 @@ fn seal_notice_panel(
                 .root()
                 .and_then(|root| root.downcast::<adw::ApplicationWindow>().ok())
             {
-                export_conversation(&app, &window, &transcript, &id);
+                export_conversation(&app, &window, &transcript, &id, ExportFormat::Markdown);
             }
         });
     }

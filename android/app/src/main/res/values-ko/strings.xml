@@ -191,6 +191,7 @@
     <string name="conversation_delete_confirm">대화 삭제</string>
     <string name="conversation_delete_cancel">그대로 두기</string>
     <string name="export_share_markdown">Markdown으로 공유</string>
+    <string name="export_share_json">JSON으로 공유</string>
     <string name="export_share_title">이 대화 공유</string>
     <string name="export_untitled">대화</string>
     <string name="export_failed">이 대화의 기록을 읽을 수 없어 내보낼 것이 없습니다. 아무것도 공유되지 않았습니다.</string>

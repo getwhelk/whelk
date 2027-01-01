@@ -669,6 +669,8 @@ public protocol RecordProtocol: AnyObject, Sendable {
     
     func exportArchive(passphrase: String) throws  -> Data
     
+    func exportJson(conversationId: String, title: String) throws  -> String
+    
     func exportMarkdown(conversationId: String, title: String, labels: SpeakerLabels) throws  -> String
     
     func finishedTurnCount() throws  -> Int64
@@ -1125,6 +1127,17 @@ open func exportArchive(passphrase: String)throws  -> Data  {
     uniffi_whelk_record_fn_method_record_export_archive(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(passphrase),uniffiCallStatus
+    )
+})
+}
+    
+open func exportJson(conversationId: String, title: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeRecordError_lift) {
+        uniffiCallStatus in
+    uniffi_whelk_record_fn_method_record_export_json(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(conversationId),
+        FfiConverterString.lower(title),uniffiCallStatus
     )
 })
 }
@@ -4449,6 +4462,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_record_checksum_method_record_export_archive() != 10058) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_whelk_record_checksum_method_record_export_json() != 15988) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_record_checksum_method_record_export_markdown() != 12606) {

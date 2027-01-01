@@ -191,6 +191,7 @@
     <string name="conversation_delete_confirm">删除对话</string>
     <string name="conversation_delete_cancel">保留</string>
     <string name="export_share_markdown">以 Markdown 分享</string>
+    <string name="export_share_json">以 JSON 分享</string>
     <string name="export_share_title">分享这个对话</string>
     <string name="export_untitled">对话</string>
     <string name="export_failed">读不了这个对话的记录，所以没有可导出的内容。什么都没有分享。</string>

@@ -25139,6 +25139,15 @@ public func streamedEventTypes() -> [String]  {
     )
 })
 }
+public func exportJson(eventJson: [String], title: String) -> String  {
+    return try!  FfiConverterString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_whelk_core_fn_func_export_json(
+        FfiConverterSequenceString.lower(eventJson),
+        FfiConverterString.lower(title),uniffiCallStatus
+    )
+})
+}
 public func exportMarkdown(eventJson: [String], title: String, labels: SpeakerLabels) -> String  {
     return try!  FfiConverterString.lift(try! rustCall() {
         uniffiCallStatus in
@@ -28636,6 +28645,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_core_checksum_func_streamed_event_types() != 58541) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_whelk_core_checksum_func_export_json() != 21493) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_core_checksum_func_export_markdown() != 27156) {

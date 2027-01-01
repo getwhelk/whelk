@@ -790,6 +790,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_whelk_record_checksum_method_record_export_archive(
     ): Int
+    external fun uniffi_whelk_record_checksum_method_record_export_json(
+    ): Int
     external fun uniffi_whelk_record_checksum_method_record_export_markdown(
     ): Int
     external fun uniffi_whelk_record_checksum_method_record_finished_turn_count(
@@ -973,6 +975,8 @@ internal object UniffiLib {
     external fun uniffi_whelk_record_fn_method_record_events_to_push(`ptr`: Long,`conversationId`: RustBuffer.ByValue,`device`: RustBuffer.ByValue,`after`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_whelk_record_fn_method_record_export_archive(`ptr`: Long,`passphrase`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_whelk_record_fn_method_record_export_json(`ptr`: Long,`conversationId`: RustBuffer.ByValue,`title`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_whelk_record_fn_method_record_export_markdown(`ptr`: Long,`conversationId`: RustBuffer.ByValue,`title`: RustBuffer.ByValue,`labels`: RustBufferSpeakerLabels.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -1277,6 +1281,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_record_checksum_method_record_export_archive() and 0xFFFF) != 10058) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_whelk_record_checksum_method_record_export_json() and 0xFFFF) != 15988) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_record_checksum_method_record_export_markdown() and 0xFFFF) != 12606) {
@@ -1934,6 +1941,8 @@ public interface RecordInterface {
     
     fun `exportArchive`(`passphrase`: kotlin.String): kotlin.ByteArray
     
+    fun `exportJson`(`conversationId`: kotlin.String, `title`: kotlin.String): kotlin.String
+    
     fun `exportMarkdown`(`conversationId`: kotlin.String, `title`: kotlin.String, `labels`: SpeakerLabels): kotlin.String
     
     fun `finishedTurnCount`(): kotlin.Long
@@ -2567,6 +2576,22 @@ open class Record: Disposable, AutoCloseable, RecordInterface
         it,
         
         FfiConverterString.lower(`passphrase`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    @Throws(RecordException::class)override fun `exportJson`(`conversationId`: kotlin.String, `title`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(RecordException) { _status ->
+    UniffiLib.uniffi_whelk_record_fn_method_record_export_json(
+        it,
+        
+        FfiConverterString.lower(`conversationId`),
+        FfiConverterString.lower(`title`),_status)
 }
     }
     )

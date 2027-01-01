@@ -765,6 +765,21 @@ impl Record {
         })
     }
 
+    pub fn export_json(
+        &self,
+        conversation_id: String,
+        title: String,
+    ) -> Result<String, RecordError> {
+        self.read(|store| {
+            let payloads = store
+                .events(&conversation_id)?
+                .into_iter()
+                .map(|row| row.payload)
+                .collect();
+            Ok(whelk_core::export::export_json(payloads, title))
+        })
+    }
+
     pub fn add_attachments(&self, attachments: Vec<AttachmentRow>) -> Result<(), RecordError> {
         self.write(|store| {
             let change = RecordChange::of(&["attachment"])

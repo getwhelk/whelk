@@ -148,6 +148,11 @@ struct ConversationListView: View {
         Label("Share as Markdown", systemImage: "square.and.arrow.up")
       }
       Button {
+        shareTranscriptJSON(conversation)
+      } label: {
+        Label("Share as JSON", systemImage: "square.and.arrow.up")
+      }
+      Button {
         forkWhole(conversation)
       } label: {
         Label("Fork", systemImage: "arrow.triangle.branch")
@@ -591,6 +596,20 @@ struct ConversationListView: View {
     let title = conversation.title
     Task {
       if let sentence = await ShareSheet.shareMarkdown(
+        from: store, conversationID: id, title: title
+      ) {
+        rowNoticeKind = .share
+        rowNotice = sentence
+      }
+    }
+  }
+
+  private func shareTranscriptJSON(_ conversation: ConversationRecord) {
+    let store = appEnvironment.conversations
+    let id = conversation.id
+    let title = conversation.title
+    Task {
+      if let sentence = await ShareSheet.shareJSON(
         from: store, conversationID: id, title: title
       ) {
         rowNoticeKind = .share

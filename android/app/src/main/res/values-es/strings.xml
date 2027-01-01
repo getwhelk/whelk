@@ -203,6 +203,7 @@
     <string name="conversation_delete_confirm">Borrar la conversación</string>
     <string name="conversation_delete_cancel">Conservarla</string>
     <string name="export_share_markdown">Compartir como Markdown</string>
+    <string name="export_share_json">Compartir como JSON</string>
     <string name="export_share_title">Compartir esta conversación</string>
     <string name="export_untitled">Conversación</string>
     <string name="export_failed">El registro de esta conversación no se puede leer, así que no hay nada que exportar. No se compartió nada.</string>
