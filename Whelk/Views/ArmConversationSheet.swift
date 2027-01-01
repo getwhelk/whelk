@@ -172,7 +172,7 @@ struct ArmConversationSheet: View {
               ForEach(knownWorkspaces) { workspace in
                 Button {
                   workspaceDraft = workspace.path
-                  saveWorkspace()
+                  saveWorkspace(workspace.path)
                 } label: {
                   HStack {
                     VStack(alignment: .leading, spacing: 2) {
@@ -202,8 +202,8 @@ struct ArmConversationSheet: View {
                     .autocorrectionDisabled()
                     .multilineTextAlignment(.trailing)
                     .accessibilityIdentifier("arm-workspace-field")
-                    .onSubmit { saveWorkspace() }
-                  Button("Set") { saveWorkspace() }
+                    .onSubmit { saveTypedWorkspace() }
+                  Button("Set") { saveTypedWorkspace() }
                     .disabled(
                       workspaceDraft.trimmingCharacters(in: .whitespaces).isEmpty
                         || workspaceDraft == (selectedServer?.workspace ?? "")
@@ -533,6 +533,20 @@ struct ArmConversationSheet: View {
   private func saveWorkspace(_ path: String) {
     guard let id = selectedServer?.id else { return }
     _ = appEnvironment.setServerWorkspace(path, for: id)
+  }
+
+  private func saveTypedWorkspace() {
+    let path: String?
+    do {
+      path = try workspacePath(raw: workspaceDraft)
+    } catch {
+      armError = String(
+        localized: "The workspace must be an absolute path, or start with ~.",
+        comment: "Shown when the typed workspace path is relative.")
+      return
+    }
+    guard let path else { return }
+    saveWorkspace(path)
   }
 
   private func loadExposure() async {
