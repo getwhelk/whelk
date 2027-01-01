@@ -17,6 +17,7 @@
     <string name="app_name">Whelk</string>
     <string name="wake_channel_name">Work 会话</string>
     <string name="wake_title">有一个会话在等待</string>
+    <string name="settings_alert_question">在通知中显示问题</string>
     <string name="wake_body">有一个代理在等待回答。Whelk 正从你的服务器读取该问题，并会在此显示选项。</string>
     <string name="wake_settings_title">会话等待时叫醒我</string>
     <string name="wake_off">已关闭。代理停在问题前时，这台设备不会收到任何东西。</string>

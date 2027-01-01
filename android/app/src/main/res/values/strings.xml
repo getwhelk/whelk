@@ -8,6 +8,7 @@
          gateway when you open the conversation. -->
     <string name="wake_channel_name">Work sessions</string>
     <string name="wake_title">A session is waiting</string>
+    <string name="settings_alert_question">Show the question in the alert</string>
     <string name="wake_body">An agent is waiting on a question. Whelk is reading it from your server and will show its choices here.</string>
 
     <!-- Settings: wakes. -->

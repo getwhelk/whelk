@@ -148,6 +148,15 @@ class WhelkSettings(
         _blockScreenCapture.value = value
     }
 
+    private val _alertQuestion = MutableStateFlow(prefs.getBoolean(ALERT_QUESTION, true))
+
+    val alertQuestion: StateFlow<Boolean> = _alertQuestion.asStateFlow()
+
+    fun setAlertQuestion(value: Boolean) {
+        prefs.edit().putBoolean(ALERT_QUESTION, value).apply()
+        _alertQuestion.value = value
+    }
+
     private val _haptics = MutableStateFlow(prefs.getBoolean(HAPTICS, true))
 
     val haptics: StateFlow<Boolean> = _haptics.asStateFlow()
@@ -308,6 +317,7 @@ class WhelkSettings(
         private const val BLOCK_SCREEN_CAPTURE = "blockScreenCapture"
         private const val ONBOARDED = "onboarded"
         private const val HAPTICS = "hapticsEnabled"
+        private const val ALERT_QUESTION = "alertQuestion"
         private const val COMPLETED_SETUP_FLOW = "completedSetupFlow"
         private const val SYNC_ENABLED = "syncEnabled"
         private const val SYNC_INVITE_DISMISSED = "syncInviteDismissed"

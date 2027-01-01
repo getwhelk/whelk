@@ -734,6 +734,7 @@ private fun AgentsDetail(
     onDefaultSystemPromptChange: (String) -> Unit,
 ) {
     val backends = serversState.ownServers.filter { it.kind.isAgentBackend && it.kind != ServerKind.WHELK_DAEMON }
+    val alertQuestion by settings.alertQuestion.collectAsStateWithLifecycle()
     SectionHeader(stringResource(R.string.agents_where_work_runs), help = stringResource(R.string.agents_backends_help))
     lockedNotice?.let { ManagedNotice(it, tag = "agents-managed") }
     backends.forEach { server ->
@@ -848,6 +849,19 @@ private fun AgentsDetail(
                     onClick = { onWakeToggle(!on) },
                 )
             }
+        }
+        HairlineDivider()
+        LedgerRow(
+            selected = false,
+            onClick = { settings.setAlertQuestion(!alertQuestion) },
+            role = Role.Switch,
+            checked = alertQuestion,
+        ) {
+            Text(
+                text = stringResource(R.string.settings_alert_question),
+                style = WhelkTheme.type.ui(17),
+                color = WhelkTheme.colors.foreground,
+            )
         }
     }
     HairlineDivider()

@@ -103,11 +103,22 @@
       registered.insert(category)
       center.setNotificationCategories(registered)
 
+      let showQuestion =
+        UserDefaults.standard.object(forKey: SettingsKeys.alertQuestion) as? Bool ?? true
       let content = UNMutableNotificationContent()
-      content.title = sessionName
-      content.body = request.title
-      if let detail = request.detail, !detail.isEmpty {
-        content.subtitle = detail
+      if showQuestion {
+        content.title = sessionName
+        content.body = request.title
+        if let detail = request.detail, !detail.isEmpty {
+          content.subtitle = detail
+        }
+      } else {
+        content.title = String(
+          localized: "A session is waiting",
+          comment: "An alert title when the question is hidden from the alert.")
+        content.body = String(
+          localized: "Open Whelk to answer it.",
+          comment: "An alert body when the question is hidden from the alert.")
       }
       content.categoryIdentifier = category.identifier
       content.userInfo = [

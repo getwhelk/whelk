@@ -156,12 +156,25 @@ object WakeNotification {
                     .putExtra(EXTRA_OPEN_WAITING, true),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
+        val showQuestion = context.whelk.settings.alertQuestion.value
+        val alertTitle =
+            if (showQuestion && title.isNotBlank()) {
+                title
+            } else {
+                context.getString(R.string.wake_title)
+            }
+        val alertBody =
+            if (showQuestion && request.title.isNotBlank()) {
+                request.title
+            } else {
+                context.getString(R.string.wake_body)
+            }
         val builder =
             Notification
                 .Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
-                .setContentTitle(context.getString(R.string.wake_title))
-                .setContentText(context.getString(R.string.wake_body))
+                .setContentTitle(alertTitle)
+                .setContentText(alertBody)
                 .setSubText(host)
                 .setContentIntent(open)
                 .setAutoCancel(true)
