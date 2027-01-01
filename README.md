@@ -136,7 +136,7 @@ that you installed wins when you set it.
 - Support for reasoning models: `reasoning_content` streams into a
   collapsible disclosure. The app keeps it with the answer and does not
   discard it
-- Stop generation, regenerate, edit-and-resend, copy, share-as-markdown
+- Stop generation, regenerate, edit-and-resend, copy, share as Markdown or JSON
 - A system prompt and a model override for each conversation; a default
   prompt for the app
 - Multiple servers with quick-add presets (LM Studio `:1234`, Ollama
