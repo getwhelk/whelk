@@ -403,9 +403,19 @@ struct AddServerView: View {
     config.kind = type.kind
     config.dialect = type.dialect
     if type.isAgent {
-      let trimmedWorkspace = workspace.trimmingCharacters(in: .whitespacesAndNewlines)
+      let resolvedWorkspace: String?
+      do {
+        resolvedWorkspace = try workspacePath(raw: workspace)
+      } catch {
+        testState = .failure(
+          String(
+            localized: "The workspace must be an absolute path, or start with ~.",
+            comment: "Shown when the typed workspace path is relative.")
+        )
+        return
+      }
       let trimmedModel = modelOverride.trimmingCharacters(in: .whitespacesAndNewlines)
-      config.workspace = trimmedWorkspace.isEmpty ? nil : trimmedWorkspace
+      config.workspace = resolvedWorkspace
       config.defaultModel =
         if !trimmedModel.isEmpty {
           trimmedModel

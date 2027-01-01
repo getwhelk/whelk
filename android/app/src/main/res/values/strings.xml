@@ -923,6 +923,7 @@
     <string name="arm_no_backend">No Work backend yet.</string>
     <string name="arm_no_backend_detail">Add a Whelk Server in Settings, then add a workspace to a chat.</string>
     <string name="arm_workspace_hint">A path on the server, not on this phone. Give each context its own in Projects.</string>
+    <string name="workspace_relative">The workspace must be an absolute path, or start with ~.</string>
     <string name="attachment_text_not_read">text not read</string>
     <string name="message_you">YOU</string>
     <string name="message_owner">OWNER</string>

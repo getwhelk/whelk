@@ -63983,6 +63983,54 @@
         }
       }
     },
+    "The workspace must be an absolute path, or start with ~.": {
+      "comment": "Shown when the typed workspace path is relative.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Workspace muss ein absoluter Pfad sein oder mit ~ beginnen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El espacio de trabajo debe ser una ruta absoluta o empezar por ~."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’espace de travail doit être un chemin absolu ou commencer par ~."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ワークスペースは絶対パスであるか、~ で始まる必要があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "작업 공간은 절대 경로이거나 ~로 시작해야 합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O espaço de trabalho deve ser um caminho absoluto ou começar com ~."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "工作区必须是绝对路径，或以 ~ 开头。"
+          }
+        }
+      }
+    },
     "This conversation answers here.": {
       "comment": "Shown on an empty conversation backed by a server when the host and harness are not known.",
       "localizations": {

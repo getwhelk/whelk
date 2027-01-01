@@ -368,11 +368,21 @@ pub fn present(
                 &clone_base.text(),
                 &clone_branch.text(),
             );
-            let typed_workspace = if git.is_some() {
+            let mut typed_workspace = if git.is_some() {
                 String::new()
             } else {
                 workspace.text()
             };
+            if git.is_none() {
+                match whelk_core::workspace_path::workspace_path(typed_workspace.clone()) {
+                    Ok(path) => typed_workspace = path.unwrap_or_default(),
+                    Err(_) => {
+                        failure
+                            .set_text("The workspace must be an absolute path, or start with ~.");
+                        return;
+                    }
+                }
+            }
             let typed_model = model.text();
             let resolved_model = if typed_model.is_empty() {
                 chosen.borrow().default_model.clone().unwrap_or_else(|| {

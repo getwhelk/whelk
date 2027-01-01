@@ -556,6 +556,7 @@
     <string name="arm_no_backend">아직 Work 백엔드가 없습니다.</string>
     <string name="arm_no_backend_detail">설정에서 Whelk Server를 추가한 다음 대화에 작업 공간을 추가하세요.</string>
     <string name="arm_workspace_hint">이 휴대폰이 아닌 서버의 경로입니다. 맥락마다 프로젝트에서 따로 지정하세요.</string>
+    <string name="workspace_relative">작업 공간은 절대 경로이거나 ~로 시작해야 합니다.</string>
     <string name="attachment_text_not_read">텍스트를 읽지 않음</string>
     <string name="message_you">나</string>
     <string name="message_owner">소유자</string>

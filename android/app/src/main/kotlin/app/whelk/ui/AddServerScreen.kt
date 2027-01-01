@@ -41,6 +41,8 @@ import app.whelk.ui.components.StatusDot
 import app.whelk.ui.components.TextLink
 import app.whelk.ui.theme.WhelkSpacing
 import app.whelk.ui.theme.WhelkTheme
+import uniffi.whelk_core.WorkspacePathProblem
+import uniffi.whelk_core.workspacePath
 import java.util.UUID
 
 sealed interface ConnectionTest {
@@ -115,6 +117,7 @@ fun AddServerScreen(
         mutableStateOf(existing?.kind == ServerKind.OPENCODE || initialKind == ServerKind.OPENCODE)
     }
     var workspace by remember { mutableStateOf(existing?.workspace.orEmpty()) }
+    var workspaceRefusal by remember { mutableStateOf<String?>(null) }
 
     var defaultModel by remember { mutableStateOf(existing?.defaultModel) }
 
@@ -463,6 +466,13 @@ fun AddServerScreen(
                 )
             }
 
+            workspaceRefusal?.let { message ->
+                Text(
+                    text = message,
+                    style = WhelkTheme.type.ui(15),
+                    color = WhelkTheme.colors.failure,
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(WhelkSpacing.small)) {
                 if (!agent) {
                     app.whelk.ui.components.OutlineButton(
@@ -471,9 +481,18 @@ fun AddServerScreen(
                         enabled = host.isNotBlank(),
                     )
                 }
+                val relativeText = stringResource(R.string.workspace_relative)
                 AccentButton(
                     label = stringResource(R.string.save),
-                    onClick = { onSave(draft(), apiKey.takeIf { it.isNotBlank() }) },
+                    onClick = {
+                        try {
+                            workspacePath(workspace)
+                            workspaceRefusal = null
+                            onSave(draft(), apiKey.takeIf { it.isNotBlank() })
+                        } catch (problem: WorkspacePathProblem) {
+                            workspaceRefusal = relativeText
+                        }
+                    },
                     enabled = host.isNotBlank(),
                 )
             }

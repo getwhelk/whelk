@@ -128,6 +128,7 @@ $(SRCROOT)/whelk-core/src/voice.rs
 $(SRCROOT)/whelk-core/src/waiting.rs
 $(SRCROOT)/whelk-core/src/watch_link.rs
 $(SRCROOT)/whelk-core/src/work_turn.rs
+$(SRCROOT)/whelk-core/src/workspace_path.rs
 $(SRCROOT)/whelk-perimeter/Cargo.toml
 $(SRCROOT)/whelk-perimeter/src/lib.rs
 $(SRCROOT)/whelk-record/Cargo.toml

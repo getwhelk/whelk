@@ -574,6 +574,7 @@
     <string name="arm_no_backend">Noch kein Work-Backend.</string>
     <string name="arm_no_backend_detail">Füge in den Einstellungen einen Whelk Server hinzu und füge dann einer Unterhaltung einen Arbeitsbereich hinzu.</string>
     <string name="arm_workspace_hint">Ein Pfad auf dem Server, nicht auf diesem Telefon. Gib jedem Kontext in Projekte einen eigenen.</string>
+    <string name="workspace_relative">Der Workspace muss ein absoluter Pfad sein oder mit ~ beginnen.</string>
     <string name="attachment_text_not_read">Text nicht gelesen</string>
     <string name="message_you">DU</string>
     <string name="message_owner">INHABER</string>

@@ -20050,6 +20050,77 @@ public func FfiConverterTypeWhelkLink_lower(_ value: WhelkLink) -> RustBuffer {
 }
 
 
+
+public 
+enum WorkspacePathProblem: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
+
+    
+    
+    case Relative
+
+    
+
+    
+
+    
+    public var errorDescription: String? {
+        String(reflecting: self)
+    }
+    
+}
+
+#if compiler(>=6)
+extension WorkspacePathProblem: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeWorkspacePathProblem: FfiConverterRustBuffer {
+    typealias SwiftType = WorkspacePathProblem
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> WorkspacePathProblem {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        
+
+        
+        case 1: return .Relative
+
+         default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: WorkspacePathProblem, into buf: inout [UInt8]) {
+        switch value {
+
+        
+
+        
+        
+        case .Relative:
+            writeInt(&buf, Int32(1))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeWorkspacePathProblem_lift(_ buf: RustBuffer) throws -> WorkspacePathProblem {
+    return try FfiConverterTypeWorkspacePathProblem.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeWorkspacePathProblem_lower(_ value: WorkspacePathProblem) -> RustBuffer {
+    return FfiConverterTypeWorkspacePathProblem.lower(value)
+}
+
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
@@ -28503,6 +28574,14 @@ public func foldWorkTurns(messages: [MessageShape], turnRunning: Bool, approvalP
     )
 })
 }
+public func workspacePath(raw: String)throws  -> String?  {
+    return try  FfiConverterOptionString.lift(try rustCallWithError(FfiConverterTypeWorkspacePathProblem_lift) {
+        uniffiCallStatus in
+    uniffi_whelk_core_fn_func_workspace_path(
+        FfiConverterString.lower(raw),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -29888,6 +29967,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_core_checksum_func_fold_work_turns() != 51299) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_whelk_core_checksum_func_workspace_path() != 6395) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_core_checksum_method_chatresume_cursor() != 55185) {
