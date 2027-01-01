@@ -27338,6 +27338,54 @@
         }
       }
     },
+    "OpenRouter (cloud)": {
+      "comment": "A server type in the picker. Keep the provider name. Translate the word cloud.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OpenRouter (Cloud)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OpenRouter (nube)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OpenRouter (cloud)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OpenRouter（クラウド）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OpenRouter(클라우드)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OpenRouter (nuvem)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OpenRouter（云端）"
+          }
+        }
+      }
+    },
     "Open Conversation": {
       "extractionState": "extracted_with_value",
       "localizations": {

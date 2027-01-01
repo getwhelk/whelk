@@ -118,11 +118,11 @@ that you installed wins when you set it.
    and from the hardware keystore on Android. No CloudKit, no iCloud. If
    anything crosses devices, it crosses through a server that you run.
 3. **No hardcoded hosts in the client.** The networking layer of the client
-   contains no external host of its own. One preset names a host: the badged
-   Anthropic escape hatch, which is a row that you add. You type every other
-   address. The client never fetches markdown images, because a model could
-   exfiltrate data through a URL. Connectors are the one exception, and they
-   are server-side. A connector has a declared host and a badge in the
+   contains no external host of its own. Two presets name a host: the badged
+   Anthropic and OpenRouter escape hatches, which are rows that you add. You
+   type every other address. The client never fetches markdown images, because
+   a model could exfiltrate data through a URL. Connectors are the one
+   exception, and they are server-side. A connector has a declared host and a badge in the
    transcript. Each call that gets to the host needs permission.
 4. **Local-first.** Cloud APIs are an opt-in, visually-badged escape hatch.
    Nothing in the local-first core assumes that they exist.

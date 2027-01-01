@@ -1,4 +1,5 @@
 import Foundation
+import WhelkCore
 
 public struct OpenAICompatAdapter: InferenceAdapter {
   public var baseURL: URL
@@ -227,7 +228,12 @@ public struct OpenAICompatAdapter: InferenceAdapter {
     guard let models = wire.models(from: data) else {
       throw AdapterError.serverAnswerUnreadable
     }
-    return models
+    guard endpointIsCloud(url: baseURL.absoluteString) else { return models }
+    return models.map { model in
+      var copy = model
+      if copy.exposure == nil { copy.exposure = .cloud }
+      return copy
+    }
   }
 
   private func classified(_ failure: AdapterFailure) -> AdapterError {

@@ -23,19 +23,27 @@ enum Kind {
     WhelkServer,
     Runtime,
     Cloud,
+    OpenRouter,
     Agent,
 }
 
 impl Kind {
-    fn all() -> [Kind; 4] {
-        [Kind::WhelkServer, Kind::Runtime, Kind::Cloud, Kind::Agent]
+    fn all() -> [Kind; 5] {
+        [
+            Kind::WhelkServer,
+            Kind::Runtime,
+            Kind::Cloud,
+            Kind::OpenRouter,
+            Kind::Agent,
+        ]
     }
 
     fn label(self) -> &'static str {
         match self {
             Kind::WhelkServer => "A Whelk Server",
             Kind::Runtime => "A local runtime",
-            Kind::Cloud => "A cloud provider",
+            Kind::Cloud => "A cloud provider: Anthropic",
+            Kind::OpenRouter => "A cloud provider: OpenRouter",
             Kind::Agent => "Another agent backend",
         }
     }
@@ -47,6 +55,7 @@ impl Kind {
             }
             Kind::Runtime => "LM Studio, Ollama, mlx-lm, vLLM or llama.cpp, reached directly.",
             Kind::Cloud => "Anthropic (Claude). Your prompts go to Anthropic, badged on each turn.",
+            Kind::OpenRouter => "OpenRouter. Your prompts go to OpenRouter, badged on each turn.",
             Kind::Agent => "An OpenCode or ACP agent backend, reached at an address.",
         }
     }
@@ -56,12 +65,13 @@ impl Kind {
             Kind::WhelkServer => crate::setup::KIND_WHELK_HUB,
             Kind::Runtime => crate::setup::KIND_OPENAI_COMPAT,
             Kind::Cloud => crate::setup::KIND_ANTHROPIC,
+            Kind::OpenRouter => crate::setup::KIND_OPENAI_COMPAT,
             Kind::Agent => crate::setup::KIND_OPENCODE,
         }
     }
 
     fn needs_address(self) -> bool {
-        !matches!(self, Kind::Cloud)
+        !matches!(self, Kind::Cloud | Kind::OpenRouter)
     }
 
     fn is_hub(self) -> bool {
@@ -73,12 +83,15 @@ impl Kind {
             Kind::WhelkServer => "mac-studio.local:41235",
             Kind::Runtime => "localhost:1234",
             Kind::Agent => "localhost:4096",
-            Kind::Cloud => "",
+            Kind::Cloud | Kind::OpenRouter => "",
         }
     }
 
     fn cloud_base(self) -> &'static str {
-        "https://api.anthropic.com"
+        match self {
+            Kind::OpenRouter => "https://openrouter.ai/api/v1",
+            _ => "https://api.anthropic.com",
+        }
     }
 }
 
@@ -413,7 +426,7 @@ fn address_section(app: &Rc<App>, window: &adw::Window, body: &gtk4::Box) {
             if needs {
                 address.set_placeholder_text(Some(kind.placeholder()));
             }
-            cloud_note.set_visible(kind == Kind::Cloud);
+            cloud_note.set_visible(matches!(kind, Kind::Cloud | Kind::OpenRouter));
         })
     };
 
@@ -539,7 +552,7 @@ fn save_typed(app: &Rc<App>, kind: Kind, typed: &str, token: &str) -> Result<(),
         return Err(refused);
     }
     let key = token.trim();
-    if kind == Kind::Cloud && key.is_empty() {
+    if matches!(kind, Kind::Cloud | Kind::OpenRouter) && key.is_empty() {
         return Err(
             "A cloud provider needs your own API key. Paste it in the key field.".to_string(),
         );
@@ -550,10 +563,10 @@ fn save_typed(app: &Rc<App>, kind: Kind, typed: &str, token: &str) -> Result<(),
             format!("Whelk could not store the key on this machine. Try again. ({error})")
         })?;
     }
-    let name = if kind == Kind::Cloud {
-        "Anthropic (Claude, cloud)".to_string()
-    } else {
-        base_url.clone()
+    let name = match kind {
+        Kind::Cloud => "Anthropic (Claude, cloud)".to_string(),
+        Kind::OpenRouter => "OpenRouter (cloud)".to_string(),
+        _ => base_url.clone(),
     };
     let server = crate::store::Server {
         id,
@@ -631,6 +644,13 @@ mod tests {
         );
         assert_eq!(Kind::Cloud.wire(), crate::setup::KIND_ANTHROPIC);
         assert_eq!(Kind::Cloud.cloud_base(), "https://api.anthropic.com");
+
+        assert!(!Kind::OpenRouter.needs_address());
+        assert_eq!(Kind::OpenRouter.wire(), crate::setup::KIND_OPENAI_COMPAT);
+        assert_eq!(
+            Kind::OpenRouter.cloud_base(),
+            "https://openrouter.ai/api/v1"
+        );
 
         assert_eq!(Kind::Agent.wire(), crate::setup::KIND_OPENCODE);
         assert!(Kind::Agent.needs_address());

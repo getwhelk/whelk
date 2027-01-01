@@ -7305,7 +7305,9 @@ impl App {
             whelk_core::reasoning::effective_reasoning_effort(model.clone(), stored_effort);
         self.streaming = Some(Turn {
             conversation: conversation.clone(),
-            cloud: server.kind == whelk_record::store::KIND_ANTHROPIC,
+            cloud: server.kind == whelk_record::store::KIND_ANTHROPIC
+                || (server.kind == whelk_record::store::KIND_OPENAI_COMPAT
+                    && whelk_core::exposure::endpoint_is_cloud(server.base_url.clone())),
             updates: chat::send(
                 server.base_url.clone(),
                 model,
