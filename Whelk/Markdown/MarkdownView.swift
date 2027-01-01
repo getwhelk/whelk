@@ -7,7 +7,26 @@ struct MarkdownView: View {
   @State private var cache = MarkdownRenderCache()
 
   var body: some View {
-    MarkdownBlocksView(blocks: cache.blocks(for: text))
+    MarkdownBlocksView(blocks: cache.blocks(for: preprocessText(text)))
+  }
+
+  /// Preprocess text to convert enhanced markdown syntax
+  private func preprocessText(_ text: String) -> String {
+    var processedText = text
+
+    // Convert task lists from Markdown-style to Unicode
+    processedText = processedText.replacingOccurrences(
+      of: "- \\[ \\]",
+      with: "☐ ",
+      options: .regularExpression
+    )
+    processedText = processedText.replacingOccurrences(
+      of: "- \\[x\\]",
+      with: "☑ ",
+      options: .regularExpression
+    )
+
+    return processedText
   }
 }
 
