@@ -5605,6 +5605,14 @@ impl App {
             }
             return;
         }
+        if whelk_core::workspace_path::workspace_path(workspace.clone()).is_err() {
+            if let Some(Overlay::Arm(form)) = &mut self.overlay {
+                form.field = ArmField::Workspace;
+                form.problem =
+                    Some("The workspace must be an absolute path, or start with ~.".to_string());
+            }
+            return;
+        }
         if let Err(problem) = self.set_server_workspace(&server.id, &workspace) {
             if let Some(Overlay::Arm(form)) = &mut self.overlay {
                 form.problem = Some(problem);
