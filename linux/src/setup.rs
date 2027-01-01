@@ -11,6 +11,12 @@ pub use whelk_record::store::{KIND_ACP_DSH, KIND_ANTHROPIC, KIND_ON_DEVICE, KIND
 
 pub const LOCAL_HUB_PORT: u16 = 41235;
 
+pub fn is_cloud_server(server: &crate::store::Server) -> bool {
+    server.kind == KIND_ANTHROPIC
+        || (server.kind == KIND_OPENAI_COMPAT
+            && whelk_core::exposure::endpoint_is_cloud(server.base_url.clone()))
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Hub {
     OnDevice,

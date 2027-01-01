@@ -207,6 +207,7 @@ struct AddServerView: View {
   private var placeholderURL: String {
     switch type {
     case .anthropic: "https://api.anthropic.com"
+    case .openRouter: "https://openrouter.ai/api/v1"
     case .dialect(let dialect): "http://mac-studio.local:\(dialect.defaultPort ?? 1234)"
     case .agent(.opencode): "http://mac-studio.local:4096"
     case .agent: "http://mac-studio.local:41235"
@@ -216,9 +217,9 @@ struct AddServerView: View {
   private var typeOptions: [ServerTypeChoice] {
     // One address form serves every kind the guided flow adds, so each kind is
     // in the list. A Whelk Server heads it, then the direct runtimes, the cloud
-    // exit, and the other agent backend.
+    // exits, and the other agent backend.
     ([.agent(.whelkHub)] + Dialect.allCases.map(ServerTypeChoice.dialect)
-      + [.anthropic, .agent(.opencode)])
+      + [.anthropic, .openRouter, .agent(.opencode)])
       .filter { appEnvironment.allowsServerKind($0.kind) || $0 == type }
   }
 
@@ -440,10 +441,11 @@ struct AddServerView: View {
 enum ServerTypeChoice: Hashable, Identifiable {
   case dialect(Dialect)
   case anthropic
+  case openRouter
   case agent(ServerKind)
 
   static var allCases: [ServerTypeChoice] {
-    Dialect.allCases.map(ServerTypeChoice.dialect) + [.anthropic]
+    Dialect.allCases.map(ServerTypeChoice.dialect) + [.anthropic, .openRouter]
       + ServerTypeChoice.agentCases
   }
 
@@ -453,6 +455,7 @@ enum ServerTypeChoice: Hashable, Identifiable {
     switch self {
     case .dialect(let dialect): dialect.rawValue
     case .anthropic: "anthropic"
+    case .openRouter: "openrouter"
     case .agent(let kind): kind.rawValue
     }
   }
@@ -466,13 +469,19 @@ enum ServerTypeChoice: Hashable, Identifiable {
         comment:
           "A server type in the picker. Keep the provider and model names. Translate the word cloud."
       )
+    case .openRouter:
+      String(
+        localized: "OpenRouter (cloud)",
+        comment:
+          "A server type in the picker. Keep the provider name. Translate the word cloud."
+      )
     case .agent(let kind): kind.displayName
     }
   }
 
   var kind: ServerKind {
     switch self {
-    case .dialect: .openAICompat
+    case .dialect, .openRouter: .openAICompat
     case .anthropic: .anthropic
     case .agent(let kind): kind
     }
@@ -495,6 +504,7 @@ enum ServerTypeChoice: Hashable, Identifiable {
   func defaultURL(localhostCanServe: Bool) -> String? {
     switch self {
     case .anthropic: return "https://api.anthropic.com"
+    case .openRouter: return "https://openrouter.ai/api/v1"
     case .dialect(let dialect):
       guard localhostCanServe else { return nil }
       return dialect.defaultPort.map { "http://localhost:\($0)" }

@@ -103,6 +103,7 @@ fun AddServerScreen(
     var cloud by remember {
         mutableStateOf(existing?.kind == ServerKind.ANTHROPIC || initialKind == ServerKind.ANTHROPIC)
     }
+    var openRouter by remember { mutableStateOf(false) }
     var work by remember {
         mutableStateOf(
             existing?.kind == ServerKind.WHELK_DAEMON ||
@@ -135,6 +136,7 @@ fun AddServerScreen(
                     when {
                         work -> ServerKind.WHELK_DAEMON.displayName
                         cloud -> ServerKind.ANTHROPIC.displayName
+                        openRouter -> "OpenRouter"
                         agent -> ServerKind.OPENCODE.displayName
                         else -> dialect.displayName
                     }
@@ -189,6 +191,7 @@ fun AddServerScreen(
             onClick = {
                 work = true
                 cloud = false
+                openRouter = false
                 agent = false
             },
         ) {
@@ -211,10 +214,11 @@ fun AddServerScreen(
         HairlineDivider()
         Dialect.entries.forEach { option ->
             LedgerRow(
-                selected = option == dialect && !cloud && !work && !agent,
+                selected = option == dialect && !cloud && !openRouter && !work && !agent,
                 onClick = {
                     dialect = option
                     cloud = false
+                    openRouter = false
                     work = false
                     agent = false
                 },
@@ -235,6 +239,7 @@ fun AddServerScreen(
                     {
                         cloud = true
                         work = false
+                        openRouter = false
                         agent = false
                         host = "https://api.anthropic.com"
                     }
@@ -261,10 +266,45 @@ fun AddServerScreen(
         }
         cloudNotice?.let { ManagedNotice(it, tag = "add-server-cloud-managed") }
         HairlineDivider()
+        LedgerRow(
+            selected = openRouter,
+            onClick =
+                if (cloudNotice == null) {
+                    {
+                        openRouter = true
+                        cloud = false
+                        work = false
+                        agent = false
+                        dialect = Dialect.GENERIC
+                        host = "https://openrouter.ai/api/v1"
+                    }
+                } else {
+                    null
+                },
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(WhelkSpacing.small),
+            ) {
+                Text(
+                    // lint-copy: not-user-facing a provider name
+                    text = "OpenRouter",
+                    style = WhelkTheme.type.ui(17),
+                    color = WhelkTheme.colors.foreground,
+                )
+                Text(
+                    text = stringResource(R.string.arm_model_leaves_device),
+                    style = WhelkTheme.type.label(10),
+                    color = WhelkTheme.colors.secondary,
+                )
+            }
+        }
+        HairlineDivider()
         LedgerRow(selected = agent, onClick = {
             agent = true
             work = false
             cloud = false
+            openRouter = false
         }) {
             Text(
                 text = stringResource(R.string.add_flow_kind_opencode),
@@ -322,7 +362,7 @@ fun AddServerScreen(
             )
             ServerExposureNotice(host)
 
-            if (!work && !agent) {
+            if (!work && !agent && !openRouter) {
                 LocalServers(host) { found, kind ->
                     host = found
                     Dialect.fromWire(kind).let { dialect = it }

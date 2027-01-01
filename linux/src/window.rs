@@ -135,7 +135,7 @@ pub(crate) fn cloud_badge_sentence(
             .cloud
             .then(|| cloud_sentence(answer.upstream.as_deref()));
     }
-    let server = server.filter(|server| server.kind == crate::setup::KIND_ANTHROPIC)?;
+    let server = server.filter(|server| crate::setup::is_cloud_server(server))?;
     Some(format!(
         "This chat leaves your network: {} is a cloud provider.",
         server.name
@@ -7968,7 +7968,7 @@ fn mark_first_answer(app: &Rc<App>, conversation_id: &str) -> bool {
             .server_for(conversation_id)
             .ok()
             .flatten()
-            .is_some_and(|server| server.kind == crate::setup::KIND_ANTHROPIC);
+            .is_some_and(|server| crate::setup::is_cloud_server(&server));
     let Ok(events) = app.store.borrow().events(conversation_id) else {
         return false;
     };
@@ -9484,9 +9484,21 @@ mod tests {
 
     #[test]
     fn a_local_row_with_no_answer_is_not_badged() {
-        let local = server_of_kind(whelk_record::store::KIND_OPENAI_COMPAT);
+        let mut local = server_of_kind(whelk_record::store::KIND_OPENAI_COMPAT);
+        local.base_url = "http://localhost:1234".into();
         assert_eq!(super::cloud_badge_sentence(None, Some(&local)), None);
         assert_eq!(super::cloud_badge_sentence(None, None), None);
+    }
+
+    #[test]
+    fn a_cloud_openai_compatible_row_is_badged_before_any_answer() {
+        let mut cloud = server_of_kind(whelk_record::store::KIND_OPENAI_COMPAT);
+        cloud.name = "OpenRouter (cloud)".into();
+        cloud.base_url = "https://openrouter.ai/api/v1".into();
+        assert_eq!(
+            super::cloud_badge_sentence(None, Some(&cloud)).as_deref(),
+            Some("This chat leaves your network: OpenRouter (cloud) is a cloud provider.")
+        );
     }
 
     #[test]

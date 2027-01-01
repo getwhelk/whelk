@@ -20,6 +20,7 @@ import uniffi.whelk_core.TransportFailure
 import uniffi.whelk_core.chatFailureErrorJson
 import uniffi.whelk_core.chatResumableHeader
 import uniffi.whelk_core.chatTurnIsResumable
+import uniffi.whelk_core.endpointIsCloud
 import uniffi.whelk_core.openaiChatRequest
 import uniffi.whelk_core.openaiModelsFromBody
 import uniffi.whelk_core.openaiModelsRequest
@@ -184,7 +185,14 @@ class OpenAICompatAdapter(
                 val listed =
                     openaiModelsFromBody(connection.inputStream.readBytes())
                         ?: throw AdapterException(AdapterError.ServerAnswerUnreadable)
-                listed.map(::modelInfo)
+                val models = listed.map(::modelInfo)
+                if (endpointIsCloud(baseUrl)) {
+                    models.map {
+                        if (it.exposure == null) it.copy(exposure = ModelExposure.CLOUD) else it
+                    }
+                } else {
+                    models
+                }
             } finally {
                 connection.disconnect()
             }
