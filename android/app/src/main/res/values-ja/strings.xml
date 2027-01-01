@@ -556,6 +556,7 @@
     <string name="arm_no_backend">Work バックエンドはまだありません。</string>
     <string name="arm_no_backend_detail">設定で Whelk Server を追加し、会話にワークスペースを追加してください。</string>
     <string name="arm_workspace_hint">この電話ではなく、サーバ上のパスです。コンテキストごとに、プロジェクトで別のパスを設定してください。</string>
+    <string name="workspace_relative">ワークスペースは絶対パスであるか、~ で始まる必要があります。</string>
     <string name="attachment_text_not_read">テキスト未読み取り</string>
     <string name="message_you">あなた</string>
     <string name="message_owner">オーナー</string>

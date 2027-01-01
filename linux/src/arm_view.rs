@@ -368,7 +368,7 @@ pub fn present(
                 &clone_base.text(),
                 &clone_branch.text(),
             );
-            let typed_workspace = if git.is_some() {
+            let mut typed_workspace = if git.is_some() {
                 String::new()
             } else {
                 workspace.text()

@@ -47,6 +47,7 @@ import uniffi.whelk_core.policyAllowsRung
 import uniffi.whelk_core.policyCapsRung
 import uniffi.whelk_core.serverRouteModel
 import uniffi.whelk_core.spendLabel
+import uniffi.whelk_core.workspacePath
 
 @Composable
 fun ArmSheet(
@@ -213,6 +214,13 @@ fun ArmSheet(
                 style = WhelkTheme.type.ui(13),
                 color = WhelkTheme.colors.foreground,
             )
+            if (workspace.isNotBlank() && runCatching { workspacePath(workspace) }.isFailure) {
+                Text(
+                    text = stringResource(R.string.workspace_relative),
+                    style = WhelkTheme.type.ui(13),
+                    color = WhelkTheme.colors.failure,
+                )
+            }
             LedgerLabel(stringResource(R.string.arm_clone_label))
             LedgerTextField(
                 value = cloneRemote,
@@ -294,7 +302,10 @@ fun ArmSheet(
                 OutlineButton(label = stringResource(R.string.cancel), onClick = onCancel)
                 OutlineButton(
                     label = stringResource(R.string.arm_confirm),
-                    enabled = backend != null,
+                    enabled =
+                        backend != null &&
+                            (workspace.isBlank() ||
+                                runCatching { workspacePath(workspace) }.isSuccess),
                     onClick = {
                         val server = backend ?: return@OutlineButton
                         val resolved =
@@ -306,7 +317,8 @@ fun ArmSheet(
                         val git = cloneSource(cloneRemote, cloneBase, cloneBranch)
                         onArm(
                             server,
-                            if (git != null) "" else workspace.trim(),
+                            if (git != null) "" else
+                                runCatching { workspacePath(workspace) }.getOrNull().orEmpty(),
                             resolved,
                             WhelkHubAdapter.pickedMcpServers(mcpServers, mcpPicked),
                             rungFor(server.kind, rung, teamPolicy),

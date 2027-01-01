@@ -1669,7 +1669,16 @@ impl App {
         } else {
             form.api_key.trim().to_string()
         };
-        let typed_workspace = form.workspace.trim().to_string();
+        let typed_workspace =
+            match whelk_core::workspace_path::workspace_path(form.workspace.clone()) {
+                Ok(path) => path.unwrap_or_default(),
+                Err(_) => {
+                    form.problem = Some(
+                        "The workspace must be an absolute path, or start with ~.".to_string(),
+                    );
+                    return;
+                }
+            };
         let typed_model = form.model.trim().to_string();
         let existing = form.existing.clone();
         let first_run = form.first_run;

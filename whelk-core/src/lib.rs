@@ -106,6 +106,7 @@ pub mod voice;
 pub mod waiting;
 pub mod watch_link;
 pub mod work_turn;
+pub mod workspace_path;
 
 pub use anthropic_mapper::*;
 pub use anthropic_wire::*;

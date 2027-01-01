@@ -1611,6 +1611,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_whelk_core_checksum_func_fold_work_turns(
     ): Int
+    external fun uniffi_whelk_core_checksum_func_workspace_path(
+    ): Int
     external fun uniffi_whelk_core_checksum_method_chatresume_cursor(
     ): Int
     external fun uniffi_whelk_core_checksum_method_chatresume_dropped(
@@ -2863,6 +2865,8 @@ internal object UniffiLib {
     external fun uniffi_whelk_core_fn_func_watch_servers(`linkUrl`: RustBuffer.ByValue,`servers`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_whelk_core_fn_func_fold_work_turns(`messages`: RustBuffer.ByValue,`turnRunning`: Byte,`approvalPending`: Byte,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_whelk_core_fn_func_workspace_path(`raw`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun ffi_whelk_core_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -4352,6 +4356,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_core_checksum_func_fold_work_turns() and 0xFFFF) != 51299) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_whelk_core_checksum_func_workspace_path() and 0xFFFF) != 6395) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_core_checksum_method_chatresume_cursor() and 0xFFFF) != 55185) {
@@ -22434,6 +22441,62 @@ public object FfiConverterTypeWhelkLink : FfiConverterRustBuffer<WhelkLink>{
 
 
 
+
+sealed class WorkspacePathProblem: kotlin.Exception() {
+    
+    class Relative(
+        ) : WorkspacePathProblem() {
+        override val message
+            get() = ""
+    }
+    
+
+    
+
+
+    companion object ErrorHandler : UniffiRustCallStatusErrorHandler<WorkspacePathProblem> {
+        override fun lift(error_buf: RustBuffer.ByValue): WorkspacePathProblem = FfiConverterTypeWorkspacePathProblem.lift(error_buf)
+    }
+
+    
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeWorkspacePathProblem : FfiConverterRustBuffer<WorkspacePathProblem> {
+    override fun read(buf: ByteBuffer): WorkspacePathProblem {
+        
+
+        return when(buf.getInt()) {
+            1 -> WorkspacePathProblem.Relative()
+            else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: WorkspacePathProblem): ULong {
+        return when(value) {
+            is WorkspacePathProblem.Relative -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+        }
+    }
+
+    override fun write(value: WorkspacePathProblem, buf: ByteBuffer) {
+        when(value) {
+            is WorkspacePathProblem.Relative -> {
+                buf.putInt(1)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+
+}
+
+
+
+
 /**
  * @suppress
  */
@@ -33252,6 +33315,18 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
         FfiConverterSequenceTypeMessageShape.lower(`messages`),
         FfiConverterBoolean.lower(`turnRunning`),
         FfiConverterBoolean.lower(`approvalPending`),_status)
+}
+    )
+    }
+    
+
+    @Throws(WorkspacePathProblem::class) fun `workspacePath`(`raw`: kotlin.String): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    uniffiRustCallWithError(WorkspacePathProblem) { _status ->
+    UniffiLib.uniffi_whelk_core_fn_func_workspace_path(
+    
+        
+        FfiConverterString.lower(`raw`),_status)
 }
     )
     }

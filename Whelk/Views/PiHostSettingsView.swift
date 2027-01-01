@@ -114,7 +114,7 @@ struct PiHostSettingsView: View {
 
   private func saveRosterRow(for connection: PiConnection) {
     guard let url = URL(string: connection.urlString) else { return }
-    let trimmedWorkspace = workspace.trimmingCharacters(in: .whitespacesAndNewlines)
+    let trimmedWorkspace = (try? workspacePath(raw: workspace)) ?? nil
     let existing = (try? appEnvironment.servers.servers())?.first { $0.kind == .pi }
     var config =
       existing
@@ -152,6 +152,14 @@ struct PiHostSettingsView: View {
       return
     }
     let connection = PiConnection(username: trimmedUsername, host: trimmedHost, port: resolvedPort)
+    do {
+      _ = try workspacePath(raw: workspace)
+    } catch {
+      saveError = String(
+        localized: "The workspace must be an absolute path, or start with ~.",
+        comment: "Shown when the typed workspace path is relative.")
+      return
+    }
 
     let trimmedKey = privateKeyText.trimmingCharacters(in: .whitespacesAndNewlines)
     let enteredPassphrase = passphrase.isEmpty ? nil : passphrase

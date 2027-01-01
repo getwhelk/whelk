@@ -556,6 +556,7 @@
     <string name="arm_no_backend">尚无 Work 后端。</string>
     <string name="arm_no_backend_detail">在设置中添加 Whelk Server，然后为对话添加工作区。</string>
     <string name="arm_workspace_hint">服务器上的路径，而非此手机上的。在项目中为每个上下文分别设置。</string>
+    <string name="workspace_relative">工作区必须是绝对路径，或以 ~ 开头。</string>
     <string name="attachment_text_not_read">未读取文本</string>
     <string name="message_you">你</string>
     <string name="message_owner">所有者</string>

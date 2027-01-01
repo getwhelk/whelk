@@ -530,11 +530,9 @@ struct ArmConversationSheet: View {
     }
   }
 
-  private func saveWorkspace() {
+  private func saveWorkspace(_ path: String) {
     guard let id = selectedServer?.id else { return }
-    let trimmed = workspaceDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !trimmed.isEmpty else { return }
-    _ = appEnvironment.setServerWorkspace(trimmed, for: id)
+    _ = appEnvironment.setServerWorkspace(path, for: id)
   }
 
   private func loadExposure() async {
@@ -682,11 +680,19 @@ struct ArmConversationSheet: View {
     if git != nil {
       workspace = nil
     } else if harness == .whelkHub || harness == .acpDsh {
-      let typed = workspaceDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-      if !typed.isEmpty, typed != (selectedServer?.workspace ?? "") {
-        saveWorkspace()
+      let typed: String?
+      do {
+        typed = try workspacePath(raw: workspaceDraft)
+      } catch {
+        armError = String(
+          localized: "The workspace must be an absolute path, or start with ~.",
+          comment: "Shown when the typed workspace path is relative.")
+        return
       }
-      workspace = typed.isEmpty ? selectedServer?.workspace : typed
+      if let typed, typed != (selectedServer?.workspace ?? "") {
+        saveWorkspace(typed)
+      }
+      workspace = typed ?? selectedServer?.workspace
     } else {
       workspace = selectedServer?.workspace
     }

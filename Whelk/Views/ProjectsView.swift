@@ -99,6 +99,7 @@ private struct ProjectDetailView: View {
   @State private var files: [ProjectFileRecord] = []
   @State private var importing = false
   @State private var importNotice: String?
+  @State private var workspaceNotice: String?
 
   init(
     project: ProjectRecord, onNewChat: @escaping (ProjectID) -> Void,
@@ -146,9 +147,15 @@ private struct ProjectDetailView: View {
       } header: {
         Text("Workspace on the server")
       } footer: {
-        Text(
-          "Where Work runs for chats in this project, as an absolute path on your Whelk Server. Empty uses the server row's workspace."
-        )
+        VStack(alignment: .leading, spacing: 4) {
+          Text(
+            "Where Work runs for chats in this project, as an absolute path on your Whelk Server. Empty uses the server row's workspace."
+          )
+          if let workspaceNotice {
+            Text(workspaceNotice)
+              .foregroundStyle(WhelkColor.caution)
+          }
+        }
       }
       Section {
         ForEach(files) { file in
@@ -216,8 +223,15 @@ private struct ProjectDetailView: View {
       ? String(localized: "Untitled Project", comment: "The name of a project that has no name.")
       : name
     updated.systemPrompt = systemPrompt
-    let path = workspace.trimmingCharacters(in: .whitespacesAndNewlines)
-    updated.workspace = path.isEmpty ? nil : path
+    do {
+      updated.workspace = try workspacePath(raw: workspace)
+      workspaceNotice = nil
+    } catch {
+      workspaceNotice = String(
+        localized: "The workspace must be an absolute path, or start with ~.",
+        comment: "Shown under the workspace field when the path is relative.")
+      return
+    }
     try? appEnvironment.projects.save(updated)
     onChanged()
   }

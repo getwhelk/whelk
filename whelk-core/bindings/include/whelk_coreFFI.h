@@ -3072,6 +3072,11 @@ RustBuffer uniffi_whelk_core_fn_func_watch_servers(RustBuffer link_url, RustBuff
 RustBuffer uniffi_whelk_core_fn_func_fold_work_turns(RustBuffer messages, int8_t turn_running, int8_t approval_pending, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_WORKSPACE_PATH
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_FN_FUNC_WORKSPACE_PATH
+RustBuffer uniffi_whelk_core_fn_func_workspace_path(RustBuffer raw, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_FFI_WHELK_CORE_RUSTBUFFER_ALLOC
 #define UNIFFI_FFIDEF_FFI_WHELK_CORE_RUSTBUFFER_ALLOC
 RustBuffer ffi_whelk_core_rustbuffer_alloc(uint64_t size, RustCallStatus *_Nonnull out_status
@@ -6071,6 +6076,12 @@ uint16_t uniffi_whelk_core_checksum_func_watch_servers(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_FOLD_WORK_TURNS
 #define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_FOLD_WORK_TURNS
 uint16_t uniffi_whelk_core_checksum_func_fold_work_turns(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_WORKSPACE_PATH
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_CORE_CHECKSUM_FUNC_WORKSPACE_PATH
+uint16_t uniffi_whelk_core_checksum_func_workspace_path(void
     
 );
 #endif

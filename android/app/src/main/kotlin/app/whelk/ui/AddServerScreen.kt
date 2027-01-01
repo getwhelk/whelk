@@ -42,6 +42,8 @@ import app.whelk.ui.components.TextLink
 import app.whelk.ui.theme.WhelkSpacing
 import app.whelk.ui.theme.WhelkTheme
 import java.util.UUID
+import uniffi.whelk_core.WorkspacePathProblem
+import uniffi.whelk_core.workspacePath
 
 sealed interface ConnectionTest {
     data object Idle : ConnectionTest
@@ -431,9 +433,17 @@ fun AddServerScreen(
                         enabled = host.isNotBlank(),
                     )
                 }
+                val workspaceRefusal = stringResource(R.string.workspace_relative)
                 AccentButton(
                     label = stringResource(R.string.save),
-                    onClick = { onSave(draft(), apiKey.takeIf { it.isNotBlank() }) },
+                    onClick = {
+                        try {
+                            workspacePath(workspace)
+                            onSave(draft(), apiKey.takeIf { it.isNotBlank() })
+                        } catch (problem: WorkspacePathProblem) {
+                            test = ConnectionTest.Failed(workspaceRefusal)
+                        }
+                    },
                     enabled = host.isNotBlank(),
                 )
             }
