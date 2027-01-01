@@ -31,7 +31,7 @@
     <string name="wake_choose_distributor">연결을 유지할 앱</string>
     <string name="wake_no_server">이 기기에 아직 Whelk Server가 없어 깨우기를 보낼 곳이 없습니다. 서버에서 하나를 추가한 뒤 이 설정을 켜세요.</string>
     <plurals name="attachment_refused">
-        <item quantity="other">파일 %d개가 첨부되지 않았습니다. 10 MB를 넘거나 내용을 읽을 수 없습니다.</item>
+        <item quantity="other">파일 %d개가 첨부되지 않았습니다. 20 MB를 넘거나 이미지, PDF, 텍스트 파일이 아닙니다.</item>
     </plurals>
     <string name="armed_images_withheld">이 세션의 모델은 텍스트만 받으므로 이미지를 보내지 않았습니다. /model로 이미지를 받는 모델을 고르거나, 그림을 설명하세요.</string>
     <plurals name="attachment_over_limit">

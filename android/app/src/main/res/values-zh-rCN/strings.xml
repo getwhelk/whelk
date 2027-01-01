@@ -31,7 +31,7 @@
     <string name="wake_choose_distributor">由哪个应用保持连接</string>
     <string name="wake_no_server">此设备上还没有 Whelk Server，唤醒无处可发。请先在“服务器”中添加一个，再打开此项。</string>
     <plurals name="attachment_refused">
-        <item quantity="other">有 %d 个文件没有附加。它们超过 10 MB，或者内容读不出来。</item>
+        <item quantity="other">有 %d 个文件没有附加。它们超过 20 MB，或者不是图片、PDF 或文本文件。</item>
     </plurals>
     <string name="armed_images_withheld">此会话的模型只接受文本，因此图片没有发送。请用 /model 选择一个接受图片的模型，或描述这张图片。</string>
     <plurals name="attachment_over_limit">

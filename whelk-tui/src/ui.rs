@@ -5703,7 +5703,7 @@ mod tests {
     fn a_file_over_the_ceiling_is_refused_with_the_number() {
         let mut app = headless();
         let path = std::env::temp_dir().join(format!("whelk-tui-big-{}.bin", std::process::id()));
-        let too_big = vec![0u8; (whelk_record::attachment::MAX_BYTES + 1) as usize];
+        let too_big = vec![0u8; (whelk_record::attachment::MAX_ATTACHMENT_BYTES + 1) as usize];
         std::fs::write(&path, &too_big).expect("writes");
         app.typed = path.to_string_lossy().to_string();
 
@@ -5712,6 +5712,22 @@ mod tests {
         assert!(app.pending.is_empty());
         let (sentence, _) = app.notice.as_ref().expect("a notice");
         assert!(sentence.contains("20 MB"), "{sentence}");
+        let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    fn a_file_the_client_cannot_attach_says_so() {
+        let mut app = headless();
+        let path = std::env::temp_dir().join(format!("whelk-tui-clip-{}.mp4", std::process::id()));
+        std::fs::write(&path, b"\x00\x00\x00\x18ftyp").expect("writes");
+        app.typed = path.to_string_lossy().to_string();
+
+        app.key(KeyCode::Char('o'), KeyModifiers::CONTROL);
+
+        assert!(app.pending.is_empty());
+        let (sentence, failed) = app.notice.as_ref().expect("a notice");
+        assert!(sentence.contains("not an image"), "{sentence}");
+        assert!(failed);
         let _ = std::fs::remove_file(&path);
     }
 

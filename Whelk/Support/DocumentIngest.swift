@@ -23,6 +23,18 @@ func attachmentForImport(data: Data, type: UTType?, filename: String?) -> Messag
   }
 }
 
+func attachmentRefusal(data: Data, type: UTType?) -> IngestRefusal? {
+  let mime = type?.preferredMIMEType
+  guard let refusal = ingestRefusal(mimeType: mime, bytes: data) else { return nil }
+  if refusal == .tooLarge { return .tooLarge }
+  if type?.conforms(to: .text) == true,
+    ingestRule(mimeType: "text/plain", bytes: data) != nil
+  {
+    return nil
+  }
+  return refusal
+}
+
 func documentText(from attachment: MessageAttachment) -> String? {
   switch attachment.kind {
   case .image:

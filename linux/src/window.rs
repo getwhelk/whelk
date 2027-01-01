@@ -4549,7 +4549,7 @@ fn take_attachment(app: &Rc<App>, conversation_id: Option<&str>, path: &std::pat
     let Some(conversation_id) = conversation_id else {
         return;
     };
-    if let Ok(Some(attachment)) = whelk_record::attachment::Attachment::from_path(path) {
+    if let Ok(Ok(attachment)) = whelk_record::attachment::Attachment::from_path(path) {
         app.pending
             .borrow_mut()
             .entry(conversation_id.to_string())

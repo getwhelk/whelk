@@ -6798,7 +6798,7 @@ impl App {
             std::env::var("HOME").ok().as_deref(),
         ));
         match whelk_record::attachment::Attachment::from_path(&path) {
-            Ok(Some(attachment)) => {
+            Ok(Ok(attachment)) => {
                 let name = attachment
                     .filename
                     .clone()
@@ -6811,14 +6811,17 @@ impl App {
                     false,
                 ));
             }
-            Ok(None) => {
-                self.notice = Some((
-                    format!(
+            Ok(Err(refusal)) => {
+                let sentence = match refusal {
+                    whelk_record::attachment::AttachmentRefusal::TooLarge => format!(
                         "{typed} is over {} MB, so it was not attached.",
-                        whelk_record::attachment::MAX_BYTES / (1024 * 1024)
+                        whelk_core::document_ingest::MAX_ATTACHMENT_BYTES / (1024 * 1024)
                     ),
-                    true,
-                ));
+                    whelk_record::attachment::AttachmentRefusal::Unsupported => format!(
+                        "{typed} is not an image, a PDF or a text file, so it was not attached."
+                    ),
+                };
+                self.notice = Some((sentence, true));
             }
             Err(error) => {
                 self.notice = Some((format!("{typed} could not be read: {error}"), true));

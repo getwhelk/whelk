@@ -31,9 +31,9 @@
     <string name="wake_choose_distributor">Quelle application maintient la connexion</string>
     <string name="wake_no_server">Aucun Whelk Server sur cet appareil pour l\'instant, donc aucun endroit où envoyer un réveil. Ajoutes-en un dans Serveurs, puis active ceci.</string>
     <plurals name="attachment_refused">
-        <item quantity="one">%d fichier n’a pas été joint. Il dépasse 10 Mo ou son contenu n’a pas pu être lu.</item>
-        <item quantity="many">%d fichiers n’ont pas été joints. Ils dépassent 10 Mo ou leur contenu n’a pas pu être lu.</item>
-        <item quantity="other">%d fichiers n’ont pas été joints. Ils dépassent 10 Mo ou leur contenu n’a pas pu être lu.</item>
+        <item quantity="one">%d fichier n’a pas été joint. Il dépasse 20 Mo ou n’est pas une image, un PDF ou un fichier texte.</item>
+        <item quantity="many">%d fichiers n’ont pas été joints. Ils dépassent 20 Mo ou ne sont pas des images, des PDF ou des fichiers texte.</item>
+        <item quantity="other">%d fichiers n’ont pas été joints. Ils dépassent 20 Mo ou ne sont pas des images, des PDF ou des fichiers texte.</item>
     </plurals>
     <string name="armed_images_withheld">Le modèle de cette session n’accepte que du texte, donc les images n’ont pas été envoyées. Choisissez avec /model un modèle qui accepte les images, ou décrivez l’image.</string>
     <plurals name="attachment_over_limit">

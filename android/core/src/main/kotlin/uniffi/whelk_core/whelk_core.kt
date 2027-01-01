@@ -845,6 +845,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_whelk_core_checksum_func_fold_documents(
     ): Int
+    external fun uniffi_whelk_core_checksum_func_attachment_limit_bytes(
+    ): Int
+    external fun uniffi_whelk_core_checksum_func_ingest_refusal(
+    ): Int
     external fun uniffi_whelk_core_checksum_func_ingest_rule(
     ): Int
     external fun uniffi_whelk_core_checksum_func_ingest_text(
@@ -2094,6 +2098,10 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_whelk_core_fn_func_fold_documents(`events`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    external fun uniffi_whelk_core_fn_func_attachment_limit_bytes(uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_whelk_core_fn_func_ingest_refusal(`mimeType`: RustBuffer.ByValue,`bytes`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     external fun uniffi_whelk_core_fn_func_ingest_rule(`mimeType`: RustBuffer.ByValue,`bytes`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_whelk_core_fn_func_ingest_text(`bytes`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -3195,6 +3203,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_core_checksum_func_fold_documents() and 0xFFFF) != 52636) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_whelk_core_checksum_func_attachment_limit_bytes() and 0xFFFF) != 20195) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_whelk_core_checksum_func_ingest_refusal() and 0xFFFF) != 20356) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_core_checksum_func_ingest_rule() and 0xFFFF) != 27122) {
@@ -18582,6 +18596,40 @@ public object FfiConverterTypeIngestKind: FfiConverterRustBuffer<IngestKind> {
 
 
 
+enum class IngestRefusal {
+    
+    TOO_LARGE,
+    UNSUPPORTED;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeIngestRefusal: FfiConverterRustBuffer<IngestRefusal> {
+    override fun read(buf: ByteBuffer) = try {
+        IngestRefusal.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: IngestRefusal) = 4UL
+
+    override fun write(value: IngestRefusal, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+
 enum class LinkSettingsSection {
     
     SERVER,
@@ -24341,6 +24389,38 @@ public object FfiConverterOptionalTypeForkRefusal: FfiConverterRustBuffer<ForkRe
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeIngestRefusal: FfiConverterRustBuffer<IngestRefusal?> {
+    override fun read(buf: ByteBuffer): IngestRefusal? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeIngestRefusal.read(buf)
+    }
+
+    override fun allocationSize(value: IngestRefusal?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeIngestRefusal.allocationSize(value)
+        }
+    }
+
+    override fun write(value: IngestRefusal?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeIngestRefusal.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeLinkSettingsSection: FfiConverterRustBuffer<LinkSettingsSection?> {
     override fun read(buf: ByteBuffer): LinkSettingsSection? {
         if (buf.get().toInt() == 0) {
@@ -28714,6 +28794,28 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
     
         
         FfiConverterSequenceTypeLoggedEvent.lower(`events`),_status)
+}
+    )
+    }
+    
+ fun `attachmentLimitBytes`(): kotlin.ULong {
+            return FfiConverterULong.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_whelk_core_fn_func_attachment_limit_bytes(
+    
+        _status)
+}
+    )
+    }
+    
+ fun `ingestRefusal`(`mimeType`: kotlin.String?, `bytes`: kotlin.ByteArray): IngestRefusal? {
+            return FfiConverterOptionalTypeIngestRefusal.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_whelk_core_fn_func_ingest_refusal(
+    
+        
+        FfiConverterOptionalString.lower(`mimeType`),
+        FfiConverterByteArray.lower(`bytes`),_status)
 }
     )
     }

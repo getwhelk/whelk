@@ -15143,6 +15143,72 @@ public func FfiConverterTypeIngestKind_lower(_ value: IngestKind) -> RustBuffer 
 
 
 
+public enum IngestRefusal: Equatable, Hashable {
+    
+    case tooLarge
+    case unsupported
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension IngestRefusal: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeIngestRefusal: FfiConverterRustBuffer {
+    typealias SwiftType = IngestRefusal
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> IngestRefusal {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .tooLarge
+        
+        case 2: return .unsupported
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: IngestRefusal, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .tooLarge:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .unsupported:
+            writeInt(&buf, Int32(2))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeIngestRefusal_lift(_ buf: RustBuffer) throws -> IngestRefusal {
+    return try FfiConverterTypeIngestRefusal.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeIngestRefusal_lower(_ value: IngestRefusal) -> RustBuffer {
+    return FfiConverterTypeIngestRefusal.lower(value)
+}
+
+
+
+
 public enum LinkSettingsSection: Equatable, Hashable {
     
     case server
@@ -21451,6 +21517,30 @@ fileprivate struct FfiConverterOptionTypeForkRefusal: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeIngestRefusal: FfiConverterRustBuffer {
+    typealias SwiftType = IngestRefusal?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeIngestRefusal.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeIngestRefusal.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeLinkSettingsSection: FfiConverterRustBuffer {
     typealias SwiftType = LinkSettingsSection?
 
@@ -25106,6 +25196,22 @@ public func foldDocuments(events: [LoggedEvent]) -> [DocumentArtifact]  {
     )
 })
 }
+public func attachmentLimitBytes() -> UInt64  {
+    return try!  FfiConverterUInt64.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_whelk_core_fn_func_attachment_limit_bytes(uniffiCallStatus
+    )
+})
+}
+public func ingestRefusal(mimeType: String?, bytes: Data) -> IngestRefusal?  {
+    return try!  FfiConverterOptionTypeIngestRefusal.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_whelk_core_fn_func_ingest_refusal(
+        FfiConverterOptionString.lower(mimeType),
+        FfiConverterData.lower(bytes),uniffiCallStatus
+    )
+})
+}
 public func ingestRule(mimeType: String?, bytes: Data) -> IngestRule?  {
     return try!  FfiConverterOptionTypeIngestRule.lift(try! rustCall() {
         uniffiCallStatus in
@@ -28633,6 +28739,12 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_core_checksum_func_fold_documents() != 52636) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_whelk_core_checksum_func_attachment_limit_bytes() != 20195) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_whelk_core_checksum_func_ingest_refusal() != 20356) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_whelk_core_checksum_func_ingest_rule() != 27122) {

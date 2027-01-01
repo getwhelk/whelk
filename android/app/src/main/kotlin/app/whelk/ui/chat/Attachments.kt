@@ -30,6 +30,7 @@ import app.whelk.ui.theme.WhelkSpacing
 import app.whelk.ui.theme.WhelkTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import uniffi.whelk_core.attachmentLimitBytes
 import java.io.File
 
 internal suspend fun readAttachment(
@@ -49,7 +50,9 @@ internal suspend fun readAttachment(
 
         val bytes =
             runCatching {
-                resolver.openInputStream(uri)?.use { stream -> stream.readAtMost(MAX_ATTACHMENT_BYTES) }
+                resolver.openInputStream(uri)?.use { stream ->
+                    stream.readAtMost(attachmentLimitBytes().toInt())
+                }
             }.getOrNull() ?: return@withContext null
 
         DocumentIngest.attachmentForImport(bytes, mime, name)
@@ -71,8 +74,6 @@ private fun java.io.InputStream.readAtMost(limit: Int): ByteArray? {
     }
     return if (filled > limit) null else buffer.copyOf(filled)
 }
-
-private const val MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024
 
 internal const val MAX_ATTACHMENTS_PER_TURN = 8
 
