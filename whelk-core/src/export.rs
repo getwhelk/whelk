@@ -100,6 +100,84 @@ pub fn export_markdown(event_json: Vec<String>, title: String, labels: SpeakerLa
     markdown(&crate::projection::reduce(&events), &title, &labels)
 }
 
+pub fn json(state: &TranscriptState, title: &str) -> String {
+    let mut messages = Vec::new();
+    for message in &state.messages {
+        let role = match message.role {
+            Role::User => "user",
+            Role::Assistant => "assistant",
+            Role::System => "system",
+            Role::Tool | Role::Unknown => continue,
+        };
+        let mut content: Vec<serde_json::Value> = Vec::new();
+        let mut text = String::new();
+        for segment in &message.segments {
+            match segment {
+                Segment::Text(chunk) => text.push_str(chunk),
+                Segment::Reasoning(_) => {}
+                Segment::ToolCall(view) => {
+                    flush_json_text(&mut content, &mut text);
+                    content.push(json_tool_call(view));
+                }
+            }
+        }
+        flush_json_text(&mut content, &mut text);
+        if content.is_empty() {
+            continue;
+        }
+        let mut object = serde_json::Map::new();
+        object.insert("role".into(), role.into());
+        if message.role == Role::Assistant {
+            if let Some(model) = message.model.as_deref() {
+                object.insert("model".into(), model.into());
+            }
+        }
+        object.insert("content".into(), serde_json::Value::Array(content));
+        messages.push(serde_json::Value::Object(object));
+    }
+    let document = serde_json::json!({
+        "title": title,
+        "messages": messages,
+    });
+    serde_json::to_string_pretty(&document).unwrap_or_default()
+}
+
+fn flush_json_text(content: &mut Vec<serde_json::Value>, text: &mut String) {
+    let trimmed = text.trim();
+    if !trimmed.is_empty() {
+        content.push(serde_json::json!({"type": "text", "text": trimmed}));
+    }
+    text.clear();
+}
+
+fn json_tool_call(view: &ToolCallView) -> serde_json::Value {
+    let mut part = serde_json::Map::new();
+    part.insert("type".into(), "tool_call".into());
+    part.insert("name".into(), view.name.clone().into());
+    let arguments = view.arguments.trim();
+    if !arguments.is_empty() {
+        part.insert("arguments".into(), arguments.into());
+    }
+    if let Some(result) = view.result.as_deref().map(str::trim) {
+        if !result.is_empty() {
+            part.insert("result".into(), result.into());
+        }
+    }
+    serde_json::Value::Object(part)
+}
+
+#[uniffi::export]
+pub fn export_json(event_json: Vec<String>, title: String) -> String {
+    let mut events: Vec<SessionEvent> = Vec::with_capacity(event_json.len());
+    for line in &event_json {
+        match serde_json::from_str(line) {
+            Ok(event) => events.push(event),
+            Err(_) => return String::new(),
+        }
+    }
+    json(&crate::projection::reduce(&events), &title)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -405,6 +483,113 @@ mod tests {
             export_markdown(vec![], "Untitled".into(), labels()),
             "# Untitled\n"
         );
+    }
+
+    fn json_export(events: Vec<SessionEvent>, title: &str) -> serde_json::Value {
+        let json: Vec<String> = events
+            .iter()
+            .map(|e| serde_json::to_string(e).unwrap())
+            .collect();
+        serde_json::from_str(&export_json(json, title.into())).unwrap()
+    }
+
+    #[test]
+    fn a_turn_exports_as_json_with_its_roles_and_model() {
+        let mut events = message("u1", Role::User, None, "hello");
+        events.extend(message(
+            "a1",
+            Role::Assistant,
+            Some("qwen3-30b"),
+            "hi there",
+        ));
+
+        let document = json_export(events, "A chat");
+        assert_eq!(document["title"], "A chat");
+        assert_eq!(document["messages"][0]["role"], "user");
+        assert_eq!(document["messages"][0]["content"][0]["type"], "text");
+        assert_eq!(document["messages"][0]["content"][0]["text"], "hello");
+        assert_eq!(document["messages"][1]["role"], "assistant");
+        assert_eq!(document["messages"][1]["model"], "qwen3-30b");
+        assert_eq!(document["messages"][1]["content"][0]["text"], "hi there");
+    }
+
+    #[test]
+    fn json_reasoning_never_leaves_the_device() {
+        let mut events = message("a1", Role::Assistant, Some("m"), "the answer");
+        events.insert(
+            1,
+            SessionEvent::MessageDelta(MessageDelta {
+                message_id: MessageId("a1".into()),
+                channel: Channel::Reasoning,
+                text: "let me think about this privately".into(),
+                output_tokens: None,
+            }),
+        );
+
+        let document = json_export(events, "T");
+        let body = serde_json::to_string(&document).unwrap();
+        assert!(body.contains("the answer"), "{body}");
+        assert!(!body.contains("privately"), "reasoning leaked: {body}");
+    }
+
+    #[test]
+    fn json_exports_a_tool_call_with_its_arguments_and_result() {
+        use crate::event::{
+            ToolCallEnd, ToolCallId, ToolCallStart, ToolCallStatus, ToolCallUpdate,
+        };
+        let events = vec![
+            SessionEvent::MessageStart(MessageStart {
+                message_id: MessageId("a1".into()),
+                role: Role::Assistant,
+                model: Some("m".into()),
+                server: None,
+                supersedes: None,
+                access: None,
+            }),
+            SessionEvent::ToolCallStart(ToolCallStart {
+                tool_call_id: ToolCallId("c1".into()),
+                message_id: MessageId("a1".into()),
+                name: "bash".into(),
+                source: None,
+                access: None,
+            }),
+            SessionEvent::ToolCallUpdate(ToolCallUpdate {
+                tool_call_id: ToolCallId("c1".into()),
+                arguments_fragment: "{\"command\":\"ls\"}".into(),
+            }),
+            SessionEvent::ToolCallEnd(ToolCallEnd {
+                tool_call_id: ToolCallId("c1".into()),
+                status: ToolCallStatus::Completed,
+                result: Some("file.txt".into()),
+                parts: None,
+                model_view: None,
+            }),
+            SessionEvent::MessageEnd(MessageEnd {
+                message_id: MessageId("a1".into()),
+                stop_reason: StopReason::Natural,
+                usage: None,
+            }),
+        ];
+
+        let document = json_export(events, "T");
+        let part = &document["messages"][0]["content"][0];
+        assert_eq!(part["type"], "tool_call");
+        assert_eq!(part["name"], "bash");
+        assert_eq!(part["arguments"], "{\"command\":\"ls\"}");
+        assert_eq!(part["result"], "file.txt");
+    }
+
+    #[test]
+    fn json_of_an_unreadable_log_is_empty() {
+        assert_eq!(export_json(vec!["{not json".into()], "T".into()), "");
+    }
+
+    #[test]
+    fn json_of_an_empty_log_still_has_its_title() {
+        let document: serde_json::Value =
+            serde_json::from_str(&export_json(vec![], "Untitled".into())).unwrap();
+        assert_eq!(document["title"], "Untitled");
+        assert_eq!(document["messages"].as_array().unwrap().len(), 0);
     }
 }
 

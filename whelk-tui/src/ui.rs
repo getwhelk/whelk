@@ -241,6 +241,7 @@ pub(crate) enum PaletteAction {
     About,
     Stop,
     Export,
+    ExportJson,
     Help,
     Rename,
     Retry,
@@ -313,6 +314,22 @@ pub(crate) struct RenameForm {
 pub(crate) enum Destructive {
     Rewind,
     Export,
+    ExportJson,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum ExportFormat {
+    Markdown,
+    Json,
+}
+
+impl ExportFormat {
+    pub(crate) fn extension(self) -> &'static str {
+        match self {
+            ExportFormat::Markdown => "md",
+            ExportFormat::Json => "json",
+        }
+    }
 }
 
 pub(crate) struct ArmForm {
@@ -5750,6 +5767,43 @@ mod tests {
         assert!(
             !written.trim().is_empty(),
             "an empty export is a refused log"
+        );
+        let _ = std::fs::remove_file(&out);
+    }
+
+    #[test]
+    fn the_json_export_writes_the_same_transcript_as_json() {
+        let mut app = headless();
+        seed(&mut app, "c-export-json");
+        let events = chat::user_turn_with_mentions("what does this do", Vec::new());
+        let batch: Vec<(String, String)> = events
+            .iter()
+            .filter_map(|event| {
+                let json = serde_json::to_string(event).ok()?;
+                let value: serde_json::Value = serde_json::from_str(&json).ok()?;
+                Some((value.get("type")?.as_str()?.to_string(), json))
+            })
+            .collect();
+        app.record
+            .store
+            .append_batch("c-export-json", 1, &batch)
+            .expect("writes");
+
+        let out =
+            std::env::temp_dir().join(format!("whelk-tui-export-{}.json", std::process::id()));
+        let _ = std::fs::remove_file(&out);
+        app.typed = out.display().to_string();
+        confirm(&mut app, Destructive::ExportJson);
+
+        let (sentence, failed) = app.notice.as_ref().expect("a notice");
+        assert!(!failed, "{sentence}");
+        assert!(sentence.contains("exported to"), "{sentence}");
+        assert!(out.is_file(), "the file was not written");
+        let written = std::fs::read_to_string(&out).expect("readable");
+        let document: serde_json::Value = serde_json::from_str(&written).expect("valid JSON");
+        assert!(
+            document["messages"].is_array(),
+            "the JSON export holds the messages: {written}"
         );
         let _ = std::fs::remove_file(&out);
     }

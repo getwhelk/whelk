@@ -1303,6 +1303,11 @@ struct ChatView: View {
     } label: {
       Label("Share as Markdown", systemImage: "square.and.arrow.up")
     }
+    Button {
+      shareAsJSON()
+    } label: {
+      Label("Share as JSON", systemImage: "square.and.arrow.up")
+    }
   }
 
   private var turnIsBusy: Bool {
@@ -1981,6 +1986,19 @@ struct ChatView: View {
     let title = record?.title ?? Self.untitledConversation
     Task {
       if let sentence = await ShareSheet.shareMarkdown(
+        from: store, conversationID: id, title: title
+      ) {
+        noticeText = sentence
+      }
+    }
+  }
+
+  private func shareAsJSON() {
+    let store = appEnvironment.conversations
+    let id = conversationID
+    let title = record?.title ?? Self.untitledConversation
+    Task {
+      if let sentence = await ShareSheet.shareJSON(
         from: store, conversationID: id, title: title
       ) {
         noticeText = sentence

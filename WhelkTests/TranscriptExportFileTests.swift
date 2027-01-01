@@ -7,10 +7,12 @@ import Testing
   @Test func onlyTheConversationBeingSharedIsOnDisk() throws {
     TranscriptExportFile.clear()
 
-    let first = try TranscriptExportFile.write(title: "Shells", markdown: "# Shells\n")
+    let first = try TranscriptExportFile.write(
+      title: "Shells", body: "# Shells\n", fileExtension: "md")
     #expect(FileManager.default.fileExists(atPath: first.path))
 
-    let second = try TranscriptExportFile.write(title: "Whelks", markdown: "# Whelks\n")
+    let second = try TranscriptExportFile.write(
+      title: "Whelks", body: "# Whelks\n", fileExtension: "md")
     #expect(FileManager.default.fileExists(atPath: second.path))
     #expect(
       !FileManager.default.fileExists(atPath: first.path),
@@ -25,11 +27,24 @@ import Testing
   }
 
   @Test func theNameIsTheOneTheCoreGives() throws {
-    let file = try TranscriptExportFile.write(title: "docs/plan", markdown: "# docs/plan\n")
+    let file = try TranscriptExportFile.write(
+      title: "docs/plan", body: "# docs/plan\n", fileExtension: "md")
     #expect(file.lastPathComponent == "docs-plan.md")
 
-    let hidden = try TranscriptExportFile.write(title: ".notes", markdown: "# .notes\n")
+    let hidden = try TranscriptExportFile.write(
+      title: ".notes", body: "# .notes\n", fileExtension: "md")
     #expect(hidden.lastPathComponent == "notes.md")
+
+    TranscriptExportFile.clear()
+  }
+
+  @Test func aJSONExportTakesTheJSONExtension() throws {
+    TranscriptExportFile.clear()
+
+    let file = try TranscriptExportFile.write(
+      title: "Shells", body: "{\"title\":\"Shells\"}", fileExtension: "json")
+    #expect(file.lastPathComponent == "Shells.json")
+    #expect(file.pathExtension == "json")
 
     TranscriptExportFile.clear()
   }

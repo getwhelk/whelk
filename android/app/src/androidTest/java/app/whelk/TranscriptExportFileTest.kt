@@ -12,7 +12,7 @@ class TranscriptExportFileTest {
     @Test
     fun theExportIsReadableThroughTheProvider() {
         val markdown = "# Shells\n\n**You:**\n\nWhat's a whelk?\n"
-        val uri = TranscriptExportFile.write(context, "Shells", markdown)
+        val uri = TranscriptExportFile.write(context, "Shells", markdown, "md")
 
         assertEquals("content", uri.scheme)
         val read =
@@ -27,7 +27,7 @@ class TranscriptExportFileTest {
         val markdown = "# Long\n" + "a reply with some code in it\n".repeat(80_000)
         assertTrue("the fixture must exceed 1 MB", markdown.length > 1_000_000)
 
-        val uri = TranscriptExportFile.write(context, "Long", markdown)
+        val uri = TranscriptExportFile.write(context, "Long", markdown, "md")
         val read =
             context.contentResolver.openInputStream(uri).use { stream ->
                 requireNotNull(stream).readBytes().decodeToString()
@@ -37,7 +37,7 @@ class TranscriptExportFileTest {
 
     @Test
     fun aTitleWithPathSeparatorsStaysInsideTheExportDirectory() {
-        val uri = TranscriptExportFile.write(context, "../../etc/passwd", "# x\n")
+        val uri = TranscriptExportFile.write(context, "../../etc/passwd", "# x\n", "md")
         assertEquals("content", uri.scheme)
         assertTrue(
             "the file must sit under the exports path: $uri",
@@ -48,8 +48,8 @@ class TranscriptExportFileTest {
 
     @Test
     fun onlyTheMostRecentExportIsLeftBehind() {
-        val first = TranscriptExportFile.write(context, "First conversation", "# First\n")
-        val second = TranscriptExportFile.write(context, "Second conversation", "# Second\n")
+        val first = TranscriptExportFile.write(context, "First conversation", "# First\n", "md")
+        val second = TranscriptExportFile.write(context, "Second conversation", "# Second\n", "md")
 
         context.contentResolver.openInputStream(second).use { requireNotNull(it) }
 
@@ -69,7 +69,7 @@ class TranscriptExportFileTest {
 
     @Test
     fun clearingRemovesEveryExport() {
-        TranscriptExportFile.write(context, "First conversation", "# First\n")
+        TranscriptExportFile.write(context, "First conversation", "# First\n", "md")
 
         TranscriptExportFile.clear(context)
 
@@ -93,7 +93,13 @@ class TranscriptExportFileTest {
 
     @Test
     fun aTitleWithNothingUsableStillProducesAFile() {
-        val uri = TranscriptExportFile.write(context, "///", "# x\n")
+        val uri = TranscriptExportFile.write(context, "///", "# x\n", "md")
         assertTrue(uri.path.orEmpty().endsWith("/conversation.md"))
+    }
+
+    @Test
+    fun aJSONExportTakesTheJSONExtension() {
+        val uri = TranscriptExportFile.write(context, "Shells", "{\"title\":\"Shells\"}", "json")
+        assertTrue(uri.path.orEmpty().endsWith("/Shells.json"))
     }
 }

@@ -853,6 +853,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_whelk_core_checksum_func_streamed_event_types(
     ): Int
+    external fun uniffi_whelk_core_checksum_func_export_json(
+    ): Int
     external fun uniffi_whelk_core_checksum_func_export_markdown(
     ): Int
     external fun uniffi_whelk_core_checksum_func_safe_file_name(
@@ -2100,6 +2102,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_whelk_core_fn_func_streamed_event_types(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    external fun uniffi_whelk_core_fn_func_export_json(`eventJson`: RustBuffer.ByValue,`title`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     external fun uniffi_whelk_core_fn_func_export_markdown(`eventJson`: RustBuffer.ByValue,`title`: RustBuffer.ByValue,`labels`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_whelk_core_fn_func_safe_file_name(`title`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -3203,6 +3207,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_core_checksum_func_streamed_event_types() and 0xFFFF) != 58541) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_whelk_core_checksum_func_export_json() and 0xFFFF) != 21493) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_whelk_core_checksum_func_export_markdown() and 0xFFFF) != 27156) {
@@ -28752,6 +28759,18 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
     UniffiLib.uniffi_whelk_core_fn_func_streamed_event_types(
     
         _status)
+}
+    )
+    }
+    
+ fun `exportJson`(`eventJson`: List<kotlin.String>, `title`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_whelk_core_fn_func_export_json(
+    
+        
+        FfiConverterSequenceString.lower(`eventJson`),
+        FfiConverterString.lower(`title`),_status)
 }
     )
     }

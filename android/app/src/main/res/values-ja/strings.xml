@@ -191,6 +191,7 @@
     <string name="conversation_delete_confirm">会話を削除</string>
     <string name="conversation_delete_cancel">残す</string>
     <string name="export_share_markdown">Markdown として共有</string>
+    <string name="export_share_json">JSON として共有</string>
     <string name="export_share_title">この会話を共有</string>
     <string name="export_untitled">会話</string>
     <string name="export_failed">この会話の記録を読めないため、書き出すものがありません。何も共有されていません。</string>

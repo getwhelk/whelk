@@ -3760,7 +3760,7 @@ impl App {
         }));
     }
 
-    fn palette_actions() -> [(&'static str, &'static str, PaletteAction); 39] {
+    fn palette_actions() -> [(&'static str, &'static str, PaletteAction); 40] {
         [
             ("Start a chat", "^B", PaletteAction::NewConversation),
             ("Retry the last turn", "", PaletteAction::Retry),
@@ -3787,6 +3787,11 @@ impl App {
                 "Export this chat to the typed path",
                 "asks first",
                 PaletteAction::Export,
+            ),
+            (
+                "Export this chat as JSON to the typed path",
+                "asks first",
+                PaletteAction::ExportJson,
             ),
             (
                 "Start a new sealed chat from here",
@@ -3968,6 +3973,7 @@ impl App {
             PaletteAction::Arm => self.toggle_armed(),
             PaletteAction::Rewind => self.ask(Destructive::Rewind),
             PaletteAction::Export => self.ask(Destructive::Export),
+            PaletteAction::ExportJson => self.ask(Destructive::ExportJson),
             PaletteAction::Stop => {
                 if !self.stop_turn() {
                     self.notice = Some(("no turn is running.".to_string(), false));
@@ -4420,12 +4426,20 @@ impl App {
                     .to_string()
             }
             Destructive::Export if self.current().is_none() => {
-                self.export_typed_path();
+                self.export_typed_path(ExportFormat::Markdown);
+                return;
+            }
+            Destructive::ExportJson if self.current().is_none() => {
+                self.export_typed_path(ExportFormat::Json);
                 return;
             }
             Destructive::Export => format!(
                 "Write this chat to {}? A file already at that path is replaced.",
-                self.export_path().display()
+                self.export_path(ExportFormat::Markdown).display()
+            ),
+            Destructive::ExportJson => format!(
+                "Write this chat to {}? A file already at that path is replaced.",
+                self.export_path(ExportFormat::Json).display()
             ),
         };
         self.overlay = Some(Overlay::Confirm(action, question));
@@ -4434,7 +4448,8 @@ impl App {
     fn run_destructive(&mut self, action: Destructive) {
         match action {
             Destructive::Rewind => self.rewind_to_checkpoint(),
-            Destructive::Export => self.export_typed_path(),
+            Destructive::Export => self.export_typed_path(ExportFormat::Markdown),
+            Destructive::ExportJson => self.export_typed_path(ExportFormat::Json),
         }
     }
 
@@ -6701,7 +6716,7 @@ impl App {
         self.commanding = Some(answers);
     }
 
-    fn export_path(&self) -> std::path::PathBuf {
+    fn export_path(&self, format: ExportFormat) -> std::path::PathBuf {
         let typed = self.typed.trim();
         if typed.is_empty() {
             let title = self
@@ -6709,8 +6724,9 @@ impl App {
                 .map(|it| it.title.clone())
                 .unwrap_or_default();
             return std::path::PathBuf::from(format!(
-                "{}.md",
-                whelk_core::export::safe_file_name(title)
+                "{}.{}",
+                whelk_core::export::safe_file_name(title),
+                format.extension()
             ));
         }
         std::path::PathBuf::from(whelk_core::typed_path::expand_home(
@@ -6719,7 +6735,7 @@ impl App {
         ))
     }
 
-    fn export_typed_path(&mut self) {
+    fn export_typed_path(&mut self, format: ExportFormat) {
         let Some(conversation) = self.current().cloned() else {
             self.notice = Some(("no chat is open to export.".to_string(), false));
             return;
@@ -6730,17 +6746,21 @@ impl App {
             .events(&conversation.id)
             .map(|rows| rows.into_iter().map(|row| row.payload).collect())
             .unwrap_or_default();
-        let markdown = whelk_core::export::export_markdown(
-            events,
-            conversation.title.clone(),
-            whelk_core::export::SpeakerLabels {
-                user: "You".to_string(),
-                assistant: "Assistant".to_string(),
-                system: "System".to_string(),
-                tool_result: "Result".to_string(),
-            },
-        );
-        if markdown.trim().is_empty() {
+        let title = conversation.title.clone();
+        let body = match format {
+            ExportFormat::Markdown => whelk_core::export::export_markdown(
+                events,
+                title,
+                whelk_core::export::SpeakerLabels {
+                    user: "You".to_string(),
+                    assistant: "Assistant".to_string(),
+                    system: "System".to_string(),
+                    tool_result: "Result".to_string(),
+                },
+            ),
+            ExportFormat::Json => whelk_core::export::export_json(events, title),
+        };
+        if body.trim().is_empty() {
             self.notice = Some((
                 "that chat could not be read, so there was nothing to export.".to_string(),
                 true,
@@ -6749,8 +6769,8 @@ impl App {
         }
 
         let typed = !self.typed.trim().is_empty();
-        let path = self.export_path();
-        match std::fs::write(&path, markdown) {
+        let path = self.export_path(format);
+        match std::fs::write(&path, body) {
             Ok(()) => {
                 if typed {
                     self.typed.clear();

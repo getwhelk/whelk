@@ -593,6 +593,18 @@ fun ChatScreen(
                     }
                 }
             },
+            onShareJson = {
+                viewModel.clearRefusal()
+                scope.launch {
+                    viewModel.exportJson()?.let { export ->
+                        try {
+                            context.startActivity(shareChooser(context, export))
+                        } catch (absent: android.content.ActivityNotFoundException) {
+                            viewModel.shareHadNowhereToGo()
+                        }
+                    }
+                }
+            },
         )
         HairlineDivider()
 
@@ -1487,6 +1499,7 @@ internal fun ChatHeader(
     pane: PaneChrome? = null,
     onChangesTapped: () -> Unit,
     onShareMarkdown: () -> Unit,
+    onShareJson: () -> Unit,
     onConnectors: (() -> Unit)?,
     onPluginStore: (() -> Unit)?,
     onRewind: (() -> Unit)?,
@@ -1594,6 +1607,19 @@ internal fun ChatHeader(
                     onClick = {
                         menuOpen = false
                         onShareMarkdown()
+                    },
+                )
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = stringResource(R.string.export_share_json),
+                            style = WhelkTheme.type.ui(15),
+                            color = WhelkTheme.colors.foreground,
+                        )
+                    },
+                    onClick = {
+                        menuOpen = false
+                        onShareJson()
                     },
                 )
                 onAddWorkspace?.let { open ->

@@ -429,6 +429,11 @@ RustBuffer uniffi_whelk_record_fn_method_record_events_to_push(uint64_t ptr, Rus
 RustBuffer uniffi_whelk_record_fn_method_record_export_archive(uint64_t ptr, RustBuffer passphrase, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_FN_METHOD_RECORD_EXPORT_JSON
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_FN_METHOD_RECORD_EXPORT_JSON
+RustBuffer uniffi_whelk_record_fn_method_record_export_json(uint64_t ptr, RustBuffer conversation_id, RustBuffer title, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_FN_METHOD_RECORD_EXPORT_MARKDOWN
 #define UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_FN_METHOD_RECORD_EXPORT_MARKDOWN
 RustBuffer uniffi_whelk_record_fn_method_record_export_markdown(uint64_t ptr, RustBuffer conversation_id, RustBuffer title, RustBuffer labels, RustCallStatus *_Nonnull out_status
@@ -1106,6 +1111,12 @@ uint16_t uniffi_whelk_record_checksum_method_record_events_to_push(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_CHECKSUM_METHOD_RECORD_EXPORT_ARCHIVE
 #define UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_CHECKSUM_METHOD_RECORD_EXPORT_ARCHIVE
 uint16_t uniffi_whelk_record_checksum_method_record_export_archive(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_CHECKSUM_METHOD_RECORD_EXPORT_JSON
+#define UNIFFI_FFIDEF_UNIFFI_WHELK_RECORD_CHECKSUM_METHOD_RECORD_EXPORT_JSON
+uint16_t uniffi_whelk_record_checksum_method_record_export_json(void
     
 );
 #endif

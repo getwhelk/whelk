@@ -912,18 +912,31 @@ class ChatViewModel(
     }
 
     suspend fun exportMarkdown(): Uri? =
+        exportTranscript("md") { title ->
+            container.conversations.exportMarkdown(conversationId, title)
+        }
+
+    suspend fun exportJson(): Uri? =
+        exportTranscript("json") { title ->
+            container.conversations.exportJson(conversationId, title)
+        }
+
+    private suspend fun exportTranscript(
+        fileExtension: String,
+        render: suspend (String) -> String,
+    ): Uri? =
         withContext(Dispatchers.IO) {
             val app = getApplication<Application>()
             val title = _conversation.value?.title ?: app.getString(R.string.export_untitled)
-            val markdown =
+            val body =
                 try {
-                    container.conversations.exportMarkdown(conversationId, title)
+                    render(title)
                 } catch (failure: LogDecodeException) {
                     _refusal.value = app.getString(R.string.export_failed)
                     return@withContext null
                 }
             try {
-                TranscriptExportFile.write(app, title, markdown)
+                TranscriptExportFile.write(app, title, body, fileExtension)
             } catch (failure: IOException) {
                 _refusal.value = app.getString(R.string.export_write_failed)
                 null

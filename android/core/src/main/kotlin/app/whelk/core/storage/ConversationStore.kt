@@ -375,6 +375,16 @@ class ConversationStore(
             }
         }
 
+    suspend fun exportJson(
+        conversationId: String,
+        title: String,
+    ): String =
+        withContext(Dispatchers.IO) {
+            store.exportJson(conversationId, title).ifEmpty {
+                throw LogDecodeException("whelk-record refused the event log")
+            }
+        }
+
     suspend fun exportArchive(passphrase: String): ByteArray =
         withContext(Dispatchers.IO) {
             store.exportArchive(passphrase)
