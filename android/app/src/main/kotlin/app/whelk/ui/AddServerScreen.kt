@@ -41,9 +41,9 @@ import app.whelk.ui.components.StatusDot
 import app.whelk.ui.components.TextLink
 import app.whelk.ui.theme.WhelkSpacing
 import app.whelk.ui.theme.WhelkTheme
-import java.util.UUID
 import uniffi.whelk_core.WorkspacePathProblem
 import uniffi.whelk_core.workspacePath
+import java.util.UUID
 
 sealed interface ConnectionTest {
     data object Idle : ConnectionTest

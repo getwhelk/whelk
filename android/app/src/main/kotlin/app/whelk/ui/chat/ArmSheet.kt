@@ -298,14 +298,19 @@ fun ArmSheet(
                 mono = true,
             )
 
+            val typedWorkspace =
+                if (workspace.isBlank()) {
+                    ""
+                } else {
+                    runCatching { workspacePath(workspace) }.getOrNull().orEmpty()
+                }
+            val workspaceUsable = workspace.isBlank() || typedWorkspace.isNotEmpty()
+
             Row(horizontalArrangement = Arrangement.spacedBy(WhelkSpacing.small)) {
                 OutlineButton(label = stringResource(R.string.cancel), onClick = onCancel)
                 OutlineButton(
                     label = stringResource(R.string.arm_confirm),
-                    enabled =
-                        backend != null &&
-                            (workspace.isBlank() ||
-                                runCatching { workspacePath(workspace) }.isSuccess),
+                    enabled = backend != null && workspaceUsable,
                     onClick = {
                         val server = backend ?: return@OutlineButton
                         val resolved =
@@ -317,8 +322,7 @@ fun ArmSheet(
                         val git = cloneSource(cloneRemote, cloneBase, cloneBranch)
                         onArm(
                             server,
-                            if (git != null) "" else
-                                runCatching { workspacePath(workspace) }.getOrNull().orEmpty(),
+                            if (git != null) "" else typedWorkspace,
                             resolved,
                             WhelkHubAdapter.pickedMcpServers(mcpServers, mcpPicked),
                             rungFor(server.kind, rung, teamPolicy),
