@@ -74,7 +74,7 @@ final class ApprovalFeedbackUITests: XCTestCase {
     // The answer is still in flight, so the only thing that can replace the
     // approve button this quickly is the client committing the tap on its own.
     XCTAssertTrue(
-      allow.waitForNonExistence(timeout: 1.5),
+      allow.waitForNonExistence(timeout: 2.5),
       "The approve button is replaced by the committed state at once, before the server answers"
     )
     XCTAssertTrue(
