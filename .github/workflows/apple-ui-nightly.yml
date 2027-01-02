@@ -1,0 +1,15 @@
+name: Nightly UI
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apple-ui:
+    uses: ./.github/workflows/ci.yml
+    with:
+      select: apple-ui

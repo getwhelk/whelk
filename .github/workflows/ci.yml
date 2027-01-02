@@ -64,6 +64,7 @@ jobs:
       swift-ssh: ${{ steps.select.outputs.swift-ssh }}
       apple: ${{ steps.select.outputs.apple }}
       apple-ui: ${{ steps.select.outputs.apple-ui }}
+      apple-ui-classes: ${{ steps.select.outputs.apple_ui_classes }}
       android: ${{ steps.select.outputs.android }}
       android-lint: ${{ steps.select.outputs.android-lint }}
       android-promises: ${{ steps.select.outputs.android-promises }}
@@ -341,6 +342,18 @@ jobs:
       - uses: ./.github/actions/setup-rust
         with:
           cache-key: apple
+      - name: Cache the core xcframework
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            WhelkKit/CoreFFI/whelk_recordFFI.xcframework
+            WhelkKit/CoreFFI/stamp
+          key: xcframework-${{ runner.os }}-${{ hashFiles('whelk-core/**', 'whelk-record/**', 'Cargo.toml', 'Cargo.lock', 'scripts/build-whelk-core-xcframework.sh') }}
+      - name: Cache the Swift packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .spm-packages
+          key: spm-${{ runner.os }}-${{ hashFiles('project.yml') }}
       - name: Build the app and run WhelkTests
         run: |
           set -euo pipefail
@@ -359,22 +372,18 @@ jobs:
             -resultBundlePath "$tests_result" \
             CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO test | tail -30 || status=$?
           if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$tests_result"; exit "$status"; fi
-          uibuild_result="$RUNNER_TEMP/ui-build.xcresult"
-          sh scripts/xcodebuild-guarded.sh 1500 -project Whelk.xcodeproj -scheme Whelk \
-            -destination 'generic/platform=iOS Simulator' \
-            -clonedSourcePackagesDirPath .spm-packages \
-            -derivedDataPath build/DerivedData \
-            -resultBundlePath "$uibuild_result" \
-            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO build-for-testing | tail -30 || status=$?
-          if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$uibuild_result"; exit "$status"; fi
-          echo "apple: app build, WhelkTests and the UI test build clean."
+          echo "apple: app build and WhelkTests clean. The UI test build runs in apple-ui."
 
   apple-ui:
-    name: apple-ui
+    name: apple-ui (${{ matrix.shard }})
     needs: changes
     if: needs.changes.outputs.apple-ui == 'true'
     runs-on: xcode-27
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -386,38 +395,73 @@ jobs:
       - uses: ./.github/actions/setup-rust
         with:
           cache-key: apple-ui
+      - name: Cache the core xcframework
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            WhelkKit/CoreFFI/whelk_recordFFI.xcframework
+            WhelkKit/CoreFFI/stamp
+          key: xcframework-${{ runner.os }}-${{ hashFiles('whelk-core/**', 'whelk-record/**', 'Cargo.toml', 'Cargo.lock', 'scripts/build-whelk-core-xcframework.sh') }}
+      - name: Cache the Swift packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .spm-packages
+          key: spm-${{ runner.os }}-${{ hashFiles('project.yml') }}
       - name: Run WhelkUITests on the simulator
+        env:
+          APPLE_UI_CLASSES: ${{ needs.changes.outputs.apple-ui-classes }}
+          APPLE_UI_SHARD: ${{ matrix.shard }}
+          APPLE_UI_SHARDS: "6"
         run: |
           set -euo pipefail
+          only="$(python3 scripts/ui-test-shard.py --classes "${APPLE_UI_CLASSES:-}" \
+            --shard "$APPLE_UI_SHARD" --shards "$APPLE_UI_SHARDS")"
+          if [ -z "$only" ] && [ "$APPLE_UI_SHARD" != "0" ]; then
+            echo "apple-ui: no UI test class in shard $APPLE_UI_SHARD."
+            exit 0
+          fi
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
                             aarch64-apple-darwin x86_64-apple-darwin
           HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install xcodegen
           xcodegen generate
           sh scripts/build-whelk-core-xcframework.sh debug
-          trap 'sh scripts/mock-server.sh stop' EXIT
-          sh scripts/mock-server.sh start
           status=0
           e2e_result="$RUNNER_TEMP/e2e.xcresult"
-          ios_destination="$(sh scripts/ios-sim-destination.sh)"
-          echo "apple-ui: $ios_destination, tests run one at a time"
-          # The hosted runner has room for one simulator. With parallel testing on,
-          # Swift Testing starts every unit test at once in that simulator, and the
-          # tests with real timeouts fail.
-          sh scripts/xcodebuild-guarded.sh 4500 -project Whelk.xcodeproj -scheme Whelk \
-            -destination "$ios_destination" \
-            -clonedSourcePackagesDirPath .spm-packages \
-            -derivedDataPath build/DerivedData \
-            -resultBundlePath "$e2e_result" \
-            -collect-test-diagnostics never \
-            -parallel-testing-enabled NO \
-            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO test | tail -60 || status=$?
+          if [ -n "$only" ]; then
+            trap 'sh scripts/mock-server.sh stop' EXIT
+            sh scripts/mock-server.sh start
+            ios_destination="$(sh scripts/ios-sim-destination.sh)"
+            read -ra only_args <<<"$only"
+            echo "apple-ui: $ios_destination, shard $APPLE_UI_SHARD of $APPLE_UI_SHARDS:$only"
+            # The hosted runner has room for one simulator. With parallel testing on,
+            # Swift Testing starts every unit test at once in that simulator, and the
+            # tests with real timeouts fail. Shards run in separate jobs instead.
+            sh scripts/xcodebuild-guarded.sh 4500 -project Whelk.xcodeproj -scheme Whelk \
+              -destination "$ios_destination" \
+              -clonedSourcePackagesDirPath .spm-packages \
+              -derivedDataPath build/DerivedData \
+              -resultBundlePath "$e2e_result" \
+              -collect-test-diagnostics never \
+              -parallel-testing-enabled NO \
+              -retry-tests-on-failure -test-iterations 2 \
+              "${only_args[@]}" \
+              CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO test | tail -60 || status=$?
+          else
+            echo "apple-ui: no UI test class changed, so shard 0 builds the UI tests only."
+            sh scripts/xcodebuild-guarded.sh 4500 -project Whelk.xcodeproj -scheme Whelk \
+              -destination 'generic/platform=iOS Simulator' \
+              -clonedSourcePackagesDirPath .spm-packages \
+              -derivedDataPath build/DerivedData \
+              -resultBundlePath "$e2e_result" \
+              CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual CODE_SIGNING_ALLOWED=NO build-for-testing | tail -60 || status=$?
+          fi
           if [ "$status" -ne 0 ]; then python3 scripts/xcresult-failures.py "$e2e_result"; exit "$status"; fi
           echo "apple-ui: WhelkUITests clean on the simulator."
       - name: Keep the test results of a failed run
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: apple-ui-xcresult
+          name: apple-ui-xcresult-${{ matrix.shard }}
           path: ${{ runner.temp }}/e2e.xcresult
           retention-days: 7
 

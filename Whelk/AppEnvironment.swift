@@ -3195,7 +3195,7 @@ final class AppEnvironment {
   ) async -> PermissionAnswerFailure? {
     #if DEBUG
       if ProcessInfo.processInfo.arguments.contains("-whelk-slow-answer") {
-        try? await Task.sleep(for: .seconds(2))
+        try? await Task.sleep(for: .seconds(6))
       }
     #endif
     guard let record = try? conversations.conversation(id: conversationID),
