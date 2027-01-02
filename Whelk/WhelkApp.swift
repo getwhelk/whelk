@@ -493,6 +493,7 @@ enum SettingsKeys {
   static let piHostURL = "piHostURL"
   static let wakePushEnabled = "wakePushEnabled"
   static let alertQuestion = "alertQuestion"
+  static let readAloud = "readAloud"
   static let syncInviteDismissed = "sync.invite.dismissed"
   static let localhostPreviewPort = "localhostPreviewPort"
   static let piWorkspace = "piWorkspace"

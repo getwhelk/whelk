@@ -130,6 +130,7 @@
     <string name="record_reset_warning">Ein neues Protokoll anzufangen löscht jedes Gespräch auf diesem Gerät, und hier gibt es kein Zurück. Server und Einstellungen bleiben. Wenn die Synchronisierung an war, behalten dein Server und deine anderen Geräte ihre Kopien.</string>
     <string name="haptics_section">Rückmeldung</string>
     <string name="haptics_label">Haptik</string>
+    <string name="settings_read_aloud">Antworten laut vorlesen</string>
     <string name="haptics_on">An</string>
     <string name="reason_invalid_base_url">Diese Serveradresse sieht nicht wie eine URL aus. Versuch etwas wie http://mac-studio.local:1234.</string>
     <string name="reason_api_key_rejected">Der Server hat deinen API-Schlüssel abgelehnt. Prüf ihn in den Servereinstellungen.</string>

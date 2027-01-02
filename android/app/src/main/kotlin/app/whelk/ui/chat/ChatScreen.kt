@@ -237,6 +237,8 @@ fun ChatScreen(
     val context = LocalContext.current
     val hapticsEnabled by context.whelk.settings.haptics
         .collectAsStateWithLifecycle()
+    val readAloud by context.whelk.settings.readAloud
+        .collectAsStateWithLifecycle()
     val haptics = rememberHaptics(hapticsEnabled)
 
     val scope = rememberCoroutineScope()
@@ -445,7 +447,7 @@ fun ChatScreen(
                 .lastOrNull()
                 ?.takeIf { it.role == app.whelk.core.event.Role.ASSISTANT && it.text.isNotEmpty() }
                 ?.let {
-                    if (speakingTurn) {
+                    if (speakingTurn && readAloud) {
                         speaker.finish(it.text)
                         speakingTurn = false
                     } else {
@@ -462,8 +464,8 @@ fun ChatScreen(
             ?.takeIf { it.role == app.whelk.core.event.Role.ASSISTANT }
             ?.text
             .orEmpty()
-    LaunchedEffect(streamingReply, speakingTurn, transcript.isStreaming) {
-        if (speakingTurn && transcript.isStreaming && streamingReply.isNotEmpty()) {
+    LaunchedEffect(streamingReply, speakingTurn, readAloud, transcript.isStreaming) {
+        if (speakingTurn && readAloud && transcript.isStreaming && streamingReply.isNotEmpty()) {
             speaker.speakNewContent(streamingReply)
         }
     }

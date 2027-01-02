@@ -61,6 +61,7 @@ struct SettingsView: View {
   @AppStorage(SettingsKeys.approvalPolicy) private var approvalPolicy =
     SetupState.Approvals.recommended.stored
   @AppStorage(SettingsKeys.hapticsEnabled) private var hapticsEnabled = true
+  @AppStorage(SettingsKeys.readAloud) private var readAloud = true
   @AppStorage(SettingsKeys.defaultSystemPrompt) private var defaultSystemPrompt = ""
   @AppStorage(SettingsKeys.imageServerURL) private var imageServerURL = ""
   @AppStorage(SettingsKeys.imageDialect) private var imageDialect = ImageDialect.openAICompatible
@@ -662,6 +663,8 @@ struct SettingsView: View {
       #else
         TextSizePicker()
       #endif
+      Toggle("Read answers aloud", isOn: $readAloud)
+        .accessibilityIdentifier("read-aloud-toggle")
     } header: {
       ledgerSectionHeader(
         "Appearance",

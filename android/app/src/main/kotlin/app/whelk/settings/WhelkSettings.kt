@@ -157,6 +157,15 @@ class WhelkSettings(
         _alertQuestion.value = value
     }
 
+    private val _readAloud = MutableStateFlow(prefs.getBoolean(READ_ALOUD, true))
+
+    val readAloud: StateFlow<Boolean> = _readAloud.asStateFlow()
+
+    fun setReadAloud(value: Boolean) {
+        prefs.edit().putBoolean(READ_ALOUD, value).apply()
+        _readAloud.value = value
+    }
+
     private val _haptics = MutableStateFlow(prefs.getBoolean(HAPTICS, true))
 
     val haptics: StateFlow<Boolean> = _haptics.asStateFlow()
@@ -318,6 +327,7 @@ class WhelkSettings(
         private const val ONBOARDED = "onboarded"
         private const val HAPTICS = "hapticsEnabled"
         private const val ALERT_QUESTION = "alertQuestion"
+        private const val READ_ALOUD = "readAloud"
         private const val COMPLETED_SETUP_FLOW = "completedSetupFlow"
         private const val SYNC_ENABLED = "syncEnabled"
         private const val SYNC_INVITE_DISMISSED = "syncInviteDismissed"
