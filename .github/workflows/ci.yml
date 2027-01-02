@@ -467,7 +467,7 @@ jobs:
             echo "apple-ui: no UI test class in shard $APPLE_UI_SHARD."
             exit 0
           fi
-          xctestrun="$(ls build/DerivedData/Build/Products/*iphonesimulator*.xctestrun | head -1)"
+          xctestrun="$(find build/DerivedData/Build/Products -maxdepth 1 -name '*iphonesimulator*.xctestrun' | head -1)"
           ios_destination="$(sh scripts/ios-sim-destination.sh)"
           read -ra only_args <<<"$only"
           echo "apple-ui: $ios_destination, shard $APPLE_UI_SHARD of $APPLE_UI_SHARDS:$only"
