@@ -17,6 +17,7 @@
     <string name="app_name">Whelk</string>
     <string name="wake_channel_name">Workセッション</string>
     <string name="wake_title">セッションが待っています</string>
+    <string name="settings_alert_question">通知に質問を表示する</string>
     <string name="wake_body">エージェントが質問への回答を待っています。Whelk がサーバーから質問を読み込み、選択肢をここに表示します。</string>
     <string name="wake_settings_title">セッションが待っているときに知らせる</string>
     <string name="wake_off">オフ。エージェントが確認待ちで止まっても、この端末には何も届きません。</string>

@@ -17,6 +17,7 @@
     <string name="app_name">Whelk</string>
     <string name="wake_channel_name">Work 세션</string>
     <string name="wake_title">세션이 기다리고 있습니다</string>
+    <string name="settings_alert_question">알림에 질문 표시</string>
     <string name="wake_body">에이전트가 답을 기다리고 있습니다. Whelk가 서버에서 질문을 읽어 선택지를 여기에 표시합니다.</string>
     <string name="wake_settings_title">세션이 기다릴 때 깨우기</string>
     <string name="wake_off">꺼짐. 에이전트가 물음 앞에서 멈춰도 이 기기에는 아무것도 오지 않습니다.</string>

@@ -17,6 +17,7 @@
     <string name="app_name">Whelk</string>
     <string name="wake_channel_name">Sessions Work</string>
     <string name="wake_title">Une session attend</string>
+    <string name="settings_alert_question">Afficher la question dans l’alerte</string>
     <string name="wake_body">Un agent attend une réponse. Whelk lit la question depuis ton serveur et affichera les choix ici.</string>
     <string name="wake_settings_title">Me réveiller quand une session attend</string>
     <string name="wake_off">Désactivé. Rien n’atteint cet appareil quand un agent s’arrête sur une question.</string>

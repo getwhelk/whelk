@@ -72,6 +72,7 @@ struct SettingsView: View {
   @AppStorage(SettingsKeys.siriFullAnswers) private var siriFullAnswers = false
   #if os(iOS) || os(macOS)
     @AppStorage(SettingsKeys.wakePushEnabled) private var wakePushEnabled = false
+    @AppStorage(SettingsKeys.alertQuestion) private var alertQuestion = true
   #endif
   @AppStorage(SettingsKeys.piHostURL) private var piHostURL = ""
   #if os(macOS)
@@ -784,6 +785,8 @@ struct SettingsView: View {
           .onChange(of: wakePushEnabled) { _, enabled in
             Task { await applyWakeSetting(enabled) }
           }
+        Toggle("Show the question in the alert", isOn: $alertQuestion)
+          .accessibilityIdentifier("alert-question-toggle")
       } header: {
         Text("Work Alerts").ledgerSectionLabel()
       } footer: {

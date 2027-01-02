@@ -492,6 +492,7 @@ enum SettingsKeys {
   static let menuBarConversationID = "menuBarConversationID"
   static let piHostURL = "piHostURL"
   static let wakePushEnabled = "wakePushEnabled"
+  static let alertQuestion = "alertQuestion"
   static let syncInviteDismissed = "sync.invite.dismissed"
   static let localhostPreviewPort = "localhostPreviewPort"
   static let piWorkspace = "piWorkspace"
