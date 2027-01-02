@@ -133,6 +133,7 @@
     <string name="record_reset_warning">Começar um registro novo apaga todas as conversas deste aparelho, e aqui não há como voltar. Servidores e configurações ficam. Se a sincronização estava ativada, seu servidor e seus outros aparelhos mantêm as cópias deles.</string>
     <string name="haptics_section">Retorno</string>
     <string name="haptics_label">Vibração</string>
+    <string name="settings_read_aloud">Ler as respostas em voz alta</string>
     <string name="haptics_on">Ligada</string>
     <string name="reason_invalid_base_url">Esse endereço de servidor não parece uma URL. Tente algo como http://mac-studio.local:1234.</string>
     <string name="reason_api_key_rejected">O servidor recusou sua chave de API. Confira nas configurações do servidor.</string>

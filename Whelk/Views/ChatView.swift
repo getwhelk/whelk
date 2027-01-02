@@ -51,6 +51,7 @@ struct ChatView: View {
   @State private var generatingImage = false
   @State private var voice = VoiceTranscriber()
   @State private var meeting = MeetingRecorder()
+  @AppStorage(SettingsKeys.readAloud) private var readAloud = true
   @State private var speaker = VoiceSpeaker()
   @State private var speakingTurn = false
   @State private var capturingMeeting = false
@@ -1621,7 +1622,7 @@ struct ChatView: View {
   }
 
   private func send(fromVoice: Bool = false) {
-    speakingTurn = fromVoice
+    speakingTurn = fromVoice && readAloud
     let text = composerDraft.text.trimmingCharacters(in: .whitespacesAndNewlines)
     let attachments = composerDraft.attachments
     guard !(text.isEmpty && attachments.isEmpty), isTranscriptLoaded,

@@ -987,6 +987,19 @@ private fun AppearanceDetail(
             if (haptics) SealPill(stringResource(R.string.haptics_on))
         }
     }
+    val readAloud by settings.readAloud.collectAsStateWithLifecycle()
+    LedgerRow(
+        selected = false,
+        onClick = { settings.setReadAloud(!readAloud) },
+        role = Role.Switch,
+        checked = readAloud,
+    ) {
+        Text(
+            text = stringResource(R.string.settings_read_aloud),
+            style = WhelkTheme.type.ui(17),
+            color = WhelkTheme.colors.foreground,
+        )
+    }
     HairlineDivider()
 
     AppIconSection()

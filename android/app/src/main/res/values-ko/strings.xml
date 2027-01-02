@@ -123,6 +123,7 @@
     <string name="record_reset_warning">새 기록을 시작하면 이 기기의 모든 대화가 지워지고, 여기서는 되돌릴 수 없습니다. 서버와 설정은 남습니다. 동기화가 켜져 있었다면 내 서버와 다른 기기에는 사본이 남습니다.</string>
     <string name="haptics_section">피드백</string>
     <string name="haptics_label">진동</string>
+    <string name="settings_read_aloud">답변을 소리 내어 읽기</string>
     <string name="haptics_on">켜짐</string>
     <string name="reason_invalid_base_url">그 서버 주소는 URL로 보이지 않습니다. http://mac-studio.local:1234 같은 형태로 시도해 보세요.</string>
     <string name="reason_api_key_rejected">서버가 API 키를 거부했습니다. 서버 설정에서 확인하세요.</string>

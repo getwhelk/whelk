@@ -123,6 +123,7 @@
     <string name="record_reset_warning">新しい記録を始めると、この端末のすべての会話が削除され、ここでは元に戻せません。サーバーと設定は残ります。同期がオンだった場合、あなたのサーバーとほかの端末には控えが残ります。</string>
     <string name="haptics_section">フィードバック</string>
     <string name="haptics_label">触覚フィードバック</string>
+    <string name="settings_read_aloud">回答を読み上げる</string>
     <string name="haptics_on">オン</string>
     <string name="reason_invalid_base_url">そのサーバーアドレスは URL に見えません。http://mac-studio.local:1234 のような形を試してください。</string>
     <string name="reason_api_key_rejected">サーバーが API キーを拒否しました。サーバー設定で確認してください。</string>

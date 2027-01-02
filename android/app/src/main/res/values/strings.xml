@@ -193,6 +193,7 @@
          client's single Haptics toggle. -->
     <string name="haptics_section">Feedback</string>
     <string name="haptics_label">Haptics</string>
+    <string name="settings_read_aloud">Read answers aloud</string>
     <string name="haptics_on">On</string>
 
     <!-- Failure sentences, keyed by the wire's `message_key` rather than stored

@@ -133,6 +133,7 @@
     <string name="record_reset_warning">Commencer un nouveau registre supprime toutes les conversations de cet appareil, et il n’y a pas de retour possible ici. Les serveurs et les réglages sont conservés. Si la synchronisation était activée, ton serveur et tes autres appareils gardent leurs copies.</string>
     <string name="haptics_section">Retour</string>
     <string name="haptics_label">Retour haptique</string>
+    <string name="settings_read_aloud">Lire les réponses à voix haute</string>
     <string name="haptics_on">Activé</string>
     <string name="reason_invalid_base_url">Cette adresse de serveur ne ressemble pas à une URL. Essaie quelque chose comme http://mac-studio.local:1234.</string>
     <string name="reason_api_key_rejected">Le serveur a rejeté ta clé d’API. Vérifie-la dans les réglages du serveur.</string>

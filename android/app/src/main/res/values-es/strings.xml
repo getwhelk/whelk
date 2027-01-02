@@ -134,6 +134,7 @@
     <string name="record_reset_warning">Empezar un registro nuevo borra todas las conversaciones de este dispositivo, y aquí no hay vuelta atrás. Los servidores y los ajustes se conservan. Si la sincronización estaba activada, tu servidor y tus otros dispositivos conservan sus copias.</string>
     <string name="haptics_section">Respuesta táctil</string>
     <string name="haptics_label">Vibración</string>
+    <string name="settings_read_aloud">Leer las respuestas en voz alta</string>
     <string name="haptics_on">Activada</string>
     <string name="reason_invalid_base_url">Esa dirección de servidor no parece una URL. Prueba algo como http://mac-studio.local:1234.</string>
     <string name="reason_api_key_rejected">El servidor rechazó tu clave de API. Compruébala en los ajustes del servidor.</string>

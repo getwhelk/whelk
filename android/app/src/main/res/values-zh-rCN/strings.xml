@@ -123,6 +123,7 @@
     <string name="record_reset_warning">开始一份新记录会删除这台设备上的所有对话，在这里无法撤销。服务器和设置会保留。如果之前开启了同步，你的服务器和你的其他设备会保留各自的副本。</string>
     <string name="haptics_section">反馈</string>
     <string name="haptics_label">触感反馈</string>
+    <string name="settings_read_aloud">朗读回答</string>
     <string name="haptics_on">已打开</string>
     <string name="reason_invalid_base_url">那个服务器地址看起来不像一个 URL。试试 http://mac-studio.local:1234 这样的形式。</string>
     <string name="reason_api_key_rejected">服务器拒绝了你的 API 密钥。到服务器设置里检查。</string>
